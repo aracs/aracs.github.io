@@ -942,6 +942,7 @@ function scheduleFlush() {
 
 async function flushSyncQueue() {
   if (!sbClient) return;
+  let hadError = false;
   for (const kind of ["users", "history", "audit"]) {
     const table = SYNC_TABLES[kind];
     const upserts = Array.from(__dirty[kind].values());
@@ -950,14 +951,15 @@ async function flushSyncQueue() {
       const rows = upserts.map(item => ({ id: item.id, data: item, updated_at: new Date().toISOString() }));
       const { error } = await sbClient.from(table).upsert(rows, { onConflict: "id" });
       if (!error) upserts.forEach(r => { if (__dirty[kind].get(r.id) === r) __dirty[kind].delete(r.id); });
-      else console.warn("Supabase upsert failed (" + table + "):", error.message);
+      else { hadError = true; console.warn("Supabase upsert failed (" + table + "):", error.message, error); }
     }
     if (deletes.length) {
       const { error } = await sbClient.from(table).delete().in("id", deletes);
       if (!error) deletes.forEach(id => __deleted[kind].delete(id));
-      else console.warn("Supabase delete failed (" + table + "):", error.message);
+      else { hadError = true; console.warn("Supabase delete failed (" + table + "):", error.message, error); }
     }
   }
+  if (hadError) showSyncStatus("Sync: erreur d'envoi (tables/policies)", "warn");
 }
 
 function pushStateToSupabase() {
@@ -972,7 +974,7 @@ function pushStateToSupabase() {
       data: { settings: db.settings, roles: db.roles, savedAt: new Date().toISOString() },
       updated_at: new Date().toISOString()
     });
-    if (error) { __lastPushedState = ""; console.warn("Supabase state push failed:", error.message); }
+    if (error) { __lastPushedState = ""; console.warn("Supabase state push failed:", error.message); showSyncStatus("Sync: erreur state (" + (error.message||'') + ")", "warn"); }
   }, 500);
 }
 
@@ -1038,14 +1040,18 @@ async function pushAllToSupabase() {
 async function pullFromSupabase() {
   if (!sbClient) return false;
   try {
-    const { data: stateRow, error: stateErr } = await sbClient.from("oak_state").select("data").eq("id", 1).maybeSingle();
-    if (stateErr) throw stateErr;
-    const remoteState = (stateRow && stateRow.data) || null;
+    let remoteState = null;
+    try {
+      const { data: stateRow, error: stateErr } = await sbClient.from("oak_state").select("data").eq("id", 1).maybeSingle();
+      if (!stateErr) remoteState = (stateRow && stateRow.data) || null;
+      else console.warn("Supabase state read skipped:", stateErr.message);
+    } catch (e) { console.warn("Supabase state read skipped:", e.message); }
 
+    const fetchSafe = async (table) => { try { return await __fetchAll(table); } catch (e) { console.warn('Supabase read failed ('+table+'):', e.message); return []; } };
     const [remoteUsers, remoteDocs, remoteAudit] = await Promise.all([
-      __fetchAll(SYNC_TABLES.users),
-      __fetchAll(SYNC_TABLES.history),
-      __fetchAll(SYNC_TABLES.audit)
+      fetchSafe(SYNC_TABLES.users),
+      fetchSafe(SYNC_TABLES.history),
+      fetchSafe(SYNC_TABLES.audit)
     ]);
 
     const hadRemoteData = (remoteUsers.length + remoteDocs.length + remoteAudit.length) > 0 || !!(remoteState && (remoteState.settings || remoteState.roles));
@@ -2006,7 +2012,7 @@ function buildForm() {
 
 function paperLogo(w = 38, h = 38) {
   const src = db.settings.customLogoUrl || DEFAULT_LOGO_URL;
-  return `<img src="${src}" alt="Oak Spa Emblem" style="width:${w}px; height:${h}px; object-fit:contain; border-radius:50%; display:block;">`;
+  return `<img src="${src}" crossorigin="anonymous" alt="Oak Spa Emblem" style="width:${w}px; height:${h}px; object-fit:contain; border-radius:50%; display:block;">`;
 }
 
 function renderPreview() {
@@ -2126,9 +2132,9 @@ function renderPreview() {
               <div style="font-size:5.5pt; color:#756f64; font-style:italic;">Visa Thérapeute & Direction du Spa</div>
             </div>
             <div style="height:14mm; display:flex; align-items:center; justify-content:center;">
-              ${db.forms.consultation.sigTherapistDataUrl ? `<img src="${db.forms.consultation.sigTherapistDataUrl}" style="max-height:13mm; max-width:100%; object-fit:contain;">` : '<span style="font-size:6.5pt; color:#c4b9a5; font-style:italic;">(Cachet & Visa Établissement)</span>'}
+              ${db.forms.consultation.sigTherapistDataUrl ? `<img src="${db.forms.consultation.sigTherapistDataUrl}" style="max-height:13mm; max-width:100%; object-fit:contain;">` : '<span style="font-size:6.5pt; color:#c4b9a5; font-style:italic;">(Cachet & Visa tablissement)</span>'}
             </div>
-            <div style="font-size:5.5pt; color:#756f64; border-top:0.6px dotted #ded4c3; padding-top:0.5mm;">Cachet & Visa Établissement</div>
+            <div style="font-size:5.5pt; color:#756f64; border-top:0.6px dotted #ded4c3; padding-top:0.5mm;">Cachet & Visa tablissement</div>
           </div>
         </div>
 
@@ -2137,349 +2143,292 @@ function renderPreview() {
         </div>
       </div>
     `;
+
   } else if (state.docType === 'individual') {
-    const memberName = `${val('prenom1')} ${val('nom1')}`.trim() || 'Adhérent(e) Titulaire';
+    const memberName = `${val('prenom1')} ${val('nom1')}`.trim() || "Adhérent(e) Titulaire";
     html = `
-      <!-- PAGE 1: ADHESION INDIVIDUELLE -->
-      <div class="a4-page-frame" id="page-1">
-        <div style="display:table; width:100%; table-layout:fixed; padding-bottom:2mm;">
-          <div style="display:table-cell; vertical-align:middle; width:25mm; text-align:left;">
-            ${paperLogo(52, 52)}
+      <!-- PAGE 1: ADHESION INDIVIDUELLE (1 PAGE) -->
+      <div class="a4-page-frame" id="page-1" style="padding:8mm 10mm; display:flex; flex-direction:column;">
+        <div style="display:table; width:100%; table-layout:fixed; padding-bottom:1.5mm; border-bottom:1px solid #b8923a; margin-bottom:2mm;">
+          <div style="display:table-cell; vertical-align:middle; width:22mm; text-align:left;">
+            ${paperLogo(46, 46)}
           </div>
           <div style="display:table-cell; vertical-align:middle; text-align:center;">
             ${renderSvgBanner(t.banner)}
           </div>
-          <div style="display:table-cell; vertical-align:middle; width:26mm; text-align:right;">
+          <div style="display:table-cell; vertical-align:middle; width:24mm; text-align:right;">
             ${renderSvgStamp(t.stampEnreg, val('adh_num') || '084', t.stampRef, t.stampYear)}
           </div>
         </div>
 
+        <div style="display:table; width:100%; table-layout:fixed; margin-bottom:2mm; border:0.75px solid #ded4c3; background:#faf8f5; padding:1.5mm 2mm;">
+          <div style="display:table-cell; width:28%; vertical-align:middle;">
+            <div style="font-size:5.5pt; color:#756f64; font-weight:700; text-transform:uppercase; letter-spacing:0.4px;">${t.lblRegNum}</div>
+            <div style="font-size:8pt; font-weight:700; color:#11231c; font-family:'Cormorant Garamond',serif; margin-top:0.3mm;">OAK-ADH-2026-${val('adh_num') || '084'}</div>
+          </div>
+          <div style="display:table-cell; width:30%; vertical-align:middle;">
+            <div style="font-size:5.5pt; color:#756f64; font-weight:700; text-transform:uppercase; letter-spacing:0.4px;">${t.lblPeriod}</div>
+            <div style="font-size:7pt; font-weight:700; color:#11231c; margin-top:0.3mm;">Du ${val('valid_from') || '10/09/2026'} au ${val('valid_to') || '09/09/2027'}</div>
+          </div>
+          <div style="display:table-cell; width:20%; vertical-align:middle;">
+            <div style="font-size:5.5pt; color:#756f64; font-weight:700; text-transform:uppercase; letter-spacing:0.4px;">${t.lblFormula}</div>
+            <div style="font-size:7pt; font-weight:700; color:#b8923a; margin-top:0.3mm;">${t.valFormula}</div>
+          </div>
+          <div style="display:table-cell; width:22%; vertical-align:middle; text-align:right;">
+            <div style="font-size:5.5pt; color:#756f64; font-weight:700; text-transform:uppercase; letter-spacing:0.4px;">${t.lblLegalDoc}</div>
+            <div style="font-size:7pt; font-weight:700; color:#11231c; margin-top:0.3mm;">${t.valLegalDoc}</div>
+          </div>
+        </div>
+
         <div style="display:table; width:100%; table-layout:fixed; margin-bottom:2mm;">
-          <div style="display:table-cell; width:50%; vertical-align:top;">
-            <div style="font-size:6pt; color:#756f64; font-weight:700; text-transform:uppercase; letter-spacing:0.5px;">${t.lblRegNum}</div>
-            <div style="font-size:8pt; font-weight:700; color:#11231c; font-family:'Cormorant Garamond',serif; margin-top:0.5mm;">OAK-ADH-2026-${val('adh_num') || '084'}</div>
+          <div style="display:table-cell; width:31mm; vertical-align:top;">
+            <div style="margin-bottom:1.5mm;">
+              ${renderPhotoBox(val('photo1'))}
+            </div>
+            <div style="font-size:5pt; color:#756f64; line-height:1.3; text-align:center; width:28mm;">${(t.photoPlaceholder || '').replace(/\n/g, '<br>')}</div>
           </div>
-          <div style="display:table-cell; width:50%; vertical-align:top;">
-            <div style="font-size:6pt; color:#756f64; font-weight:700; text-transform:uppercase; letter-spacing:0.5px;">${t.lblPeriod}</div>
-            <div style="font-size:8pt; font-weight:700; color:#11231c; margin-top:0.5mm;">Du ${val('valid_from') || '10/09/2026'} au ${val('valid_to') || '09/09/2027'}</div>
-          </div>
-        </div>
-
-        <div style="display:table; width:100%; table-layout:fixed; margin-bottom:3mm; border-top:1px solid #ded4c3; border-bottom:1px solid #ded4c3; padding:1.5mm 0;">
-          <div style="display:table-cell; width:50%; vertical-align:middle;">
-            <span style="font-size:6pt; color:#756f64; font-weight:700; text-transform:uppercase;">${t.lblFormula}</span>
-            <span style="font-size:7.5pt; font-weight:700; color:#b8923a;">${t.valFormula}</span>
-          </div>
-          <div style="display:table-cell; width:50%; vertical-align:middle; text-align:right;">
-            <span style="font-size:6pt; color:#756f64; font-weight:700; text-transform:uppercase;">${t.lblLegalDoc}</span>
-            <span style="font-size:7.5pt; font-weight:700; color:#11231c;">${t.valLegalDoc}</span>
-          </div>
-        </div>
-
-        <div style="font-family:'Cormorant Garamond',Georgia,serif; font-size:10pt; font-weight:700; letter-spacing:0.8px; color:#11231c; text-transform:uppercase; border-bottom:0.75px solid #ded4c3; padding-bottom:1mm; margin-bottom:2mm;">
-          ${t.sec1Title}
-        </div>
-
-        <div class="a4-table-row" style="grid-template-columns: 1fr 1fr;">
-          <div class="a4-table-cell-left" style="font-size:7pt;"><strong>${t.spouse1Badge}</strong></div>
-          <div class="a4-table-cell-right" style="font-size:7pt;">${memberName}</div>
-        </div>
-        <div class="a4-table-row" style="grid-template-columns: 1fr 1fr;">
-          <div class="a4-table-cell-left" style="font-size:7pt;">${t.fldDobDate}</div>
-          <div class="a4-table-cell-right" style="font-size:7pt;">${val('dob1') || ''}</div>
-        </div>
-        <div class="a4-table-row" style="grid-template-columns: 1fr 1fr;">
-          <div class="a4-table-cell-left" style="font-size:7pt;">${t.fldPhoneMob}</div>
-          <div class="a4-table-cell-right" style="font-size:7pt;">${val('phone1') || ''}</div>
-        </div>
-        <div class="a4-table-row" style="grid-template-columns: 1fr 1fr;">
-          <div class="a4-table-cell-left" style="font-size:7pt;">${t.fldEmailAddr}</div>
-          <div class="a4-table-cell-right" style="font-size:7pt;">${val('email1') || ''}</div>
-        </div>
-        <div class="a4-table-row" style="grid-template-columns: 1fr 1fr;">
-          <div class="a4-table-cell-left" style="font-size:7pt;">${t.fldIdCard}</div>
-          <div class="a4-table-cell-right" style="font-size:7pt;">${val('cin1') || ''}</div>
-        </div>
-        <div class="a4-table-row" style="grid-template-columns: 1fr 1fr;">
-          <div class="a4-table-cell-left" style="font-size:7pt;">NPice Justificative</div>
-          <div class="a4-table-cell-right" style="font-size:7pt;">${val('justif1') || ''}</div>
-        </div>
-
-        <div style="margin-top:4mm; display:table; width:100%;">
-          <div style="display:table-cell; width:40mm; vertical-align:top;">
-            ${renderPhotoBox(val('photo1'))}
-          </div>
-          <div style="display:table-cell; vertical-align:top; padding-left:4mm; font-size:6.5pt; color:#3a3630; line-height:1.4;">
-            ${(t.photoPlaceholder || '').replace(/\n/g, '<br>')}
-          </div>
-        </div>
-
-        <div style="margin-top:auto; text-align:center; font-size:5.5pt; color:#756f64; letter-spacing:0.5px; text-transform:uppercase; border-top:0.75px solid #ded4c3; padding-top:1.5mm;">
-          ${db.settings.legalFooter} Page 1 / 2 Adhésion Individuelle Annuelle
-        </div>
-      </div>
-
-      <!-- PAGE 2: RULES, SIGNATURE & MANAGEMENT VISAS -->
-      <div class="a4-page-frame" id="page-2">
-        <div style="display:table; width:100%; border-bottom:1px solid #b8923a; padding-bottom:1.5mm; margin-bottom:3mm;">
-          <div style="display:table-cell; vertical-align:middle; text-align:left;">
-            ${paperLogo(34, 34)}
-          </div>
-          <div style="display:table-cell; vertical-align:middle; text-align:right;">
-            <span style="font-size:6pt; color:#756f64; font-weight:700; text-transform:uppercase;">OAK-ADH-2026-${val('adh_num') || '084'}</span>
-          </div>
-        </div>
-
-        <div style="font-family:'Cormorant Garamond',Georgia,serif; font-size:10pt; font-weight:700; letter-spacing:0.8px; color:#11231c; text-transform:uppercase; margin-bottom:2mm;">
-          ${t.sec3Title}
-        </div>
-        <div style="font-size:6.4pt; color:#3a3630; line-height:1.45; text-align:justify; margin-bottom:3mm;">
-          <p style="margin:0 0 1.6mm 0;"><strong>${t.art1Title}</strong><br>${t.art1Body}</p>
-          <p style="margin:0 0 1.6mm 0;"><strong>${t.art2Title}</strong><br>${t.art2Body}</p>
-          <p style="margin:0 0 1.6mm 0;"><strong>${t.art3Title}</strong><br>${t.art3Body}</p>
-          <p style="margin:0 0 1.6mm 0;"><strong>${t.art4Title}</strong><br>${t.art4Body}</p>
-          <p style="margin:0;"><strong>${t.art5Title}</strong><br>${t.art5Body}</p>
-        </div>
-
-        <div style="border-top:0.75px solid #ded4c3; padding-top:2mm; margin-bottom:2mm; font-size:6.4pt; color:#3a3630; line-height:1.4;">
-          <strong style="color:#11231c;">${t.sec4Title}</strong><br>
-          <span style="font-style:italic;">${t.engagementText}</span>
-        </div>
-
-        <div style="display:table; width:100%; table-layout:fixed; margin-bottom:3mm;">
-          <div style="display:table-cell; width:50%; vertical-align:top;">
-            <div style="font-size:6pt; color:#756f64; text-transform:uppercase; margin-bottom:1mm;">${t.mentionRead}</div>
-            <div style="border:0.75px dashed #c4b9a5; border-radius:3px; height:16mm; display:flex; align-items:center; justify-content:center;">
-              ${db.forms.individual.sigConjoint1 ? `<img src="${db.forms.individual.sigConjoint1}" style="max-height:15mm; max-width:100%; object-fit:contain;">` : '<span style="font-size:5.5pt; color:#a39887; font-style:italic;">' + t.sigConjoint1 + '</span>'}
+          <div style="display:table-cell; vertical-align:top; padding-left:3mm;">
+            <div style="font-family:'Cormorant Garamond',Georgia,serif; font-size:9.5pt; font-weight:700; letter-spacing:0.6px; color:#11231c; text-transform:uppercase; border-bottom:0.75px solid #ded4c3; padding-bottom:0.8mm; margin-bottom:1.5mm;">
+              ${t.sec1Title}
+            </div>
+            <div style="display:table; width:100%; table-layout:fixed;">
+              <div style="display:table-row;">
+                <div style="display:table-cell; width:50%; padding:0 2mm 1.2mm 0; border-bottom:1px dotted #c4b9a5;">
+                  <div style="font-size:5.5pt; color:#756f64; font-weight:700; text-transform:uppercase;">${t.spouse1Badge}</div>
+                  <div style="font-size:8.5pt; color:#11231c; font-family:'Cormorant Garamond',Georgia,serif; font-weight:700; line-height:1.1; margin-top:0.3mm;">${memberName}</div>
+                </div>
+                <div style="display:table-cell; width:50%; padding:0 0 1.2mm 2mm; border-bottom:1px dotted #c4b9a5;">
+                  <div style="font-size:5.5pt; color:#756f64; font-weight:700; text-transform:uppercase;">${t.fldDobDate}</div>
+                  <div style="font-size:7.5pt; color:#11231c; font-weight:600; margin-top:0.5mm;">${val('dob1') || ''}</div>
+                </div>
+              </div>
+              <div style="display:table-row;">
+                <div style="display:table-cell; width:50%; padding:1.2mm 2mm 1.2mm 0; border-bottom:1px dotted #c4b9a5;">
+                  <div style="font-size:5.5pt; color:#756f64; font-weight:700; text-transform:uppercase;">${t.fldPhoneMob}</div>
+                  <div style="font-size:7.5pt; color:#11231c; font-weight:600; margin-top:0.5mm;">${val('phone1') || ''}</div>
+                </div>
+                <div style="display:table-cell; width:50%; padding:1.2mm 0 1.2mm 2mm; border-bottom:1px dotted #c4b9a5;">
+                  <div style="font-size:5.5pt; color:#756f64; font-weight:700; text-transform:uppercase;">${t.fldEmailAddr}</div>
+                  <div style="font-size:7.2pt; color:#11231c; font-weight:600; margin-top:0.5mm; word-break:break-word;">${val('email1') || ''}</div>
+                </div>
+              </div>
+              <div style="display:table-row;">
+                <div style="display:table-cell; width:50%; padding:1.2mm 2mm 0 0;">
+                  <div style="font-size:5.5pt; color:#756f64; font-weight:700; text-transform:uppercase;">${t.fldIdCard}</div>
+                  <div style="font-size:7.5pt; color:#11231c; font-weight:600; margin-top:0.5mm;">${val('cin1') || ''}</div>
+                </div>
+                <div style="display:table-cell; width:50%; padding:1.2mm 0 0 2mm;">
+                  <div style="font-size:5.5pt; color:#756f64; font-weight:700; text-transform:uppercase;">Piece justificative</div>
+                  <div style="font-size:7.5pt; color:#11231c; font-weight:600; margin-top:0.5mm;">${val('justif1') || ''}</div>
+                </div>
+              </div>
             </div>
           </div>
-          <div style="display:table-cell; width:50%; vertical-align:top; padding-left:4mm;">
-            <div style="font-size:6pt; color:#756f64; text-transform:uppercase; margin-bottom:1mm;">${t.sigDate}</div>
-            <div style="border-bottom:0.75px solid #11231c; padding-bottom:0.5mm; font-size:6.5pt;">${val('valid_from') || '10/09/2026'}</div>
+        </div>
+
+        <div style="margin-bottom:2mm;">
+          <div style="font-family:'Cormorant Garamond',Georgia,serif; font-size:9pt; font-weight:700; letter-spacing:0.6px; color:#11231c; text-transform:uppercase; border-bottom:0.75px solid #ded4c3; padding-bottom:0.8mm; margin-bottom:1.2mm;">
+            ${t.sec3Title}
+          </div>
+          <div style="font-size:5.6pt; color:#3a3630; line-height:1.35; text-align:justify; columns:2; column-gap:4mm;">
+            <p style="margin:0 0 1mm 0; break-inside:avoid;"><strong style="color:#11231c;">${t.art1Title}</strong><br>${t.art1Body}</p>
+            <p style="margin:0 0 1mm 0; break-inside:avoid;"><strong style="color:#11231c;">${t.art2Title}</strong><br>${t.art2Body}</p>
+            <p style="margin:0 0 1mm 0; break-inside:avoid;"><strong style="color:#11231c;">${t.art3Title}</strong><br>${t.art3Body}</p>
+            <p style="margin:0 0 1mm 0; break-inside:avoid;"><strong style="color:#11231c;">${t.art4Title}</strong><br>${t.art4Body}</p>
+            <p style="margin:0; break-inside:avoid;"><strong style="color:#11231c;">${t.art5Title}</strong><br>${t.art5Body}</p>
           </div>
         </div>
 
-        <div style="margin-top:2mm; border-top:0.75px solid #ded4c3; padding-top:2mm;">
-          <div style="font-family:'Cormorant Garamond',Georgia,serif; font-size:9pt; font-weight:700; letter-spacing:0.8px; color:#11231c; text-transform:uppercase; margin-bottom:2mm;">
-            ${t.sec5Title}
+        <div style="border-top:0.75px solid #ded4c3; padding-top:1.5mm; margin-bottom:2mm;">
+          <div style="font-family:'Cormorant Garamond',Georgia,serif; font-size:8.8pt; font-weight:700; letter-spacing:0.6px; color:#11231c; text-transform:uppercase; margin-bottom:0.8mm;">${t.sec4Title}</div>
+          <div style="font-size:5.8pt; color:#3a3630; line-height:1.3; font-style:italic; margin-bottom:1.5mm;">${t.engagementText}</div>
+          <div style="display:table; width:100%; table-layout:fixed;">
+            <div style="display:table-cell; width:60%; vertical-align:top; padding-right:3mm;">
+              <div style="font-size:5.5pt; color:#756f64; text-transform:uppercase; margin-bottom:0.8mm;">${t.mentionRead}</div>
+              <div style="border:0.75px dashed #b8923a; border-radius:3px; height:14mm; background:#fff; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+                ${db.forms.individual.sigConjoint1 ? `<img src="${db.forms.individual.sigConjoint1}" style="max-height:13mm; max-width:100%; object-fit:contain; display:block;">` : '<span style="font-size:5.5pt; color:#a39887; font-style:italic;">' + t.sigConjoint1 + '</span>'}
+              </div>
+            </div>
+            <div style="display:table-cell; width:40%; vertical-align:top;">
+              <div style="font-size:5.5pt; color:#756f64; text-transform:uppercase; margin-bottom:0.8mm;">${t.sigDate}</div>
+              <div style="border-bottom:0.75px solid #11231c; padding:2mm 0 1mm 0; font-size:7pt; color:#11231c; min-height:8mm;">${val('valid_from') || '10/09/2026'}</div>
+              <div style="font-size:5pt; color:#756f64; margin-top:1mm;">Signature de l'adherent(e)</div>
+            </div>
           </div>
+        </div>
+
+        <div style="border-top:0.75px solid #ded4c3; padding-top:1.5mm;">
+          <div style="font-family:'Cormorant Garamond',Georgia,serif; font-size:8.8pt; font-weight:700; letter-spacing:0.6px; color:#11231c; text-transform:uppercase; margin-bottom:1.2mm;">${t.sec5Title}</div>
           <div style="display:grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap:2mm;">
             ${[t.visa1, t.visa2, t.visa3, t.visa4].map((v) => `
-              <div style="border:0.75px solid #c4b9a5; border-radius:4px; padding:3px; text-align:center; min-height:20mm; display:flex; flex-direction:column; justify-content:space-between; background:#faf8f5;">
-                <div style="font-size:5.4pt; font-weight:700; color:#11231c; white-space:pre-line; line-height:1.2;">${v}</div>
-                <div style="height:8mm; display:flex; align-items:center; justify-content:center;">
-                  <span style="font-size:5pt; color:#a39887; font-style:italic;">[ Cachet & Date ]</span>
+              <div style="border:0.75px solid #c4b9a5; border-radius:3px; padding:2px 3px; text-align:center; min-height:18mm; display:flex; flex-direction:column; justify-content:space-between; background:#faf8f5;">
+                <div style="font-size:5pt; font-weight:700; color:#11231c; white-space:pre-line; line-height:1.2;">${v}</div>
+                <div style="height:7mm; display:flex; align-items:center; justify-content:center;">
+                  <span style="font-size:4.5pt; color:#a39887; font-style:italic;">[ Cachet & Date ]</span>
                 </div>
-                <div style="font-size:4.6pt; color:#756f64; border-top:0.5px dotted #ded4c3; padding-top:0.5mm;">tage Direction 5</div>
+                <div style="font-size:4.3pt; color:#756f64; border-top:0.5px dotted #ded4c3; padding-top:0.5mm;">Visa Direction</div>
               </div>
             `).join('')}
           </div>
         </div>
 
-        <div style="margin-top:auto; text-align:center; font-size:5.5pt; color:#756f64; letter-spacing:0.5px; text-transform:uppercase; border-top:0.75px solid #ded4c3; padding-top:1.5mm;">
-          ${db.settings.legalFooter} Page 2 / 2 Exemplaire Direction Hôtel KBF
+        <div style="margin-top:auto; padding-top:1.5mm; text-align:center; font-size:5pt; color:#756f64; letter-spacing:0.4px; text-transform:uppercase; border-top:0.75px solid #ded4c3;">
+          ${db.settings.legalFooter} &bull; Adhesion Individuelle Annuelle &bull; Page 1/1
         </div>
       </div>
     `;
   } else {
     html = `
-      <!-- PAGE 1: ADHESION COUPLE -->
-      <div class="a4-page-frame" id="page-1">
-        <div style="display:table; width:100%; table-layout:fixed; padding-bottom:2mm;">
-          <div style="display:table-cell; vertical-align:middle; width:25mm; text-align:left;">
-            ${paperLogo(52, 52)}
+      <!-- PAGE 1: ADHESION COUPLE (1 PAGE) -->
+      <div class="a4-page-frame" id="page-1" style="padding:8mm 10mm; display:flex; flex-direction:column;">
+        <div style="display:table; width:100%; table-layout:fixed; padding-bottom:1.5mm; border-bottom:1px solid #b8923a; margin-bottom:2mm;">
+          <div style="display:table-cell; vertical-align:middle; width:22mm; text-align:left;">
+            ${paperLogo(46, 46)}
           </div>
           <div style="display:table-cell; vertical-align:middle; text-align:center;">
             ${renderSvgBanner(t.banner)}
           </div>
-          <div style="display:table-cell; vertical-align:middle; width:26mm; text-align:right;">
+          <div style="display:table-cell; vertical-align:middle; width:24mm; text-align:right;">
             ${renderSvgStamp(t.stampEnreg, val('adh_num') || '084', t.stampRef, t.stampYear)}
           </div>
         </div>
-        <div style="height:1px; background:#b8923a; margin-bottom:3.2mm;"></div>
 
-        <!-- META BAR: REGISTRATION & PERIOD (TABLE FORMAT) -->
-        <div class="gold-certificate-border" style="margin-bottom:3.5mm; padding:6px 10px; background:#faf8f5;">
-          <div style="display:table; width:100%; table-layout:fixed;">
-            <div style="display:table-cell; vertical-align:middle; width:25%;">
-              <div style="font-size:5.8pt; color:#756f64; font-weight:700; text-transform:uppercase; letter-spacing:0.5px;">${t.lblRegNum}</div>
-              <div style="font-family:'Cormorant Garamond',serif; font-size:10pt; font-weight:700; color:#11231c; white-space:nowrap; margin-top:0.5mm;">OAK-ADH-2026-${val('adh_num') || '084'}</div>
-            </div>
-            <div style="display:table-cell; vertical-align:middle; width:33%;">
-              <div style="font-size:5.8pt; color:#756f64; font-weight:700; text-transform:uppercase; letter-spacing:0.5px;">${t.lblPeriod}</div>
-              <div style="font-size:7.5pt; font-weight:700; color:#11231c; white-space:nowrap; margin-top:0.5mm;">Du ${val('valid_from') || '10/09/2026'} au ${val('valid_to') || '09/09/2027'}</div>
-            </div>
-            <div style="display:table-cell; vertical-align:middle; width:20%;">
-              <div style="font-size:5.8pt; color:#756f64; font-weight:700; text-transform:uppercase; letter-spacing:0.5px;">${t.lblFormula}</div>
-              <div style="font-size:7.5pt; font-weight:700; color:#b8923a; white-space:nowrap; margin-top:0.5mm;">${t.valFormula}</div>
-            </div>
-            <div style="display:table-cell; vertical-align:middle; width:22%;">
-              <div style="font-size:5.8pt; color:#756f64; font-weight:700; text-transform:uppercase; letter-spacing:0.5px;">${t.lblLegalDoc}</div>
-              <div style="font-size:7.5pt; font-weight:700; color:#264c3e; white-space:nowrap; margin-top:0.5mm;">â— ${t.valLegalDoc}</div>
-            </div>
+        <div style="display:table; width:100%; table-layout:fixed; margin-bottom:2mm; border:0.75px solid #ded4c3; background:#faf8f5; padding:1.5mm 2mm;">
+          <div style="display:table-cell; width:28%; vertical-align:middle;">
+            <div style="font-size:5.5pt; color:#756f64; font-weight:700; text-transform:uppercase; letter-spacing:0.4px;">${t.lblRegNum}</div>
+            <div style="font-size:8pt; font-weight:700; color:#11231c; font-family:'Cormorant Garamond',serif; margin-top:0.3mm;">OAK-ADH-2026-${val('adh_num') || '084'}</div>
+          </div>
+          <div style="display:table-cell; width:30%; vertical-align:middle;">
+            <div style="font-size:5.5pt; color:#756f64; font-weight:700; text-transform:uppercase; letter-spacing:0.4px;">${t.lblPeriod}</div>
+            <div style="font-size:7pt; font-weight:700; color:#11231c; margin-top:0.3mm;">Du ${val('valid_from') || '10/09/2026'} au ${val('valid_to') || '09/09/2027'}</div>
+          </div>
+          <div style="display:table-cell; width:20%; vertical-align:middle;">
+            <div style="font-size:5.5pt; color:#756f64; font-weight:700; text-transform:uppercase; letter-spacing:0.4px;">${t.lblFormula}</div>
+            <div style="font-size:7pt; font-weight:700; color:#b8923a; margin-top:0.3mm;">${t.valFormula}</div>
+          </div>
+          <div style="display:table-cell; width:22%; vertical-align:middle; text-align:right;">
+            <div style="font-size:5.5pt; color:#756f64; font-weight:700; text-transform:uppercase; letter-spacing:0.4px;">${t.lblLegalDoc}</div>
+            <div style="font-size:7pt; font-weight:700; color:#11231c; margin-top:0.3mm;">${t.valLegalDoc}</div>
           </div>
         </div>
 
-        <!-- SECTION 1: SPOUSE CARDS WITH IDENTIFICATION PHOTOS -->
-        <div style="font-family:'Cormorant Garamond',Georgia,serif; font-size:10.5pt; font-weight:700; letter-spacing:0.8px; color:#1a221d; text-transform:uppercase; margin-bottom:2mm;">
+        <div style="font-family:'Cormorant Garamond',Georgia,serif; font-size:9.5pt; font-weight:700; letter-spacing:0.6px; color:#11231c; text-transform:uppercase; border-bottom:0.75px solid #ded4c3; padding-bottom:0.8mm; margin-bottom:1.5mm;">
           ${t.sec1Title}
         </div>
-        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:3.5mm; margin-bottom:3.5mm;">
-          <!-- Card Conjoint 1 -->
-          <div class="gold-certificate-border" style="padding:8px 10px;">
-            <div style="display:table; width:100%; margin-bottom:2mm;">
-              <div style="display:table-cell; vertical-align:top;">
-                ${renderSvgPill(t.spouse1Badge)}
-                <div style="font-family:'Cormorant Garamond',Georgia,serif; font-size:12.5pt; font-weight:700; color:#11231c; margin-top:2mm; line-height:1.1;">
-                  ${val('nom1') || val('prenom1') ? `M. ${val('prenom1')} ${val('nom1')}` : 'M. Titulaire 1'}
-                </div>
-              </div>
-              <div style="display:table-cell; vertical-align:top; text-align:right; width:23mm;">
-                ${renderPhotoBox(val('photo1'))}
-              </div>
-            </div>
-            <div>
-              <div class="a4-table-row"><span class="a4-table-cell-left">${t.fldDobDate}</span><span class="a4-table-cell-right">${val('dob1') || ''}</span></div>
-              <div class="a4-table-row"><span class="a4-table-cell-left">${t.fldPhoneMob}</span><span class="a4-table-cell-right">${val('phone1') || ''}</span></div>
-              <div class="a4-table-row"><span class="a4-table-cell-left">${t.fldEmailAddr}</span><span class="a4-table-cell-right">${val('email1') || ''}</span></div>
-              <div class="a4-table-row" style="border-bottom:none;"><span class="a4-table-cell-left">${t.fldIdCard}</span><span class="a4-table-cell-right">${val('cin1') || ''}</span></div>
-            </div>
-          </div>
 
-          <!-- Card Conjoint 2 -->
-          <div class="gold-certificate-border" style="padding:8px 10px;">
-            <div style="display:table; width:100%; margin-bottom:2mm;">
-              <div style="display:table-cell; vertical-align:top;">
-                ${renderSvgPill(t.spouse2Badge)}
-                <div style="font-family:'Cormorant Garamond',Georgia,serif; font-size:12.5pt; font-weight:700; color:#11231c; margin-top:2mm; line-height:1.1;">
-                  ${val('nom2') || val('prenom2') ? `Mme ${val('prenom2')} ${val('nom2')}` : 'Mme Titulaire 2'}
+        <div style="display:table; width:100%; table-layout:fixed; border-collapse:separate; border-spacing:3mm 0; margin-left:-3mm; margin-bottom:2mm;">
+          <div style="display:table-row;">
+            <div style="display:table-cell; width:50%; vertical-align:top; border:0.75px solid #ded4c3; border-radius:4px; padding:2mm; background:#fff;">
+              <div style="display:table; width:100%; table-layout:fixed;">
+                <div style="display:table-cell; vertical-align:top;">
+                  ${renderSvgPill(t.spouse1Badge)}
+                  <div style="font-family:'Cormorant Garamond',Georgia,serif; font-size:11pt; font-weight:700; color:#11231c; margin-top:1.2mm; line-height:1.1;">${val('nom1') || val('prenom1') ? `M. ${val('prenom1')} ${val('nom1')}` : 'M. Titulaire 1'}</div>
+                </div>
+                <div style="display:table-cell; width:24mm; vertical-align:top; text-align:right;">
+                  ${renderPhotoBox(val('photo1'))}
                 </div>
               </div>
-              <div style="display:table-cell; vertical-align:top; text-align:right; width:23mm;">
-                ${renderPhotoBox(val('photo2'))}
+              <div style="margin-top:1.5mm;">
+                <div style="display:table; width:100%; table-layout:fixed;">
+                  <div style="display:table-row;">
+                    <div style="display:table-cell; width:50%; padding:0 1.5mm 1mm 0; border-bottom:1px dotted #c4b9a5;"><div style="font-size:5.2pt; color:#756f64; font-weight:700; text-transform:uppercase;">${t.fldDobDate}</div><div style="font-size:7pt; color:#11231c; font-weight:600; margin-top:0.3mm;">${val('dob1') || ''}</div></div>
+                    <div style="display:table-cell; width:50%; padding:0 0 1mm 1.5mm; border-bottom:1px dotted #c4b9a5;"><div style="font-size:5.2pt; color:#756f64; font-weight:700; text-transform:uppercase;">${t.fldPhoneMob}</div><div style="font-size:7pt; color:#11231c; font-weight:600; margin-top:0.3mm;">${val('phone1') || ''}</div></div>
+                  </div>
+                  <div style="display:table-row;">
+                    <div style="display:table-cell; width:50%; padding:1mm 1.5mm 0 0;"><div style="font-size:5.2pt; color:#756f64; font-weight:700; text-transform:uppercase;">${t.fldEmailAddr}</div><div style="font-size:6.5pt; color:#11231c; font-weight:600; margin-top:0.3mm; word-break:break-word;">${val('email1') || ''}</div></div>
+                    <div style="display:table-cell; width:50%; padding:1mm 0 0 1.5mm;"><div style="font-size:5.2pt; color:#756f64; font-weight:700; text-transform:uppercase;">${t.fldIdCard}</div><div style="font-size:7pt; color:#11231c; font-weight:600; margin-top:0.3mm;">${val('cin1') || ''}</div></div>
+                  </div>
+                </div>
               </div>
             </div>
-            <div>
-              <div class="a4-table-row"><span class="a4-table-cell-left">${t.fldDobDate}</span><span class="a4-table-cell-right">${val('dob2') || ''}</span></div>
-              <div class="a4-table-row"><span class="a4-table-cell-left">${t.fldPhoneMob}</span><span class="a4-table-cell-right">${val('phone2') || ''}</span></div>
-              <div class="a4-table-row"><span class="a4-table-cell-left">${t.fldEmailAddr}</span><span class="a4-table-cell-right">${val('email2') || ''}</span></div>
-              <div class="a4-table-row" style="border-bottom:none;"><span class="a4-table-cell-left">${t.fldIdCard}</span><span class="a4-table-cell-right">${val('cin2') || ''}</span></div>
+            <div style="display:table-cell; width:50%; vertical-align:top; border:0.75px solid #ded4c3; border-radius:4px; padding:2mm; background:#fff;">
+              <div style="display:table; width:100%; table-layout:fixed;">
+                <div style="display:table-cell; vertical-align:top;">
+                  ${renderSvgPill(t.spouse2Badge)}
+                  <div style="font-family:'Cormorant Garamond',Georgia,serif; font-size:11pt; font-weight:700; color:#11231c; margin-top:1.2mm; line-height:1.1;">${val('nom2') || val('prenom2') ? `Mme ${val('prenom2')} ${val('nom2')}` : 'Mme Titulaire 2'}</div>
+                </div>
+                <div style="display:table-cell; width:24mm; vertical-align:top; text-align:right;">
+                  ${renderPhotoBox(val('photo2'))}
+                </div>
+              </div>
+              <div style="margin-top:1.5mm;">
+                <div style="display:table; width:100%; table-layout:fixed;">
+                  <div style="display:table-row;">
+                    <div style="display:table-cell; width:50%; padding:0 1.5mm 1mm 0; border-bottom:1px dotted #c4b9a5;"><div style="font-size:5.2pt; color:#756f64; font-weight:700; text-transform:uppercase;">${t.fldDobDate}</div><div style="font-size:7pt; color:#11231c; font-weight:600; margin-top:0.3mm;">${val('dob2') || ''}</div></div>
+                    <div style="display:table-cell; width:50%; padding:0 0 1mm 1.5mm; border-bottom:1px dotted #c4b9a5;"><div style="font-size:5.2pt; color:#756f64; font-weight:700; text-transform:uppercase;">${t.fldPhoneMob}</div><div style="font-size:7pt; color:#11231c; font-weight:600; margin-top:0.3mm;">${val('phone2') || ''}</div></div>
+                  </div>
+                  <div style="display:table-row;">
+                    <div style="display:table-cell; width:50%; padding:1mm 1.5mm 0 0;"><div style="font-size:5.2pt; color:#756f64; font-weight:700; text-transform:uppercase;">${t.fldEmailAddr}</div><div style="font-size:6.5pt; color:#11231c; font-weight:600; margin-top:0.3mm; word-break:break-word;">${val('email2') || ''}</div></div>
+                    <div style="display:table-cell; width:50%; padding:1mm 0 0 1.5mm;"><div style="font-size:5.2pt; color:#756f64; font-weight:700; text-transform:uppercase;">${t.fldIdCard}</div><div style="font-size:7pt; color:#11231c; font-weight:600; margin-top:0.3mm;">${val('cin2') || ''}</div></div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- SECTION 2: 5 INCLUDED WELLNESS FACILITIES -->
-        <div class="gold-certificate-border" style="padding:7px 10px;">
-          <div style="font-family:'Cormorant Garamond',Georgia,serif; font-size:9.8pt; font-weight:700; letter-spacing:0.8px; color:#1a221d; text-transform:uppercase; border-bottom:0.75px solid #ded4c3; padding-bottom:1mm; margin-bottom:2mm;">
-            ${t.sec2Title}
-          </div>
+        <div style="margin-bottom:2mm; border:0.75px solid #ded4c3; border-radius:4px; padding:2mm 2.5mm; background:#faf8f5;">
+          <div style="font-family:'Cormorant Garamond',Georgia,serif; font-size:9pt; font-weight:700; letter-spacing:0.6px; color:#11231c; text-transform:uppercase; border-bottom:0.75px solid #ded4c3; padding-bottom:0.8mm; margin-bottom:1.2mm;">${t.sec2Title}</div>
           <div style="display:table; width:100%; table-layout:fixed;">
             <div style="display:table-row;">
-              <div style="display:table-cell; width:50%; padding-bottom:2mm; padding-right:3mm; font-size:6.8pt; line-height:1.3;">
-                <strong style="color:#b8923a;">${t.spacePool} :</strong> ${t.spacePoolDesc}
-              </div>
-              <div style="display:table-cell; width:50%; padding-bottom:2mm; font-size:6.8pt; line-height:1.3;">
-                <strong style="color:#b8923a;">${t.spaceFitness} :</strong> ${t.spaceFitnessDesc}
-              </div>
+              <div style="display:table-cell; width:33.33%; padding:0 2mm 1mm 0; font-size:5.8pt; line-height:1.3; color:#3a3630;"><strong style="color:#b8923a;">${t.spacePool} :</strong> ${t.spacePoolDesc}</div>
+              <div style="display:table-cell; width:33.33%; padding:0 2mm 1mm 0; font-size:5.8pt; line-height:1.3; color:#3a3630;"><strong style="color:#b8923a;">${t.spaceFitness} :</strong> ${t.spaceFitnessDesc}</div>
+              <div style="display:table-cell; width:33.33%; padding:0 0 1mm 0; font-size:5.8pt; line-height:1.3; color:#3a3630;"><strong style="color:#b8923a;">${t.spaceHammam} :</strong> ${t.spaceHammamDesc}</div>
             </div>
             <div style="display:table-row;">
-              <div style="display:table-cell; width:50%; padding-bottom:2mm; padding-right:3mm; font-size:6.8pt; line-height:1.3;">
-                <strong style="color:#b8923a;">${t.spaceHammam} :</strong> ${t.spaceHammamDesc}
-              </div>
-              <div style="display:table-cell; width:50%; padding-bottom:2mm; font-size:6.8pt; line-height:1.3;">
-                <strong style="color:#b8923a;">${t.spaceSauna} :</strong> ${t.spaceSaunaDesc}
-              </div>
-            </div>
-            <div style="display:table-row;">
-              <div style="display:table-cell; width:100%; font-size:6.8pt; line-height:1.3;" colspan="2">
-                <strong style="color:#b8923a;">${t.spaceSteam} :</strong> ${t.spaceSteamDesc}
-              </div>
+              <div style="display:table-cell; width:33.33%; padding:0 2mm 0 0; font-size:5.8pt; line-height:1.3; color:#3a3630;"><strong style="color:#b8923a;">${t.spaceSauna} :</strong> ${t.spaceSaunaDesc}</div>
+              <div style="display:table-cell; width:66.66%; padding:0; font-size:5.8pt; line-height:1.3; color:#3a3630;" colspan="2"><strong style="color:#b8923a;">${t.spaceSteam} :</strong> ${t.spaceSteamDesc}</div>
             </div>
           </div>
         </div>
 
-        <div style="margin-top:auto; text-align:center; font-size:5.5pt; color:#756f64; letter-spacing:0.5px; text-transform:uppercase; border-top:0.75px solid #ded4c3; padding-top:1.5mm;">
-          ${db.settings.legalFooter} Page 1 / 2 Adhésion Officielle Annuelle
-        </div>
-      </div>
-
-      <!-- PAGE 2: RULES, SIGNATURES & 4-TIER MANAGEMENT VISAS -->
-      <div class="a4-page-frame" id="page-2">
-        <div style="display:table; width:100%; border-bottom:1px solid #b8923a; padding-bottom:1.5mm; margin-bottom:3mm;">
-          <div style="display:table-cell; vertical-align:middle; text-align:left;">
-            <div style="display:flex; align-items:center; gap:2.5mm;">
-              ${paperLogo(40, 40)}
-            </div>
-          </div>
-          <div style="display:table-cell; vertical-align:middle; text-align:right;">
-            <span style="font-size:6pt; font-weight:700; color:#11231c; letter-spacing:0.5px; text-transform:uppercase; border:0.8px solid #b8923a; padding:2px 8px; border-radius:4px; display:inline-block;">
-              RF. OAK-ADH-2026-${val('adh_num') || '084'}
-            </span>
+        <div style="margin-bottom:2mm;">
+          <div style="font-family:'Cormorant Garamond',Georgia,serif; font-size:9pt; font-weight:700; letter-spacing:0.6px; color:#11231c; text-transform:uppercase; border-bottom:0.75px solid #ded4c3; padding-bottom:0.8mm; margin-bottom:1.2mm;">${t.sec3Title}</div>
+          <div style="font-size:5.5pt; color:#3a3630; line-height:1.32; text-align:justify; columns:2; column-gap:4mm;">
+            <p style="margin:0 0 0.9mm 0; break-inside:avoid;"><strong style="color:#11231c;">${t.art1Title} :</strong> ${t.art1Body}</p>
+            <p style="margin:0 0 0.9mm 0; break-inside:avoid;"><strong style="color:#11231c;">${t.art2Title} :</strong> ${t.art2Body}</p>
+            <p style="margin:0 0 0.9mm 0; break-inside:avoid;"><strong style="color:#11231c;">${t.art3Title} :</strong> ${t.art3Body}</p>
+            <p style="margin:0 0 0.9mm 0; break-inside:avoid;"><strong style="color:#11231c;">${t.art4Title} :</strong> ${t.art4Body}</p>
+            <p style="margin:0; break-inside:avoid;"><strong style="color:#11231c;">${t.art5Title} :</strong> ${t.art5Body}</p>
           </div>
         </div>
 
-        <!-- SECTION 3: 5 ARTICLES DU RÈGLEMENT INTÉRIEUR -->
-        <div class="gold-certificate-border" style="margin-bottom:3.2mm; padding:6px 9px;">
-          <div style="font-family:'Cormorant Garamond',Georgia,serif; font-size:9.5pt; font-weight:700; letter-spacing:0.8px; color:#1a221d; text-transform:uppercase; border-bottom:0.75px solid #ded4c3; padding-bottom:1mm; margin-bottom:2mm;">
-            ${t.sec3Title}
-          </div>
-          <div style="font-size:6.3pt; line-height:1.4; color:#3a3630; text-align:justify;">
-            <div style="margin-bottom:1.8mm;"><strong style="color:#11231c;">${t.art1Title} :</strong> ${t.art1Body}</div>
-            <div style="margin-bottom:1.8mm;"><strong style="color:#11231c;">${t.art2Title} :</strong> ${t.art2Body}</div>
-            <div style="margin-bottom:1.8mm;"><strong style="color:#11231c;">${t.art3Title} :</strong> ${t.art3Body}</div>
-            <div style="margin-bottom:1.8mm;"><strong style="color:#11231c;">${t.art4Title} :</strong> ${t.art4Body}</div>
-            <div><strong style="color:#11231c;">${t.art5Title} :</strong> ${t.art5Body}</div>
-          </div>
-        </div>
-
-        <!-- SECTION 4: FORMAL ENGAGEMENT & DUAL SIGNATURES -->
-        <div class="gold-certificate-border" style="margin-bottom:3.2mm; padding:6px 9px; background:#faf8f5;">
-          <div style="font-family:'Cormorant Garamond',Georgia,serif; font-size:9.2pt; font-weight:700; letter-spacing:0.8px; color:#1a221d; text-transform:uppercase; margin-bottom:1mm;">
-            ${t.sec4Title}
-          </div>
-          <p style="font-size:6.3pt; line-height:1.35; color:#3a3630; font-style:italic; margin:0 0 2mm 0;">
-            ${t.engagementText}
-          </p>
-          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:3.5mm;">
-            <div style="border:0.8px dashed #b8923a; border-radius:4px; padding:4px; text-align:center; min-height:22mm; display:flex; flex-direction:column; justify-content:space-between; background:#ffffff;">
-              <div style="font-size:6pt; font-weight:700; color:#11231c; text-transform:uppercase;">${t.sigConjoint1}</div>
-              <div style="font-size:5.2pt; color:#756f64;">${t.mentionRead}</div>
-              <div style="height:11mm; display:flex; align-items:center; justify-content:center;">
-                ${db.forms.adhesion.sigConjoint1 ? `<img src="${db.forms.adhesion.sigConjoint1}" style="max-height:10mm; max-width:100%; object-fit:contain;">` : '<span style="font-size:6pt; color:#c4b9a5; font-style:italic;">(Signature Conjoint 1)</span>'}
+        <div style="border-top:0.75px solid #ded4c3; padding-top:1.5mm; margin-bottom:2mm;">
+          <div style="font-family:'Cormorant Garamond',Georgia,serif; font-size:8.8pt; font-weight:700; letter-spacing:0.6px; color:#11231c; text-transform:uppercase; margin-bottom:0.6mm;">${t.sec4Title}</div>
+          <div style="font-size:5.6pt; color:#3a3630; line-height:1.3; font-style:italic; margin-bottom:1.2mm;">${t.engagementText}</div>
+          <div style="display:table; width:100%; table-layout:fixed;">
+            <div style="display:table-cell; width:50%; vertical-align:top; padding-right:2mm;">
+              <div style="font-size:5.2pt; color:#756f64; text-transform:uppercase; margin-bottom:0.6mm;">${t.sigConjoint1} — ${t.mentionRead}</div>
+              <div style="border:0.75px dashed #b8923a; border-radius:3px; height:13mm; background:#fff; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+                ${db.forms.adhesion.sigConjoint1 ? `<img src="${db.forms.adhesion.sigConjoint1}" style="max-height:12mm; max-width:100%; object-fit:contain; display:block;">` : '<span style="font-size:5pt; color:#a39887; font-style:italic;">(Signature Conjoint 1)</span>'}
               </div>
-              <div style="font-size:5.2pt; color:#756f64; border-top:0.5px dotted #ded4c3;">${t.sigDate} ${val('valid_from') || '10/09/2026'}</div>
+              <div style="font-size:4.8pt; color:#756f64; margin-top:0.6mm;">${t.sigDate} ${val('valid_from') || '10/09/2026'}</div>
             </div>
-            <div style="border:0.8px dashed #b8923a; border-radius:4px; padding:4px; text-align:center; min-height:22mm; display:flex; flex-direction:column; justify-content:space-between; background:#ffffff;">
-              <div style="font-size:6pt; font-weight:700; color:#11231c; text-transform:uppercase;">${t.sigConjoint2}</div>
-              <div style="font-size:5.2pt; color:#756f64;">${t.mentionRead}</div>
-              <div style="height:11mm; display:flex; align-items:center; justify-content:center;">
-                ${db.forms.adhesion.sigConjoint2 ? `<img src="${db.forms.adhesion.sigConjoint2}" style="max-height:10mm; max-width:100%; object-fit:contain;">` : '<span style="font-size:6pt; color:#c4b9a5; font-style:italic;">(Signature Conjoint 2)</span>'}
+            <div style="display:table-cell; width:50%; vertical-align:top; padding-left:2mm;">
+              <div style="font-size:5.2pt; color:#756f64; text-transform:uppercase; margin-bottom:0.6mm;">${t.sigConjoint2} — ${t.mentionRead}</div>
+              <div style="border:0.75px dashed #b8923a; border-radius:3px; height:13mm; background:#fff; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+                ${db.forms.adhesion.sigConjoint2 ? `<img src="${db.forms.adhesion.sigConjoint2}" style="max-height:12mm; max-width:100%; object-fit:contain; display:block;">` : '<span style="font-size:5pt; color:#a39887; font-style:italic;">(Signature Conjoint 2)</span>'}
               </div>
-              <div style="font-size:5.2pt; color:#756f64; border-top:0.5px dotted #ded4c3;">${t.sigDate} ${val('valid_from') || '10/09/2026'}</div>
+              <div style="font-size:4.8pt; color:#756f64; margin-top:0.6mm;">${t.sigDate} ${val('valid_from') || '10/09/2026'}</div>
             </div>
           </div>
         </div>
 
-        <!-- SECTION 5: 4-TIER MANAGEMENT VALIDATION CIRCUIT -->
-        <div class="gold-certificate-border" style="padding:6px 9px;">
-          <div style="font-family:'Cormorant Garamond',Georgia,serif; font-size:9.2pt; font-weight:700; letter-spacing:0.8px; color:#1a221d; text-transform:uppercase; border-bottom:0.75px solid #ded4c3; padding-bottom:1mm; margin-bottom:2mm;">
-            ${t.sec5Title}
-          </div>
+        <div style="border-top:0.75px solid #ded4c3; padding-top:1.5mm;">
+          <div style="font-family:'Cormorant Garamond',Georgia,serif; font-size:8.8pt; font-weight:700; letter-spacing:0.6px; color:#11231c; text-transform:uppercase; margin-bottom:1mm;">${t.sec5Title}</div>
           <div style="display:grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap:2mm;">
-            ${[t.visa1, t.visa2, t.visa3, t.visa4].map((v, idx) => `
-              <div style="border:0.75px solid #c4b9a5; border-radius:4px; padding:3px; text-align:center; min-height:22mm; display:flex; flex-direction:column; justify-content:space-between; background:#faf8f5;">
-                <div style="font-size:5.5pt; font-weight:700; color:#11231c; white-space:pre-line; line-height:1.2;">${v}</div>
-                <div style="height:10mm; display:flex; align-items:center; justify-content:center;">
-                  <span style="font-size:5pt; color:#a39887; font-style:italic;">[ Cachet & Date ]</span>
-                </div>
-                <div style="font-size:4.8pt; color:#756f64; border-top:0.5px dotted #ded4c3; padding-top:0.5mm;">tage Direction 5</div>
+            ${[t.visa1, t.visa2, t.visa3, t.visa4].map((v) => `
+              <div style="border:0.75px solid #c4b9a5; border-radius:3px; padding:2px 3px; text-align:center; min-height:16mm; display:flex; flex-direction:column; justify-content:space-between; background:#faf8f5;">
+                <div style="font-size:4.8pt; font-weight:700; color:#11231c; white-space:pre-line; line-height:1.2;">${v}</div>
+                <div style="height:6.5mm; display:flex; align-items:center; justify-content:center;"><span style="font-size:4.3pt; color:#a39887; font-style:italic;">[ Cachet & Date ]</span></div>
+                <div style="font-size:4.2pt; color:#756f64; border-top:0.5px dotted #ded4c3; padding-top:0.5mm;">Visa Direction</div>
               </div>
             `).join('')}
           </div>
         </div>
 
-        <div style="margin-top:auto; text-align:center; font-size:5.5pt; color:#756f64; letter-spacing:0.5px; text-transform:uppercase; border-top:0.75px solid #ded4c3; padding-top:1.5mm;">
-          ${db.settings.legalFooter} Page 2 / 2 Exemplaire Direction Hôtel KBF
+        <div style="margin-top:auto; padding-top:1.5mm; text-align:center; font-size:5pt; color:#756f64; letter-spacing:0.4px; text-transform:uppercase; border-top:0.75px solid #ded4c3;">
+          ${db.settings.legalFooter} &bull; Adhesion Couple Annuelle &bull; Page 1/1
         </div>
       </div>
     `;
@@ -2492,6 +2441,7 @@ function renderPreview() {
     requestAnimationFrame(() => fitPreviewToWidth());
   }
 }
+
 
 function applyPreviewScale() {
   const vp = document.getElementById('preview-viewport');
@@ -4610,7 +4560,18 @@ window.addEventListener('DOMContentLoaded', () => {
   initInactivityTracker();
   updatePwaUiState();
   handlePwaDeepLinks();
-  (async () => { await pullFromSupabase(); subscribeSupabase(); })();
+  (async () => {
+    if (!sbClient) { showSyncStatus('Mode local (Supabase non chargé)', 'warn'); return; }
+    showSyncStatus('Synchronisation en cours...', 'warn');
+    const timeout = new Promise((resolve) => setTimeout(() => resolve('timeout'), 8000));
+    const ok = await Promise.race([pullFromSupabase().catch(() => false), timeout]);
+    if (ok === 'timeout') {
+      console.warn('Supabase pull timeout');
+      __syncReady = true;
+      showSyncStatus('Sync: délai dépassé (mode local, réessayer)', 'warn');
+    }
+    try { subscribeSupabase(); } catch (e) { console.warn('Supabase subscribe failed:', e.message); }
+  })();
   if (typeof setTheme === 'function') {
     try {
       const saved = localStorage.getItem('oakspa_theme');
