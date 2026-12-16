@@ -1,0 +1,88 @@
+﻿{
+    "display":  "standalone",
+    "orientation":  "any",
+    "icons":  [
+                  {
+                      "purpose":  "any",
+                      "type":  "image/png",
+                      "sizes":  "192x192",
+                      "src":  "assets/logo.png"
+                  },
+                  {
+                      "purpose":  "maskable",
+                      "type":  "image/png",
+                      "sizes":  "192x192",
+                      "src":  "assets/logo.png"
+                  },
+                  {
+                      "purpose":  "any",
+                      "type":  "image/png",
+                      "sizes":  "512x512",
+                      "src":  "assets/logo.png"
+                  },
+                  {
+                      "purpose":  "maskable",
+                      "type":  "image/png",
+                      "sizes":  "512x512",
+                      "src":  "assets/logo.png"
+                  }
+              ],
+    "shortcuts":  [
+                      {
+                          "url":  "./?doc=consultation",
+                          "description":  "Rédiger une fiche de consultation santé",
+                          "name":  "Fiche Consultation",
+                          "icons":  [
+                                        {
+                                            "src":  "assets/logo.png",
+                                            "sizes":  "192x192"
+                                        }
+                                    ],
+                          "short_name":  "Consultation"
+                      },
+                      {
+                          "url":  "./?doc=adhesion",
+                          "description":  "Établir un contrat d\u0027adhésion annuelle",
+                          "name":  "Adhésion Couple",
+                          "icons":  [
+                                        {
+                                            "src":  "assets/logo.png",
+                                            "sizes":  "192x192"
+                                        }
+                                    ],
+                          "short_name":  "Adhésion"
+                      },
+                      {
+                          "url":  "./?tab=history",
+                          "description":  "Consulter l\u0027historique des documents certifiés",
+                          "name":  "Registre \u0026 Archives",
+                          "icons":  [
+                                        {
+                                            "src":  "assets/logo.png",
+                                            "sizes":  "192x192"
+                                        }
+                                    ],
+                          "short_name":  "Registre"
+                      }
+                  ],
+    "background_color":  "#070f0c",
+    "display_override":  [
+                             "standalone",
+                             "window-controls-overlay",
+                             "fullscreen",
+                             "minimal-ui"
+                         ],
+    "name":  "OAK SERENITY SPA — Hôtel KBF Birkhadem",
+    "theme_color":  "#0a1612",
+    "description":  "Plateforme officielle de certification et documents de prestige pour Oak Serenity Spa - Hôtel KBF Birkhadem 5 Étoiles.",
+    "id":  "oak-serenity-spa-kbf",
+    "start_url":  "./",
+    "scope":  "./",
+    "categories":  [
+                       "lifestyle",
+                       "business",
+                       "health",
+                       "productivity"
+                   ],
+    "short_name":  "Oak Spa"
+}
