@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1f6f78" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="description" content="SAYL - Souk Ahras Young Leaders platform to organize the work between the leaders of Souk Ahras. Developed by @aracstech." />
+  <meta property="og:site_name" content="SAYL" />
+  <meta property="og:title" content="SAYL - Souk Ahras Young Leaders" />
+  <meta property="og:description" content="SAYL - Souk Ahras Young Leaders platform to organize the work between the leaders of Souk Ahras. Developed by @aracstech." />
+  <meta property="og:image" content="assets/images/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:alt" content="SAYL - Souk Ahras Young Leaders" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SAYL - Souk Ahras Young Leaders" />
+  <meta name="twitter:description" content="SAYL - Souk Ahras Young Leaders platform to organize the work between the leaders of Souk Ahras. Developed by @aracstech." />
+  <meta name="twitter:image" content="assets/images/og-image.png" />
+  <title>SAYL - Souk Ahras Young Leaders</title>
+  <link rel="image_src" href="assets/images/og-image.png" />
+  <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/images/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div id="toastWrap"></div>
+
+  <!-- LOGIN VIEW -->
+  <div id="loginView">
+    <div class="login-card">
+      <div class="login-brand">
+        <img src="assets/images/logo.png" alt="SAYL logo" onerror="this.style.display='none';document.getElementById('loginBrandFallback').style.display='flex';" />
+        <div class="brand-fallback" id="loginBrandFallback">S</div>
+        <h1>SAYL</h1>
+        <p style="margin:6px 0 2px; color:var(--primary); font-size:13px; font-weight:700; letter-spacing:0.01em;">Souk Ahras Young Leaders</p>
+        <p style="margin:0; color:var(--muted); font-size:14px;" data-i18n="loginSub">Sign in to your shared workspace</p>
+      </div>
+
+      <form id="loginForm">
+        <label class="field">
+          <span data-i18n="username">Username</span>
+          <input class="input" id="loginIdentifier" type="text" autocomplete="username" placeholder="Enter your username" required />
+        </label>
+        <label class="field">
+          <span data-i18n="password">Password</span>
+          <input class="input" id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+        </label>
+        <button type="submit" class="btn btn-primary" id="loginBtn" data-i18n="signIn">Sign in</button>
+      </form>
+
+    </div>
+
+  </div>
+
+  <!-- APP VIEW -->
+  <div id="appView">
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <img src="assets/images/logo.png" alt="SAYL logo" id="sidebarLogoImg" onerror="this.style.display='none';document.getElementById('sideBrandFallback').style.display='flex';" />
+          <div class="brand-fallback" id="sideBrandFallback">S</div>
+          <div class="brand-text">
+            <div class="brand-name">SAYL</div>
+            <div class="brand-tag">Souk Ahras Young Leaders</div>
+          </div>
+          <button class="collapse-btn" id="sidebarCollapseBtn" title="Collapse sidebar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+
+        <div class="nav-label">Workspace</div>
+        <button class="nav-item active" data-page="feed">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Feed</span>
+          <span class="nav-count" id="navCountFeed">0</span>
+        </button>
+        <button class="nav-item" data-page="myspace">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/><path d="M4 20.5c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5" stroke-linecap="round"/></svg>
+          <span>My space</span>
+          <span class="nav-count" id="navCountMine">0</span>
+        </button>
+        <button class="nav-item" data-page="messages">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke-linejoin="round"/></svg>
+          <span>Messages</span>
+          <span class="nav-count" id="navCountMessages">0</span>
+        </button>
+        <button class="nav-item" data-page="chat">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 8h10M7 12h6" stroke-linecap="round"/><path d="M21 12c0 4.418-4.03 8-9 8-1.06 0-2.07-.16-3-.46L4 21l1.2-3.6C4.45 16.1 4 14.6 4 13c0-4.418 4.03-8 9-8s8 3.582 8 7Z" stroke-linejoin="round"/></svg>
+          <span>Chat</span>
+          <span class="nav-count" id="navCountChat">0</span>
+        </button>
+
+        <div class="nav-label" id="adminNavLabel" style="margin-top:10px;">Administration</div>
+        <button class="nav-item" data-page="admin" id="adminNavItem">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 20 6v6c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V6l8-3Z"/><path d="m9 12 2 2 4-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Admin panel</span>
+        </button>
+
+        <div class="sidebar-spacer"></div>
+
+        <div class="sidebar-footer" style="border-top:1px solid var(--line-light); border-bottom:none; margin-top:0; padding-top:14px; padding-bottom:14px;">
+          <div>&copy; 2026 SAYL | <a href="https://www.aracs.tech" target="_blank" rel="noopener noreferrer">Aracs Tech</a> | <a href="https://neochipclub.oneapp.dev" target="_blank" rel="noopener noreferrer">NeoChip Club</a> - All Rights Reserved.</div>
+          <div style="margin-top:6px; display:flex; flex-wrap:wrap; justify-content:center; gap:4px 8px;">
+            <a href="https://www.instagram.com/aracstech" target="_blank" rel="noopener noreferrer">@aracstech</a>
+            <span>|</span>
+            <a href="https://wa.me/213550044008" target="_blank" rel="noopener noreferrer">0550 0440 08</a>
+            <span>|</span>
+            <a href="https://www.aracs.tech" target="_blank" rel="noopener noreferrer">www.aracs.tech</a>
+            <span>|</span>
+            <a href="mailto:aracstechnologies@gmail.com">aracstechnologies@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="sidebar-user">
+          <div class="avatar" id="sidebarAvatar">U</div>
+          <div class="user-meta">
+            <div class="user-name" id="sidebarUserName">User</div>
+            <div class="user-role" id="sidebarUserRole">user</div>
+          </div>
+          <button class="logout-btn" id="logoutBtn" title="Sign out">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" stroke-linecap="round"/><path d="M16 17l5-5-5-5" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 12H9" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div style="display:flex; align-items:center; gap:14px;">
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
+            </button>
+            <div class="topbar-left">
+              <h2 id="pageTitle">Feed</h2>
+              <p id="pageSubtitle">Everything shared across your team, in one place.</p>
+            </div>
+          </div>
+          <div class="topbar-right">
+            <button class="btn btn-ghost btn-sm" id="langToggleBtn" title="Switch language" style="min-width:52px;">EN</button>
+            <button class="btn btn-ghost btn-icon" id="themeToggleBtn" title="Toggle theme" aria-label="Toggle theme">
+              <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 1 0 9.8 9.8Z"/></svg>
+            </button>
+            <div style="position:relative;">
+              <button class="btn btn-ghost btn-icon" id="notifBtn" aria-label="Notifications" style="position:relative;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a5 5 0 0 0-5 5v2.5c0 .8-.3 1.6-.9 2.2L5 14h14l-1.1-1.3c-.6-.6-.9-1.4-.9-2.2V8a5 5 0 0 0-5-5Z"/><path d="M9 17a3 3 0 0 0 6 0" stroke-linecap="round"/></svg>
+                <span id="notifBadge" style="display:none; position:absolute; top:-4px; right:-4px; min-width:18px; height:18px; padding:0 4px; border-radius:999px; background:#e05a5a; color:#fff; font-size:10px; font-weight:800; line-height:18px; text-align:center; border:2px solid var(--bg);">0</span>
+              </button>
+              <div id="notifPanel" class="notif-panel" style="display:none;">
+                <div style="padding:14px 16px; border-bottom:1px solid var(--line-light); display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                  <div style="font-size:14px; font-weight:800; color:var(--ink);" id="notifPanelTitle">Notifications</div>
+                  <button id="notifMarkReadBtn" style="border:none; background:none; color:var(--primary); font-size:12px; font-weight:700; cursor:pointer; padding:0;">Mark all read</button>
+                </div>
+                <div id="notifList"></div>
+              </div>
+            </div>
+            <button class="btn btn-primary" id="openComposeBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
+              <span class="btn-label" id="newPostBtnLabel">New post</span>
+            </button>
+            <button class="btn btn-ghost btn-icon mobile-only-logout" id="mobileLogoutBtn" title="Sign out" aria-label="Sign out">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" stroke-linecap="round"/><path d="M16 17l5-5-5-5" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 12H9" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="content">
+          <!-- FEED PAGE -->
+          <section id="page-feed" class="page">
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-label" data-i18n="allPosts">All posts</div>
+                <div class="stat-value" id="statAll">0</div>
+                <div class="stat-meta">Visible to you</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label" data-i18n="notes">Notes</div>
+                <div class="stat-value" id="statNotes">0</div>
+                <div class="stat-meta">Shared knowledge</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label" data-i18n="events">Events</div>
+                <div class="stat-value" id="statEvents">0</div>
+                <div class="stat-meta">Dates & happenings</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label" data-i18n="messages">Messages</div>
+                <div class="stat-value" id="statMessages">0</div>
+                <div class="stat-meta">For everyone & direct</div>
+              </div>
+            </div>
+
+            <div class="toolbar">
+              <div class="filters" id="feedFilters">
+                <button class="filter-pill active" data-filter="all">All</button>
+                <button class="filter-pill" data-filter="note">Notes</button>
+                <button class="filter-pill" data-filter="event">Events</button>
+                <button class="filter-pill" data-filter="message">Messages</button>
+              </div>
+              <div class="search-wrap">
+                <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg>
+                <input class="input" id="feedSearch" type="text" placeholder="Search posts..." />
+              </div>
+            </div>
+
+            <div class="feed-list" id="feedList"></div>
+          </section>
+
+          <!-- MY SPACE PAGE -->
+          <section id="page-myspace" class="page hidden">
+            <div class="stats-grid" style="grid-template-columns: repeat(3, minmax(0,1fr)); margin-bottom: 24px;">
+              <div class="stat-card">
+                <div class="stat-label" data-i18n="myPosts">My posts</div>
+                <div class="stat-value" id="statMine">0</div>
+                <div class="stat-meta">Everything you shared</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label" data-i18n="mentionsOfMe">Mentions of me</div>
+                <div class="stat-value" id="statMentionsMe">0</div>
+                <div class="stat-meta">Where you were mentioned</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label" data-i18n="directToMe">Direct to me</div>
+                <div class="stat-value" id="statDirectMe">0</div>
+                <div class="stat-meta">Private messages for you</div>
+              </div>
+            </div>
+
+            <div class="panel" style="margin-bottom: 24px;">
+              <div class="panel-header">
+                <div>
+                  <h3 id="myProfileTitle">My profile</h3>
+                  <p id="myProfileSub">Customize your profile, avatar, and password.</p>
+                </div>
+              </div>
+              <div class="panel-body">
+                <div class="row">
+                  <label class="field">
+                    <span>Username</span>
+                    <input class="input" id="myIdentifier" type="text" disabled />
+                  </label>
+                  <label class="field">
+                    <span data-i18n="displayName">Display name</span>
+                    <input class="input" id="myDisplayName" type="text" placeholder="Your name" />
+                  </label>
+                </div>
+                <div class="row">
+                  <label class="field">
+                    <span data-i18n="roleTitle">Role / title</span>
+                    <input class="input" id="myTitle" type="text" placeholder="Your role/title" />
+                  </label>
+                  <label class="field">
+                    <span data-i18n="profileColor">Profile color</span>
+                    <div style="display:flex; align-items:center; gap:12px;">
+                      <input id="myColor" type="color" value="#1f6f78" style="width:52px; height:46px; padding:4px; border:1px solid var(--line); border-radius:10px; background:var(--surface); cursor:pointer; flex-shrink:0;" />
+                      <input class="input" id="myColorText" type="text" value="#1f6f78" style="flex:1;" />
+                    </div>
+                  </label>
+                </div>
+                <div class="field">
+                  <span data-i18n="chooseAvatar" style="display:block; font-size:13px; font-weight:600; color:#3e4e4f; margin-bottom:8px;">Choose avatar</span>
+                  <div id="avatarPicker" style="display:flex; flex-wrap:wrap; gap:10px;"></div>
+                </div>
+                <div style="display:flex; justify-content:flex-end; margin-top:8px;">
+                  <button class="btn btn-primary" id="saveProfileBtn">Save profile</button>
+                </div>
+
+                <div class="divider"></div>
+                <div style="font-size:14px; font-weight:700; color:var(--ink); margin-bottom:14px;" id="changePwTitle">Change password</div>
+                <div class="row">
+                  <label class="field">
+                    <span data-i18n="currentPassword">Current password</span>
+                    <input class="input" id="myOldPassword" type="password" placeholder="Current password" />
+                  </label>
+                  <label class="field">
+                    <span data-i18n="newPassword">New password</span>
+                    <input class="input" id="myNewPassword" type="password" placeholder="New password (min 4 chars)" />
+                  </label>
+                </div>
+                <div style="display:flex; justify-content:flex-end;">
+                  <button class="btn btn-soft" id="changePasswordBtn">Update password</button>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:16px;">
+              <div>
+                <h3 style="margin:0; font-size:18px; font-weight:800; color:var(--ink);">My posts</h3>
+                <p style="margin:4px 0 0; font-size:13px; color:var(--muted);">Notes, events and messages you created.</p>
+              </div>
+            </div>
+            <div class="feed-list" id="myPostsList"></div>
+          </section>
+
+          <!-- MESSAGES PAGE -->
+          <section id="page-messages" class="page hidden">
+            <div class="toolbar">
+              <div class="filters" id="messageFilters">
+                <button class="filter-pill active" data-msgfilter="inbox">Inbox (for me)</button>
+                <button class="filter-pill" data-msgfilter="sent">Sent by me</button>
+                <button class="filter-pill" data-msgfilter="allmessages">All public messages</button>
+              </div>
+            </div>
+            <div class="feed-list" id="messagesList"></div>
+          </section>
+
+          <!-- CHAT PAGE -->
+          <section id="page-chat" class="page hidden">
+            <div class="chat-layout">
+              <div class="chat-sidebar">
+                <div class="chat-sidebar-head">
+                  <h3 data-i18n="conversations">Conversations</h3>
+                  <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button class="btn btn-soft btn-sm" id="newDirectChatBtn">New direct chat</button>
+                    <button class="btn btn-primary btn-sm hidden" id="newGroupBtn">New group</button>
+                  </div>
+                  <div class="chat-note" id="chatGroupNote">Need a group? Contact your super admin to create one.</div>
+                </div>
+                <div class="chat-list" id="chatConversationList"></div>
+              </div>
+              <div class="chat-main">
+                <div class="chat-main-head">
+                  <div>
+                    <h3 id="chatTitle">Select a conversation</h3>
+                    <p id="chatSubtitle">Direct messages and groups you belong to appear here.</p>
+                  </div>
+                </div>
+                <div class="chat-thread" id="chatThread">
+                  <div class="chat-empty">
+                    <h4>No conversation selected</h4>
+                    <p>Choose a conversation from the left, or start a new direct chat.</p>
+                  </div>
+                </div>
+                <div class="chat-compose">
+                  <input class="input" id="chatMessageInput" type="text" placeholder="Write a message..." />
+                  <button class="btn btn-primary" id="chatSendBtn">Send</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ADMIN PAGE -->
+          <section id="page-admin" class="page hidden">
+            <div class="admin-layout">
+              <div class="stats-grid" style="grid-template-columns: repeat(3, minmax(0,1fr));">
+                <div class="stat-card">
+                  <div class="stat-label" data-i18n="totalUsers">Total users</div>
+                  <div class="stat-value" id="statUsers">0</div>
+                  <div class="stat-meta">All accounts</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-label" data-i18n="activeUsers">Active users</div>
+                  <div class="stat-value" id="statActiveUsers">0</div>
+                  <div class="stat-meta">Can sign in</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-label" data-i18n="mentionable">Mentionable</div>
+                  <div class="stat-value" id="statMentionable">0</div>
+                  <div class="stat-meta">Can be mentioned by others</div>
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h3>User management</h3>
+                    <p>Create users, manage roles, and control mention permissions.</p>
+                  </div>
+                  <button class="btn btn-primary btn-sm" id="openCreateUserBtn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
+                    <span>New user</span>
+                  </button>
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>User</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Can mention</th>
+                        <th>Mentionable</th>
+                        <th>Created</th>
+                        <th style="text-align:right;">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="usersTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h3>Mention permissions guide</h3>
+                    <p>How mention control works in SAYL.</p>
+                  </div>
+                </div>
+                <div class="panel-body" style="font-size:14px; color:#526465; line-height:1.8;">
+                  <ul style="margin:0; padding-left:18px;">
+                    <li><strong>Can mention:</strong> allows the user to pick people when creating a post.</li>
+                    <li><strong>Mentionable:</strong> allows this user to appear in the mention picker for others.</li>
+                    <li><strong>Super admin:</strong> manages users and permissions, and can remove any post.</li>
+                    <li><strong>Normal users:</strong> can create posts, see the shared feed, manage their own posts, and change their own password.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+    <nav class="bottom-nav" id="bottomNav">
+      <button class="bottom-nav-item active" data-page="feed" aria-label="Feed">
+        <span class="b-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+      </button>
+      <button class="bottom-nav-item" data-page="myspace" aria-label="My space">
+        <span class="b-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/><path d="M4 20.5c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5" stroke-linecap="round"/></svg></span>
+      </button>
+      <button class="bottom-nav-item" data-page="messages" aria-label="Messages">
+        <span class="b-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke-linejoin="round"/></svg></span>
+      </button>
+      <button class="bottom-nav-item" data-page="chat" aria-label="Chat">
+        <span class="b-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 8h10M7 12h6" stroke-linecap="round"/><path d="M21 12c0 4.418-4.03 8-9 8-1.06 0-2.07-.16-3-.46L4 21l1.2-3.6C4.45 16.1 4 14.6 4 13c0-4.418 4.03-8 9-8s8 3.582 8 7Z" stroke-linejoin="round"/></svg></span>
+      </button>
+      <button class="bottom-nav-item admin-only" data-page="admin" id="bottomAdminNav" aria-label="Admin">
+        <span class="b-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 20 6v6c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V6l8-3Z"/><path d="m9 12 2 2 4-5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- COMPOSE / POST MODAL -->
+  <div class="modal-overlay" id="composeModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h3 id="composeModalTitle">Create a new post</h3>
+          <p>Share a note, event, or message with your team.</p>
+        </div>
+        <button class="modal-close" id="closeComposeBtn" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="composeForm">
+          <div class="compose-grid">
+            <label class="field">
+              <span data-i18n="type">Type</span>
+              <select class="input" id="postType">
+                <option value="note">Note</option>
+                <option value="event">Event</option>
+                <option value="message">Message</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-i18n="visibility">Visibility</span>
+              <select class="input" id="postVisibility">
+                <option value="public">Public (everyone)</option>
+                <option value="direct">Direct (specific user)</option>
+              </select>
+            </label>
+            <label class="field full">
+              <span data-i18n="title">Title</span>
+              <input class="input" id="postTitle" type="text" placeholder="Give it a clear title" maxlength="140" required />
+            </label>
+            <label class="field full">
+              <span>Google Drive link (photos / files)</span>
+              <input class="input" id="postMediaLink" type="url" placeholder="https://drive.google.com/..." />
+              <div class="field-hint">Optional. Paste a Google Drive link so others can open the photos or files.</div>
+            </label>
+            <label class="field full">
+              <span data-i18n="content">Content</span>
+              <textarea class="input" id="postBody" placeholder="Write the details..." required></textarea>
+            </label>
+            <label class="field" id="eventDateField" style="display:none;">
+              <span data-i18n="eventDate">Event date</span>
+              <input class="input" id="postEventDate" type="date" />
+            </label>
+            <label class="field" id="recipientField" style="display:none;">
+              <span data-i18n="sendTo">Send to</span>
+              <select class="input" id="postRecipient"></select>
+            </label>
+            <div class="field full" id="mentionsField">
+              <span data-i18n="mentionUsers" style="display:block; font-size:13px; font-weight:600; color:#3e4e4f; margin-bottom:6px;">Mention users</span>
+              <div class="field-hint" id="mentionsHint" style="margin-top:0; margin-bottom:10px;">Select people to mention in this post.</div>
+              <div class="mentions-picker" id="mentionsPicker"></div>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-ghost" id="cancelComposeBtn">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="submitPostBtn">Publish post</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAT MODAL -->
+  <div class="modal-overlay" id="chatModal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <div>
+          <h3 id="chatModalTitle">New direct chat</h3>
+          <p id="chatModalSubtitle">Start a private conversation.</p>
+        </div>
+        <button class="modal-close" id="closeChatModalBtn" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="chatModalForm">
+          <label class="field" id="chatGroupNameField" style="display:none;">
+            <span>Group name</span>
+            <input class="input" id="chatGroupName" type="text" placeholder="e.g. Marketing team" />
+          </label>
+          <label class="field">
+            <span id="chatTargetLabel">Select user</span>
+            <select class="input" id="chatTargetUser"></select>
+            <div class="field-hint" id="chatTargetHint">Choose the person you want to chat with.</div>
+          </label>
+          <div id="chatGroupMembersField" style="display:none;">
+            <span style="display:block; font-size:13px; font-weight:600; color:#3e4e4f; margin-bottom:6px;">Group members</span>
+            <div class="field-hint" style="margin-top:0; margin-bottom:10px;">Select members to include in this group.</div>
+            <div class="mentions-picker" id="chatMembersPicker"></div>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-ghost" id="cancelChatModalBtn">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="saveChatModalBtn">Create</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- USER MODAL (ADMIN) -->
+  <div class="modal-overlay" id="userModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h3 id="userModalTitle">Create user</h3>
+          <p id="userModalSubtitle">Add a new user to the workspace.</p>
+        </div>
+        <button class="modal-close" id="closeUserModalBtn" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="userForm">
+          <input type="hidden" id="userId" />
+          <div class="row">
+            <label class="field">
+              <span>Username</span>
+              <input class="input" id="userIdentifier" type="text" placeholder="e.g. username" required />
+              <div class="field-hint">Used to sign in. Must be unique.</div>
+            </label>
+            <label class="field">
+              <span>Display name</span>
+              <input class="input" id="userDisplayName" type="text" placeholder="e.g. Full Name" required />
+            </label>
+          </div>
+          <div class="row">
+            <label class="field">
+              <span>Role / title (shown to others)</span>
+              <input class="input" id="userTitle" type="text" placeholder="e.g. Project Manager, Designer, Sales..." />
+              <div class="field-hint">A custom label visible to other users (not the system permission role).</div>
+            </label>
+            <div class="field"></div>
+          </div>
+          <div class="row">
+            <label class="field">
+              <span id="userPasswordLabel">Password</span>
+              <input class="input" id="userPassword" type="password" placeholder="Set a password" />
+              <div class="field-hint" id="userPasswordHint">Minimum 4 characters.</div>
+            </label>
+            <label class="field">
+              <span>Role</span>
+              <select class="input" id="userRole">
+                <option value="user">Normal user</option>
+                <option value="super_admin">Super admin</option>
+              </select>
+            </label>
+          </div>
+          <div class="row">
+            <label class="field">
+              <span>User color</span>
+              <div style="display:flex; align-items:center; gap:12px;">
+                <input id="userColor" type="color" value="#1f6f78" style="width:52px; height:46px; padding:4px; border:1px solid var(--line); border-radius:10px; background:#fff; cursor:pointer; flex-shrink:0;" />
+                <input class="input" id="userColorText" type="text" value="#1f6f78" placeholder="#1f6f78" maxlength="20" style="flex:1;" />
+              </div>
+              <div class="field-hint">Used for the user's avatar and identity in the app.</div>
+            </label>
+            <div class="field" style="display:flex; align-items:flex-end;">
+              <div style="display:flex; align-items:center; gap:12px; padding:10px 0;">
+                <div class="avatar" id="userColorPreview" style="background:#1f6f78; color:#fff;">U</div>
+                <span class="muted" style="font-size:13px;">Avatar preview</span>
+              </div>
+            </div>
+          </div>
+          <div class="divider"></div>
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <label class="toggle-wrap">
+              <button type="button" class="toggle on" id="userCanMentionToggle" data-toggle="true"></button>
+              <span><strong>Can mention others</strong> ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â this user can tag people in posts</span>
+            </label>
+            <label class="toggle-wrap">
+              <button type="button" class="toggle on" id="userMentionableToggle" data-toggle="true"></button>
+              <span><strong>Mentionable</strong> ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â others can mention this user</span>
+            </label>
+            <label class="toggle-wrap" id="userActiveWrap">
+              <button type="button" class="toggle on" id="userActiveToggle" data-toggle="true"></button>
+              <span><strong>Active</strong> ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â this user can sign in</span>
+            </label>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-ghost" id="cancelUserModalBtn">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="saveUserBtn">Save user</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRM MODAL -->
+  <div class="confirm-overlay" id="confirmModal">
+    <div class="confirm-box" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="confirm-head"><h3 id="confirmTitle">Confirm</h3></div>
+      <div class="confirm-body" id="confirmMessage"></div>
+      <div class="confirm-actions">
+        <button class="btn btn-ghost" id="confirmCancelBtn">Cancel</button>
+        <button class="btn btn-primary" id="confirmOkBtn">Confirm</button>
+      </div>
+    </div>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>
