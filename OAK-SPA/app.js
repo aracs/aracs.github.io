@@ -2210,7 +2210,7 @@ function renderPreview() {
             ${renderPhotoBox(val('photo1'))}
           </div>
           <div style="display:table-cell; vertical-align:top; padding-left:4mm; font-size:6.5pt; color:#3a3630; line-height:1.4;">
-            ${t.photoplaceholder.replace(/\n/g, '<br>')}
+            ${(t.photoPlaceholder || '').replace(/\n/g, '<br>')}
           </div>
         </div>
 
@@ -4432,7 +4432,7 @@ function toast(msg, type = "info") {
 }
 
 // Advanced PWA Service Worker Registration with Offline Caching
-if ('serviceWorker' in navigator) {
+if ('serviceWorker' in navigator && window.isSecureContext) {
   window.addEventListener('load', () => {
     const swCode = `
       const CACHE_NAME = 'oak-serenity-spa-v11-formonly-pdf';
