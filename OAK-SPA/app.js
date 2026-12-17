@@ -103,6 +103,90 @@ const I18N = {
       visa3: "3. Direction Financière\n(Paiement & Facturation)",
       visa4: "4. Directeur Général\n(Approbation Finale & Cachet)"
     },
+    minor_auth: {
+      title: "AUTORISATION PARENTALE & DÉCHARGE DE RESPONSABILITÉ (MINEURS)",
+      banner: "Autorisation Parentale — Mineur",
+      stampEnreg: "ENREGISTRÉ",
+      stampRef: "RÉF. OAK-MIN-2026",
+      stampYear: "ANNÉE 2026",
+      sec1Title: "1. INFORMATIONS SUR LE PARENT / TUTEUR LÉGAL",
+      sec2Title: "2. INFORMATIONS SUR LE MINEUR (MOINS DE 19 ANS)",
+      sec3Title: "3. PRESTATIONS CONCERNÉES & ENCADREMENT",
+      sec4Title: "4. DÉCHARGE DE RESPONSABILITÉ & RÈGLES DE SÉCURITÉ",
+      fldParentName: "Nom & Prénom",
+      fldParentPhone: "Téléphone",
+      fldParentRoom: "N° de chambre",
+      fldParentId: "Pièce d'identité (N°)",
+      fldChildName: "Nom & Prénom de l'enfant",
+      fldChildAge: "Âge",
+      fldOtherService: "Autre prestation",
+      servicePool: "Piscine / Bassins",
+      serviceHammam: "Hammam / Sauna (*)",
+      serviceFace: "Soin visage / Corps",
+      serviceMassage: "Massage bien-être",
+      warningText: "(*) Avertissement : Les zones de forte chaleur (Sauna/Hammam) et les bassins nécessitent une surveillance parentale constante.",
+      disclaimerText: "Je soussigné(e), parent ou tuteur légal, autorise expressément mon enfant mineur désigné ci-dessus à accéder aux installations et à bénéficier des soins du Oak Serenity Spa.\n\nJe reconnais et accepte que :\n- Mon enfant sera sous ma surveillance constante lors de l'utilisation de la piscine, du sauna, du hammam et des espaces de détente. L'hôtel KBF et l'équipe du spa se dégagent de toute responsabilité en cas d'accident lié à un manque de surveillance.\n- Je certifie que mon enfant ne présente aucune contre-indication médicale aux soins ou aux bains thermaux/chaleur.\n- Pour les massages ou soins esthétiques, j'autorise les manœuvres adaptées à son âge, en présence ou avec l'accord préalable du spa.\n- En cas d'incident, j'autorise la direction de l'hôtel à prendre les mesures d'urgence nécessaires à mes frais.",
+      sigParent: "SIGNATURE DU PARENT / TUTEUR",
+      sigDirection: "VISA DE LA DIRECTION / SPA",
+      dateLabel: "Date"
+    },
+    requisition: {
+      title: "BON DE RÉQUISITION",
+      banner: "Bon de Réquisition — Oak Serenity Spa",
+      stampEnreg: "ENREGISTRÉ",
+      stampRef: "RÉF. OAK-REQ-2026",
+      stampYear: "ANNÉE 2026",
+      sec1Title: "INFORMATIONS DE LA DEMANDE",
+      sec2Title: "ARTICLES DEMANDÉS",
+      sec3Title: "SIGNATURES & VALIDATIONS",
+      fldReqNum: "N° de la demande",
+      fldReqDate: "Date de la demande",
+      fldService: "Service demandeur",
+      fldRequester: "Nom du demandeur",
+      fldPoste: "Poste / Fonction",
+      fldNeed: "Besoin / Objet",
+      colNo: "N°",
+      colDesignation: "Désignation",
+      colUnit: "Unité de mesure",
+      colQtyReq: "Quantité demandée",
+      colQtyOut: "Quantité sortie",
+      sigRequester: "Signature Demandeur",
+      sigCostControl: "Signature Cost Control",
+      sigServiceResp: "Signature Responsable du Service",
+      sigEconomat: "Signature Économe",
+      sigAdminFinance: "Signature Responsable Administration et Finance"
+    },
+    absence: {
+      title: "AUTORISATION D'ABSENCE",
+      banner: "Autorisation d'Absence",
+      stampEnreg: "ENREGISTRÉ",
+      stampRef: "RÉF. OAK-ABS-2026",
+      stampYear: "ANNÉE 2026",
+      sec1Title: "INFORMATIONS DU SALARIÉ",
+      sec2Title: "PÉRIODE DE L'ABSENCE",
+      sec3Title: "MOTIF DE L'ABSENCE",
+      sec4Title: "CADRE RÉSERVÉ À L'ADMINISTRATION",
+      fldLastName: "Nom",
+      fldFirstName: "Prénom",
+      fldService: "Service",
+      fldFunction: "Fonction",
+      fldFrom: "Du",
+      fldTo: "Au",
+      fldSortie: "Sortie / entrée (Matin)",
+      fldEntree: "Sortie / entrée (Après-midi)",
+      fldDuration: "Durée totale",
+      reasonExceptional: "Congé exceptionnel",
+      reasonAnnual: "Congé annuel",
+      reasonUnpaid: "Autorisation d'absence non rémunérée",
+      reasonRecovery: "Récupération",
+      fldReasonDetail: "Motif",
+      fldRecoveryDay: "Jour à récupérer",
+      fldAdminNote: "Droit au congé annuel / Récupération",
+      sigEmployee: "Signature du salarié",
+      sigSupervisor: "Signature du responsable hiérarchique",
+      sigHR: "Signature du RRH",
+      sigGM: "Signature Directeur Général"
+    },
     individual: {
       title: "ADHÉSION INDIVIDUELLE - 1 AN",
       banner: "Adhésion Individuelle — 1 An (Abonnement Annuel Single)",
@@ -259,6 +343,90 @@ const I18N = {
       visa3: "3. Finance Director\n(Billing & Payment Verification)",
       visa4: "4. General Manager\n(Final Approval & Seal)"
     },
+    minor_auth: {
+      title: "PARENTAL AUTHORIZATION & LIABILITY WAIVER (MINORS)",
+      banner: "Parental Authorization — Minor",
+      stampEnreg: "REGISTERED",
+      stampRef: "REF. OAK-MIN-2026",
+      stampYear: "YEAR 2026",
+      sec1Title: "1. PARENT / LEGAL GUARDIAN INFORMATION",
+      sec2Title: "2. MINOR INFORMATION (UNDER 19 YEARS OLD)",
+      sec3Title: "3. SERVICES CONCERNED & SUPERVISION",
+      sec4Title: "4. LIABILITY WAIVER & SAFETY RULES",
+      fldParentName: "Full Name",
+      fldParentPhone: "Phone",
+      fldParentRoom: "Room No.",
+      fldParentId: "ID Document (No.)",
+      fldChildName: "Child's Full Name",
+      fldChildAge: "Age",
+      fldOtherService: "Other service",
+      servicePool: "Pool / Basins",
+      serviceHammam: "Hammam / Sauna (*)",
+      serviceFace: "Face / Body Care",
+      serviceMassage: "Wellness Massage",
+      warningText: "(*) Warning: High-heat areas (Sauna/Hammam) and pools require constant parental supervision due to dehydration, low blood pressure or hydrocution risks.",
+      disclaimerText: "I, the undersigned parent or legal guardian, expressly authorize the minor named above to access Oak Serenity Spa facilities and receive treatments.\n\nI acknowledge and accept that:\n- My child will remain under my constant supervision when using the pool, sauna, hammam and relaxation areas. Hotel KBF and the spa team decline any liability in case of an accident related to lack of supervision.\n- I certify that my child has no medical contraindication to treatments or thermal/heat baths.\n- For massages or aesthetic treatments, I authorize age-appropriate techniques, in my presence or with prior spa approval.\n- In case of incident, I authorize hotel management to take necessary emergency measures at my expense.",
+      sigParent: "PARENT / GUARDIAN SIGNATURE",
+      sigDirection: "MANAGEMENT / SPA VISA",
+      dateLabel: "Date"
+    },
+    requisition: {
+      title: "REQUISITION FORM",
+      banner: "Requisition Form — Oak Serenity Spa",
+      stampEnreg: "REGISTERED",
+      stampRef: "REF. OAK-REQ-2026",
+      stampYear: "YEAR 2026",
+      sec1Title: "REQUEST INFORMATION",
+      sec2Title: "REQUESTED ITEMS",
+      sec3Title: "SIGNATURES & APPROVALS",
+      fldReqNum: "Request No.",
+      fldReqDate: "Request Date",
+      fldService: "Requesting Department",
+      fldRequester: "Requester Name",
+      fldPoste: "Position / Role",
+      fldNeed: "Need / Purpose",
+      colNo: "No.",
+      colDesignation: "Description",
+      colUnit: "Unit",
+      colQtyReq: "Qty Requested",
+      colQtyOut: "Qty Issued",
+      sigRequester: "Requester Signature",
+      sigCostControl: "Cost Control Signature",
+      sigServiceResp: "Department Head Signature",
+      sigEconomat: "Storekeeper Signature",
+      sigAdminFinance: "Administration & Finance Signature"
+    },
+    absence: {
+      title: "LEAVE / ABSENCE AUTHORIZATION",
+      banner: "Absence Authorization",
+      stampEnreg: "REGISTERED",
+      stampRef: "REF. OAK-ABS-2026",
+      stampYear: "YEAR 2026",
+      sec1Title: "EMPLOYEE INFORMATION",
+      sec2Title: "ABSENCE PERIOD",
+      sec3Title: "REASON FOR ABSENCE",
+      sec4Title: "ADMINISTRATION USE ONLY",
+      fldLastName: "Last Name",
+      fldFirstName: "First Name",
+      fldService: "Department",
+      fldFunction: "Position",
+      fldFrom: "From",
+      fldTo: "To",
+      fldSortie: "Out / In (Morning)",
+      fldEntree: "Out / In (Afternoon)",
+      fldDuration: "Total Duration",
+      reasonExceptional: "Exceptional leave",
+      reasonAnnual: "Annual leave",
+      reasonUnpaid: "Unpaid leave authorization",
+      reasonRecovery: "Recovery",
+      fldReasonDetail: "Reason",
+      fldRecoveryDay: "Day to recover",
+      fldAdminNote: "Annual leave / Recovery entitlement",
+      sigEmployee: "Employee Signature",
+      sigSupervisor: "Supervisor Signature",
+      sigHR: "HR Signature",
+      sigGM: "General Manager Signature"
+    },
     individual: {
       title: "INDIVIDUAL MEMBERSHIP - 1 YEAR",
       banner: "Individual Membership — 1 Year (Single Annual Subscription)",
@@ -373,7 +541,13 @@ const UI_I18N = {
     "Fiche Consultation": "Consultation Form",
     "Adhésion Couple (1 An)": "Couple Membership (1 Year)",
     "Adhésion Individuelle": "Individual Membership",
+    "Autorisation Parentale": "Parental Authorization",
+    "Réquisition": "Requisition",
+    "Absence": "Absence",
     "Adhésion Individuelle (1 An)": "Individual Membership (1 Year)",
+    "Autorisation Parentale (Mineur)": "Parental Authorization (Minor)",
+    "Bon de Réquisition": "Requisition Form",
+    "Autorisation d'Absence": "Leave / Absence Authorization",
     "Adhérent(e) Titulaire": "Member Holder",
     "Adhérent non renseigné": "Member not provided",
     "Adhérent non spécifi?": "Member not specified",
@@ -842,6 +1016,42 @@ const INITIAL_DB = {
       photo1: '',
       sigConjoint1: '',
       dateSign: '10/09/2026'
+    },
+    minor_auth: {
+      ref_num: '001',
+      date: '',
+      parent_name: '', parent_phone: '', parent_room: '', parent_id: '',
+      child_name: '', child_age: '',
+      svc_pool: false, svc_hammam: false, svc_face: false, svc_massage: false, svc_other: '',
+      sigParentDataUrl: '', sigDirectionDataUrl: ''
+    },
+    requisition: {
+      req_num: '001',
+      req_date: '',
+      service: 'Oak Serenity SPA',
+      requester: 'Ouided Haddad',
+      poste: 'Wellness Spa Manager',
+      besoin: '',
+      items: [
+        { designation:'', unit:'', qtyReq:'', qtyOut:'' },
+        { designation:'', unit:'', qtyReq:'', qtyOut:'' },
+        { designation:'', unit:'', qtyReq:'', qtyOut:'' },
+        { designation:'', unit:'', qtyReq:'', qtyOut:'' },
+        { designation:'', unit:'', qtyReq:'', qtyOut:'' },
+        { designation:'', unit:'', qtyReq:'', qtyOut:'' },
+        { designation:'', unit:'', qtyReq:'', qtyOut:'' },
+        { designation:'', unit:'', qtyReq:'', qtyOut:'' }
+      ],
+      sigRequesterDataUrl: '', sigCostControlDataUrl: '', sigServiceRespDataUrl: '', sigEconomatDataUrl: '', sigAdminFinanceDataUrl: ''
+    },
+    absence: {
+      ref_num: '001',
+      nom: '', prenom: '', service: 'Oak Serenite Spa', fonction: '',
+      date_from: '', date_to: '', sortie_matin: '', sortie_apresmidi: '', duree: '',
+      motif_exceptionnel: false, motif_annuel: false, motif_non_remunere: false, motif_recuperation: false,
+      motif_detail: '', jour_recuperer: '',
+      admin_note: '',
+      sigEmployeeDataUrl: '', sigSupervisorDataUrl: '', sigHrDataUrl: '', sigGmDataUrl: ''
     }
   },
   history: [],
@@ -865,6 +1075,8 @@ let state = {
   docType: 'consultation',
   langUi: 'fr',
   langDoc: 'fr',
+  auditPage: 1,
+  auditPageSize: 20,
   syncLanguages: false,
   previewScale: 0.8,
   inactivityTimer: null,
@@ -895,6 +1107,121 @@ let __flushTimer = null;
 const __dirty = { users: new Map(), history: new Map(), audit: new Map() };
 const __deleted = { users: new Set(), history: new Set(), audit: new Set() };
 
+// Photo storage: keep a small base64 in db (for Supabase sync + PDF), and also mirror in IndexedDB for reliable local persistence.
+const PHOTO_DB_NAME = 'OAK_SPA_PHOTOS_V1';
+const PHOTO_DB_STORE = 'photos';
+let __photoDbPromise = null;
+
+function isPhotoDataUrl(v) {
+  return typeof v === 'string' && v.startsWith('data:image/');
+}
+
+function photoKey(docType, field) {
+  return `${docType || state.docType || 'doc'}:${field}`;
+}
+
+function openPhotoDb() {
+  if (__photoDbPromise) return __photoDbPromise;
+  if (typeof indexedDB === 'undefined') {
+    __photoDbPromise = Promise.resolve(null);
+    return __photoDbPromise;
+  }
+  __photoDbPromise = new Promise((resolve) => {
+    try {
+      const req = indexedDB.open(PHOTO_DB_NAME, 1);
+      req.onupgradeneeded = () => {
+        const dbi = req.result;
+        if (!dbi.objectStoreNames.contains(PHOTO_DB_STORE)) dbi.createObjectStore(PHOTO_DB_STORE);
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => { console.warn('IndexedDB photo store unavailable:', req.error); resolve(null); };
+    } catch (e) {
+      console.warn('IndexedDB open failed:', e);
+      resolve(null);
+    }
+  });
+  return __photoDbPromise;
+}
+
+async function idbPutPhoto(key, dataUrl) {
+  const dbi = await openPhotoDb();
+  if (!dbi || !dataUrl) return false;
+  return await new Promise((resolve) => {
+    try {
+      const tx = dbi.transaction(PHOTO_DB_STORE, 'readwrite');
+      tx.objectStore(PHOTO_DB_STORE).put(dataUrl, key);
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => { console.warn('IndexedDB photo put failed:', tx.error); resolve(false); };
+    } catch (e) { console.warn('IndexedDB photo put failed:', e); resolve(false); }
+  });
+}
+
+async function idbGetPhoto(key) {
+  const dbi = await openPhotoDb();
+  if (!dbi) return '';
+  return await new Promise((resolve) => {
+    try {
+      const tx = dbi.transaction(PHOTO_DB_STORE, 'readonly');
+      const req = tx.objectStore(PHOTO_DB_STORE).get(key);
+      req.onsuccess = () => resolve(typeof req.result === 'string' ? req.result : '');
+      req.onerror = () => resolve('');
+    } catch (e) { resolve(''); }
+  });
+}
+
+async function idbDeletePhoto(key) {
+  const dbi = await openPhotoDb();
+  if (!dbi) return false;
+  return await new Promise((resolve) => {
+    try {
+      const tx = dbi.transaction(PHOTO_DB_STORE, 'readwrite');
+      tx.objectStore(PHOTO_DB_STORE).delete(key);
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => resolve(false);
+    } catch (e) { resolve(false); }
+  });
+}
+
+async function hydratePhotosFromIdb() {
+  const refs = [
+    ['consultation', 'photo1'], ['consultation', 'photo2'],
+    ['individual', 'photo1'],
+    ['adhesion', 'photo1'], ['adhesion', 'photo2']
+  ];
+  for (const [docType, field] of refs) {
+    const form = db.forms && db.forms[docType];
+    if (!form) continue;
+    const v = form[field];
+    if (isPhotoDataUrl(v)) {
+      // mirror existing data URL into IndexedDB for resilience
+      idbPutPhoto(photoKey(docType, field), v).catch(() => {});
+      continue;
+    }
+    if (v === '__idb__' || !v) {
+      const stored = await idbGetPhoto(photoKey(docType, field));
+      if (stored) form[field] = stored;
+      else if (v === '__idb__') form[field] = '';
+    }
+  }
+}
+
+async function waitForImages(root) {
+  const imgs = Array.from((root || document).querySelectorAll('img'));
+  if (!imgs.length) return;
+  await Promise.all(imgs.map((img) => {
+    if (img.complete && img.naturalWidth > 0) {
+      if (img.decode) return img.decode().catch(() => {});
+      return Promise.resolve();
+    }
+    return new Promise((resolve) => {
+      const done = () => resolve();
+      img.addEventListener('load', done, { once: true });
+      img.addEventListener('error', done, { once: true });
+      if (img.decode) img.decode().then(done).catch(() => {});
+    });
+  }));
+}
+
 function __mergeById(localArr, remoteArr) {
   const map = new Map();
   (localArr || []).forEach(item => { if (item && item.id) map.set(item.id, item); });
@@ -918,7 +1245,7 @@ function __sortByTimeDesc(arr, fields) {
 }
 
 function __localStateView() {
-  return JSON.stringify({ settings: db.settings, roles: db.roles });
+  return JSON.stringify({ settings: db.settings, roles: db.roles, forms: db.forms });
 }
 
 function queueUpsert(kind, record) {
@@ -971,7 +1298,7 @@ function pushStateToSupabase() {
     __lastPushedState = view;
     const { error } = await sbClient.from("oak_state").upsert({
       id: 1,
-      data: { settings: db.settings, roles: db.roles, savedAt: new Date().toISOString() },
+      data: { settings: db.settings, roles: db.roles, forms: db.forms, savedAt: new Date().toISOString() },
       updated_at: new Date().toISOString()
     });
     if (error) { __lastPushedState = ""; console.warn("Supabase state push failed:", error.message); showSyncStatus("Sync: erreur state (" + (error.message||'') + ")", "warn"); }
@@ -1070,6 +1397,12 @@ async function pullFromSupabase() {
     if (remoteState) {
       if (remoteState.settings) db.settings = Object.assign({}, db.settings, remoteState.settings);
       if (Array.isArray(remoteState.roles) && remoteState.roles.length) db.roles = remoteState.roles;
+      if (remoteState.forms && typeof remoteState.forms === 'object') {
+        db.forms = db.forms || {};
+        ['consultation','adhesion','individual','minor_auth','requisition','absence'].forEach(k => {
+          if (remoteState.forms[k] && typeof remoteState.forms[k] === 'object') db.forms[k] = Object.assign({}, db.forms[k] || {}, remoteState.forms[k]);
+        });
+      }
     }
 
     localStorage.setItem("OAK_SPA_DATABASE_PROD_V7", JSON.stringify(db));
@@ -1130,6 +1463,12 @@ function subscribeSupabase() {
     if (!data) return;
     if (data.settings) db.settings = Object.assign({}, db.settings, data.settings);
     if (Array.isArray(data.roles) && data.roles.length) db.roles = data.roles;
+    if (data.forms && typeof data.forms === 'object') {
+      db.forms = db.forms || {};
+      ['consultation','adhesion','individual','minor_auth','requisition','absence'].forEach(k => {
+        if (data.forms[k] && typeof data.forms[k] === 'object') db.forms[k] = Object.assign({}, db.forms[k] || {}, data.forms[k]);
+      });
+    }
     __lastPushedState = __localStateView();
     localStorage.setItem("OAK_SPA_DATABASE_PROD_V7", JSON.stringify(db));
     renderApp(); switchTab(state.currentTab);
@@ -1294,9 +1633,10 @@ function renderSvgIntensityTags(currentVal) {
 
 function renderPhotoBox(photoUrl) {
   if (photoUrl) {
+    const safe = String(photoUrl).replace(/"/g, '&quot;');
     return `
     <div style="width:22mm; height:28mm; border:1.2px dashed #b8923a; border-radius:4px; overflow:hidden; display:inline-block; vertical-align:top; background:#faf8f5; box-sizing:border-box;">
-      <img src="${photoUrl}" style="width:100%; height:100%; object-fit:cover; display:block;">
+      <img src="${safe}" alt="Photo" crossorigin="anonymous" decoding="sync" loading="eager" style="width:100%; height:100%; object-fit:cover; display:block;">
     </div>`;
   }
   return `
@@ -1315,6 +1655,9 @@ function loadDB() {
     
     parsed.forms = parsed.forms || INITIAL_DB.forms;
     parsed.forms.individual = parsed.forms.individual || JSON.parse(JSON.stringify(INITIAL_DB.forms.individual));
+    parsed.forms.minor_auth = parsed.forms.minor_auth || JSON.parse(JSON.stringify(INITIAL_DB.forms.minor_auth));
+    parsed.forms.requisition = parsed.forms.requisition || JSON.parse(JSON.stringify(INITIAL_DB.forms.requisition));
+    parsed.forms.absence = parsed.forms.absence || JSON.parse(JSON.stringify(INITIAL_DB.forms.absence));
     parsed.users = parsed.users || INITIAL_DB.users;
     parsed.history = parsed.history || [];
     parsed.audit = parsed.audit || [];
@@ -1339,19 +1682,41 @@ function loadDB() {
   }
 }
 
+function __storageSafeDbCopy() {
+  const copy = JSON.parse(JSON.stringify(db));
+  const photoFields = ['photo1', 'photo2'];
+  const formNames = ['consultation', 'adhesion', 'individual', 'minor_auth', 'requisition', 'absence'];
+  if (copy && copy.forms) {
+    formNames.forEach((formName) => {
+      const f = copy.forms[formName];
+      if (!f) return;
+      photoFields.forEach((field) => {
+        if (isPhotoDataUrl(f[field])) f[field] = '__idb__';
+      });
+    });
+  }
+  return copy;
+}
+
 function saveDB() {
   try {
     localStorage.setItem('OAK_SPA_DATABASE_PROD_V7', JSON.stringify(db));
-  } catch(e) {
-    console.warn("Storage Quota Exceeded. Pruning older history payloads...", e);
+  } catch (e) {
+    console.warn("LocalStorage quota, pruning then retrying...", e);
     pruneDBStorage();
     try {
       localStorage.setItem('OAK_SPA_DATABASE_PROD_V7', JSON.stringify(db));
-    } catch(err2) {
-      console.error("Storage write failed even after pruning", err2);
+    } catch (e2) {
+      try {
+        const slim = __storageSafeDbCopy();
+        localStorage.setItem('OAK_SPA_DATABASE_PROD_V7', JSON.stringify(slim));
+        console.warn('Photos conservées en mémoire/IndexedDB/Supabase (placeholder local pour quota).');
+      } catch (e3) {
+        console.error("Impossible de sauvegarder localement:", e3);
+      }
     }
   }
-  pushToSupabase();
+  pushStateToSupabase();
 }
 
 function pruneDBStorage() {
@@ -1609,7 +1974,7 @@ function setDocType(type) {
   state.docType = type;
   const activeCls = "py-2 px-2.5 rounded-lg border text-xs font-bold transition flex items-center justify-center text-center bg-gradient-to-r from-[#b8923a] to-[#dfbe6a] text-[#0a1612] border-[#edd594]";
   const idleCls = "py-2 px-2.5 rounded-lg border text-xs font-semibold transition flex items-center justify-center text-center bg-[#11231c] text-gray-300 border-[#b8923a]/30 hover:border-[#dfbe6a]";
-  ['consultation', 'adhesion', 'individual'].forEach(t => {
+  ['consultation', 'adhesion', 'individual', 'minor_auth', 'requisition', 'absence'].forEach(t => {
     const b = document.getElementById('btn-doc-' + t);
     if (b) b.className = (t === type) ? activeCls : idleCls;
   });
@@ -1620,6 +1985,22 @@ function setDocType(type) {
 function val(fld) {
   const form = db.forms[state.docType];
   return form ? (form[fld] || '') : '';
+}
+
+function setReqItem(index, field, value) {
+  if (!db.forms.requisition) db.forms.requisition = { items: [] };
+  if (!Array.isArray(db.forms.requisition.items)) db.forms.requisition.items = [];
+  if (!db.forms.requisition.items[index]) db.forms.requisition.items[index] = { designation:'', unit:'', qtyReq:'', qtyOut:'' };
+  db.forms.requisition.items[index][field] = value;
+  saveDB();
+  renderPreview();
+}
+
+function setCheck(fld, checked) {
+  if (!db.forms[state.docType]) db.forms[state.docType] = {};
+  db.forms[state.docType][fld] = !!checked;
+  saveDB();
+  renderPreview();
 }
 
 function setVal(fld, value) {
@@ -1860,7 +2241,114 @@ function buildForm() {
         </div>
       </div>
     `;
-  } else {
+  } else if (state.docType === 'minor_auth') {
+    container.innerHTML = `
+      <div class="space-y-4">
+        <div class="bg-[#0e1e19] p-3 rounded-xl border border-[#b8923a]/25">
+          <div class="text-[11px] uppercase tracking-wider text-[#dfbe6a] font-bold mb-2">Référence & Parent / Tuteur</div>
+          <div class="grid grid-cols-2 gap-2">
+            <div><label class="block text-[10px] uppercase text-amber-300 font-bold mb-0.5">N° Référence</label><input class="glass-input font-mono text-amber-300" value="${val('ref_num') || '001'}" oninput="setVal('ref_num', this.value)"></div>
+            <div><label class="block text-[10px] uppercase text-gray-400 mb-0.5">Date</label><input type="date" class="glass-input" value="${val('date')}" oninput="setVal('date', this.value)"></div>
+            <div><label class="block text-[10px] uppercase text-gray-400 mb-0.5">Nom & Prénom (Parent/Tuteur)</label><input class="glass-input" value="${val('parent_name')}" oninput="setVal('parent_name', this.value)"></div>
+            <div><label class="block text-[10px] uppercase text-gray-400 mb-0.5">Téléphone</label><input class="glass-input" value="${val('parent_phone')}" oninput="setVal('parent_phone', this.value)"></div>
+            <div><label class="block text-[10px] uppercase text-gray-400 mb-0.5">N° Chambre</label><input class="glass-input" value="${val('parent_room')}" oninput="setVal('parent_room', this.value)"></div>
+            <div><label class="block text-[10px] uppercase text-gray-400 mb-0.5">Pièce d'identité (N°)</label><input class="glass-input" value="${val('parent_id')}" oninput="setVal('parent_id', this.value)"></div>
+          </div>
+        </div>
+        <div class="bg-[#0e1e19] p-3 rounded-xl border border-[#b8923a]/25">
+          <div class="text-[11px] uppercase tracking-wider text-[#dfbe6a] font-bold mb-2">Mineur & Prestations</div>
+          <div class="grid grid-cols-2 gap-2 mb-2">
+            <div><label class="block text-[10px] uppercase text-gray-400 mb-0.5">Nom & Prénom de l'enfant</label><input class="glass-input" value="${val('child_name')}" oninput="setVal('child_name', this.value)"></div>
+            <div><label class="block text-[10px] uppercase text-gray-400 mb-0.5">Âge</label><input class="glass-input" value="${val('child_age')}" oninput="setVal('child_age', this.value)"></div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 mb-2">
+            ${[['svc_pool','Piscine / Bassins'],['svc_hammam','Hammam / Sauna (*)'],['svc_face','Soin visage / Corps'],['svc_massage','Massage bien-être']].map(([k,label])=>`<label class="flex items-center gap-2 text-xs text-gray-300"><input type="checkbox" ${db.forms.minor_auth[k] ? 'checked' : ''} onchange="setCheck('${k}', this.checked)" class="accent-[#b8923a]"> ${label}</label>`).join('')}
+          </div>
+          <div><label class="block text-[10px] uppercase text-gray-400 mb-0.5">Autre prestation</label><input class="glass-input" value="${val('svc_other')}" oninput="setVal('svc_other', this.value)"></div>
+        </div>
+        <div class="bg-[#0e1e19] p-3 rounded-xl border border-[#b8923a]/25">
+          <div class="text-[11px] uppercase tracking-wider text-[#dfbe6a] font-bold mb-2">Signatures</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label class="block text-[10px] uppercase text-gray-400 mb-1">Signature Parent / Tuteur</label><div class="sig-pad-wrap"><canvas id="sigParent" class="sig-canvas" width="300" height="120"></canvas><button onclick="clearSig('sigParent')" class="sig-clear-btn">Effacer</button></div></div>
+            <div><label class="block text-[10px] uppercase text-gray-400 mb-1">Visa Direction / Spa</label><div class="sig-pad-wrap"><canvas id="sigDirection" class="sig-canvas" width="300" height="120"></canvas><button onclick="clearSig('sigDirection')" class="sig-clear-btn">Effacer</button></div></div>
+          </div>
+        </div>
+      </div>`;
+  } else if (state.docType === 'requisition') {
+    const items = (db.forms.requisition && db.forms.requisition.items) || [];
+    container.innerHTML = `
+      <div class="space-y-4">
+        <div class="bg-[#0e1e19] p-3 rounded-xl border border-[#b8923a]/25">
+          <div class="text-[11px] uppercase tracking-wider text-[#dfbe6a] font-bold mb-2">Informations de la demande</div>
+          <div class="grid grid-cols-2 gap-2">
+            <div><label class="block text-[10px] uppercase text-amber-300 font-bold mb-0.5">N° de la demande</label><input class="glass-input font-mono text-amber-300" value="${val('req_num') || '001'}" oninput="setVal('req_num', this.value)"></div>
+            <div><label class="block text-[10px] uppercase text-gray-400 mb-0.5">Date</label><input type="date" class="glass-input" value="${val('req_date')}" oninput="setVal('req_date', this.value)"></div>
+            <div><label class="block text-[10px] uppercase text-gray-400 mb-0.5">Service demandeur</label><input class="glass-input" value="${val('service')}" oninput="setVal('service', this.value)"></div>
+            <div><label class="block text-[10px] uppercase text-gray-400 mb-0.5">Nom du demandeur</label><input class="glass-input" value="${val('requester')}" oninput="setVal('requester', this.value)"></div>
+            <div><label class="block text-[10px] uppercase text-gray-400 mb-0.5">Poste / Fonction</label><input class="glass-input" value="${val('poste')}" oninput="setVal('poste', this.value)"></div>
+            <div><label class="block text-[10px] uppercase text-gray-400 mb-0.5">Besoin / Objet</label><input class="glass-input" value="${val('besoin')}" oninput="setVal('besoin', this.value)"></div>
+          </div>
+        </div>
+        <div class="bg-[#0e1e19] p-3 rounded-xl border border-[#b8923a]/25">
+          <div class="text-[11px] uppercase tracking-wider text-[#dfbe6a] font-bold mb-2">Articles demandés</div>
+          <div class="space-y-2 max-h-[260px] overflow-auto pr-1">
+            ${items.map((it, idx) => `
+              <div class="grid grid-cols-12 gap-1.5 items-end border border-[#b8923a]/10 rounded p-2">
+                <div class="col-span-1 text-[10px] text-gold font-bold pt-2">${idx+1}</div>
+                <div class="col-span-5"><label class="block text-[9px] uppercase text-gray-400 mb-0.5">Désignation</label><input class="glass-input" value="${it.designation||''}" oninput="setReqItem(${idx},'designation',this.value)"></div>
+                <div class="col-span-2"><label class="block text-[9px] uppercase text-gray-400 mb-0.5">Unité</label><input class="glass-input" value="${it.unit||''}" oninput="setReqItem(${idx},'unit',this.value)"></div>
+                <div class="col-span-2"><label class="block text-[9px] uppercase text-gray-400 mb-0.5">Qté dem.</label><input class="glass-input" value="${it.qtyReq||''}" oninput="setReqItem(${idx},'qtyReq',this.value)"></div>
+                <div class="col-span-2"><label class="block text-[9px] uppercase text-gray-400 mb-0.5">Qté sortie</label><input class="glass-input" value="${it.qtyOut||''}" oninput="setReqItem(${idx},'qtyOut',this.value)"></div>
+              </div>`).join('')}
+          </div>
+        </div>
+        <div class="bg-[#0e1e19] p-3 rounded-xl border border-[#b8923a]/25">
+          <div class="text-[11px] uppercase tracking-wider text-[#dfbe6a] font-bold mb-2">Signatures</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${[['sigRequester','Signature Demandeur'],['sigCostControl','Signature Cost Control'],['sigServiceResp','Signature Responsable du Service'],['sigEconomat','Signature Économe'],['sigAdminFinance','Signature Responsable Administration et Finance']].map(([id,label])=>`
+              <div><label class="block text-[10px] uppercase text-gray-400 mb-1">${label}</label><div class="sig-pad-wrap"><canvas id="${id}" class="sig-canvas" width="300" height="120"></canvas><button onclick="clearSig('${id}')" class="sig-clear-btn">Effacer</button></div></div>`).join('')}
+          </div>
+        </div>
+      </div>`;
+  } else if (state.docType === 'absence') {
+    container.innerHTML = `
+      <div class="space-y-4">
+        <div class="bg-[#0e1e19] p-3 rounded-xl border border-[#b8923a]/25">
+          <div class="text-[11px] uppercase tracking-wider text-[#dfbe6a] font-bold mb-2">Informations du salarié</div>
+          <div class="grid grid-cols-2 gap-2">
+            <div><label class="block text-[10px] uppercase text-amber-300 font-bold mb-0.5">N° Référence</label><input class="glass-input font-mono text-amber-300" value="${val('ref_num') || '001'}" oninput="setVal('ref_num', this.value)"></div>
+            <div><label class="block text-[10px] uppercase text-gray-400 mb-0.5">Service</label><input class="glass-input" value="${val('service')}" oninput="setVal('service', this.value)"></div>
+            <div><label class="block text-[10px] uppercase text-gray-400 mb-0.5">Nom</label><input class="glass-input" value="${val('nom')}" oninput="setVal('nom', this.value)"></div>
+            <div><label class="block text-[10px] uppercase text-gray-400 mb-0.5">Prénom</label><input class="glass-input" value="${val('prenom')}" oninput="setVal('prenom', this.value)"></div>
+            <div class="col-span-2"><label class="block text-[10px] uppercase text-gray-400 mb-0.5">Fonction</label><input class="glass-input" value="${val('fonction')}" oninput="setVal('fonction', this.value)"></div>
+          </div>
+        </div>
+        <div class="bg-[#0e1e19] p-3 rounded-xl border border-[#b8923a]/25">
+          <div class="text-[11px] uppercase tracking-wider text-[#dfbe6a] font-bold mb-2">Période & Motif</div>
+          <div class="grid grid-cols-2 gap-2 mb-2">
+            <div><label class="block text-[10px] uppercase text-gray-400 mb-0.5">Du</label><input type="date" class="glass-input" value="${val('date_from')}" oninput="setVal('date_from', this.value)"></div>
+            <div><label class="block text-[10px] uppercase text-gray-400 mb-0.5">Au</label><input type="date" class="glass-input" value="${val('date_to')}" oninput="setVal('date_to', this.value)"></div>
+            <div><label class="block text-[10px] uppercase text-gray-400 mb-0.5">Sortie / entrée (Matin)</label><input class="glass-input" value="${val('sortie_matin')}" oninput="setVal('sortie_matin', this.value)"></div>
+            <div><label class="block text-[10px] uppercase text-gray-400 mb-0.5">Sortie / entrée (Après-midi)</label><input class="glass-input" value="${val('sortie_apresmidi')}" oninput="setVal('sortie_apresmidi', this.value)"></div>
+            <div><label class="block text-[10px] uppercase text-gray-400 mb-0.5">Durée totale</label><input class="glass-input" value="${val('duree')}" oninput="setVal('duree', this.value)"></div>
+            <div><label class="block text-[10px] uppercase text-gray-400 mb-0.5">Jour à récupérer</label><input class="glass-input" value="${val('jour_recuperer')}" oninput="setVal('jour_recuperer', this.value)"></div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-2">
+            ${[['motif_exceptionnel','Congé exceptionnel'],['motif_annuel','Congé annuel'],['motif_non_remunere',"Autorisation d'absence non rémunérée"],['motif_recuperation','Récupération']].map(([k,label])=>`<label class="flex items-center gap-2 text-xs text-gray-300"><input type="checkbox" ${db.forms.absence[k] ? 'checked' : ''} onchange="setCheck('${k}', this.checked)" class="accent-[#b8923a]"> ${label}</label>`).join('')}
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div><label class="block text-[10px] uppercase text-gray-400 mb-0.5">Motif</label><input class="glass-input" value="${val('motif_detail')}" oninput="setVal('motif_detail', this.value)"></div>
+            <div><label class="block text-[10px] uppercase text-gray-400 mb-0.5">Cadre administration</label><input class="glass-input" value="${val('admin_note')}" oninput="setVal('admin_note', this.value)"></div>
+          </div>
+        </div>
+        <div class="bg-[#0e1e19] p-3 rounded-xl border border-[#b8923a]/25">
+          <div class="text-[11px] uppercase tracking-wider text-[#dfbe6a] font-bold mb-2">Signatures</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${[['sigEmployee','Signature du salarié'],['sigSupervisor','Signature du responsable hiérarchique'],['sigHr','Signature du RRH'],['sigGm','Signature Directeur Général']].map(([id,label])=>`<div><label class="block text-[10px] uppercase text-gray-400 mb-1">${label}</label><div class="sig-pad-wrap"><canvas id="${id}" class="sig-canvas" width="300" height="120"></canvas><button onclick="clearSig('${id}')" class="sig-clear-btn">Effacer</button></div></div>`).join('')}
+          </div>
+        </div>
+      </div>`;
+  } else if (state.docType === 'adhesion') {
     container.innerHTML = `
       <div class="space-y-4">
         <div class="bg-[#0e1e19] p-3 rounded-xl border border-[#b8923a]/25">
@@ -2277,7 +2765,127 @@ function renderPreview() {
         </div>
       </div>
     `;
+  } else if (state.docType === 'minor_auth') {
+    const sigP = db.forms.minor_auth.sigParentDataUrl || db.forms.minor_auth.sigParent || '';
+    const sigD = db.forms.minor_auth.sigDirectionDataUrl || db.forms.minor_auth.sigDirection || '';
+    const services = [['svc_pool', t.servicePool], ['svc_hammam', t.serviceHammam], ['svc_face', t.serviceFace], ['svc_massage', t.serviceMassage]];
+    html = `
+      <div class="a4-page-frame" id="page-1">
+        <div style="display:table; width:100%; table-layout:fixed; padding-bottom:2mm;">
+          <div style="display:table-cell; vertical-align:middle; width:25mm; text-align:left;">${paperLogo(52,52)}</div>
+          <div style="display:table-cell; vertical-align:middle; text-align:center;">${renderSvgBanner(t.banner)}</div>
+          <div style="display:table-cell; vertical-align:middle; width:26mm; text-align:right;">${renderSvgStamp(t.stampEnreg, val('ref_num') || '001', t.stampRef, t.stampYear)}</div>
+        </div>
+        <div style="height:1px; background:#b8923a; margin-bottom:3mm;"></div>
+        <div style="margin-bottom:3mm;"><div class="print-section-title" style="font-size:8.8pt; margin-bottom:2mm;">${t.sec1Title}</div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:1.8mm 5mm; font-size:8.6pt;">
+            <div><span class="print-label" style="font-size:6.4pt;">${t.fldParentName} :</span> <span class="print-field-line" style="min-height:4.2mm;">${val('parent_name')}</span></div>
+            <div><span class="print-label" style="font-size:6.4pt;">${t.fldParentPhone} :</span> <span class="print-field-line" style="min-height:4.2mm;">${val('parent_phone')}</span></div>
+            <div><span class="print-label" style="font-size:6.4pt;">${t.fldParentRoom} :</span> <span class="print-field-line" style="min-height:4.2mm;">${val('parent_room')}</span></div>
+            <div style="grid-column: span 2;"><span class="print-label" style="font-size:6.4pt;">${t.fldParentId} :</span> <span class="print-field-line" style="min-height:4.2mm;">${val('parent_id')}</span></div>
+            <div><span class="print-label" style="font-size:6.4pt;">${t.dateLabel} :</span> <span class="print-field-line" style="min-height:4.2mm;">${val('date')}</span></div>
+          </div></div>
+        <div style="margin-bottom:3mm;"><div class="print-section-title" style="font-size:8.8pt; margin-bottom:2mm;">${t.sec2Title}</div>
+          <div style="display:grid; grid-template-columns: 2fr 1fr; gap:1.8mm 5mm; font-size:8.6pt;">
+            <div><span class="print-label" style="font-size:6.4pt;">${t.fldChildName} :</span> <span class="print-field-line" style="min-height:4.2mm;">${val('child_name')}</span></div>
+            <div><span class="print-label" style="font-size:6.4pt;">${t.fldChildAge} :</span> <span class="print-field-line" style="min-height:4.2mm;">${val('child_age')}</span></div>
+          </div></div>
+        <div style="margin-bottom:3mm;"><div class="print-section-title" style="font-size:8.8pt; margin-bottom:2mm;">${t.sec3Title}</div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:2mm 6mm; font-size:8.2pt; color:#28332f; margin-bottom:2mm;">
+            ${services.map(([k,label]) => `<div style="display:flex; align-items:flex-start; gap:2mm;"><span style="width:10px; height:10px; border:1px solid #9aa39b; border-radius:2px; display:inline-flex; align-items:center; justify-content:center; font-size:8px; line-height:1; flex:0 0 10px; margin-top:1px;">${db.forms.minor_auth[k] ? '■' : ''}</span><span>${label}</span></div>`).join('')}
+          </div>
+          <div style="font-size:8.2pt; margin-bottom:1.5mm;"><span class="print-label" style="font-size:6.4pt;">${t.fldOtherService} :</span> <span class="print-field-line" style="min-height:4.2mm;">${val('svc_other')}</span></div>
+          <div style="font-size:6.8pt; color:#6f5a2e; font-style:italic; border:0.75px solid #eadfbe; background:#fcfaf5; border-radius:2mm; padding:2mm 2.5mm;">${t.warningText}</div>
+        </div>
+        <div style="margin-bottom:3mm;"><div class="print-section-title" style="font-size:8.8pt; margin-bottom:1.5mm;">${t.sec4Title}</div>
+          <div style="font-size:7.6pt; line-height:1.45; color:#2d3a34; text-align:justify; white-space:pre-line; border:0.75px solid #d8cfbf; border-radius:2mm; padding:3mm; background:#fcfcfa;">${t.disclaimerText}</div></div>
+        <div style="margin-top:auto; display:grid; grid-template-columns: 1fr 1fr; gap:8mm; padding-top:2mm;">
+          <div><div style="font-size:6.8pt; font-weight:700; color:#1a221d; margin-bottom:1mm;">${t.sigParent}</div><div style="height:22mm; border-bottom:1px solid #333; display:flex; align-items:flex-end; padding-bottom:1mm;">${sigP ? `<img src="${sigP}" style="max-height:20mm; max-width:100%; object-fit:contain; display:block;">` : ''}</div><div style="font-size:5.8pt; color:#756f64; margin-top:1mm;">${t.dateLabel} : ${val('date') || '____ / ____ / 2026'}</div></div>
+          <div><div style="font-size:6.8pt; font-weight:700; color:#1a221d; margin-bottom:1mm;">${t.sigDirection}</div><div style="height:22mm; border-bottom:1px solid #333; display:flex; align-items:flex-end; justify-content:flex-end; padding-bottom:1mm;">${sigD ? `<img src="${sigD}" style="max-height:20mm; max-width:100%; object-fit:contain; display:block;">` : ''}</div></div>
+        </div>
+        <div style="margin-top:3mm; text-align:center; font-size:5.5pt; color:#756f64; letter-spacing:0.5px; text-transform:uppercase; border-top:0.75px solid #ded4c3; padding-top:1.5mm;">${db.settings.legalFooter} ${db.settings.phone} ${db.settings.email}</div>
+      </div>`;
+  } else if (state.docType === 'requisition') {
+    const items = (db.forms.requisition && db.forms.requisition.items) || [];
+    const rows = items.concat(Array.from({length: Math.max(0, 8-items.length)}, ()=>({designation:'',unit:'',qtyReq:'',qtyOut:''}))).slice(0,8);
+    const sig = (k) => (db.forms.requisition && db.forms.requisition[k]) ? `<img src="${db.forms.requisition[k]}" style="max-height:16mm; max-width:100%; object-fit:contain; display:block;">` : '';
+    html = `
+      <div class="a4-page-frame" id="page-1">
+        <div style="display:table; width:100%; table-layout:fixed; padding-bottom:2mm;">
+          <div style="display:table-cell; vertical-align:middle; width:25mm; text-align:left;">${paperLogo(52,52)}</div>
+          <div style="display:table-cell; vertical-align:middle; text-align:center;">${renderSvgBanner(t.banner)}</div>
+          <div style="display:table-cell; vertical-align:middle; width:26mm; text-align:right;">${renderSvgStamp(t.stampEnreg, val('req_num') || '001', t.stampRef, t.stampYear)}</div>
+        </div>
+        <div style="height:1px; background:#b8923a; margin-bottom:3mm;"></div>
+        <div style="margin-bottom:3mm;"><div class="print-section-title" style="font-size:8.8pt; margin-bottom:2mm;">${t.sec1Title}</div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:1.8mm 4mm; font-size:8.4pt;">
+            <div><span class="print-label" style="font-size:6.2pt;">${t.fldReqNum} :</span> <span class="print-field-line" style="min-height:4.2mm;">${val('req_num')}</span></div>
+            <div><span class="print-label" style="font-size:6.2pt;">${t.fldReqDate} :</span> <span class="print-field-line" style="min-height:4.2mm;">${val('req_date')}</span></div>
+            <div><span class="print-label" style="font-size:6.2pt;">${t.fldService} :</span> <span class="print-field-line" style="min-height:4.2mm;">${val('service')}</span></div>
+            <div><span class="print-label" style="font-size:6.2pt;">${t.fldRequester} :</span> <span class="print-field-line" style="min-height:4.2mm;">${val('requester')}</span></div>
+            <div><span class="print-label" style="font-size:6.2pt;">${t.fldPoste} :</span> <span class="print-field-line" style="min-height:4.2mm;">${val('poste')}</span></div>
+            <div><span class="print-label" style="font-size:6.2pt;">${t.fldNeed} :</span> <span class="print-field-line" style="min-height:4.2mm;">${val('besoin')}</span></div>
+          </div></div>
+        <div style="margin-bottom:3mm;"><div class="print-section-title" style="font-size:8.8pt; margin-bottom:2mm;">${t.sec2Title}</div>
+          <table style="width:100%; border-collapse:collapse; font-size:7.6pt; table-layout:fixed;">
+            <thead><tr>
+              <th style="border:0.75px solid #c8b996; background:#f6f1e8; padding:1.5mm; width:8mm;">${t.colNo}</th>
+              <th style="border:0.75px solid #c8b996; background:#f6f1e8; padding:1.5mm; text-align:left;">${t.colDesignation}</th>
+              <th style="border:0.75px solid #c8b996; background:#f6f1e8; padding:1.5mm; width:24mm;">${t.colUnit}</th>
+              <th style="border:0.75px solid #c8b996; background:#f6f1e8; padding:1.5mm; width:24mm;">${t.colQtyReq}</th>
+              <th style="border:0.75px solid #c8b996; background:#f6f1e8; padding:1.5mm; width:24mm;">${t.colQtyOut}</th>
+            </tr></thead>
+            <tbody>${rows.map((r,i)=>`<tr><td style="border:0.75px solid #d8cfbf; padding:1.6mm; text-align:center; color:#756f64;">${i+1}</td><td style="border:0.75px solid #d8cfbf; padding:1.6mm;">${(r.designation||'')}</td><td style="border:0.75px solid #d8cfbf; padding:1.6mm; text-align:center;">${(r.unit||'')}</td><td style="border:0.75px solid #d8cfbf; padding:1.6mm; text-align:center;">${(r.qtyReq||'')}</td><td style="border:0.75px solid #d8cfbf; padding:1.6mm; text-align:center;">${(r.qtyOut||'')}</td></tr>`).join('')}</tbody>
+          </table></div>
+        <div style="margin-top:auto;"><div class="print-section-title" style="font-size:8.8pt; margin-bottom:2mm;">${t.sec3Title}</div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:4mm 5mm;">
+            ${[[t.sigRequester,sig('sigRequesterDataUrl')],[t.sigCostControl,sig('sigCostControlDataUrl')],[t.sigServiceResp,sig('sigServiceRespDataUrl')],[t.sigEconomat,sig('sigEconomatDataUrl')],[t.sigAdminFinance,sig('sigAdminFinanceDataUrl')]].map(([label,img])=>`<div><div style="font-size:6.4pt; font-weight:700; color:#1a221d; margin-bottom:1mm; min-height:7mm;">${label}</div><div style="height:18mm; border-bottom:1px solid #333; display:flex; align-items:flex-end; padding-bottom:1mm;">${img}</div></div>`).join('')}
+          </div></div>
+        <div style="margin-top:3mm; text-align:center; font-size:5.5pt; color:#756f64; letter-spacing:0.5px; text-transform:uppercase; border-top:0.75px solid #ded4c3; padding-top:1.5mm;">${db.settings.legalFooter} ${db.settings.phone} ${db.settings.email}</div>
+      </div>`;
+  } else if (state.docType === 'absence') {
+    const sig = (k) => (db.forms.absence && db.forms.absence[k]) ? `<img src="${db.forms.absence[k]}" style="max-height:18mm; max-width:100%; object-fit:contain; display:block;">` : '';
+    const reasons = [['motif_exceptionnel', t.reasonExceptional],['motif_annuel', t.reasonAnnual],['motif_non_remunere', t.reasonUnpaid],['motif_recuperation', t.reasonRecovery]];
+    html = `
+      <div class="a4-page-frame" id="page-1">
+        <div style="display:table; width:100%; table-layout:fixed; padding-bottom:2mm;">
+          <div style="display:table-cell; vertical-align:middle; width:25mm; text-align:left;">${paperLogo(52,52)}</div>
+          <div style="display:table-cell; vertical-align:middle; text-align:center;">${renderSvgBanner(t.banner)}</div>
+          <div style="display:table-cell; vertical-align:middle; width:26mm; text-align:right;">${renderSvgStamp(t.stampEnreg, val('ref_num') || '001', t.stampRef, t.stampYear)}</div>
+        </div>
+        <div style="height:1px; background:#b8923a; margin-bottom:3mm;"></div>
+        <div style="margin-bottom:3mm;"><div class="print-section-title" style="font-size:8.8pt; margin-bottom:2mm;">${t.sec1Title}</div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:1.8mm 5mm; font-size:8.6pt;">
+            <div><span class="print-label" style="font-size:6.4pt;">${t.fldLastName} :</span> <span class="print-field-line" style="min-height:4.2mm;">${val('nom')}</span></div>
+            <div><span class="print-label" style="font-size:6.4pt;">${t.fldFirstName} :</span> <span class="print-field-line" style="min-height:4.2mm;">${val('prenom')}</span></div>
+            <div><span class="print-label" style="font-size:6.4pt;">${t.fldService} :</span> <span class="print-field-line" style="min-height:4.2mm;">${val('service')}</span></div>
+            <div style="grid-column: span 3;"><span class="print-label" style="font-size:6.4pt;">${t.fldFunction} :</span> <span class="print-field-line" style="min-height:4.2mm;">${val('fonction')}</span></div>
+          </div></div>
+        <div style="margin-bottom:3mm;"><div class="print-section-title" style="font-size:8.8pt; margin-bottom:2mm;">${t.sec2Title}</div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:1.8mm 5mm; font-size:8.4pt;">
+            <div><span class="print-label" style="font-size:6.2pt;">${t.fldFrom} :</span> <span class="print-field-line" style="min-height:4.2mm;">${val('date_from')}</span></div>
+            <div><span class="print-label" style="font-size:6.2pt;">${t.fldTo} :</span> <span class="print-field-line" style="min-height:4.2mm;">${val('date_to')}</span></div>
+            <div><span class="print-label" style="font-size:6.2pt;">${t.fldDuration} :</span> <span class="print-field-line" style="min-height:4.2mm;">${val('duree')}</span></div>
+            <div style="grid-column: span 2;"><span class="print-label" style="font-size:6.2pt;">${t.fldSortie} :</span> <span class="print-field-line" style="min-height:4.2mm;">${val('sortie_matin')}</span></div>
+            <div><span class="print-label" style="font-size:6.2pt;">${t.fldEntree} :</span> <span class="print-field-line" style="min-height:4.2mm;">${val('sortie_apresmidi')}</span></div>
+          </div></div>
+        <div style="margin-bottom:3mm;"><div class="print-section-title" style="font-size:8.8pt; margin-bottom:2mm;">${t.sec3Title}</div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:2mm 6mm; font-size:8.2pt; color:#28332f; margin-bottom:2mm;">
+            ${reasons.map(([k,label]) => `<div style="display:flex; align-items:flex-start; gap:2mm;"><span style="width:10px; height:10px; border:1px solid #9aa39b; border-radius:2px; display:inline-flex; align-items:center; justify-content:center; font-size:8px; line-height:1; flex:0 0 10px; margin-top:1px;">${db.forms.absence[k] ? '■' : ''}</span><span>${label}</span></div>`).join('')}
+          </div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1.8mm 5mm; font-size:8.2pt;">
+            <div><span class="print-label" style="font-size:6.2pt;">${t.fldReasonDetail} :</span> <span class="print-field-line" style="min-height:4.2mm;">${val('motif_detail')}</span></div>
+            <div><span class="print-label" style="font-size:6.2pt;">${t.fldRecoveryDay} :</span> <span class="print-field-line" style="min-height:4.2mm;">${val('jour_recuperer')}</span></div>
+          </div></div>
+        <div style="margin-bottom:3mm;"><div class="print-section-title" style="font-size:8.8pt; margin-bottom:2mm;">${t.sec4Title}</div>
+          <div style="min-height:14mm; border:0.75px solid #d8cfbf; border-radius:2mm; padding:2.5mm; font-size:8pt; color:#2d3a34; background:#fcfcfa;">${val('admin_note')}</div></div>
+        <div style="margin-top:auto; display:grid; grid-template-columns: 1fr 1fr; gap:5mm 8mm;">
+          ${[[t.sigEmployee,sig('sigEmployeeDataUrl')],[t.sigSupervisor,sig('sigSupervisorDataUrl')],[t.sigHR,sig('sigHrDataUrl')],[t.sigGM,sig('sigGmDataUrl')]].map(([label,img])=>`<div><div style="font-size:6.6pt; font-weight:700; color:#1a221d; margin-bottom:1mm;">${label}</div><div style="height:20mm; border-bottom:1px solid #333; display:flex; align-items:flex-end; padding-bottom:1mm;">${img}</div></div>`).join('')}
+        </div>
+        <div style="margin-top:3mm; text-align:center; font-size:5.5pt; color:#756f64; letter-spacing:0.5px; text-transform:uppercase; border-top:0.75px solid #ded4c3; padding-top:1.5mm;">${db.settings.legalFooter} ${db.settings.phone} ${db.settings.email}</div>
+      </div>`;
   } else {
+    const memberName = `${val('nom1')} ${val('prenom1')}`.trim() || "Conjoint(e) 1";
     html = `
       <!-- PAGE 1: ADHESION COUPLE (1 PAGE) -->
       <div class="a4-page-frame" id="page-1" style="padding:8mm 10mm; display:flex; flex-direction:column;">
@@ -2484,7 +3092,18 @@ function initSignaturePads() {
     { id: 'sigCanvasTherapist', field: 'sigTherapistDataUrl', form: 'consultation' },
     { id: 'sigCanvasConjoint1', field: 'sigConjoint1', form: 'adhesion' },
     { id: 'sigCanvasConjoint2', field: 'sigConjoint2', form: 'adhesion' },
-    { id: 'sigCanvasMember', field: 'sigConjoint1', form: 'individual' }
+    { id: 'sigCanvasMember', field: 'sigConjoint1', form: 'individual' },
+    { id: 'sigParent', field: 'sigParentDataUrl', form: 'minor_auth' },
+    { id: 'sigDirection', field: 'sigDirectionDataUrl', form: 'minor_auth' },
+    { id: 'sigRequester', field: 'sigRequesterDataUrl', form: 'requisition' },
+    { id: 'sigCostControl', field: 'sigCostControlDataUrl', form: 'requisition' },
+    { id: 'sigServiceResp', field: 'sigServiceRespDataUrl', form: 'requisition' },
+    { id: 'sigEconomat', field: 'sigEconomatDataUrl', form: 'requisition' },
+    { id: 'sigAdminFinance', field: 'sigAdminFinanceDataUrl', form: 'requisition' },
+    { id: 'sigEmployee', field: 'sigEmployeeDataUrl', form: 'absence' },
+    { id: 'sigSupervisor', field: 'sigSupervisorDataUrl', form: 'absence' },
+    { id: 'sigHr', field: 'sigHrDataUrl', form: 'absence' },
+    { id: 'sigGm', field: 'sigGmDataUrl', form: 'absence' }
   ];
 
   binds.forEach(cfg => {
@@ -2545,75 +3164,121 @@ function initSignaturePads() {
 }
 
 function clearSig(type) {
-  if (type === 'sigClient') {
-    db.forms.consultation.sigClientDataUrl = '';
-  } else if (type === 'sigTherapist') {
-    db.forms.consultation.sigTherapistDataUrl = '';
-  } else if (type === 'sigConjoint1') {
-    db.forms.adhesion.sigConjoint1 = '';
-  } else if (type === 'sigConjoint2') {
-    db.forms.adhesion.sigConjoint2 = '';
-  } else if (type === 'sigMember') {
-    db.forms.individual.sigConjoint1 = '';
+  const map = {
+    sigClient: ['consultation','sigClientDataUrl'],
+    sigTherapist: ['consultation','sigTherapistDataUrl'],
+    sigConjoint1: ['adhesion','sigConjoint1'],
+    sigConjoint2: ['adhesion','sigConjoint2'],
+    sigMember: ['individual','sigConjoint1'],
+    sigParent: ['minor_auth','sigParentDataUrl'],
+    sigDirection: ['minor_auth','sigDirectionDataUrl'],
+    sigRequester: ['requisition','sigRequesterDataUrl'],
+    sigCostControl: ['requisition','sigCostControlDataUrl'],
+    sigServiceResp: ['requisition','sigServiceRespDataUrl'],
+    sigEconomat: ['requisition','sigEconomatDataUrl'],
+    sigAdminFinance: ['requisition','sigAdminFinanceDataUrl'],
+    sigEmployee: ['absence','sigEmployeeDataUrl'],
+    sigSupervisor: ['absence','sigSupervisorDataUrl'],
+    sigHr: ['absence','sigHrDataUrl'],
+    sigGm: ['absence','sigGmDataUrl'],
+  };
+  const hit = map[type];
+  if (hit) {
+    if (!db.forms[hit[0]]) db.forms[hit[0]] = {};
+    db.forms[hit[0]][hit[1]] = '';
   }
   saveDB();
   buildForm();
   renderPreview();
 }
 
-function readImage(input, field) {
-  const file = input.files[0];
+async function readImage(input, field) {
+  const file = input && input.files ? input.files[0] : null;
   if (!file) return;
-  
-  const reader = new FileReader();
-  reader.onload = (e) => {
-    const img = new Image();
-    img.onload = () => {
-      const canvas = document.getElementById('compressCanvas');
-      const ctx = canvas.getContext('2d');
-      const maxW = 320, maxH = 400;
-      let w = img.width, h = img.height;
 
-      if (w > maxW || h > maxH) {
-        const ratio = Math.min(maxW / w, maxH / h);
-        w = Math.round(w * ratio);
-        h = Math.round(h * ratio);
-      }
-      canvas.width = w;
-      canvas.height = h;
-      ctx.drawImage(img, 0, 0, w, h);
-      const compressed = canvas.toDataURL('image/jpeg', 0.75);
-      
-      db.forms[state.docType][field] = compressed;
-      saveDB();
-      buildForm();
-      renderPreview();
-      toast("Photo d'identitéimporte et optimise", "success");
-    };
-    img.src = e.target.result;
-  };
-  reader.readAsDataURL(file);
+  const readAsDataUrl = (f) => new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = (e) => resolve(String(e.target && e.target.result || ''));
+    reader.onerror = () => reject(reader.error || new Error('Lecture fichier impossible'));
+    reader.readAsDataURL(f);
+  });
+
+  const loadImage = (src) => new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error('Image invalide'));
+    img.src = src;
+  });
+
+  try {
+    const src = await readAsDataUrl(file);
+    const img = await loadImage(src);
+    const canvas = document.getElementById('compressCanvas');
+    const ctx = canvas.getContext('2d');
+
+    // Smaller + compressed so base64 stays reasonable for localStorage/Supabase sync.
+    const maxW = 480, maxH = 640;
+    let w = img.width || maxW;
+    let h = img.height || maxH;
+    if (w > maxW || h > maxH) {
+      const ratio = Math.min(maxW / w, maxH / h);
+      w = Math.round(w * ratio);
+      h = Math.round(h * ratio);
+    }
+    canvas.width = w;
+    canvas.height = h;
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, w, h);
+    ctx.drawImage(img, 0, 0, w, h);
+
+    // Try a few quality levels to keep payload light (helps Supabase sync).
+    let compressed = canvas.toDataURL('image/jpeg', 0.72);
+    for (const q of [0.62, 0.52, 0.42]) {
+      if (compressed.length <= 220000) break;
+      compressed = canvas.toDataURL('image/jpeg', q);
+    }
+
+    if (!db.forms[state.docType]) db.forms[state.docType] = {};
+    db.forms[state.docType][field] = compressed; // base64 saved in DB state (synced to Supabase oak_state)
+    await idbPutPhoto(photoKey(state.docType, field), compressed); // IndexedDB mirror
+    saveDB();
+    buildForm();
+    renderPreview();
+    toast("Photo importée, compressée et sauvegardée (sync incluse)", "success");
+  } catch (err) {
+    console.error('Photo import failed:', err);
+    toast("Impossible d'importer la photo (fichier invalide)", "danger");
+  } finally {
+    // allow re-selecting the same file
+    try { input.value = ''; } catch (e) {}
+  }
 }
 
-function removePhoto(field) {
+async function removePhoto(field) {
+  if (!db.forms[state.docType]) db.forms[state.docType] = {};
   db.forms[state.docType][field] = '';
+  await idbDeletePhoto(photoKey(state.docType, field));
   saveDB();
   buildForm();
   renderPreview();
-  toast("Photo retire", "info");
+  toast("Photo retirée", "info");
+}
+
+function getDocMeta() {
+  const type = state.docType;
+  const ref = getCurrentDocumentRef(type);
+  if (type === 'consultation') return { ref, typeLabel: 'Fiche Consultation & Bilan Santé', clientName: (`${val('nom')} ${val('prenom')}`.trim() || 'Client sans nom') };
+  if (type === 'individual') return { ref, typeLabel: 'Adhésion Individuelle (1 An)', clientName: (`${val('nom1')} ${val('prenom1')}`.trim() || 'Adhérent non renseigné') };
+  if (type === 'adhesion') return { ref, typeLabel: 'Adhésion Couple (1 An)', clientName: (`${val('nom1')} ${val('prenom1')}`.trim() || 'Conjoints non renseignés') };
+  if (type === 'minor_auth') return { ref, typeLabel: 'Autorisation Parentale (Mineur)', clientName: (val('child_name').trim() || val('parent_name').trim() || 'Mineur / Parent non renseigné') };
+  if (type === 'requisition') return { ref, typeLabel: 'Bon de Réquisition', clientName: (val('requester').trim() || val('service').trim() || 'Demandeur non renseigné') };
+  if (type === 'absence') return { ref, typeLabel: "Autorisation d'Absence", clientName: (`${val('nom')} ${val('prenom')}`.trim() || 'Salarié non renseigné') };
+  return { ref, typeLabel: 'Document', clientName: '—' };
 }
 
 function confirmSaveDocument() {
-  const isCns = state.docType === 'consultation';
-  const isIndividual = state.docType === 'individual';
-  const num = isCns ? (val('cns_num') || '084') : (val('adh_num') || '084');
-  const ref = isCns ? `OAK-CNS-2026-${num}` : `OAK-ADH-2026-${num}`;
-  const clientName = isCns
-    ? (`${val('nom')} ${val('prenom')}`.trim() || 'Client sans nom')
-    : isIndividual
-      ? (`${val('nom1')} ${val('prenom1')}`.trim() || 'Adhérent non renseign?')
-      : (`${val('nom1')} ${val('prenom1')}`.trim() || 'Conjoints non renseignés');
-  const typeLabel = isCns ? 'Fiche Consultation & Bilan Santé?' : (isIndividual ? 'Adhésion Individuelle (1 An)' : 'Adhésion Couple (1 An)');
+  const { ref, clientName, typeLabel } = getDocMeta();
 
   showModal("Confirmation d'Enregistrement Officiel", `
     <div class="space-y-3">
@@ -2650,15 +3315,7 @@ function confirmSaveDocument() {
 }
 
 function executeSaveDocument() {
-  const isCns = state.docType === 'consultation';
-  const num = isCns ? (val('cns_num') || '084') : (val('adh_num') || '084');
-  const ref = isCns ? `OAK-CNS-2026-${num}` : `OAK-ADH-2026-${num}`;
-  
-  const beneficiary = isCns
-    ? (`${val('nom')} ${val('prenom')}`.trim() || 'Client non spécifié')
-    : state.docType === 'individual'
-      ? (`${val('nom1')} ${val('prenom1')}`.trim() || 'Adhérent non spécifié')
-      : (`${val('nom1')} ${val('prenom1')} & ${val('nom2')} ${val('prenom2')}`.trim() || 'Conjoints non spécifiés');
+  const { ref, clientName: beneficiary } = getDocMeta();
 
   const record = {
     id: 'REC-' + Date.now(),
@@ -2737,10 +3394,18 @@ function executeResetCurrentForm() {
 function getCurrentDocumentRef(docType = state.docType) {
   const type = docType || state.docType;
   const isCns = type === 'consultation';
-  const num = (isCns ? (val('cns_num') || '084') : (val('adh_num') || '084')).toString().trim() || '084';
+  const num = (isCns ? (val('cns_num') || '084')
+    : (type === 'minor_auth' ? (val('ref_num') || '001')
+    : (type === 'requisition' ? (val('req_num') || '001')
+    : (type === 'absence' ? (val('ref_num') || '001')
+    : (val('adh_num') || '084'))))).toString().trim() || '001';
   if (type === 'consultation') return `OAK-CNS-2026-${num}`;
   if (type === 'individual') return `OAK-IND-2026-${num}`;
-  return `OAK-ADH-2026-${num}`;
+  if (type === 'adhesion') return `OAK-ADH-2026-${num}`;
+  if (type === 'minor_auth') return `OAK-MIN-2026-${num}`;
+  if (type === 'requisition') return `OAK-REQ-2026-${num}`;
+  if (type === 'absence') return `OAK-ABS-2026-${num}`;
+  return `OAK-DOC-2026-${num}`;
 }
 
 async function downloadCurrentDocumentPDF() {
@@ -2888,9 +3553,10 @@ async function downloadCurrentPreviewPDF(filenameBase) {
     return clone;
   });
 
-  // Let layout/images settle
+  // Let layout/images settle (important for uploaded photos)
+  await waitForImages(sandbox);
   await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-  await new Promise(r => setTimeout(r, 180));
+  await new Promise(r => setTimeout(r, 250));
 
   const pdf = new jsPdfLib({
     orientation: 'portrait',
@@ -2908,6 +3574,7 @@ async function downloadCurrentPreviewPDF(filenameBase) {
         allowTaint: false,
         logging: false,
         backgroundColor: '#ffffff',
+        imageTimeout: 15000,
         width: clones[i].offsetWidth,
         height: clones[i].offsetHeight,
         windowWidth: clones[i].offsetWidth,
@@ -3176,8 +3843,9 @@ function setAuditQuickInterval(type) {
     if (timeToEl) timeToEl.value = '';
   }
 
+  state.auditPage = 1;
   renderAudit();
-  toast("Intervalle appliquavec succs", "info");
+  toast("Intervalle appliqué avec succès", "info");
 }
 
 function resetAuditInterval() {
@@ -3191,74 +3859,145 @@ function resetAuditInterval() {
   if (timeFromEl) timeFromEl.value = '';
   if (timeToEl) timeToEl.value = '';
 
+  state.auditPage = 1;
   renderAudit();
   toast("Filtre d'intervalle réinitialisé", "info");
 }
-
 function renderAudit() {
   const tbody = document.getElementById('auditTableBody');
   const summaryEl = document.getElementById('auditCountSummary');
+  const pagerEl = document.getElementById('auditPagination');
   if (!tbody) return;
   tbody.innerHTML = '';
 
-  const limitVal = document.getElementById('auditLimitSelect').value || '30';
-  const filtered = getFilteredAuditLogs();
-  const displayed = limitVal === 'all' ? filtered : filtered.slice(0, parseInt(limitVal, 10));
+  const pageSizeRaw = document.getElementById('auditLimitSelect')?.value || String(state.auditPageSize || 20);
+  const pageSize = pageSizeRaw === 'all' ? 'all' : Math.max(1, parseInt(pageSizeRaw, 10) || 20);
+  state.auditPageSize = pageSize;
 
-  const dateFrom = document.getElementById('auditDateFrom').value || '';
-  const timeFrom = document.getElementById('auditTimeFrom').value || '';
-  const dateTo = document.getElementById('auditDateTo').value || '';
-  const timeTo = document.getElementById('auditTimeTo').value || '';
+  const filtered = getFilteredAuditLogs();
+  const total = filtered.length;
+  const totalPages = pageSize === 'all' ? 1 : Math.max(1, Math.ceil(total / pageSize));
+  state.auditPage = Math.min(Math.max(1, state.auditPage || 1), totalPages);
+  const startIdx = pageSize === 'all' ? 0 : (state.auditPage - 1) * pageSize;
+  const displayed = pageSize === 'all' ? filtered : filtered.slice(startIdx, startIdx + pageSize);
+
+  const dateFrom = document.getElementById('auditDateFrom')?.value || '';
+  const timeFrom = document.getElementById('auditTimeFrom')?.value || '';
+  const dateTo = document.getElementById('auditDateTo')?.value || '';
+  const timeTo = document.getElementById('auditTimeTo')?.value || '';
   const isIntervalActive = Boolean(dateFrom || dateTo || timeFrom || timeTo);
 
   const uiEn = state.langUi === 'en';
   let intervalText = '';
   if (isIntervalActive) {
     const atL = uiEn ? ' at ' : ' ';
-    const fromL = uiEn ? 'from ' : 'ds ';
-    const untilL = uiEn ? 'until ' : "jusqu'";
-    const periodL = uiEn ? 'Period: ' : 'Priode : ';
+    const fromL = uiEn ? 'from ' : 'dès ';
+    const untilL = uiEn ? 'until ' : "jusqu'à ";
+    const periodL = uiEn ? 'Period: ' : 'Période : ';
     const startLbl = uiEn ? 'Start' : 'Début';
     const endLbl = uiEn ? 'End' : 'Fin';
     const startPart = dateFrom ? `${dateFrom}${timeFrom ? atL + timeFrom : ''}` : (timeFrom ? `${fromL}${timeFrom}` : '');
     const endPart = dateTo ? `${dateTo}${timeTo ? atL + timeTo : ''}` : (timeTo ? `${untilL}${timeTo}` : '');
-    intervalText = ` <span class="text-emerald-300 font-semibold">${periodL}${startPart || startLbl} â†’ ${endPart || endLbl}</span>`;
+    intervalText = ` <span class="text-emerald-300 font-semibold">${periodL}${startPart || startLbl} → ${endPart || endLbl}</span>`;
   }
 
   if (summaryEl) {
+    const fromN = total ? (startIdx + 1) : 0;
+    const toN = startIdx + displayed.length;
     summaryEl.innerHTML = `
       <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-      <span>${uiEn ? 'Showing' : 'Affichage des'} <strong>${displayed.length}</strong> ${uiEn ? 'recent events out of' : 'Événements récents sur un total de'} <strong>${filtered.length}</strong> ${uiEn ? 'matching (Global archive:' : 'correspondants (Archive globale :'} ${db.audit.length})${intervalText}</span>
+      <span>${uiEn ? 'Showing' : 'Affichage de'} <strong>${fromN}-${toN}</strong> ${uiEn ? 'of' : 'sur'} <strong>${total}</strong> ${uiEn ? 'matching events (Global archive:' : 'événements (Archive globale :'} ${(db.audit||[]).length})${intervalText}</span>
     `;
   }
 
   if (!displayed.length) {
-    tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-gray-500 italic">Aucun événement enregistré??dans cet intervalle de date et heure.</td></tr>`;
-    return;
+    tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-gray-500 italic">${uiEn ? 'No events in this filter range.' : 'Aucun événement dans ce filtre / intervalle.'}</td></tr>`;
+  } else {
+    displayed.forEach(a => {
+      const tr = document.createElement('tr');
+      tr.className = "hover:bg-white/5 transition";
+      const dateStr = a && a.timestamp ? new Date(a.timestamp).toLocaleString() : '';
+      let sevBadge = `<span class="px-1.5 py-0.2 rounded text-[9.5px] font-bold bg-blue-900/40 text-blue-300 border border-blue-600/30">INFO</span>`;
+      if (a.severity === 'SUCCESS') sevBadge = `<span class="px-1.5 py-0.2 rounded text-[9.5px] font-bold bg-emerald-900/40 text-emerald-300 border border-emerald-600/30">SUCCESS</span>`;
+      if (a.severity === 'WARNING') sevBadge = `<span class="px-1.5 py-0.2 rounded text-[9.5px] font-bold bg-amber-900/40 text-amber-300 border border-amber-600/30">WARNING</span>`;
+      if (a.severity === 'DANGER') sevBadge = `<span class="px-1.5 py-0.2 rounded text-[9.5px] font-bold bg-red-900/40 text-red-300 border border-red-600/30">DANGER</span>`;
+      tr.innerHTML = `
+        <td class="py-2 px-3 text-gray-400 font-mono text-[10.5px] whitespace-nowrap">${escapeXml(dateStr)}</td>
+        <td class="py-2 px-3 font-semibold text-[#dfbe6a]">${escapeXml(a.category || '')}</td>
+        <td class="py-2 px-3">${sevBadge}</td>
+        <td class="py-2 px-3 text-gray-300 whitespace-nowrap">${escapeXml(a.operator || '')}</td>
+        <td class="py-2 px-3 text-gray-200"><strong class="text-[#fdfaf2]">${escapeXml(a.action || '')}:</strong> ${escapeXml(a.detail || '')}</td>
+      `;
+      tbody.appendChild(tr);
+    });
   }
 
-  displayed.forEach(a => {
-    const tr = document.createElement('tr');
-    tr.className = "hover:bg-white/5 transition";
-    const dateStr = new Date(a.timestamp).toLocaleString();
+  if (pagerEl) {
+    if (pageSize === 'all' || total <= pageSize) {
+      pagerEl.innerHTML = total ? `<span class="text-[11px] text-gray-400">${uiEn ? 'All results shown' : 'Tous les résultats affichés'} (${total})</span>` : '';
+    } else {
+      pagerEl.innerHTML = `
+        <div class="flex items-center justify-between gap-3 flex-wrap">
+          <span class="text-[11px] text-gray-400">${uiEn ? 'Page' : 'Page'} <strong class="text-[#dfbe6a]">${state.auditPage}</strong> / ${totalPages}</span>
+          <div class="flex items-center gap-1.5">
+            <button onclick="setAuditPage(1)" class="px-2 py-1 rounded bg-[#11231c] border border-[#b8923a]/25 text-gray-300 text-[11px] hover:bg-[#1a352b] ${state.auditPage===1?'opacity-40 pointer-events-none':''}">«</button>
+            <button onclick="setAuditPage(${state.auditPage-1})" class="px-2.5 py-1 rounded bg-[#11231c] border border-[#b8923a]/25 text-gray-300 text-[11px] hover:bg-[#1a352b] ${state.auditPage===1?'opacity-40 pointer-events-none':''}">${uiEn?'Prev':'Préc.'}</button>
+            <button onclick="setAuditPage(${state.auditPage+1})" class="px-2.5 py-1 rounded bg-[#11231c] border border-[#b8923a]/25 text-gray-300 text-[11px] hover:bg-[#1a352b] ${state.auditPage===totalPages?'opacity-40 pointer-events-none':''}">${uiEn?'Next':'Suiv.'}</button>
+            <button onclick="setAuditPage(${totalPages})" class="px-2 py-1 rounded bg-[#11231c] border border-[#b8923a]/25 text-gray-300 text-[11px] hover:bg-[#1a352b] ${state.auditPage===totalPages?'opacity-40 pointer-events-none':''}">»</button>
+          </div>
+        </div>`;
+    }
+  }
 
-    let sevBadge = `<span class="px-1.5 py-0.2 rounded text-[9.5px] font-bold bg-blue-900/40 text-blue-300 border border-blue-600/30">INFO</span>`;
-    if (a.severity === 'SUCCESS') sevBadge = `<span class="px-1.5 py-0.2 rounded text-[9.5px] font-bold bg-emerald-900/40 text-emerald-300 border border-emerald-600/30">SUCCESS</span>`;
-    if (a.severity === 'WARNING') sevBadge = `<span class="px-1.5 py-0.2 rounded text-[9.5px] font-bold bg-amber-900/40 text-amber-300 border border-amber-600/30">WARNING</span>`;
-    if (a.severity === 'DANGER') sevBadge = `<span class="px-1.5 py-0.2 rounded text-[9.5px] font-bold bg-red-900/40 text-red-300 border border-red-600/30">DANGER</span>`;
+  const clearBtn = document.getElementById('btn-clear-audit');
+  if (clearBtn) clearBtn.classList.toggle('hidden', !isSuperAdminUser());
 
-    tr.innerHTML = `
-      <td class="py-2 px-3 text-gray-400 font-mono text-[10.5px]">${dateStr}</td>
-      <td class="py-2 px-3 font-semibold text-[#dfbe6a]">${a.category}</td>
-      <td class="py-2 px-3">${sevBadge}</td>
-      <td class="py-2 px-3 text-gray-300">${a.operator}</td>
-      <td class="py-2 px-3 text-gray-200">
-        <strong class="text-[#fdfaf2]">${a.action}:</strong> ${a.detail}
-      </td>
-    `;
-    tbody.appendChild(tr);
-  });
   applyUiLanguage(tbody);
+}
+
+function setAuditPage(page) {
+  state.auditPage = Math.max(1, parseInt(page, 10) || 1);
+  renderAudit();
+}
+function clearAuditLog() {
+  if (!isSuperAdminUser()) { toast("Action réservée à la Direction Générale / Superviseur", "danger"); return; }
+  const total = (db.audit || []).length;
+  showModal("Effacer le journal d'audit", `
+    <div class="space-y-3">
+      <p class="text-sm">Voulez-vous vraiment effacer <strong class="text-[#dfbe6a]">tout le journal d'audit</strong> ?</p>
+      <div class="bg-red-950/30 border border-red-800/30 rounded-lg p-3 text-xs text-red-200">
+        <div><strong>${total}</strong> événement(s) seront supprimés. Le compteur reviendra à <strong>0</strong>.</div>
+        <div class="mt-1 text-red-300/80">Action réservée à la Direction Générale / Superviseur.</div>
+      </div>
+    </div>
+  `, `
+    <button onclick="closeModal()" class="px-4 py-2 rounded-lg bg-gray-800 text-gray-300 text-xs font-semibold hover:bg-gray-700">Annuler</button>
+    <button onclick="executeClearAuditLog()" class="px-4 py-2 rounded-lg bg-red-700 text-white font-bold text-xs uppercase tracking-wider hover:bg-red-600">Effacer le journal</button>
+  `);
+}
+
+async function executeClearAuditLog() {
+  if (!isSuperAdminUser()) { toast("Action réservée à la Direction Générale / Superviseur", "danger"); closeModal(); return; }
+  const ids = (db.audit || []).map(a => a.id).filter(Boolean);
+  db.audit = [];
+  state.auditPage = 1;
+
+  try {
+    ids.forEach(id => { if (typeof queueDelete === 'function') queueDelete('audit', id); });
+    if (typeof flushSyncQueue === 'function') await flushSyncQueue();
+  } catch (e) { console.warn('Audit delete queue failed:', e); }
+
+  // best-effort remote clear for all rows (including ones not in local cache)
+  if (sbClient) {
+    try { await sbClient.from(SYNC_TABLES.audit).delete().neq('id', ''); } catch (e) { console.warn('Supabase audit clear failed:', e.message || e); }
+  }
+
+  localStorage.setItem('OAK_SPA_DATABASE_PROD_V7', JSON.stringify(__storageSafeDbCopy ? __storageSafeDbCopy() : db));
+  // intentionally no logAudit() here: user asked to reset counter to zero
+  updateAuditCounters();
+  renderAudit();
+  closeModal();
+  toast("Journal d'audit effacé (compteur à 0)", "success");
 }
 
 function exportAuditCSV() {
@@ -3819,6 +4558,12 @@ function confirmDeleteUser(uid) {
     updateAuditCounters();
   }
   closeModal();
+}
+
+function isSuperAdminUser(u = db.session) {
+  if (!u) return false;
+  const email = (u.email || '').toLowerCase();
+  return u.role === 'Superadmin' || email === 'superadmin.oak@kbf.com' || email === 'superadmin@oakspa.kb' || email === 'superadmin@oakspa.kbf';
 }
 
 function canManageUsers() {
@@ -4536,6 +5281,14 @@ function handlePwaDeepLinks() {
   }
 }
 
+function isEditingForm() {
+  const ae = document.activeElement;
+  const form = document.getElementById('formMount');
+  if (!ae || !form || !form.contains(ae)) return false;
+  const tag = (ae.tagName || '').toLowerCase();
+  return tag === 'input' || tag === 'textarea' || tag === 'select' || ae.isContentEditable;
+}
+
 function renderApp() {
   applyBrandingDOM();
   updateHistoryCounters();
@@ -4543,8 +5296,11 @@ function renderApp() {
   updateLanguageControls();
   populateRoleSelects();
   renderRolesList();
-  buildForm();
-  renderPreview();
+  const editing = isEditingForm();
+  if (!editing) {
+    buildForm();
+    renderPreview();
+  }
   updatePwaUiState();
   applyUiLanguage();
 }
@@ -4560,6 +5316,7 @@ window.addEventListener('DOMContentLoaded', () => {
   initInactivityTracker();
   updatePwaUiState();
   handlePwaDeepLinks();
+  hydratePhotosFromIdb().then(() => { try { if (!isEditingForm()) { buildForm(); renderPreview(); } } catch(e) {} }).catch((e)=>console.warn('Photo hydrate failed:', e));
   (async () => {
     if (!sbClient) { showSyncStatus('Mode local (Supabase non chargé)', 'warn'); return; }
     showSyncStatus('Synchronisation en cours...', 'warn');
