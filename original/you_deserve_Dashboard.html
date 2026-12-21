@@ -1,0 +1,2850 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم أنت تستحق — ولاية سوق أهراس</title>
+    <meta name="description" content="لوحة القيادة والمتابعة الحية لمبادرة أنت تستحق — ولاية سوق أهراس (26 بلدية و9 نوادٍ شبابية).">
+    <link rel="icon" type="image/png" href="https://files.catbox.moe/a7tq2c.png">
+    <meta name="theme-color" content="#0F3560">
+
+    <!-- خطوط عربية متناسقة مع الموقع الرئيسي -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800;900&family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS + Chart.js + اتصال البيانات -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Readex Pro"', 'sans-serif'],
+                        display: ['"Alexandria"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            navy: '#0F3560',
+                            deep: '#0A2545',
+                            green: '#16803C',
+                            gold: '#E2A812',
+                            paper: '#F6F5F0',
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Alexandria', sans-serif;
+        }
+        body {
+            background-color: #F4F3EE;
+        }
+        .dash-header {
+            background-color: rgba(255, 255, 255, 0.96);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+            transition: background-color 0.25s ease, backdrop-filter 0.25s ease, -webkit-backdrop-filter 0.25s ease, box-shadow 0.25s ease;
+        }
+        .dash-header.is-scrolled {
+            background-color: rgba(255, 255, 255, 0.72);
+            -webkit-backdrop-filter: blur(18px) saturate(165%);
+            backdrop-filter: blur(18px) saturate(165%);
+            box-shadow: 0 10px 28px -18px rgba(15, 53, 96, 0.2);
+        }
+        .no-scrollbar {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .drawer-panel {
+            transform: translateX(-100%);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .drawer-panel.is-open {
+            transform: translateX(0);
+        }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: #ffffff !important; padding-bottom: 0 !important; }
+            .print-shadow-none { box-shadow: none !important; border-color: #cbd5e1 !important; }
+        }
+    </style>
+</head>
+<body class="text-slate-900 font-sans antialiased pb-20 selection:bg-brand-gold/30 selection:text-brand-navy">
+
+    <!-- ==================== الشريط العلوي الثابت ==================== -->
+    <header id="dash-header" class="dash-header sticky top-0 z-40 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <!-- الشعار والعنوان -->
+            <div class="flex items-center gap-3 min-w-0">
+                <img src="https://files.catbox.moe/a7tq2c.png" alt="شعار أنت تستحق" class="h-9 w-auto object-contain shrink-0">
+                <div class="leading-tight min-w-0">
+                    <span class="font-display block text-sm sm:text-base font-black text-brand-navy truncate">لوحة تحكم أنت تستحق</span>
+                    <span class="block text-[10px] sm:text-[11px] text-slate-500 truncate">ولاية سوق أهراس · 26 بلدية · 9 نوادٍ شبابية</span>
+                </div>
+            </div>
+
+            <!-- أزرار الأدوات السريعة -->
+            <div class="flex items-center gap-2 shrink-0">
+                <button
+                    id="refresh-btn"
+                    type="button"
+                    aria-label="تحديث البيانات"
+                    title="تحديث البيانات"
+                    class="w-9 h-9 rounded-xl bg-white border border-slate-200 hover:border-brand-navy/40 text-brand-navy flex items-center justify-center transition"
+                >
+                    <svg id="refresh-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                </button>
+                <button
+                    id="open-add-btn"
+                    type="button"
+                    class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl bg-brand-navy hover:bg-brand-deep text-white text-xs font-bold transition shadow-sm"
+                >
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                    <span class="hidden sm:inline">إضافة مسجّل</span>
+                    <span class="sm:hidden">إضافة</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- شريط التبويبات الرئيسية -->
+        <div class="border-t border-slate-200/70 bg-white/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-1 overflow-x-auto no-scrollbar py-1.5" role="tablist" aria-label="أقسام لوحة التحكم">
+                <button type="button" data-tab="overview" role="tab" aria-selected="true" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-brand-navy text-white transition">
+                    نظرة عامة والرسوم
+                </button>
+                <button type="button" data-tab="contacts" role="tab" aria-selected="false" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 hover:text-brand-navy transition">
+                    المسجّلون وجهات الاتصال
+                    <span id="tab-contacts-count" class="mr-1 px-1.5 py-0.5 rounded-full bg-slate-200/80 text-brand-navy text-[10px] tabular-nums">0</span>
+                </button>
+                <button type="button" data-tab="clubs" role="tab" aria-selected="false" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 hover:text-brand-navy transition">
+                    النوادي التسعة ومسؤولوها
+                </button>
+                <button type="button" data-tab="communes" role="tab" aria-selected="false" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 hover:text-brand-navy transition">
+                    البلديات الـ 26 والدوائر
+                </button>
+                <button type="button" data-tab="quiz" role="tab" aria-selected="false" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 hover:text-brand-navy transition">
+                    نتائج الاختبار
+                    <span id="tab-quiz-count" class="mr-1 px-1.5 py-0.5 rounded-full bg-slate-200/80 text-brand-navy text-[10px] tabular-nums">0</span>
+                </button>
+                <button type="button" data-tab="exports" role="tab" aria-selected="false" class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 hover:text-brand-navy transition">
+                    التصدير والتقارير
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
+
+        <!-- ==================== التبويب 1: نظرة عامة والرسوم ==================== -->
+        <section id="tab-overview" class="tab-panel space-y-6">
+            <!-- مؤشرات الأداء الرئيسية (6 بطاقات KPI) -->
+            <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3.5">
+                <div class="rounded-2xl bg-white border border-slate-200/85 p-4 print-shadow-none">
+                    <span class="block text-[11px] font-semibold text-slate-500">إجمالي المسجّلين</span>
+                    <strong id="kpi-total" dir="ltr" class="font-display block text-3xl font-black text-brand-navy mt-2 tabular-nums text-right">0</strong>
+                    <span id="kpi-total-sub" class="block text-[11px] text-slate-400 mt-1">عبر ولاية سوق أهراس</span>
+                </div>
+                <div class="rounded-2xl bg-white border border-slate-200/85 p-4 print-shadow-none">
+                    <span class="block text-[11px] font-semibold text-slate-500">تسجيلات اليوم</span>
+                    <strong id="kpi-today" dir="ltr" class="font-display block text-3xl font-black text-brand-green mt-2 tabular-nums text-right">0</strong>
+                    <span class="block text-[11px] text-slate-400 mt-1">آخر 24 ساعة</span>
+                </div>
+                <div class="rounded-2xl bg-white border border-slate-200/85 p-4 print-shadow-none">
+                    <span class="block text-[11px] font-semibold text-slate-500">البلديات المغطاة</span>
+                    <strong id="kpi-communes" dir="ltr" class="font-display block text-3xl font-black text-brand-navy mt-2 tabular-nums text-right">0 / 26</strong>
+                    <span id="kpi-communes-pct" class="block text-[11px] text-slate-400 mt-1">0% من بلديات الولاية</span>
+                </div>
+                <div class="rounded-2xl bg-white border border-slate-200/85 p-4 print-shadow-none">
+                    <span class="block text-[11px] font-semibold text-slate-500">الدوائر النشطة</span>
+                    <strong id="kpi-districts" dir="ltr" class="font-display block text-3xl font-black text-indigo-700 mt-2 tabular-nums text-right">0 / 10</strong>
+                    <span class="block text-[11px] text-slate-400 mt-1">دوائر بها مشاركون</span>
+                </div>
+                <div class="rounded-2xl bg-white border border-slate-200/85 p-4 print-shadow-none">
+                    <span class="block text-[11px] font-semibold text-slate-500">أتمّوا اختبار الشخصية</span>
+                    <strong id="kpi-quiz" dir="ltr" class="font-display block text-3xl font-black text-amber-600 mt-2 tabular-nums text-right">0</strong>
+                    <span id="kpi-quiz-pct" class="block text-[11px] text-slate-400 mt-1">0% من المسجّلين</span>
+                </div>
+                <div class="rounded-2xl bg-white border border-slate-200/85 p-4 print-shadow-none">
+                    <span class="block text-[11px] font-semibold text-slate-500">مؤكدون / حضروا</span>
+                    <strong id="kpi-confirmed" dir="ltr" class="font-display block text-3xl font-black text-emerald-700 mt-2 tabular-nums text-right">0</strong>
+                    <span id="kpi-pending-sub" class="block text-[11px] text-slate-400 mt-1">0 بانتظار التواصل</span>
+                </div>
+            </div>
+
+            <!-- حالة فراغ نظيفة عند عدم وجود تسجيلات بعد -->
+            <div id="overview-empty" class="hidden rounded-3xl bg-white border border-dashed border-slate-300 p-8 sm:p-10 text-center">
+                <div class="w-12 h-12 rounded-2xl bg-brand-paper text-brand-navy flex items-center justify-center mx-auto mb-3 border border-slate-200/80">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                </div>
+                <h3 class="font-display text-base sm:text-lg font-extrabold text-brand-navy">لا توجد تسجيلات مسجّلة حتى الآن</h3>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1.5 max-w-md mx-auto">
+                    بمجرد وصول أول استمارة تسجيل عبر الموقع ستظهر البيانات والإحصائيات هنا تلقائياً.
+                </p>
+                <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+                    <button id="empty-add-btn" type="button" class="px-5 py-2.5 rounded-xl bg-brand-navy text-white text-xs font-bold hover:bg-brand-deep transition">
+                        إضافة أول مسجّل يدوياً
+                    </button>
+                </div>
+            </div>
+
+            <!-- الرسوم البيانية التفاعلية (الصف الأول) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <div class="lg:col-span-7 rounded-3xl bg-white border border-slate-200/85 p-5 sm:p-6 print-shadow-none">
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <div>
+                            <h3 class="font-display text-sm sm:text-base font-extrabold text-brand-navy">توزيع الإقبال حسب النوادي التسعة</h3>
+                            <p class="text-[11px] text-slate-500 mt-0.5">بما في ذلك فئة «لا أعرف بعد — أريد اكتشاف مجالي»</p>
+                        </div>
+                        <span id="chart-top-club-pill" class="px-2.5 py-1 rounded-full bg-brand-paper border border-slate-200/80 text-[11px] font-bold text-brand-navy shrink-0">الأكثر طلباً: —</span>
+                    </div>
+                    <div class="relative h-72 sm:h-80">
+                        <canvas id="chart-clubs"></canvas>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 rounded-3xl bg-white border border-slate-200/85 p-5 sm:p-6 print-shadow-none">
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <div>
+                            <h3 class="font-display text-sm sm:text-base font-extrabold text-brand-navy">حالات المتابعة والتنسيق</h3>
+                            <p class="text-[11px] text-slate-500 mt-0.5">تقدّم معالجة قوائم المسجّلين</p>
+                        </div>
+                    </div>
+                    <div class="relative h-60 sm:h-64 flex items-center justify-center">
+                        <canvas id="chart-status"></canvas>
+                    </div>
+                    <div id="status-legend" class="mt-4 grid grid-cols-2 gap-2 text-[11px]"></div>
+                </div>
+            </div>
+
+            <!-- الرسوم البيانية التفاعلية (الصف الثاني) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <div class="lg:col-span-7 rounded-3xl bg-white border border-slate-200/85 p-5 sm:p-6 print-shadow-none">
+                    <div class="mb-4">
+                        <h3 class="font-display text-sm sm:text-base font-extrabold text-brand-navy">وتيرة التسجيلات (آخر 14 يوماً)</h3>
+                        <p class="text-[11px] text-slate-500 mt-0.5">مراقبة أيام الذروة وتأثير الحملات الإعلامية</p>
+                    </div>
+                    <div class="relative h-64">
+                        <canvas id="chart-trend"></canvas>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 rounded-3xl bg-white border border-slate-200/85 p-5 sm:p-6 print-shadow-none">
+                    <div class="mb-4">
+                        <h3 class="font-display text-sm sm:text-base font-extrabold text-brand-navy">التوزيع حسب الدوائر العشر</h3>
+                        <p class="text-[11px] text-slate-500 mt-0.5">لترتيب أولويات القافلة وتوزيع الوسائل</p>
+                    </div>
+                    <div class="relative h-64">
+                        <canvas id="chart-districts"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- مصفوفة تغطية البلديات الـ 26 + آخر التسجيلات + تحليلات الاختبار -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <div class="lg:col-span-7 rounded-3xl bg-white border border-slate-200/85 p-5 sm:p-6 print-shadow-none">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <div>
+                            <h3 class="font-display text-sm sm:text-base font-extrabold text-brand-navy">خريطة تغطية بلديات سوق أهراس الـ 26</h3>
+                            <p class="text-[11px] text-slate-500 mt-0.5">اضغط على أي بلدية لعرض قائمة مسجّليها فوراً</p>
+                        </div>
+                        <div class="flex items-center gap-2 text-[10px] font-semibold text-slate-500">
+                            <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-slate-100 border border-slate-200 inline-block"></i>0</span>
+                            <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-emerald-100 inline-block"></i>1-2</span>
+                            <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-emerald-400 inline-block"></i>3-5</span>
+                            <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-brand-navy inline-block"></i>6+</span>
+                        </div>
+                    </div>
+                    <div id="coverage-matrix" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2"></div>
+                </div>
+
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="rounded-3xl bg-white border border-slate-200/85 p-5 sm:p-6 print-shadow-none">
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <h3 class="font-display text-sm sm:text-base font-extrabold text-brand-navy">أحدث التسجيلات الواردة</h3>
+                            <button id="see-all-recent-btn" type="button" class="text-xs font-bold text-brand-green hover:underline">عرض الكل ←</button>
+                        </div>
+                        <div id="recent-feed" class="space-y-2.5"></div>
+                    </div>
+
+                    <div class="rounded-3xl bg-brand-navy text-white p-5 sm:p-6">
+                        <h3 class="font-display text-sm sm:text-base font-extrabold text-brand-gold mb-3">مؤشرات اختبار الشخصية والتركيبة</h3>
+                        <div id="insights-box" class="space-y-3 text-xs text-slate-200"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== التبويب 2: المسجّلون وجهات الاتصال ==================== -->
+        <section id="tab-contacts" class="tab-panel hidden space-y-4">
+            <div class="rounded-3xl bg-white border border-slate-200/85 p-4 sm:p-5 space-y-4 no-print">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <div class="relative sm:col-span-2 lg:col-span-1">
+                        <input
+                            id="f-search"
+                            type="search"
+                            placeholder="بحث بالاسم، الهاتف، البلدية، الملاحظات..."
+                            class="w-full pr-9 pl-3 py-2.5 rounded-xl bg-brand-paper border border-slate-200/90 text-xs sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-navy/15 focus:border-brand-navy transition"
+                        >
+                        <svg class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+                    </div>
+
+                    <select id="f-district" aria-label="تصفية حسب الدائرة" class="px-3 py-2.5 rounded-xl bg-brand-paper border border-slate-200/90 text-xs sm:text-sm focus:bg-white focus:outline-none focus:border-brand-navy">
+                        <option value="">كل الدوائر (10)</option>
+                    </select>
+
+                    <select id="f-commune" aria-label="تصفية حسب البلدية" class="px-3 py-2.5 rounded-xl bg-brand-paper border border-slate-200/90 text-xs sm:text-sm focus:bg-white focus:outline-none focus:border-brand-navy">
+                        <option value="">كل البلديات (26)</option>
+                    </select>
+
+                    <select id="f-club" aria-label="تصفية حسب النادي" class="px-3 py-2.5 rounded-xl bg-brand-paper border border-slate-200/90 text-xs sm:text-sm focus:bg-white focus:outline-none focus:border-brand-navy">
+                        <option value="">كل النوادي والمجالات</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2.5 pt-2 border-t border-slate-100">
+                    <select id="f-status" aria-label="تصفية حسب الحالة" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:bg-white focus:outline-none focus:border-brand-navy">
+                        <option value="">كل الحالات</option>
+                        <option value="new">جديد</option>
+                        <option value="contacted">تم التواصل</option>
+                        <option value="confirmed">مؤكد</option>
+                        <option value="attended">حضر القافلة</option>
+                        <option value="declined">اعتذر / مؤجل</option>
+                    </select>
+
+                    <select id="f-quiz" aria-label="تصفية حسب اختبار الشخصية" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:bg-white focus:outline-none focus:border-brand-navy">
+                        <option value="">الاختبار: الكل</option>
+                        <option value="yes">أتمّ الاختبار</option>
+                        <option value="no">بدون اختبار</option>
+                    </select>
+
+                    <select id="f-source" aria-label="تصفية حسب المصدر" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:bg-white focus:outline-none focus:border-brand-navy">
+                        <option value="">المصدر: الكل</option>
+                        <option value="web_form">استمارة الموقع</option>
+                        <option value="manual_dashboard">إضافة يدوية</option>
+                        <option value="walk_in">تسجيل ميداني</option>
+                        <option value="phone">هاتف / واتساب</option>
+                    </select>
+
+                    <select id="f-sort" aria-label="ترتيب النتائج" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:bg-white focus:outline-none focus:border-brand-navy">
+                        <option value="newest">الأحدث أولاً</option>
+                        <option value="oldest">الأقدم أولاً</option>
+                        <option value="name">الاسم (أ - ي)</option>
+                        <option value="quiz_pct">أعلى نسبة توافق</option>
+                    </select>
+
+                    <div class="col-span-2 flex items-center justify-between gap-2">
+                        <div class="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200/70">
+                            <button type="button" data-view="table" class="view-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-brand-navy shadow-sm">جدول</button>
+                            <button type="button" data-view="cards" class="view-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-brand-navy">بطاقات</button>
+                            <button type="button" data-view="grouped" class="view-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-brand-navy">حسب البلدية</button>
+                        </div>
+                        <button id="reset-filters-btn" type="button" class="text-[11px] font-bold text-rose-600 hover:underline whitespace-nowrap">مسح الفلاتر</button>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                    <div>
+                        النتائج المعروضة: <strong id="filtered-count" class="text-brand-navy tabular-nums">0</strong> من <strong id="total-count-label" class="tabular-nums">0</strong> مسجّل
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button id="quick-copy-phones-btn" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-brand-green font-bold hover:bg-emerald-100/70 transition">
+                            نسخ الأرقام الظاهرة
+                        </button>
+                        <button id="quick-csv-btn" type="button" class="px-3 py-1.5 rounded-lg bg-brand-paper border border-slate-200 text-brand-navy font-bold hover:border-brand-navy/35 transition">
+                            تصدير CSV
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="bulk-bar" class="hidden no-print rounded-2xl bg-brand-navy text-white px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 text-xs font-semibold">
+                    <span>تم تحديد <strong id="bulk-count" class="text-brand-gold tabular-nums">0</strong> سجل</span>
+                    <button id="bulk-clear-btn" type="button" class="text-white/70 hover:text-white underline text-[11px]">إلغاء التحديد</button>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <select id="bulk-status-select" aria-label="تحديث حالة المحددين" class="px-3 py-1.5 rounded-lg bg-white/15 border border-white/20 text-xs text-white focus:outline-none">
+                        <option class="text-slate-900" value="contacted">تعيين: تم التواصل</option>
+                        <option class="text-slate-900" value="confirmed">تعيين: مؤكد</option>
+                        <option class="text-slate-900" value="attended">تعيين: حضر القافلة</option>
+                        <option class="text-slate-900" value="new">تعيين: جديد</option>
+                        <option class="text-slate-900" value="declined">تعيين: اعتذر / مؤجل</option>
+                    </select>
+                    <button id="bulk-apply-status-btn" type="button" class="px-3 py-1.5 rounded-lg bg-brand-gold text-brand-deep text-xs font-bold hover:brightness-105 transition">تطبيق</button>
+                    <button id="bulk-copy-phones-btn" type="button" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition">نسخ أرقامهم</button>
+                    <button id="bulk-export-btn" type="button" class="px-3 py-1.5 rounded-lg bg-brand-green text-white text-xs font-bold hover:brightness-105 transition">تصديرهم CSV</button>
+                </div>
+            </div>
+
+            <div id="view-table-wrap" class="rounded-3xl bg-white border border-slate-200/85 overflow-hidden print-shadow-none">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right text-xs sm:text-sm min-w-[820px]">
+                        <thead class="bg-brand-paper border-b border-slate-200/80 text-[11px] font-bold text-slate-600">
+                            <tr>
+                                <th class="px-3 py-3 w-10 text-center no-print">
+                                    <input id="select-all-cb" type="checkbox" aria-label="تحديد جميع النتائج الظاهرة" class="rounded border-slate-300 text-brand-navy focus:ring-brand-navy">
+                                </th>
+                                <th class="px-4 py-3">المشارك</th>
+                                <th class="px-4 py-3">وسيلة التواصل</th>
+                                <th class="px-4 py-3">البلدية / الدائرة</th>
+                                <th class="px-4 py-3">النادي المختار</th>
+                                <th class="px-4 py-3">نتيجة الاختبار</th>
+                                <th class="px-4 py-3">الحالة</th>
+                                <th class="px-4 py-3 text-left no-print">إجراءات سريعة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="contacts-tbody" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+                <p id="contacts-empty" class="hidden py-12 text-center text-sm text-slate-500">لا توجد نتائج مطابقة للفلاتر الحالية.</p>
+            </div>
+
+            <div id="view-cards-wrap" class="hidden grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+            <div id="view-grouped-wrap" class="hidden space-y-4"></div>
+        </section>
+
+        <!-- ==================== التبويب 3: النوادي التسعة ومسؤولوها ==================== -->
+        <section id="tab-clubs" class="tab-panel hidden space-y-5">
+            <div class="rounded-3xl bg-white border border-slate-200/85 p-5 sm:p-6 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <h2 class="font-display text-lg sm:text-xl font-black text-brand-navy">توزيع المشاركين على النوادي التسعة ومسؤولي الاتصال</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">انسخ قائمة كل نادٍ جاهزة للإرسال مباشرة إلى مسؤوله عبر واتساب أو البريد.</p>
+                </div>
+            </div>
+            <div id="clubs-dispatch-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- ==================== التبويب 4: البلديات الـ 26 والدوائر ==================== -->
+        <section id="tab-communes" class="tab-panel hidden space-y-5">
+            <div class="rounded-3xl bg-white border border-slate-200/85 p-5 sm:p-6">
+                <h2 class="font-display text-lg sm:text-xl font-black text-brand-navy">قوائم التنسيق الميداني حسب الدوائر العشر والبلديات الـ 26</h2>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">تساعد مسؤولي القافلة في برمجة المحطات وحساب عدد المقاعد والورشات المطلوبة لكل دائرة.</p>
+            </div>
+            <div id="districts-dispatch-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- ==================== التبويب 5: نتائج وإجابات اختبار الشخصية ==================== -->
+        <section id="tab-quiz" class="tab-panel hidden space-y-4">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+                <div class="rounded-2xl bg-white border border-slate-200/85 p-4 print-shadow-none">
+                    <span class="block text-[11px] font-semibold text-slate-500">إجمالي نتائج الاختبار</span>
+                    <strong id="q-kpi-total" dir="ltr" class="font-display block text-3xl font-black text-brand-navy mt-2 tabular-nums text-right">0</strong>
+                    <span class="block text-[11px] text-slate-400 mt-1">كل من أتم الـ 27 عبارة</span>
+                </div>
+                <div class="rounded-2xl bg-white border border-slate-200/85 p-4 print-shadow-none">
+                    <span class="block text-[11px] font-semibold text-slate-500">تركوا بياناتهم</span>
+                    <strong id="q-kpi-identified" dir="ltr" class="font-display block text-3xl font-black text-brand-green mt-2 tabular-nums text-right">0</strong>
+                    <span id="q-kpi-identified-sub" class="block text-[11px] text-slate-400 mt-1">الاسم أو الهاتف أو البلدية</span>
+                </div>
+                <div class="rounded-2xl bg-white border border-slate-200/85 p-4 print-shadow-none">
+                    <span class="block text-[11px] font-semibold text-slate-500">متوسط أعلى توافق</span>
+                    <strong id="q-kpi-avg" dir="ltr" class="font-display block text-3xl font-black text-amber-600 mt-2 tabular-nums text-right">0%</strong>
+                    <span class="block text-[11px] text-slate-400 mt-1">للنادي الأول المقترح</span>
+                </div>
+                <div class="rounded-2xl bg-white border border-slate-200/85 p-4 print-shadow-none">
+                    <span class="block text-[11px] font-semibold text-slate-500">النادي الأكثر ظهوراً</span>
+                    <strong id="q-kpi-top-club" class="font-display block text-lg sm:text-xl font-black text-brand-navy mt-2 truncate">—</strong>
+                    <span id="q-kpi-top-club-sub" class="block text-[11px] text-slate-400 mt-1">بحسب نتائج الشخصية</span>
+                </div>
+            </div>
+
+            <div class="rounded-3xl bg-white border border-slate-200/85 p-4 sm:p-5 space-y-3 no-print">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                    <div class="relative lg:col-span-2">
+                        <input
+                            id="q-search"
+                            type="search"
+                            placeholder="بحث بالاسم، الهاتف، البلدية، النادي، النمط..."
+                            class="w-full pr-9 pl-3 py-2.5 rounded-xl bg-brand-paper border border-slate-200/90 text-xs sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-navy/15 focus:border-brand-navy transition"
+                        >
+                        <svg class="w-4 h-4 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+                    </div>
+
+                    <select id="q-commune" aria-label="تصفية حسب البلدية" class="px-3 py-2.5 rounded-xl bg-brand-paper border border-slate-200/90 text-xs sm:text-sm focus:bg-white focus:outline-none focus:border-brand-navy">
+                        <option value="">كل البلديات</option>
+                        <option value="__none__">بدون بلدية</option>
+                    </select>
+
+                    <select id="q-club" aria-label="تصفية حسب النادي الناتج" class="px-3 py-2.5 rounded-xl bg-brand-paper border border-slate-200/90 text-xs sm:text-sm focus:bg-white focus:outline-none focus:border-brand-navy">
+                        <option value="">كل النوادي الناتجة</option>
+                    </select>
+
+                    <select id="q-contact-mode" aria-label="تصفية حسب توفر البيانات" class="px-3 py-2.5 rounded-xl bg-brand-paper border border-slate-200/90 text-xs sm:text-sm focus:bg-white focus:outline-none focus:border-brand-navy">
+                        <option value="">البيانات: الكل</option>
+                        <option value="with_phone">بهم رقم هاتف</option>
+                        <option value="identified">تركوا أي معلومة</option>
+                        <option value="anonymous">دون بيانات شخصية</option>
+                    </select>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs text-slate-500">
+                    <div>
+                        المعروض: <strong id="q-filtered-count" class="text-brand-navy tabular-nums">0</strong> من <strong id="q-total-label" class="tabular-nums">0</strong> نتيجة
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button id="q-reset-btn" type="button" class="text-[11px] font-bold text-rose-600 hover:underline px-2">مسح الفلاتر</button>
+                        <button id="q-export-csv-btn" type="button" class="px-3 py-1.5 rounded-lg bg-brand-paper border border-slate-200 text-brand-navy font-bold hover:border-brand-navy/35 transition">
+                            تصدير CSV
+                        </button>
+                        <button id="q-export-json-btn" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-700 font-bold hover:bg-indigo-100/70 transition">
+                            تصدير الإجابات JSON
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rounded-3xl bg-white border border-slate-200/85 overflow-hidden print-shadow-none">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right text-xs sm:text-sm min-w-[780px]">
+                        <thead class="bg-brand-paper border-b border-slate-200/80 text-[11px] font-bold text-slate-600">
+                            <tr>
+                                <th class="px-4 py-3">المشارك</th>
+                                <th class="px-4 py-3">الهاتف</th>
+                                <th class="px-4 py-3">البلدية / الدائرة</th>
+                                <th class="px-4 py-3">النادي الأول والتوافق</th>
+                                <th class="px-4 py-3">المركزان 2 و 3</th>
+                                <th class="px-4 py-3 text-left no-print">إجابات وتواصل</th>
+                            </tr>
+                        </thead>
+                        <tbody id="quiz-tbody" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+                <p id="quiz-empty" class="hidden py-12 text-center text-sm text-slate-500">لا توجد نتائج اختبار محفوظة مطابقة للفلاتر الحالية.</p>
+            </div>
+        </section>
+
+        <!-- ==================== التبويب 6: التصدير والتقارير ==================== -->
+        <section id="tab-exports" class="tab-panel hidden space-y-5">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="rounded-3xl bg-white border border-slate-200/85 p-6 flex flex-col justify-between gap-4">
+                    <div>
+                        <span class="inline-block px-2.5 py-1 rounded-lg bg-emerald-50 text-brand-green text-[11px] font-bold mb-2">Excel جاهز للعربية</span>
+                        <h3 class="font-display text-base sm:text-lg font-extrabold text-brand-navy">تصدير جدول Excel (UTF-8 CSV)</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed">
+                            ملف متوافق تماماً مع Microsoft Excel وGoogle Sheets بترميز عربي كامل يتضمن جميع الحقول ونتائج اختبار الشخصية والملاحظات الإدارية.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button id="exp-csv-all" type="button" class="px-5 py-2.5 rounded-xl bg-brand-navy text-white text-xs font-bold hover:bg-brand-deep transition">تصدير جميع المسجّلين</button>
+                        <button id="exp-csv-filtered" type="button" class="px-4 py-2.5 rounded-xl bg-brand-paper border border-slate-200 text-brand-navy text-xs font-bold hover:border-brand-navy/35 transition">تصدير المصفّى فقط</button>
+                        <button id="exp-quiz-csv-all" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-brand-green text-xs font-bold hover:bg-emerald-100/70 transition">تصدير نتائج الاختبار</button>
+                    </div>
+                </div>
+
+                <div class="rounded-3xl bg-white border border-slate-200/85 p-6 flex flex-col justify-between gap-4">
+                    <div>
+                        <span class="inline-block px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-[11px] font-bold mb-2">نسخة احتياطية</span>
+                        <h3 class="font-display text-base sm:text-lg font-extrabold text-brand-navy">تصدير نسخة احتياطية (JSON)</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed">
+                            يحفظ كافة السجلات وتفاصيل درجات النوادي التسعة بصيغة JSON المنظمة للأرشفة والمراجعة المتقدمة.
+                        </p>
+                    </div>
+                    <button id="exp-json-all" type="button" class="self-start px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700 transition">تحميل ملف JSON</button>
+                </div>
+
+                <div class="rounded-3xl bg-white border border-slate-200/85 p-6 flex flex-col justify-between gap-4">
+                    <div>
+                        <span class="inline-block px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 text-[11px] font-bold mb-2">ملخص فوري</span>
+                        <h3 class="font-display text-base sm:text-lg font-extrabold text-brand-navy">تقرير واتساب التنفيذي</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed">
+                            نص عربي جاهز للنسخ والمشاركة داخل مجموعة المنظمين يتضمن الأرقام الرئيسية، أعلى 3 نوادٍ طلباً، وأنشط 5 بلديات.
+                        </p>
+                    </div>
+                    <button id="exp-wa-report" type="button" class="self-start px-5 py-2.5 rounded-xl bg-brand-green text-white text-xs font-bold hover:brightness-105 transition">نسخ تقرير واتساب</button>
+                </div>
+
+                <div class="rounded-3xl bg-white border border-slate-200/85 p-6 flex flex-col justify-between gap-4">
+                    <div>
+                        <span class="inline-block px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-bold mb-2">طباعة رسمية</span>
+                        <h3 class="font-display text-base sm:text-lg font-extrabold text-brand-navy">طباعة / حفظ بصيغة PDF</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed">
+                            يطبع اللوحة بتنسيق نظيف يخفي الأزرار وشريط الأدوات تلقائياً لتقديمه كمرفق في الاجتماعات أو التقارير الولائية.
+                        </p>
+                    </div>
+                    <button id="exp-print-btn" type="button" class="self-start px-5 py-2.5 rounded-xl bg-slate-800 text-white text-xs font-bold hover:bg-slate-900 transition">طباعة / حفظ PDF</button>
+                </div>
+            </div>
+
+            <div class="rounded-3xl bg-white border border-slate-200/85 p-5 sm:p-6">
+                <h3 class="font-display text-sm font-extrabold text-brand-navy mb-3">معاينة التقرير التنفيذي الجاهز للمشاركة</h3>
+                <pre id="wa-report-preview" class="whitespace-pre-wrap font-sans text-xs sm:text-sm leading-relaxed text-slate-700 bg-brand-paper border border-slate-200/80 rounded-2xl p-4"></pre>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== الدرج الجانبي لتفاصيل المسجّل / نتيجة الاختبار ==================== -->
+    <div id="drawer-backdrop" class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-sm no-print"></div>
+    <aside id="profile-drawer" class="drawer-panel fixed inset-y-0 left-0 z-50 w-full max-w-md bg-white shadow-2xl border-r border-slate-200 flex flex-col no-print" aria-label="ملف المشارك">
+        <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-3 bg-brand-paper">
+            <div class="min-w-0">
+                <span id="drw-ref" dir="ltr" class="inline-block text-[10px] font-mono font-bold text-slate-500 bg-white px-2 py-0.5 rounded border border-slate-200">#--------</span>
+                <h3 id="drw-name" class="font-display text-base sm:text-lg font-black text-brand-navy mt-1 truncate"></h3>
+            </div>
+            <button id="close-drawer-btn" type="button" aria-label="إغلاق الملف" class="w-9 h-9 rounded-xl bg-white border border-slate-200 text-slate-500 hover:text-brand-navy flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+
+        <div id="drawer-body" class="flex-1 overflow-y-auto p-5 space-y-5 text-sm"></div>
+
+        <div class="px-5 py-3.5 border-t border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
+            <button id="drw-delete-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-50 border border-rose-200/70 transition">
+                حذف السجل
+            </button>
+            <button id="drw-close-bottom-btn" type="button" class="px-5 py-2 rounded-xl bg-brand-navy text-white text-xs font-bold hover:bg-brand-deep transition">
+                إغلاق
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==================== نافذة إضافة مسجّل يدوياً ==================== -->
+    <div id="add-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm items-center justify-center p-4 no-print" role="dialog" aria-modal="true">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 max-h-[92vh] overflow-y-auto">
+            <div class="flex items-start justify-between gap-3 mb-4">
+                <div>
+                    <h3 class="font-display text-lg font-black text-brand-navy">إضافة مسجّل جديد يدوياً</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">لتسجيل الاستمارات الورقية أو المشاركين عبر الهاتف والميدان</p>
+                </div>
+                <button id="close-add-modal" type="button" class="w-8 h-8 rounded-xl bg-slate-100 text-slate-500 hover:text-brand-navy flex items-center justify-center">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <form id="manual-add-form" class="space-y-3.5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="m-name" class="block text-xs font-semibold text-slate-700 mb-1">الاسم الكامل *</label>
+                        <input id="m-name" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:bg-white focus:outline-none focus:border-brand-navy">
+                    </div>
+                    <div>
+                        <label for="m-contact" class="block text-xs font-semibold text-slate-700 mb-1">الهاتف أو البريد *</label>
+                        <input id="m-contact" type="text" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:bg-white focus:outline-none focus:border-brand-navy">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="m-commune" class="block text-xs font-semibold text-slate-700 mb-1">البلدية *</label>
+                        <select id="m-commune" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:bg-white focus:outline-none focus:border-brand-navy">
+                            <option value="">اختر البلدية...</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="m-club" class="block text-xs font-semibold text-slate-700 mb-1">النادي / المجال</label>
+                        <select id="m-club" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:bg-white focus:outline-none focus:border-brand-navy">
+                            <option value="لا أعرف بعد — أريد اكتشاف مجالي">لا أعرف بعد — أريد اكتشاف مجالي</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label for="m-age" class="block text-xs font-semibold text-slate-700 mb-1">الفئة العمرية</label>
+                        <select id="m-age" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:bg-white focus:outline-none focus:border-brand-navy">
+                            <option value="">غير محددة</option>
+                            <option value="أقل من 18 سنة">أقل من 18 سنة</option>
+                            <option value="18 - 22 سنة">18 - 22 سنة</option>
+                            <option value="23 - 27 سنة">23 - 27 سنة</option>
+                            <option value="28 - 35 سنة">28 - 35 سنة</option>
+                            <option value="أكثر من 35 سنة">أكثر من 35 سنة</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="m-edu" class="block text-xs font-semibold text-slate-700 mb-1">الوضعية</label>
+                        <select id="m-edu" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:bg-white focus:outline-none focus:border-brand-navy">
+                            <option value="">غير محددة</option>
+                            <option value="تلميذ ثانوي / متوسط">تلميذ ثانوي / متوسط</option>
+                            <option value="طالب جامعي">طالب جامعي</option>
+                            <option value="متربص تكوين مهني">متربص تكوين مهني</option>
+                            <option value="خريج / باحث عن عمل">خريج / باحث عن عمل</option>
+                            <option value="موظف / صاحب مشروع">موظف / صاحب مشروع</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="m-source" class="block text-xs font-semibold text-slate-700 mb-1">المصدر</label>
+                        <select id="m-source" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:bg-white focus:outline-none focus:border-brand-navy">
+                            <option value="manual_dashboard">إضافة يدوية</option>
+                            <option value="walk_in">تسجيل ميداني</option>
+                            <option value="phone">هاتف / واتساب</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="m-notes" class="block text-xs font-semibold text-slate-700 mb-1">ملاحظات المشارك</label>
+                    <textarea id="m-notes" rows="2" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:bg-white focus:outline-none focus:border-brand-navy resize-none"></textarea>
+                </div>
+
+                <div class="pt-2 flex items-center justify-end gap-2">
+                    <button id="cancel-add-btn" type="button" class="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50">إلغاء</button>
+                    <button id="submit-manual-btn" type="submit" class="px-5 py-2.5 rounded-xl bg-brand-navy text-white text-xs font-bold hover:bg-brand-deep transition disabled:opacity-60">حفظ المسجّل</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== نافذة تأكيد الحذف ==================== -->
+    <div id="delete-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm items-center justify-center p-4 no-print" role="dialog" aria-modal="true">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 text-center">
+            <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto mb-3">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+            </div>
+            <h3 class="font-display text-base font-black text-brand-navy">تأكيد حذف السجل</h3>
+            <p id="delete-modal-text" class="text-xs text-slate-500 mt-1.5 leading-relaxed">هل أنت متأكد من حذف هذا السجل نهائياً؟ لا يمكن التراجع عن هذا الإجراء.</p>
+            <div class="mt-5 flex items-center justify-center gap-2.5">
+                <button id="cancel-delete-btn" type="button" class="px-5 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50">إلغاء</button>
+                <button id="confirm-delete-btn" type="button" class="px-5 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold hover:bg-rose-700 transition">نعم، احذف السجل</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- حاوية الإشعارات الفورية (Toasts) -->
+    <div id="toast-container" class="fixed bottom-16 right-4 z-[60] flex flex-col gap-2 max-w-xs w-full pointer-events-none no-print"></div>
+
+    <!-- التذييل الثابت -->
+    <footer dir="ltr" class="fixed bottom-0 inset-x-0 z-30 bg-white/90 backdrop-blur-md border-t border-slate-200/80 no-print">
+        <div class="max-w-7xl mx-auto px-3 py-2 flex flex-col items-center justify-center gap-0.5 text-center leading-tight">
+            <p class="text-[10px] sm:text-[11px] font-medium text-slate-600 truncate max-w-full">
+                © 2026 أنت تستحق
+                <span class="mx-1 text-slate-300">|</span>
+                <a href="https://www.aracs.tech" target="_blank" rel="noopener noreferrer" class="font-semibold text-brand-navy hover:text-brand-green hover:underline">Aracs Tech</a>
+                <span class="mx-1 text-slate-300">|</span>
+                <a href="https://neochipclub.oneapp.dev" target="_blank" rel="noopener noreferrer" class="font-semibold text-brand-navy hover:text-brand-green hover:underline">NeoChip Club</a>
+                <span> - All Rights Reserved.</span>
+            </p>
+            <p class="text-[10px] sm:text-[11px] text-slate-500 flex items-center justify-center flex-nowrap gap-1.5 overflow-x-auto max-w-full">
+                <a href="https://www.instagram.com/aracstech/" target="_blank" rel="noopener noreferrer" class="hover:text-brand-navy hover:underline whitespace-nowrap">@aracstech</a>
+                <span class="text-slate-300">|</span>
+                <a href="https://wa.me/213550044008" target="_blank" rel="noopener noreferrer" class="hover:text-brand-green hover:underline whitespace-nowrap">0550 0440 08</a>
+                <span class="text-slate-300">|</span>
+                <a href="https://www.aracs.tech" target="_blank" rel="noopener noreferrer" class="hover:text-brand-navy hover:underline whitespace-nowrap">www.aracs.tech</a>
+                <span class="text-slate-300">|</span>
+                <a href="mailto:aracstechnologies@gmail.com" class="hover:text-brand-navy hover:underline whitespace-nowrap">aracstechnologies@gmail.com</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==================== المنطق البرمجي الكامل للوحة التحكم ==================== -->
+    <script>
+        (() => {
+            'use strict';
+
+            // ==================== 1. تهيئة الاتصال المباشر بقاعدة البيانات ====================
+            const DB_URL = 'https://glgscjuugokgwjwuxpem.supabase.co';
+            const DB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdsZ3NjanV1Z29rZ3dqd3V4cGVtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3NjQzOTYsImV4cCI6MjExMzM0MDM5Nn0.5oAdvYS77fXDBQ8YtUSCC1x5nVuffB6Mpl2c4CDXKDo';
+            const dbClient = (window.supabase && typeof window.supabase.createClient === 'function')
+                ? window.supabase.createClient(DB_URL, DB_KEY)
+                : null;
+
+            // ==================== 2. المرجع الثابت للبلديات والنوادي والحالات ====================
+            const COMMUNES_DATA = [
+                { name: 'سوق أهراس', district: 'سوق أهراس', zone: 'وسط الولاية' },
+                { name: 'المشروحة', district: 'المشروحة', zone: 'شمال الولاية' },
+                { name: 'الحنانشة', district: 'المشروحة', zone: 'شمال الولاية' },
+                { name: 'أولاد إدريس', district: 'أولاد إدريس', zone: 'شمال الولاية' },
+                { name: 'عين الزانة', district: 'أولاد إدريس', zone: 'أقصى الشمال' },
+                { name: 'أولاد مؤمن', district: 'الحدادة', zone: 'شمال شرق الولاية' },
+                { name: 'الخضارة', district: 'الحدادة', zone: 'شمال شرق الولاية' },
+                { name: 'الحدادة', district: 'الحدادة', zone: 'شرق الولاية' },
+                { name: 'الزعرورية', district: 'تاورة', zone: 'وسط الولاية' },
+                { name: 'تاورة', district: 'تاورة', zone: 'وسط الولاية' },
+                { name: 'الدريعة', district: 'تاورة', zone: 'شرق الولاية' },
+                { name: 'المراهنة', district: 'المراهنة', zone: 'شرق الولاية' },
+                { name: 'سيدي فرج', district: 'المراهنة', zone: 'جنوب شرق الولاية' },
+                { name: 'ويلان', district: 'المراهنة', zone: 'جنوب شرق الولاية' },
+                { name: 'الراقوبة', district: 'مداوروش', zone: 'وسط الجنوب' },
+                { name: 'مداوروش', district: 'مداوروش', zone: 'جنوب الولاية' },
+                { name: 'تيفاش', district: 'مداوروش', zone: 'وسط الولاية' },
+                { name: 'ترقالت', district: 'أم العظائم', zone: 'أقصى الجنوب' },
+                { name: 'وادي الكبريت', district: 'أم العظائم', zone: 'جنوب الولاية' },
+                { name: 'أم العظائم', district: 'أم العظائم', zone: 'أقصى الجنوب' },
+                { name: 'سافل الويدان', district: 'بئر بوحوش', zone: 'جنوب غرب الولاية' },
+                { name: 'بئر بوحوش', district: 'بئر بوحوش', zone: 'جنوب غرب الولاية' },
+                { name: 'الزوابي', district: 'بئر بوحوش', zone: 'غرب الولاية' },
+                { name: 'سدراتة', district: 'سدراتة', zone: 'غرب الولاية' },
+                { name: 'عين سلطان', district: 'سدراتة', zone: 'غرب الولاية' },
+                { name: 'خميسة', district: 'سدراتة', zone: 'شمال غرب الولاية' }
+            ];
+
+            const DISTRICTS = Array.from(new Set(COMMUNES_DATA.map((c) => c.district)));
+            const UNDECIDED_CLUB = 'لا أعرف بعد — أريد اكتشاف مجالي';
+
+            const CLUBS = [
+                { id: 'douroob', name: 'منصة / نادي دروب (DOUROOB)', shortLabel: 'دروب', field: 'التطوع المعرفي، تبادل المهارات، والتوجيه والتواصل', lead: 'جابر لوحايدية', logo: 'https://files.catbox.moe/d08l9u.png', color: '#1D4ED8', pastel: '#DBEAFE' },
+                { id: 'yaqeen', name: 'نادي / مشروع يقين (Yaqeen)', shortLabel: 'يقين', field: 'الأمن المعلوماتي، التحقق من الأخبار الزائفة، والوعي الرقمي', lead: 'حناشي أماني', logo: 'https://files.catbox.moe/mahh0z.png', color: '#0F766E', pastel: '#CCFBF1' },
+                { id: 'chabiba', name: 'برنامج / نادي CHABIBA EN FORME', shortLabel: 'CHABIBA EN FORME', field: 'الرياضة، إدارة التوتر، والحصانة النفسية والبدنية', lead: 'علوي سهيل عبد الرحمان', logo: 'https://files.catbox.moe/gqmzwp.png', color: '#EA580C', pastel: '#FFEDD5' },
+                { id: 'mubadir', name: 'منصة / نادي مُبَادِر (MOUBADIR)', shortLabel: 'مُبَادِر', field: 'رقمنة العمل التطوعي، التنظيم الميداني، والقيادة الشبابية', lead: 'شابية هادية عقيلة', logo: 'https://files.catbox.moe/3aq8s9.png', color: '#D97706', pastel: '#FEF3C7' },
+                { id: 'basira', name: 'نادي بصيرة (Club Basira)', shortLabel: 'بصيرة', field: 'الصحة النفسية، التوعية، والوقاية الأولية', lead: 'ذكرى جلابي', logo: 'https://files.catbox.moe/2seahu.png', color: '#4F46E5', pastel: '#E0E7FF' },
+                { id: 'agrodz', name: 'نادي Agro DZ', shortLabel: 'Agro DZ', field: 'البيئة، التشجير، المواطنة الفاعلة، والتنمية الزراعية', lead: 'أسامة رحاحلية', logo: 'https://files.catbox.moe/ubyn72.png', color: '#15803D', pastel: '#DCFCE7' },
+                { id: 'sahwa', name: 'مشروع / نادي صحوة شباب (Glow Up Youth)', shortLabel: 'صحوة شباب', field: 'التوعية الرقمية الشاملة، صناعة المحتوى الهادف، والتمكين الشبابي', lead: 'لموشي وصال نور اليقين', logo: 'https://files.catbox.moe/i83wnx.png', color: '#9333EA', pastel: '#F3E8FF' },
+                { id: 'wissal', name: 'نادي الوصال (سوار التتبع الذكي)', shortLabel: 'الوصال', field: 'الابتكار الاجتماعي، الإلكترونيات، وحماية الفئات الهشة', lead: 'مشعلي منال', logo: null, color: '#BE123C', pastel: '#FFE4E6' },
+                { id: 'suqya', name: 'نادي سقيا الماء (كل قطرة حياة)', shortLabel: 'سقيا الماء', field: 'العمل الإنساني والخيري، توفير المياه، والوعي البيئي', lead: 'تقي الدين خالدي', logo: null, color: '#0284C7', pastel: '#E0F2FE' }
+            ];
+
+            const STATUS_META = {
+                new:       { label: 'جديد',          color: '#3B82F6', badge: 'bg-blue-50 text-blue-700 border-blue-200' },
+                contacted: { label: 'تم التواصل',    color: '#D97706', badge: 'bg-amber-50 text-amber-800 border-amber-200' },
+                confirmed: { label: 'مؤكد',          color: '#16803C', badge: 'bg-emerald-50 text-brand-green border-emerald-200' },
+                attended:  { label: 'حضر القافلة',   color: '#0F3560', badge: 'bg-indigo-50 text-brand-navy border-indigo-200' },
+                declined:  { label: 'اعتذر / مؤجل',  color: '#64748B', badge: 'bg-slate-100 text-slate-600 border-slate-200' }
+            };
+
+            const SOURCE_LABELS = {
+                web_form: 'استمارة الموقع',
+                manual_dashboard: 'إضافة يدوية',
+                walk_in: 'تسجيل ميداني',
+                phone: 'هاتف / واتساب'
+            };
+
+            // ==================== 3. الحالة الداخلية للوحة التحكم ====================
+            let allRegistrations = [];
+            let filteredRegistrations = [];
+            let allQuizSubmissions = [];
+            let filteredQuizSubmissions = [];
+            let selectedIds = new Set();
+            let currentTab = 'overview';
+            let currentView = 'table';
+            let activeDrawerId = null;
+            let activeDrawerType = 'registration';
+            let pendingDeleteId = null;
+            let pendingDeleteType = 'registration';
+            let realtimeChannel = null;
+            let quizRealtimeChannel = null;
+
+            const charts = {
+                clubs: null,
+                status: null,
+                trend: null,
+                districts: null
+            };
+
+            const filters = {
+                search: '',
+                district: '',
+                commune: '',
+                club: '',
+                status: '',
+                quiz: '',
+                source: '',
+                sort: 'newest'
+            };
+
+            const quizFilters = {
+                search: '',
+                commune: '',
+                club: '',
+                contactMode: ''
+            };
+
+            // ==================== 4. أدوات مساعدة عامة ====================
+            function escapeHtml(val) {
+                return String(val ?? '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function getClubMeta(clubName) {
+                const name = String(clubName || '').trim();
+                const found = CLUBS.find((c) => c.name === name || name.includes(c.shortLabel));
+                if (found) return found;
+                return {
+                    id: 'undecided',
+                    name: UNDECIDED_CLUB,
+                    shortLabel: 'غير محدد',
+                    field: 'توجيه واستكشاف',
+                    lead: 'فريق التوجيه',
+                    logo: null,
+                    color: '#64748B',
+                    pastel: '#F1F5F9'
+                };
+            }
+
+            function getDistrictForCommune(communeName) {
+                const c = COMMUNES_DATA.find((item) => item.name === communeName);
+                return c ? c.district : '';
+            }
+
+            function getStatusMeta(status) {
+                return STATUS_META[status] || STATUS_META.new;
+            }
+
+            function shortRef(id) {
+                if (!id) return '#--------';
+                return '#' + String(id).slice(0, 8).toUpperCase();
+            }
+
+            function formatDateTime(iso) {
+                if (!iso) return '—';
+                try {
+                    const d = new Date(iso);
+                    if (Number.isNaN(d.getTime())) return '—';
+                    return d.toLocaleString('ar-DZ', {
+                        year: 'numeric',
+                        month: 'short',
+                        day: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+                } catch (_) {
+                    return '—';
+                }
+            }
+
+            function formatShortDate(iso) {
+                if (!iso) return '—';
+                try {
+                    const d = new Date(iso);
+                    if (Number.isNaN(d.getTime())) return '—';
+                    return d.toLocaleDateString('ar-DZ', { month: 'short', day: 'numeric' });
+                } catch (_) {
+                    return '—';
+                }
+            }
+
+            function isEmail(contact) {
+                return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(contact || '').trim());
+            }
+
+            function extractPhoneDigits(contact) {
+                const digits = String(contact || '').replace(/\D/g, '');
+                return digits.length >= 8 ? digits : '';
+            }
+
+            function formatWaNumber(contact) {
+                const digits = extractPhoneDigits(contact);
+                if (!digits) return '';
+                if (digits.startsWith('00213') && digits.length >= 14) return digits.slice(2);
+                if (digits.startsWith('213') && digits.length >= 12) return digits;
+                if (digits.startsWith('0') && digits.length === 10) return '213' + digits.slice(1);
+                if (digits.length === 9 && /^[567]/.test(digits)) return '213' + digits;
+                return digits;
+            }
+
+            function buildWaLink(record) {
+                const num = formatWaNumber(record.contact);
+                if (!num) return '';
+                const msg = `السلام عليكم ${record.full_name}، معك فريق مبادرة «أنت تستحق» بولاية سوق أهراس بخصوص تسجيلك لمحطة بلدية ${record.commune} (${getClubMeta(record.club).shortLabel}).`;
+                return `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+            }
+
+            function csvCell(value) {
+                return `"${String(value ?? '').replace(/"/g, '""')}"`;
+            }
+
+            function showToast(message, type = 'success') {
+                const container = document.getElementById('toast-container');
+                if (!container) return;
+                const el = document.createElement('div');
+                const tone =
+                    type === 'error'
+                        ? 'bg-rose-600 text-white border-rose-500'
+                        : type === 'info'
+                        ? 'bg-brand-navy text-white border-brand-navy'
+                        : 'bg-brand-green text-white border-emerald-600';
+                el.className = `pointer-events-auto rounded-2xl border px-4 py-3 text-xs font-semibold shadow-lg transition-all duration-300 translate-y-2 opacity-0 ${tone}`;
+                el.textContent = message;
+                container.appendChild(el);
+                window.requestAnimationFrame(() => el.classList.remove('translate-y-2', 'opacity-0'));
+                window.setTimeout(() => {
+                    el.classList.add('opacity-0', 'translate-y-2');
+                    window.setTimeout(() => el.remove(), 300);
+                }, 3200);
+            }
+
+            async function copyText(text, successMsg = 'تم النسخ بنجاح.') {
+                if (!text) {
+                    showToast('لا يوجد محتوى لنسخه.', 'info');
+                    return false;
+                }
+                let ok = false;
+                try {
+                    if (navigator.clipboard && window.isSecureContext) {
+                        await navigator.clipboard.writeText(text);
+                        ok = true;
+                    }
+                } catch (_) {}
+                if (!ok) {
+                    try {
+                        const ta = document.createElement('textarea');
+                        ta.value = text;
+                        ta.style.position = 'fixed';
+                        ta.style.opacity = '0';
+                        document.body.appendChild(ta);
+                        ta.focus();
+                        ta.select();
+                        ok = document.execCommand('copy');
+                        document.body.removeChild(ta);
+                    } catch (_) {}
+                }
+                if (ok) showToast(successMsg);
+                else showToast('تعذر النسخ التلقائي، يرجى النسخ يدوياً.', 'error');
+                return ok;
+            }
+
+            // ==================== 5. عمليات قاعدة البيانات ====================
+            function subscribeRealtime() {
+                if (realtimeChannel || !dbClient) return;
+                try {
+                    realtimeChannel = dbClient
+                        .channel('registrations-live-feed')
+                        .on('postgres_changes', { event: '*', schema: 'public', table: 'registrations' }, (payload) => {
+                            if (payload.eventType === 'INSERT' && payload.new) {
+                                if (!allRegistrations.some((r) => r.id === payload.new.id)) {
+                                    allRegistrations.unshift(payload.new);
+                                    applyFiltersAndRender();
+                                    showToast(`تسجيل جديد: ${payload.new.full_name} (${payload.new.commune})`, 'info');
+                                }
+                            } else if (payload.eventType === 'UPDATE' && payload.new) {
+                                const idx = allRegistrations.findIndex((r) => r.id === payload.new.id);
+                                if (idx !== -1) allRegistrations[idx] = payload.new;
+                                else allRegistrations.unshift(payload.new);
+                                applyFiltersAndRender();
+                                if (activeDrawerType === 'registration' && activeDrawerId === payload.new.id) {
+                                    renderDrawerContent(payload.new);
+                                }
+                            } else if (payload.eventType === 'DELETE' && payload.old) {
+                                allRegistrations = allRegistrations.filter((r) => r.id !== payload.old.id);
+                                selectedIds.delete(payload.old.id);
+                                applyFiltersAndRender();
+                                if (activeDrawerType === 'registration' && activeDrawerId === payload.old.id) closeDrawer();
+                            }
+                        })
+                        .subscribe();
+                } catch (err) {
+                    console.warn('Realtime subscription warning:', err);
+                }
+            }
+
+            function subscribeQuizRealtime() {
+                if (quizRealtimeChannel || !dbClient) return;
+                try {
+                    quizRealtimeChannel = dbClient
+                        .channel('quiz-submissions-live-feed')
+                        .on('postgres_changes', { event: '*', schema: 'public', table: 'quiz_submissions' }, (payload) => {
+                            if (payload.eventType === 'INSERT' && payload.new) {
+                                if (!allQuizSubmissions.some((q) => q.id === payload.new.id)) {
+                                    allQuizSubmissions.unshift(payload.new);
+                                    applyQuizFiltersAndRender();
+                                    showToast(`نتيجة اختبار جديدة: ${payload.new.full_name || 'مشارك جديد'} (${getClubMeta(payload.new.top_club).shortLabel})`, 'info');
+                                }
+                            } else if (payload.eventType === 'UPDATE' && payload.new) {
+                                const idx = allQuizSubmissions.findIndex((q) => q.id === payload.new.id);
+                                if (idx !== -1) allQuizSubmissions[idx] = payload.new;
+                                else allQuizSubmissions.unshift(payload.new);
+                                applyQuizFiltersAndRender();
+                                if (activeDrawerType === 'quiz' && activeDrawerId === payload.new.id) {
+                                    renderQuizDrawerContent(payload.new);
+                                }
+                            } else if (payload.eventType === 'DELETE' && payload.old) {
+                                allQuizSubmissions = allQuizSubmissions.filter((q) => q.id !== payload.old.id);
+                                applyQuizFiltersAndRender();
+                                if (activeDrawerType === 'quiz' && activeDrawerId === payload.old.id) closeDrawer();
+                            }
+                        })
+                        .subscribe();
+                } catch (err) {
+                    console.warn('Quiz realtime subscription warning:', err);
+                }
+            }
+
+            async function fetchRegistrations(silent = false) {
+                const refreshIcon = document.getElementById('refresh-icon');
+                if (refreshIcon) refreshIcon.classList.add('animate-spin');
+
+                try {
+                    if (!dbClient) throw new Error('الاتصال بقاعدة البيانات غير متاح.');
+
+                    const [regRes, quizRes] = await Promise.all([
+                        dbClient.from('registrations').select('*').order('created_at', { ascending: false }),
+                        dbClient.from('quiz_submissions').select('*').order('created_at', { ascending: false })
+                    ]);
+
+                    if (regRes.error) throw regRes.error;
+                    allRegistrations = Array.isArray(regRes.data) ? regRes.data : [];
+
+                    if (!quizRes.error && Array.isArray(quizRes.data)) {
+                        allQuizSubmissions = quizRes.data;
+                        subscribeQuizRealtime();
+                    } else if (quizRes.error) {
+                        console.warn('Quiz submissions fetch warning:', quizRes.error);
+                        allQuizSubmissions = [];
+                    }
+
+                    subscribeRealtime();
+                    applyFiltersAndRender();
+                    applyQuizFiltersAndRender();
+                    if (!silent) showToast('تم تحديث البيانات بنجاح.');
+                    return true;
+                } catch (err) {
+                    console.error('Data fetch error:', err);
+                    allRegistrations = [];
+                    allQuizSubmissions = [];
+                    applyFiltersAndRender();
+                    applyQuizFiltersAndRender();
+                    if (!silent) showToast('تعذر تحميل البيانات حالياً. تحقق من الاتصال وأعد المحاولة.', 'error');
+                    return false;
+                } finally {
+                    if (refreshIcon) refreshIcon.classList.remove('animate-spin');
+                }
+            }
+
+            async function updateRecord(id, patch, successMsg = 'تم تحديث السجل بنجاح.') {
+                const idx = allRegistrations.findIndex((r) => r.id === id);
+                if (idx === -1 || !dbClient) return false;
+
+                try {
+                    const { data, error } = await dbClient
+                        .from('registrations')
+                        .update(patch)
+                        .eq('id', id)
+                        .select('*')
+                        .single();
+
+                    if (error) throw error;
+                    allRegistrations[idx] = data || { ...allRegistrations[idx], ...patch };
+                    applyFiltersAndRender();
+                    if (activeDrawerType === 'registration' && activeDrawerId === id) {
+                        renderDrawerContent(allRegistrations[idx]);
+                    }
+                    showToast(successMsg);
+                    return true;
+                } catch (err) {
+                    console.error('Update error:', err);
+                    showToast('تعذر حفظ التعديل حالياً.', 'error');
+                    return false;
+                }
+            }
+
+            async function bulkUpdateStatus(ids, status) {
+                if (!ids.length || !dbClient) return false;
+                try {
+                    const { error } = await dbClient
+                        .from('registrations')
+                        .update({ status })
+                        .in('id', ids);
+
+                    if (error) throw error;
+                    allRegistrations = allRegistrations.map((r) => (ids.includes(r.id) ? { ...r, status } : r));
+                    selectedIds.clear();
+                    applyFiltersAndRender();
+                    showToast(`تم تحديث حالة ${ids.length} سجل إلى «${getStatusMeta(status).label}».`);
+                    return true;
+                } catch (err) {
+                    console.error('Bulk update error:', err);
+                    showToast('تعذر التحديث الجماعي حالياً.', 'error');
+                    return false;
+                }
+            }
+
+            async function deleteRecord(id) {
+                if (!dbClient) {
+                    showToast('الاتصال بقاعدة البيانات غير متاح حالياً.', 'error');
+                    return false;
+                }
+                try {
+                    const { error } = await dbClient.from('registrations').delete().eq('id', id);
+                    if (error) throw error;
+                    allRegistrations = allRegistrations.filter((r) => r.id !== id);
+                    selectedIds.delete(id);
+                    applyFiltersAndRender();
+                    showToast('تم حذف السجل نهائياً.');
+                    return true;
+                } catch (err) {
+                    console.error('Delete error:', err);
+                    showToast('تعذر حذف السجل حالياً.', 'error');
+                    return false;
+                }
+            }
+
+            async function deleteQuizSubmission(id) {
+                if (!dbClient) {
+                    showToast('الاتصال بقاعدة البيانات غير متاح حالياً.', 'error');
+                    return false;
+                }
+                try {
+                    const { error } = await dbClient.from('quiz_submissions').delete().eq('id', id);
+                    if (error) throw error;
+                    allQuizSubmissions = allQuizSubmissions.filter((q) => q.id !== id);
+                    applyQuizFiltersAndRender();
+                    showToast('تم حذف نتيجة الاختبار نهائياً.');
+                    return true;
+                } catch (err) {
+                    console.error('Quiz delete error:', err);
+                    showToast('تعذر حذف نتيجة الاختبار حالياً.', 'error');
+                    return false;
+                }
+            }
+
+            // ==================== 6. التصفية والفرز والتحديث الموحد ====================
+            function applyFiltersAndRender() {
+                const q = filters.search.trim().toLowerCase();
+
+                filteredRegistrations = allRegistrations.filter((r) => {
+                    const dist = r.district || getDistrictForCommune(r.commune);
+                    if (filters.district && dist !== filters.district) return false;
+                    if (filters.commune && r.commune !== filters.commune) return false;
+                    if (filters.club && (r.club || UNDECIDED_CLUB) !== filters.club) return false;
+                    if (filters.status && (r.status || 'new') !== filters.status) return false;
+                    if (filters.source && (r.source || 'web_form') !== filters.source) return false;
+                    if (filters.quiz === 'yes' && !r.quiz_top_club) return false;
+                    if (filters.quiz === 'no' && r.quiz_top_club) return false;
+                    if (q) {
+                        const hay = [
+                            r.full_name, r.contact, r.commune, dist, r.club,
+                            r.notes, r.admin_notes, r.quiz_top_club, r.age_group, r.education_status, r.id
+                        ].join(' ').toLowerCase();
+                        if (!hay.includes(q)) return false;
+                    }
+                    return true;
+                });
+
+                filteredRegistrations.sort((a, b) => {
+                    if (filters.sort === 'oldest') return new Date(a.created_at || 0) - new Date(b.created_at || 0);
+                    if (filters.sort === 'name') return String(a.full_name || '').localeCompare(String(b.full_name || ''), 'ar');
+                    if (filters.sort === 'quiz_pct') return (Number(b.quiz_top_pct) || -1) - (Number(a.quiz_top_pct) || -1);
+                    return new Date(b.created_at || 0) - new Date(a.created_at || 0);
+                });
+
+                const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+                setT('tab-contacts-count', String(allRegistrations.length));
+                setT('filtered-count', String(filteredRegistrations.length));
+                setT('total-count-label', String(allRegistrations.length));
+
+                renderKPIs();
+                renderCharts();
+                renderCoverageMatrix();
+                renderRecentFeed();
+                renderInsights();
+                renderContactsView();
+                renderBulkBar();
+                renderClubsDispatch();
+                renderDistrictsDispatch();
+                renderReportPreview();
+            }
+
+            // ==================== 7. المؤشرات والرسوم البيانية ومصفوفة التغطية ====================
+            function renderKPIs() {
+                const total = allRegistrations.length;
+                const now = Date.now();
+                const dayMs = 24 * 60 * 60 * 1000;
+                const todayCount = allRegistrations.filter((r) => {
+                    const t = new Date(r.created_at || 0).getTime();
+                    return t && now - t <= dayMs;
+                }).length;
+
+                const communeSet = new Set(allRegistrations.map((r) => r.commune).filter(Boolean));
+                const districtSet = new Set(allRegistrations.map((r) => r.district || getDistrictForCommune(r.commune)).filter(Boolean));
+                const quizCount = allRegistrations.filter((r) => Boolean(r.quiz_top_club)).length;
+                const confirmed = allRegistrations.filter((r) => r.status === 'confirmed' || r.status === 'attended').length;
+                const pending = allRegistrations.filter((r) => (r.status || 'new') === 'new').length;
+
+                const setText = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+                setText('kpi-total', String(total));
+                setText('kpi-total-sub', total ? `${filteredRegistrations.length} مطابق للفلاتر` : 'عبر ولاية سوق أهراس');
+                setText('kpi-today', String(todayCount));
+                setText('kpi-communes', `${communeSet.size} / 26`);
+                setText('kpi-communes-pct', `${Math.round((communeSet.size / 26) * 100)}% من بلديات الولاية`);
+                setText('kpi-districts', `${districtSet.size} / 10`);
+                setText('kpi-quiz', String(quizCount));
+                setText('kpi-quiz-pct', `${total ? Math.round((quizCount / total) * 100) : 0}% من المسجّلين`);
+                setText('kpi-confirmed', String(confirmed));
+                setText('kpi-pending-sub', `${pending} بانتظار التواصل`);
+
+                const emptyBanner = document.getElementById('overview-empty');
+                if (emptyBanner) emptyBanner.classList.toggle('hidden', total > 0);
+            }
+
+            function renderCharts() {
+                if (!window.Chart) return;
+                window.Chart.defaults.font.family = '"Readex Pro", sans-serif';
+                window.Chart.defaults.color = '#475569';
+
+                // 1) توزيع النوادي التسعة + غير محدد
+                const clubLabels = [...CLUBS.map((c) => c.shortLabel), 'غير محدد'];
+                const clubColors = [...CLUBS.map((c) => c.color), '#94A3B8'];
+                const clubCounts = clubLabels.map(() => 0);
+
+                allRegistrations.forEach((r) => {
+                    const name = (r.club || UNDECIDED_CLUB).trim();
+                    const idx = CLUBS.findIndex((c) => c.name === name || name.includes(c.shortLabel));
+                    if (idx !== -1) clubCounts[idx]++;
+                    else clubCounts[clubCounts.length - 1]++;
+                });
+
+                const maxClubVal = Math.max(...clubCounts, 0);
+                const topIdx = maxClubVal > 0 ? clubCounts.indexOf(maxClubVal) : -1;
+                const topPill = document.getElementById('chart-top-club-pill');
+                if (topPill) {
+                    topPill.textContent = topIdx !== -1 ? `الأكثر طلباً: ${clubLabels[topIdx]} (${maxClubVal})` : 'الأكثر طلباً: —';
+                }
+
+                const cClubsCtx = document.getElementById('chart-clubs');
+                if (cClubsCtx) {
+                    if (charts.clubs) charts.clubs.destroy();
+                    charts.clubs = new window.Chart(cClubsCtx, {
+                        type: 'bar',
+                        data: {
+                            labels: clubLabels,
+                            datasets: [{
+                                label: 'عدد المسجّلين',
+                                data: clubCounts,
+                                backgroundColor: clubColors,
+                                borderRadius: 8,
+                                maxBarThickness: 36
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: { legend: { display: false } },
+                            scales: {
+                                y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: 'rgba(15,53,96,0.06)' } },
+                                x: { grid: { display: false } }
+                            }
+                        }
+                    });
+                }
+
+                // 2) حالات المتابعة (Doughnut)
+                const statusKeys = Object.keys(STATUS_META);
+                const statusCounts = statusKeys.map((k) => allRegistrations.filter((r) => (r.status || 'new') === k).length);
+                const hasStatusData = statusCounts.some((v) => v > 0);
+                const cStatusCtx = document.getElementById('chart-status');
+                if (cStatusCtx) {
+                    if (charts.status) charts.status.destroy();
+                    charts.status = new window.Chart(cStatusCtx, {
+                        type: 'doughnut',
+                        data: {
+                            labels: statusKeys.map((k) => STATUS_META[k].label),
+                            datasets: [{
+                                data: hasStatusData ? statusCounts : [1],
+                                backgroundColor: hasStatusData ? statusKeys.map((k) => STATUS_META[k].color) : ['#E2E8F0'],
+                                borderWidth: 2,
+                                borderColor: '#FFFFFF'
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            cutout: '66%',
+                            plugins: { legend: { display: false }, tooltip: { enabled: hasStatusData } }
+                        }
+                    });
+                }
+
+                const statusLegend = document.getElementById('status-legend');
+                if (statusLegend) {
+                    statusLegend.innerHTML = statusKeys.map((k, i) => `
+                        <div class="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-brand-paper border border-slate-200/70">
+                            <span class="flex items-center gap-1.5 font-medium text-slate-600">
+                                <i class="w-2.5 h-2.5 rounded-full inline-block" style="background:${STATUS_META[k].color};"></i>
+                                ${STATUS_META[k].label}
+                            </span>
+                            <strong dir="ltr" class="font-display font-bold text-brand-navy tabular-nums">${statusCounts[i]}</strong>
+                        </div>
+                    `).join('');
+                }
+
+                // 3) وتيرة آخر 14 يوماً
+                const days = [];
+                const dayCounts = [];
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                for (let offset = 13; offset >= 0; offset--) {
+                    const d = new Date(today.getTime() - offset * 86400000);
+                    const key = d.toISOString().slice(0, 10);
+                    days.push(d.toLocaleDateString('ar-DZ', { day: 'numeric', month: 'short' }));
+                    dayCounts.push(allRegistrations.filter((r) => String(r.created_at || '').slice(0, 10) === key).length);
+                }
+
+                const cTrendCtx = document.getElementById('chart-trend');
+                if (cTrendCtx) {
+                    if (charts.trend) charts.trend.destroy();
+                    charts.trend = new window.Chart(cTrendCtx, {
+                        type: 'line',
+                        data: {
+                            labels: days,
+                            datasets: [{
+                                label: 'تسجيلات اليوم',
+                                data: dayCounts,
+                                borderColor: '#0F3560',
+                                backgroundColor: 'rgba(15, 53, 96, 0.1)',
+                                fill: true,
+                                tension: 0.35,
+                                pointRadius: 3,
+                                pointBackgroundColor: '#E2A812',
+                                pointBorderColor: '#0F3560',
+                                pointBorderWidth: 1.5
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: { legend: { display: false } },
+                            scales: {
+                                y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: 'rgba(15,53,96,0.06)' } },
+                                x: { grid: { display: false }, ticks: { maxRotation: 40, minRotation: 0 } }
+                            }
+                        }
+                    });
+                }
+
+                // 4) الدوائر العشر
+                const distCounts = DISTRICTS.map((d) => allRegistrations.filter((r) => (r.district || getDistrictForCommune(r.commune)) === d).length);
+                const cDistCtx = document.getElementById('chart-districts');
+                if (cDistCtx) {
+                    if (charts.districts) charts.districts.destroy();
+                    charts.districts = new window.Chart(cDistCtx, {
+                        type: 'bar',
+                        data: {
+                            labels: DISTRICTS,
+                            datasets: [{
+                                label: 'عدد المسجّلين',
+                                data: distCounts,
+                                backgroundColor: '#16803C',
+                                borderRadius: 6,
+                                maxBarThickness: 18
+                            }]
+                        },
+                        options: {
+                            indexAxis: 'y',
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: { legend: { display: false } },
+                            scales: {
+                                x: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: 'rgba(15,53,96,0.06)' } },
+                                y: { grid: { display: false } }
+                            }
+                        }
+                    });
+                }
+            }
+
+            function renderCoverageMatrix() {
+                const matrix = document.getElementById('coverage-matrix');
+                if (!matrix) return;
+
+                matrix.innerHTML = COMMUNES_DATA.map((c) => {
+                    const cnt = allRegistrations.filter((r) => r.commune === c.name).length;
+                    let cls = 'bg-slate-50 border-slate-200/80 text-slate-600 hover:border-brand-navy/40';
+                    if (cnt >= 6) cls = 'bg-brand-navy border-brand-navy text-white hover:brightness-110';
+                    else if (cnt >= 3) cls = 'bg-emerald-400/90 border-emerald-500 text-brand-deep hover:brightness-105';
+                    else if (cnt >= 1) cls = 'bg-emerald-100 border-emerald-200 text-emerald-900 hover:bg-emerald-200/70';
+
+                    return `
+                        <button type="button" data-matrix-commune="${escapeHtml(c.name)}" class="text-right rounded-xl border p-2.5 transition ${cls}">
+                            <span class="block text-[11px] font-bold truncate">${escapeHtml(c.name)}</span>
+                            <div class="flex items-center justify-between mt-1">
+                                <span class="text-[9.5px] opacity-75 truncate">${escapeHtml(c.district)}</span>
+                                <strong dir="ltr" class="font-display text-xs font-black tabular-nums">${cnt}</strong>
+                            </div>
+                        </button>
+                    `;
+                }).join('');
+
+                matrix.querySelectorAll('[data-matrix-commune]').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const name = btn.getAttribute('data-matrix-commune') || '';
+                        resetFilters(false);
+                        filters.commune = name;
+                        const sel = document.getElementById('f-commune');
+                        if (sel) sel.value = name;
+                        switchTab('contacts');
+                        applyFiltersAndRender();
+                    });
+                });
+            }
+
+            // ==================== 8. تبويب نتائج الاختبار ====================
+            function applyQuizFiltersAndRender() {
+                const qText = quizFilters.search.trim().toLowerCase();
+
+                filteredQuizSubmissions = allQuizSubmissions.filter((sub) => {
+                    const dist = sub.district || getDistrictForCommune(sub.commune);
+                    if (quizFilters.commune === '__none__' && sub.commune) return false;
+                    if (quizFilters.commune && quizFilters.commune !== '__none__' && sub.commune !== quizFilters.commune) return false;
+                    if (quizFilters.club && sub.top_club !== quizFilters.club) return false;
+                    if (quizFilters.contactMode === 'with_phone' && !sub.phone) return false;
+                    if (quizFilters.contactMode === 'identified' && !sub.full_name && !sub.phone && !sub.commune) return false;
+                    if (quizFilters.contactMode === 'anonymous' && (sub.full_name || sub.phone || sub.commune)) return false;
+                    if (qText) {
+                        const hay = [
+                            sub.full_name, sub.phone, sub.commune, dist, sub.top_club,
+                            sub.archetype, sub.runner_up_1, sub.runner_up_2, sub.id
+                        ].join(' ').toLowerCase();
+                        if (!hay.includes(qText)) return false;
+                    }
+                    return true;
+                });
+
+                const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+                setT('tab-quiz-count', String(allQuizSubmissions.length));
+                setT('q-filtered-count', String(filteredQuizSubmissions.length));
+                setT('q-total-label', String(allQuizSubmissions.length));
+
+                renderQuizTab();
+            }
+
+            function renderQuizTab() {
+                const total = allQuizSubmissions.length;
+                const identified = allQuizSubmissions.filter((s) => s.full_name || s.phone || s.commune).length;
+                const withPhone = allQuizSubmissions.filter((s) => Boolean(s.phone)).length;
+                const avgPct = total
+                    ? Math.round(allQuizSubmissions.reduce((acc, s) => acc + (Number(s.top_pct) || 0), 0) / total)
+                    : 0;
+
+                const counts = {};
+                allQuizSubmissions.forEach((s) => {
+                    const label = getClubMeta(s.top_club).shortLabel;
+                    counts[label] = (counts[label] || 0) + 1;
+                });
+                const topClub = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+
+                const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+                setText('q-kpi-total', String(total));
+                setText('q-kpi-identified', String(identified));
+                setText('q-kpi-identified-sub', `${withPhone} برقم هاتف للتواصل`);
+                setText('q-kpi-avg', `${avgPct}%`);
+                setText('q-kpi-top-club', topClub ? topClub[0] : '—');
+                setText('q-kpi-top-club-sub', topClub ? `${topClub[1]} نتيجة متطابقة` : 'بحسب نتائج الشخصية');
+
+                const tbody = document.getElementById('quiz-tbody');
+                const empty = document.getElementById('quiz-empty');
+                if (!tbody) return;
+
+                if (filteredQuizSubmissions.length === 0) {
+                    tbody.innerHTML = '';
+                    empty?.classList.remove('hidden');
+                    return;
+                }
+                empty?.classList.add('hidden');
+
+                tbody.innerHTML = filteredQuizSubmissions.map((sub) => {
+                    const cl = getClubMeta(sub.top_club);
+                    const dist = sub.district || getDistrictForCommune(sub.commune);
+                    const phoneDigits = extractPhoneDigits(sub.phone);
+                    const waNum = formatWaNumber(sub.phone);
+                    const waUrl = waNum
+                        ? `https://wa.me/${waNum}?text=${encodeURIComponent(`السلام عليكم ${sub.full_name || ''}، معك فريق مبادرة «أنت تستحق» بولاية سوق أهراس بخصوص نتيجتك في اختبار الشخصية (${cl.shortLabel} — ${sub.top_pct ?? ''}%).`)}`
+                        : '';
+                    const ansCount = Array.isArray(sub.answers) ? sub.answers.length : 0;
+
+                    return `
+                        <tr class="hover:bg-brand-paper/60 transition">
+                            <td class="px-4 py-3">
+                                <button type="button" data-open-quiz="${escapeHtml(sub.id)}" class="text-right group">
+                                    <span class="font-display block text-xs sm:text-sm font-bold ${sub.full_name ? 'text-brand-navy group-hover:text-brand-green' : 'text-slate-400 italic'} transition">
+                                        ${sub.full_name ? escapeHtml(sub.full_name) : 'مشارك دون اسم'}
+                                    </span>
+                                    <span class="block text-[10px] text-slate-400 mt-0.5">${formatDateTime(sub.created_at)}</span>
+                                </button>
+                            </td>
+                            <td class="px-4 py-3">
+                                ${sub.phone ? `<span dir="ltr" class="inline-block text-xs font-medium text-slate-700">${escapeHtml(sub.phone)}</span>` : '<span class="text-[11px] text-slate-400">—</span>'}
+                            </td>
+                            <td class="px-4 py-3">
+                                ${sub.commune ? `<span class="block text-xs font-bold text-brand-navy">${escapeHtml(sub.commune)}</span><span class="block text-[10px] text-slate-400">دائرة ${escapeHtml(dist || '—')}</span>` : '<span class="text-[11px] text-slate-400">غير محددة</span>'}
+                            </td>
+                            <td class="px-4 py-3">
+                                <div class="flex items-center gap-2">
+                                    <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold" style="background:${cl.pastel}; color:${cl.color};">
+                                        ${escapeHtml(cl.shortLabel)}
+                                    </span>
+                                    <span dir="ltr" class="font-display text-xs font-black text-brand-navy tabular-nums">${sub.top_pct ?? '—'}%</span>
+                                </div>
+                                ${sub.archetype ? `<span class="block text-[10px] text-slate-500 mt-0.5">${escapeHtml(sub.archetype)}</span>` : ''}
+                            </td>
+                            <td class="px-4 py-3 text-[11px] text-slate-600">
+                                ${sub.runner_up_1 ? `<span class="block">${escapeHtml(sub.runner_up_1)}</span>` : '<span class="text-slate-400">—</span>'}
+                                ${sub.runner_up_2 ? `<span class="block text-slate-400">${escapeHtml(sub.runner_up_2)}</span>` : ''}
+                            </td>
+                            <td class="px-4 py-3 no-print">
+                                <div class="flex items-center justify-end gap-1.5">
+                                    ${waUrl ? `<a href="${waUrl}" target="_blank" rel="noopener noreferrer" title="واتساب" class="w-8 h-8 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-brand-green flex items-center justify-center transition"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.02c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-2.99 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.75 1.24 1.61 2 1.11.99 2.04 1.3 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.85.92-1.14.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg></a>` : ''}
+                                    ${phoneDigits ? `<a href="tel:${phoneDigits}" title="اتصال" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-brand-navy flex items-center justify-center transition"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg></a>` : ''}
+                                    <button type="button" data-open-quiz="${escapeHtml(sub.id)}" class="px-2.5 py-1.5 rounded-lg bg-brand-navy hover:bg-brand-deep text-white text-[11px] font-bold transition">
+                                        الإجابات (${ansCount})
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+
+                tbody.querySelectorAll('[data-open-quiz]').forEach((btn) => {
+                    btn.addEventListener('click', () => openQuizDrawer(btn.getAttribute('data-open-quiz')));
+                });
+            }
+
+            // ==================== 9. آخر التسجيلات والتحليلات ====================
+            function renderRecentFeed() {
+                const container = document.getElementById('recent-feed');
+                if (!container) return;
+
+                const recent = [...allRegistrations]
+                    .sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0))
+                    .slice(0, 5);
+
+                if (recent.length === 0) {
+                    container.innerHTML = '<p class="text-xs text-slate-400 text-center py-6">بانتظار وصول أول تسجيل...</p>';
+                    return;
+                }
+
+                container.innerHTML = recent.map((r) => {
+                    const cl = getClubMeta(r.club);
+                    const st = getStatusMeta(r.status);
+                    return `
+                        <button type="button" data-open-drawer="${escapeHtml(r.id)}" class="w-full text-right p-3 rounded-2xl bg-brand-paper hover:bg-slate-100/90 border border-slate-200/70 transition flex items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <p class="font-display text-xs font-bold text-brand-navy truncate">${escapeHtml(r.full_name)}</p>
+                                <p class="text-[11px] text-slate-500 truncate mt-0.5">${escapeHtml(r.commune)} · ${escapeHtml(cl.shortLabel)}</p>
+                            </div>
+                            <div class="text-left shrink-0">
+                                <span class="inline-block px-2 py-0.5 rounded-full border text-[10px] font-bold ${st.badge}">${st.label}</span>
+                                <span class="block text-[10px] text-slate-400 mt-0.5">${formatShortDate(r.created_at)}</span>
+                            </div>
+                        </button>
+                    `;
+                }).join('');
+
+                container.querySelectorAll('[data-open-drawer]').forEach((btn) => {
+                    btn.addEventListener('click', () => openDrawer(btn.getAttribute('data-open-drawer')));
+                });
+            }
+
+            function renderInsights() {
+                const box = document.getElementById('insights-box');
+                if (!box) return;
+
+                if (allRegistrations.length === 0) {
+                    box.innerHTML = '<p class="text-white/70">ستظهر هنا تحليلات توافق الشخصيات والفئات العمرية تلقائياً عند توفر بيانات.</p>';
+                    return;
+                }
+
+                const quizDone = allRegistrations.filter((r) => r.quiz_top_club);
+                const topQuizCounts = {};
+                quizDone.forEach((r) => {
+                    const label = getClubMeta(r.quiz_top_club).shortLabel;
+                    topQuizCounts[label] = (topQuizCounts[label] || 0) + 1;
+                });
+                const topQuizWinner = Object.entries(topQuizCounts).sort((a, b) => b[1] - a[1])[0];
+
+                const avgPct = quizDone.length
+                    ? Math.round(quizDone.reduce((acc, r) => acc + (Number(r.quiz_top_pct) || 0), 0) / quizDone.length)
+                    : 0;
+
+                const undecided = allRegistrations.filter((r) => !CLUBS.some((c) => c.name === r.club || String(r.club || '').includes(c.shortLabel))).length;
+
+                const ageCounts = {};
+                allRegistrations.forEach((r) => { if (r.age_group) ageCounts[r.age_group] = (ageCounts[r.age_group] || 0) + 1; });
+                const topAge = Object.entries(ageCounts).sort((a, b) => b[1] - a[1])[0];
+
+                const eduCounts = {};
+                allRegistrations.forEach((r) => { if (r.education_status) eduCounts[r.education_status] = (eduCounts[r.education_status] || 0) + 1; });
+                const topEdu = Object.entries(eduCounts).sort((a, b) => b[1] - a[1])[0];
+
+                box.innerHTML = `
+                    <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/10">
+                        <span class="text-white/75">أكثر نادٍ يفرزه الاختبار</span>
+                        <strong class="text-brand-gold">${topQuizWinner ? `${escapeHtml(topQuizWinner[0])} (${topQuizWinner[1]})` : '—'}</strong>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/10">
+                        <span class="text-white/75">متوسط نسبة التوافق</span>
+                        <strong dir="ltr" class="tabular-nums text-white">${avgPct ? `${avgPct}%` : '—'}</strong>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/10">
+                        <span class="text-white/75">يبحثون عن توجيه مجالي</span>
+                        <strong class="text-white tabular-nums">${undecided} مشارك</strong>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/10">
+                        <span class="text-white/75">الفئة العمرية الأبرز</span>
+                        <strong class="text-white">${topAge ? escapeHtml(topAge[0]) : 'غير محددة'}</strong>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-white/75">الوضعية الأكثر حضوراً</span>
+                        <strong class="text-white">${topEdu ? escapeHtml(topEdu[0]) : 'غير محددة'}</strong>
+                    </div>
+                `;
+            }
+
+            // ==================== 10. عرض المسجّلين وجهات الاتصال ====================
+            function renderContactsView() {
+                const tableWrap = document.getElementById('view-table-wrap');
+                const cardsWrap = document.getElementById('view-cards-wrap');
+                const groupedWrap = document.getElementById('view-grouped-wrap');
+
+                tableWrap?.classList.toggle('hidden', currentView !== 'table');
+                if (cardsWrap) {
+                    cardsWrap.classList.toggle('hidden', currentView !== 'cards');
+                    cardsWrap.classList.toggle('grid', currentView === 'cards');
+                }
+                groupedWrap?.classList.toggle('hidden', currentView !== 'grouped');
+
+                if (currentView === 'table') renderTable();
+                else if (currentView === 'cards') renderCards();
+                else renderGrouped();
+            }
+
+            function renderTable() {
+                const tbody = document.getElementById('contacts-tbody');
+                const empty = document.getElementById('contacts-empty');
+                const selectAll = document.getElementById('select-all-cb');
+                if (!tbody) return;
+
+                if (filteredRegistrations.length === 0) {
+                    tbody.innerHTML = '';
+                    empty?.classList.remove('hidden');
+                    if (selectAll) selectAll.checked = false;
+                    return;
+                }
+                empty?.classList.add('hidden');
+                if (selectAll) selectAll.checked = filteredRegistrations.every((r) => selectedIds.has(r.id));
+
+                tbody.innerHTML = filteredRegistrations.map((r) => {
+                    const cl = getClubMeta(r.club);
+                    const dist = r.district || getDistrictForCommune(r.commune);
+                    const st = r.status || 'new';
+                    const waUrl = buildWaLink(r);
+                    const email = isEmail(r.contact);
+                    const phoneDigits = extractPhoneDigits(r.contact);
+                    const checked = selectedIds.has(r.id) ? 'checked' : '';
+
+                    return `
+                        <tr class="hover:bg-brand-paper/60 transition">
+                            <td class="px-3 py-3 text-center no-print">
+                                <input type="checkbox" data-select-id="${escapeHtml(r.id)}" ${checked} aria-label="تحديد ${escapeHtml(r.full_name)}" class="row-cb rounded border-slate-300 text-brand-navy focus:ring-brand-navy">
+                            </td>
+                            <td class="px-4 py-3">
+                                <button type="button" data-open-drawer="${escapeHtml(r.id)}" class="text-right group">
+                                    <span class="font-display block text-xs sm:text-sm font-bold text-brand-navy group-hover:text-brand-green transition">${escapeHtml(r.full_name)}</span>
+                                    <span class="block text-[10px] text-slate-400 mt-0.5">${formatShortDate(r.created_at)}${r.age_group ? ` · ${escapeHtml(r.age_group)}` : ''}</span>
+                                </button>
+                            </td>
+                            <td class="px-4 py-3">
+                                <span dir="ltr" class="inline-block text-xs font-medium text-slate-700">${escapeHtml(r.contact)}</span>
+                            </td>
+                            <td class="px-4 py-3">
+                                <span class="block text-xs font-bold text-brand-navy">${escapeHtml(r.commune)}</span>
+                                <span class="block text-[10px] text-slate-400">دائرة ${escapeHtml(dist || '—')}</span>
+                            </td>
+                            <td class="px-4 py-3">
+                                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold" style="background:${cl.pastel}; color:${cl.color};">
+                                    ${escapeHtml(cl.shortLabel)}
+                                </span>
+                            </td>
+                            <td class="px-4 py-3">
+                                ${r.quiz_top_club
+                                    ? `<span class="text-xs font-bold text-brand-navy">${escapeHtml(getClubMeta(r.quiz_top_club).shortLabel)}</span> <span dir="ltr" class="text-[11px] font-extrabold text-brand-green tabular-nums">(${r.quiz_top_pct ?? '—'}%)</span>`
+                                    : '<span class="text-[11px] text-slate-400">لم يُجرَ</span>'}
+                            </td>
+                            <td class="px-4 py-3">
+                                <select data-inline-status="${escapeHtml(r.id)}" aria-label="حالة ${escapeHtml(r.full_name)}" class="px-2 py-1 rounded-lg border text-[11px] font-bold focus:outline-none ${getStatusMeta(st).badge}">
+                                    ${Object.entries(STATUS_META).map(([key, meta]) => `<option value="${key}" ${st === key ? 'selected' : ''} class="bg-white text-slate-900">${meta.label}</option>`).join('')}
+                                </select>
+                            </td>
+                            <td class="px-4 py-3 no-print">
+                                <div class="flex items-center justify-end gap-1.5">
+                                    ${waUrl ? `<a href="${waUrl}" target="_blank" rel="noopener noreferrer" title="واتساب" class="w-8 h-8 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-brand-green flex items-center justify-center transition"><svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.02c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.37-.14-.19-1.18-1.57-1.18-2.99 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.75 1.24 1.61 2 1.11.99 2.04 1.3 2.33 1.44.29.14.46.12.63-.07.17-.19.72-.85.92-1.14.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg></a>` : ''}
+                                    ${phoneDigits && !email ? `<a href="tel:${phoneDigits}" title="اتصال هاتفي" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-brand-navy flex items-center justify-center transition"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg></a>` : ''}
+                                    ${email ? `<a href="mailto:${escapeHtml(r.contact)}" title="إرسال بريد" class="w-8 h-8 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 flex items-center justify-center transition"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg></a>` : ''}
+                                    <button type="button" data-open-drawer="${escapeHtml(r.id)}" class="px-2.5 py-1.5 rounded-lg bg-brand-navy hover:bg-brand-deep text-white text-[11px] font-bold transition">التفاصيل</button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+
+                tbody.querySelectorAll('.row-cb').forEach((cb) => {
+                    cb.addEventListener('change', () => {
+                        const id = cb.getAttribute('data-select-id');
+                        if (!id) return;
+                        if (cb.checked) selectedIds.add(id);
+                        else selectedIds.delete(id);
+                        renderBulkBar();
+                    });
+                });
+                tbody.querySelectorAll('[data-inline-status]').forEach((sel) => {
+                    sel.addEventListener('change', async () => {
+                        const id = sel.getAttribute('data-inline-status');
+                        if (!id) return;
+                        await updateRecord(id, { status: sel.value }, `تم تحديث الحالة إلى «${getStatusMeta(sel.value).label}».`);
+                    });
+                });
+                tbody.querySelectorAll('[data-open-drawer]').forEach((btn) => {
+                    btn.addEventListener('click', () => openDrawer(btn.getAttribute('data-open-drawer')));
+                });
+            }
+
+            function renderCards() {
+                const wrap = document.getElementById('view-cards-wrap');
+                if (!wrap) return;
+                if (filteredRegistrations.length === 0) {
+                    wrap.innerHTML = '<div class="col-span-full rounded-3xl bg-white border border-slate-200/85 p-10 text-center text-sm text-slate-500">لا توجد نتائج مطابقة للفلاتر الحالية.</div>';
+                    return;
+                }
+
+                wrap.innerHTML = filteredRegistrations.map((r) => {
+                    const cl = getClubMeta(r.club);
+                    const dist = r.district || getDistrictForCommune(r.commune);
+                    const st = getStatusMeta(r.status);
+                    const waUrl = buildWaLink(r);
+                    const email = isEmail(r.contact);
+                    const phoneDigits = extractPhoneDigits(r.contact);
+
+                    return `
+                        <article class="rounded-3xl bg-white border border-slate-200/85 p-5 flex flex-col justify-between gap-4 hover:shadow-md transition">
+                            <div>
+                                <div class="flex items-start justify-between gap-2 mb-3">
+                                    <div class="min-w-0">
+                                        <span dir="ltr" class="inline-block text-[10px] font-mono text-slate-400">${shortRef(r.id)}</span>
+                                        <h3 class="font-display text-sm sm:text-base font-extrabold text-brand-navy truncate">${escapeHtml(r.full_name)}</h3>
+                                    </div>
+                                    <span class="shrink-0 px-2.5 py-0.5 rounded-full border text-[10px] font-bold ${st.badge}">${st.label}</span>
+                                </div>
+
+                                <div class="space-y-1.5 text-xs text-slate-600">
+                                    <p><strong class="text-slate-800">البلدية:</strong> ${escapeHtml(r.commune)} (دائرة ${escapeHtml(dist || '—')})</p>
+                                    <p><strong class="text-slate-800">التواصل:</strong> <bdi dir="ltr">${escapeHtml(r.contact)}</bdi></p>
+                                    <p class="flex items-center gap-1.5"><strong class="text-slate-800">النادي:</strong> <span class="px-2 py-0.5 rounded-full text-[11px] font-bold" style="background:${cl.pastel}; color:${cl.color};">${escapeHtml(cl.shortLabel)}</span></p>
+                                    ${r.quiz_top_club ? `<p><strong class="text-slate-800">نتيجة الاختبار:</strong> ${escapeHtml(getClubMeta(r.quiz_top_club).shortLabel)} <bdi dir="ltr" class="text-brand-green font-bold">(${r.quiz_top_pct ?? '—'}%)</bdi></p>` : ''}
+                                </div>
+                            </div>
+
+                            <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-1.5">
+                                    ${waUrl ? `<a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-brand-green text-[11px] font-bold hover:bg-emerald-100 transition">واتساب</a>` : ''}
+                                    ${phoneDigits && !email ? `<a href="tel:${phoneDigits}" class="px-3 py-1.5 rounded-lg bg-slate-100 text-brand-navy text-[11px] font-bold hover:bg-slate-200 transition">اتصال</a>` : ''}
+                                    ${email ? `<a href="mailto:${escapeHtml(r.contact)}" class="px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 text-[11px] font-bold hover:bg-blue-100 transition">بريد</a>` : ''}
+                                </div>
+                                <button type="button" data-open-drawer="${escapeHtml(r.id)}" class="px-3.5 py-1.5 rounded-lg bg-brand-navy text-white text-[11px] font-bold hover:bg-brand-deep transition">الملف الكامل</button>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+
+                wrap.querySelectorAll('[data-open-drawer]').forEach((btn) => {
+                    btn.addEventListener('click', () => openDrawer(btn.getAttribute('data-open-drawer')));
+                });
+            }
+
+            function renderGrouped() {
+                const wrap = document.getElementById('view-grouped-wrap');
+                if (!wrap) return;
+                if (filteredRegistrations.length === 0) {
+                    wrap.innerHTML = '<div class="rounded-3xl bg-white border border-slate-200/85 p-10 text-center text-sm text-slate-500">لا توجد نتائج مطابقة للفلاتر الحالية.</div>';
+                    return;
+                }
+
+                const groups = {};
+                filteredRegistrations.forEach((r) => {
+                    const key = r.commune || 'غير محددة';
+                    if (!groups[key]) groups[key] = [];
+                    groups[key].push(r);
+                });
+
+                const sorted = Object.entries(groups).sort((a, b) => b[1].length - a[1].length);
+                wrap.innerHTML = sorted.map(([communeName, rows]) => {
+                    const dist = getDistrictForCommune(communeName);
+                    return `
+                        <div class="rounded-3xl bg-white border border-slate-200/85 overflow-hidden">
+                            <div class="px-5 py-3.5 bg-brand-paper border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <h3 class="font-display text-sm sm:text-base font-extrabold text-brand-navy">${escapeHtml(communeName)}</h3>
+                                    <span class="text-[11px] text-slate-500">دائرة ${escapeHtml(dist || '—')} · ${rows.length} مسجّل</span>
+                                </div>
+                                <button type="button" data-copy-commune="${escapeHtml(communeName)}" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-brand-navy/40 text-xs font-bold text-brand-navy transition">
+                                    نسخ قائمة البلدية
+                                </button>
+                            </div>
+                            <div class="divide-y divide-slate-100">
+                                ${rows.map((r) => {
+                                    const cl = getClubMeta(r.club);
+                                    const st = getStatusMeta(r.status);
+                                    return `
+                                        <div class="px-5 py-3 flex flex-wrap items-center justify-between gap-3 hover:bg-slate-50 transition">
+                                            <button type="button" data-open-drawer="${escapeHtml(r.id)}" class="text-right min-w-0">
+                                                <span class="font-display text-xs sm:text-sm font-bold text-brand-navy hover:text-brand-green transition">${escapeHtml(r.full_name)}</span>
+                                                <span dir="ltr" class="block text-[11px] text-slate-500">${escapeHtml(r.contact)}</span>
+                                            </button>
+                                            <div class="flex items-center gap-2 shrink-0">
+                                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold" style="background:${cl.pastel}; color:${cl.color};">${escapeHtml(cl.shortLabel)}</span>
+                                                <span class="px-2.5 py-0.5 rounded-full border text-[10px] font-bold ${st.badge}">${st.label}</span>
+                                            </div>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                wrap.querySelectorAll('[data-open-drawer]').forEach((btn) => {
+                    btn.addEventListener('click', () => openDrawer(btn.getAttribute('data-open-drawer')));
+                });
+                wrap.querySelectorAll('[data-copy-commune]').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const cName = btn.getAttribute('data-copy-commune');
+                        const list = groups[cName] || [];
+                        const text = `قائمة مسجّلي بلدية ${cName} (${list.length} مشارك) — مبادرة أنت تستحق:\n` +
+                            list.map((r, i) => `${i + 1}. ${r.full_name} — ${r.contact} — ${getClubMeta(r.club).shortLabel}`).join('\n');
+                        copyText(text, `تم نسخ قائمة بلدية ${cName}.`);
+                    });
+                });
+            }
+
+            function renderBulkBar() {
+                const bar = document.getElementById('bulk-bar');
+                const cnt = document.getElementById('bulk-count');
+                if (!bar || !cnt) return;
+                cnt.textContent = String(selectedIds.size);
+                bar.classList.toggle('hidden', selectedIds.size === 0);
+            }
+
+            // ==================== 11. الدرج الجانبي لملف المشارك / نتائج الاختبار ====================
+            function renderAnswersListHtml(answersList) {
+                if (!Array.isArray(answersList) || !answersList.length) {
+                    return '<p class="text-xs text-slate-400">لا توجد تفاصيل إجابات محفوظة لهذا السجل.</p>';
+                }
+                const pillColor = (v) => {
+                    if (v >= 5) return 'bg-emerald-100 text-brand-green border-emerald-200';
+                    if (v === 4) return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+                    if (v === 3) return 'bg-slate-100 text-slate-600 border-slate-200';
+                    if (v === 2) return 'bg-rose-50 text-rose-600 border-rose-200';
+                    return 'bg-rose-100 text-rose-700 border-rose-200';
+                };
+                return `
+                    <div class="space-y-2">
+                        ${answersList.map((a, idx) => {
+                            const val = Number(a.value) || 0;
+                            return `
+                                <div class="p-3 rounded-xl bg-brand-paper border border-slate-200/75 space-y-1.5">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-[10px] font-bold text-slate-500">
+                                            #${String(a.q || idx + 1).padStart(2, '0')} · ${escapeHtml(a.club || '')}
+                                        </span>
+                                        <span class="px-2 py-0.5 rounded-full border text-[10px] font-bold ${pillColor(val)}">
+                                            ${escapeHtml(a.label || '')} (${val}/5)
+                                        </span>
+                                    </div>
+                                    <p class="text-xs text-slate-700 leading-relaxed">${escapeHtml(a.question || '')}</p>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+            }
+
+            function openDrawer(id) {
+                const rec = allRegistrations.find((r) => r.id === id);
+                if (!rec) return;
+                activeDrawerType = 'registration';
+                activeDrawerId = id;
+                renderDrawerContent(rec);
+                document.getElementById('drawer-backdrop')?.classList.remove('hidden');
+                document.getElementById('profile-drawer')?.classList.add('is-open');
+                document.body.classList.add('overflow-hidden');
+            }
+
+            function openQuizDrawer(id) {
+                const sub = allQuizSubmissions.find((q) => q.id === id);
+                if (!sub) return;
+                activeDrawerType = 'quiz';
+                activeDrawerId = id;
+                renderQuizDrawerContent(sub);
+                document.getElementById('drawer-backdrop')?.classList.remove('hidden');
+                document.getElementById('profile-drawer')?.classList.add('is-open');
+                document.body.classList.add('overflow-hidden');
+            }
+
+            function closeDrawer() {
+                activeDrawerId = null;
+                activeDrawerType = 'registration';
+                document.getElementById('drawer-backdrop')?.classList.add('hidden');
+                document.getElementById('profile-drawer')?.classList.remove('is-open');
+                document.body.classList.remove('overflow-hidden');
+            }
+
+            function renderDrawerContent(rec) {
+                const refEl = document.getElementById('drw-ref');
+                const nameEl = document.getElementById('drw-name');
+                const body = document.getElementById('drawer-body');
+                if (!body) return;
+
+                if (refEl) refEl.textContent = shortRef(rec.id);
+                if (nameEl) nameEl.textContent = rec.full_name || 'مشارك';
+
+                const dist = rec.district || getDistrictForCommune(rec.commune);
+                const cl = getClubMeta(rec.club);
+                const st = rec.status || 'new';
+                const waUrl = buildWaLink(rec);
+                const email = isEmail(rec.contact);
+                const phoneDigits = extractPhoneDigits(rec.contact);
+
+                const scoresEntries = rec.quiz_scores && typeof rec.quiz_scores === 'object'
+                    ? Object.entries(rec.quiz_scores).sort((a, b) => Number(b[1]) - Number(a[1]))
+                    : [];
+
+                body.innerHTML = `
+                    <div class="grid grid-cols-3 gap-2">
+                        ${waUrl ? `<a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-brand-green text-white text-xs font-bold text-center hover:brightness-105 transition">واتساب</a>` : ''}
+                        ${phoneDigits && !email ? `<a href="tel:${phoneDigits}" class="py-2.5 px-3 rounded-xl bg-brand-navy text-white text-xs font-bold text-center hover:bg-brand-deep transition">اتصال</a>` : ''}
+                        ${email ? `<a href="mailto:${escapeHtml(rec.contact)}" class="py-2.5 px-3 rounded-xl bg-blue-600 text-white text-xs font-bold text-center hover:bg-blue-700 transition">بريد</a>` : ''}
+                        <button id="drw-copy-contact" type="button" class="py-2.5 px-3 rounded-xl bg-brand-paper border border-slate-200 text-brand-navy text-xs font-bold hover:border-brand-navy/35 transition">نسخ التواصل</button>
+                    </div>
+
+                    <div class="p-3.5 rounded-2xl bg-brand-paper border border-slate-200/80 space-y-2">
+                        <label for="drw-status-sel" class="block font-display text-xs font-extrabold text-brand-navy">حالة المتابعة</label>
+                        <select id="drw-status-sel" class="w-full px-3 py-2 rounded-xl border text-xs font-bold focus:outline-none ${getStatusMeta(st).badge}">
+                            ${Object.entries(STATUS_META).map(([key, meta]) => `<option value="${key}" ${st === key ? 'selected' : ''} class="bg-white text-slate-900">${meta.label}</option>`).join('')}
+                        </select>
+                    </div>
+
+                    <div class="space-y-2 text-xs">
+                        <h4 class="font-display text-xs font-extrabold text-brand-navy">البيانات الأساسية</h4>
+                        <div class="rounded-2xl border border-slate-200/85 divide-y divide-slate-100">
+                            <div class="px-3.5 py-2.5 flex justify-between gap-3"><span class="text-slate-500">وسيلة التواصل</span><strong dir="ltr" class="text-brand-navy">${escapeHtml(rec.contact)}</strong></div>
+                            <div class="px-3.5 py-2.5 flex justify-between gap-3"><span class="text-slate-500">البلدية / الدائرة</span><strong class="text-brand-navy">${escapeHtml(rec.commune)} (${escapeHtml(dist || '—')})</strong></div>
+                            <div class="px-3.5 py-2.5 flex justify-between gap-3"><span class="text-slate-500">النادي المختار</span><strong class="text-brand-navy text-left">${escapeHtml(cl.shortLabel)}</strong></div>
+                            <div class="px-3.5 py-2.5 flex justify-between gap-3"><span class="text-slate-500">الفئة العمرية</span><strong class="text-brand-navy">${escapeHtml(rec.age_group || 'غير محددة')}</strong></div>
+                            <div class="px-3.5 py-2.5 flex justify-between gap-3"><span class="text-slate-500">الوضعية الحالية</span><strong class="text-brand-navy">${escapeHtml(rec.education_status || 'غير محددة')}</strong></div>
+                            <div class="px-3.5 py-2.5 flex justify-between gap-3"><span class="text-slate-500">المصدر</span><strong class="text-brand-navy">${escapeHtml(SOURCE_LABELS[rec.source] || rec.source || '—')}</strong></div>
+                            <div class="px-3.5 py-2.5 flex justify-between gap-3"><span class="text-slate-500">تاريخ التسجيل</span><strong class="text-brand-navy">${formatDateTime(rec.created_at)}</strong></div>
+                        </div>
+                    </div>
+
+                    ${rec.notes ? `
+                        <div class="space-y-1.5">
+                            <h4 class="font-display text-xs font-extrabold text-brand-navy">رسالة المشارك</h4>
+                            <p class="text-xs text-slate-700 leading-relaxed p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">${escapeHtml(rec.notes)}</p>
+                        </div>
+                    ` : ''}
+
+                    <div class="space-y-2">
+                        <h4 class="font-display text-xs font-extrabold text-brand-navy">نتيجة اختبار الشخصية</h4>
+                        ${rec.quiz_top_club ? `
+                            <div class="p-4 rounded-2xl bg-brand-navy text-white space-y-1">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-[11px] text-white/75">النادي المقترح</span>
+                                    <span dir="ltr" class="font-display text-xl font-black text-brand-gold tabular-nums">${rec.quiz_top_pct ?? '—'}%</span>
+                                </div>
+                                <p class="font-display text-sm font-extrabold">${escapeHtml(rec.quiz_top_club)}</p>
+                                ${rec.quiz_archetype ? `<p class="text-[11px] text-white/80">${escapeHtml(rec.quiz_archetype)}</p>` : ''}
+                            </div>
+                            ${scoresEntries.length ? `
+                                <div class="space-y-1.5 p-3.5 rounded-2xl bg-brand-paper border border-slate-200/80">
+                                    ${scoresEntries.map(([label, pct]) => `
+                                        <div>
+                                            <div class="flex justify-between text-[11px] font-semibold mb-0.5">
+                                                <span class="text-brand-navy">${escapeHtml(label)}</span>
+                                                <span dir="ltr" class="tabular-nums text-slate-600">${Number(pct) || 0}%</span>
+                                            </div>
+                                            <div class="h-1.5 w-full rounded-full bg-white overflow-hidden">
+                                                <div class="h-full rounded-full bg-brand-green" style="width:${Math.min(100, Math.max(0, Number(pct) || 0))}%;"></div>
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            ` : ''}
+                            ${Array.isArray(rec.quiz_answers) && rec.quiz_answers.length ? `
+                                <details class="rounded-2xl border border-slate-200/85 bg-white p-3">
+                                    <summary class="cursor-pointer font-display text-xs font-bold text-brand-navy">عرض إجابات المشارك الـ ${rec.quiz_answers.length} بالتفصيل</summary>
+                                    <div class="mt-3">${renderAnswersListHtml(rec.quiz_answers)}</div>
+                                </details>
+                            ` : ''}
+                        ` : '<p class="text-xs text-slate-400 bg-slate-50 border border-slate-200/70 rounded-2xl p-3.5">لم يُجرِ المشارك اختبار الشخصية قبل إرسال الاستمارة.</p>'}
+                    </div>
+
+                    <div class="space-y-2 pt-2 border-t border-slate-100">
+                        <label for="drw-admin-notes" class="block font-display text-xs font-extrabold text-brand-navy">ملاحظات الإدارة والتنسيق</label>
+                        <textarea id="drw-admin-notes" rows="3" placeholder="دوّن نتيجة المكالمة أو أي ملاحظة داخلية..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs focus:bg-white focus:outline-none focus:border-brand-navy resize-none">${escapeHtml(rec.admin_notes || '')}</textarea>
+                        <button id="drw-save-notes-btn" type="button" class="w-full py-2.5 rounded-xl bg-brand-navy hover:bg-brand-deep text-white text-xs font-bold transition">
+                            حفظ ملاحظات الإدارة
+                        </button>
+                    </div>
+                `;
+
+                body.querySelector('#drw-copy-contact')?.addEventListener('click', () => copyText(rec.contact, 'تم نسخ وسيلة التواصل.'));
+                body.querySelector('#drw-status-sel')?.addEventListener('change', async (e) => {
+                    await updateRecord(rec.id, { status: e.target.value }, `تم تحديث الحالة إلى «${getStatusMeta(e.target.value).label}».`);
+                });
+                body.querySelector('#drw-save-notes-btn')?.addEventListener('click', async () => {
+                    const txt = body.querySelector('#drw-admin-notes')?.value || '';
+                    await updateRecord(rec.id, { admin_notes: txt }, 'تم حفظ ملاحظات الإدارة بنجاح.');
+                });
+            }
+
+            function renderQuizDrawerContent(sub) {
+                const refEl = document.getElementById('drw-ref');
+                const nameEl = document.getElementById('drw-name');
+                const body = document.getElementById('drawer-body');
+                if (!body) return;
+
+                if (refEl) refEl.textContent = `QUIZ ${shortRef(sub.id)}`;
+                if (nameEl) nameEl.textContent = sub.full_name || 'مشارك دون اسم';
+
+                const dist = sub.district || getDistrictForCommune(sub.commune);
+                const cl = getClubMeta(sub.top_club);
+                const phoneDigits = extractPhoneDigits(sub.phone);
+                const waNum = formatWaNumber(sub.phone);
+                const waUrl = waNum
+                    ? `https://wa.me/${waNum}?text=${encodeURIComponent(`السلام عليكم ${sub.full_name || ''}، معك فريق مبادرة «أنت تستحق» بولاية سوق أهراس بخصوص نتيجتك في اختبار الشخصية (${cl.shortLabel} — ${sub.top_pct ?? ''}%).`)}`
+                    : '';
+
+                const scoresEntries = sub.scores && typeof sub.scores === 'object'
+                    ? Object.entries(sub.scores).sort((a, b) => Number(b[1]) - Number(a[1]))
+                    : [];
+
+                body.innerHTML = `
+                    ${sub.phone ? `
+                        <div class="grid grid-cols-3 gap-2">
+                            ${waUrl ? `<a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-brand-green text-white text-xs font-bold text-center hover:brightness-105 transition">واتساب</a>` : ''}
+                            ${phoneDigits ? `<a href="tel:${phoneDigits}" class="py-2.5 px-3 rounded-xl bg-brand-navy text-white text-xs font-bold text-center hover:bg-brand-deep transition">اتصال</a>` : ''}
+                            <button id="q-drw-copy-phone" type="button" class="py-2.5 px-3 rounded-xl bg-brand-paper border border-slate-200 text-brand-navy text-xs font-bold hover:border-brand-navy/35 transition">نسخ الرقم</button>
+                        </div>
+                    ` : ''}
+
+                    <div class="space-y-2 text-xs">
+                        <h4 class="font-display text-xs font-extrabold text-brand-navy">المعلومات الاختيارية المدخلة</h4>
+                        <div class="rounded-2xl border border-slate-200/85 divide-y divide-slate-100">
+                            <div class="px-3.5 py-2.5 flex justify-between gap-3"><span class="text-slate-500">الاسم الكامل</span><strong class="text-brand-navy">${escapeHtml(sub.full_name || 'غير مدخل')}</strong></div>
+                            <div class="px-3.5 py-2.5 flex justify-between gap-3"><span class="text-slate-500">رقم الهاتف</span><strong dir="ltr" class="text-brand-navy">${escapeHtml(sub.phone || 'غير مدخل')}</strong></div>
+                            <div class="px-3.5 py-2.5 flex justify-between gap-3"><span class="text-slate-500">البلدية / الدائرة</span><strong class="text-brand-navy">${sub.commune ? `${escapeHtml(sub.commune)} (${escapeHtml(dist || '—')})` : 'غير محددة'}</strong></div>
+                            <div class="px-3.5 py-2.5 flex justify-between gap-3"><span class="text-slate-500">التاريخ</span><strong class="text-brand-navy">${formatDateTime(sub.created_at)}</strong></div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-brand-navy text-white space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[11px] text-white/75">النادي الأول المقترح</span>
+                            <span dir="ltr" class="font-display text-xl font-black text-brand-gold tabular-nums">${sub.top_pct ?? '—'}%</span>
+                        </div>
+                        <p class="font-display text-sm font-extrabold">${escapeHtml(sub.top_club)}</p>
+                        ${sub.archetype ? `<p class="text-[11px] text-white/80">${escapeHtml(sub.archetype)}</p>` : ''}
+                        ${(sub.runner_up_1 || sub.runner_up_2) ? `<p class="text-[11px] text-brand-gold/90 pt-1.5 border-t border-white/10">يليه: ${escapeHtml([sub.runner_up_1, sub.runner_up_2].filter(Boolean).join(' · '))}</p>` : ''}
+                    </div>
+
+                    ${scoresEntries.length ? `
+                        <div class="space-y-2">
+                            <h4 class="font-display text-xs font-extrabold text-brand-navy">نسب التوافق مع النوادي التسعة</h4>
+                            <div class="space-y-2 p-3.5 rounded-2xl bg-brand-paper border border-slate-200/80">
+                                ${scoresEntries.map(([label, pct]) => `
+                                    <div>
+                                        <div class="flex justify-between text-[11px] font-semibold mb-1">
+                                            <span class="text-brand-navy">${escapeHtml(label)}</span>
+                                            <span dir="ltr" class="tabular-nums text-slate-600">${Number(pct) || 0}%</span>
+                                        </div>
+                                        <div class="h-1.5 w-full rounded-full bg-white overflow-hidden">
+                                            <div class="h-full rounded-full bg-brand-green" style="width:${Math.min(100, Math.max(0, Number(pct) || 0))}%;"></div>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    ` : ''}
+
+                    <div class="space-y-2">
+                        <h4 class="font-display text-xs font-extrabold text-brand-navy">الإجابات الـ 27 بالتفصيل</h4>
+                        ${renderAnswersListHtml(sub.answers)}
+                    </div>
+                `;
+
+                body.querySelector('#q-drw-copy-phone')?.addEventListener('click', () => copyText(sub.phone, 'تم نسخ رقم الهاتف.'));
+            }
+
+            // ==================== 12. قوائم الإرسال للنوادي التسعة والدوائر العشر ====================
+            function renderClubsDispatch() {
+                const grid = document.getElementById('clubs-dispatch-grid');
+                if (!grid) return;
+
+                const groups = [...CLUBS, {
+                    id: 'undecided',
+                    name: UNDECIDED_CLUB,
+                    shortLabel: 'قيد التوجيه (لم يحدّد بعد)',
+                    field: 'يحتاج جلسة توجيه واكتشاف',
+                    lead: 'فريق التوجيه',
+                    logo: null,
+                    color: '#475569',
+                    pastel: '#F1F5F9'
+                }];
+
+                grid.innerHTML = groups.map((cl) => {
+                    const members = allRegistrations.filter((r) => {
+                        const chosen = (r.club || UNDECIDED_CLUB).trim();
+                        if (cl.id === 'undecided') return !CLUBS.some((c) => c.name === chosen || chosen.includes(c.shortLabel));
+                        return chosen === cl.name || chosen.includes(cl.shortLabel);
+                    });
+                    const confirmed = members.filter((r) => r.status === 'confirmed' || r.status === 'attended').length;
+
+                    return `
+                        <div class="rounded-3xl bg-white border border-slate-200/85 p-5 flex flex-col justify-between gap-4">
+                            <div class="space-y-3">
+                                <div class="flex items-start justify-between gap-3">
+                                    <div class="flex items-center gap-3 min-w-0">
+                                        <div class="w-11 h-11 rounded-2xl p-1.5 flex items-center justify-center shrink-0" style="background:${cl.pastel};">
+                                            ${cl.logo
+                                                ? `<img src="${cl.logo}" alt="${escapeHtml(cl.shortLabel)}" class="w-full h-full object-contain">`
+                                                : `<span class="font-display text-sm font-black" style="color:${cl.color};">${escapeHtml(cl.shortLabel.charAt(0))}</span>`}
+                                        </div>
+                                        <div class="min-w-0">
+                                            <h3 class="font-display text-sm font-extrabold text-brand-navy truncate">${escapeHtml(cl.shortLabel)}</h3>
+                                            <p class="text-[11px] text-slate-500 truncate">${escapeHtml(cl.field)}</p>
+                                        </div>
+                                    </div>
+                                    <span dir="ltr" class="font-display text-2xl font-black tabular-nums shrink-0" style="color:${cl.color};">${members.length}</span>
+                                </div>
+
+                                <div class="px-3 py-2 rounded-xl bg-brand-paper border border-slate-200/70 text-[11px] flex items-center justify-between">
+                                    <span class="text-slate-500">مسؤول الاتصال: <strong class="text-brand-navy">${escapeHtml(cl.lead)}</strong></span>
+                                    <span class="text-brand-green font-bold">${confirmed} مؤكد</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <button type="button" data-copy-club="${escapeHtml(cl.id)}" class="flex-1 py-2 rounded-xl bg-brand-navy text-white text-xs font-bold hover:bg-brand-deep transition">
+                                    نسخ القائمة للمسؤول
+                                </button>
+                                <button type="button" data-filter-club="${escapeHtml(cl.name)}" class="px-3 py-2 rounded-xl bg-brand-paper border border-slate-200 text-brand-navy text-xs font-bold hover:border-brand-navy/35 transition">
+                                    عرض
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                grid.querySelectorAll('[data-copy-club]').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const cid = btn.getAttribute('data-copy-club');
+                        const cl = groups.find((g) => g.id === cid);
+                        if (!cl) return;
+                        const members = allRegistrations.filter((r) => {
+                            const chosen = (r.club || UNDECIDED_CLUB).trim();
+                            if (cl.id === 'undecided') return !CLUBS.some((c) => c.name === chosen || chosen.includes(c.shortLabel));
+                            return chosen === cl.name || chosen.includes(cl.shortLabel);
+                        });
+                        if (!members.length) {
+                            showToast(`لا يوجد مسجّلون في قائمة ${cl.shortLabel} حالياً.`, 'info');
+                            return;
+                        }
+                        const text = `قائمة مسجّلي ${cl.name}\nمسؤول الاتصال: ${cl.lead}\nالعدد: ${members.length} مشارك\n--------------------\n` +
+                            members.map((r, i) => `${i + 1}. ${r.full_name} | ${r.contact} | ${r.commune}`).join('\n');
+                        copyText(text, `تم نسخ قائمة ${cl.shortLabel} (${members.length} مشارك).`);
+                    });
+                });
+
+                grid.querySelectorAll('[data-filter-club]').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const cname = btn.getAttribute('data-filter-club') || '';
+                        resetFilters(false);
+                        filters.club = cname;
+                        const sel = document.getElementById('f-club');
+                        if (sel) sel.value = cname;
+                        switchTab('contacts');
+                        applyFiltersAndRender();
+                    });
+                });
+            }
+
+            function renderDistrictsDispatch() {
+                const grid = document.getElementById('districts-dispatch-grid');
+                if (!grid) return;
+
+                grid.innerHTML = DISTRICTS.map((dist) => {
+                    const communes = COMMUNES_DATA.filter((c) => c.district === dist);
+                    const total = allRegistrations.filter((r) => (r.district || getDistrictForCommune(r.commune)) === dist).length;
+
+                    return `
+                        <div class="rounded-3xl bg-white border border-slate-200/85 p-5 space-y-4">
+                            <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                                <div>
+                                    <h3 class="font-display text-sm sm:text-base font-extrabold text-brand-navy">دائرة ${escapeHtml(dist)}</h3>
+                                    <span class="text-[11px] text-slate-500">${communes.length} بلديات</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span dir="ltr" class="px-3 py-1 rounded-full bg-brand-paper border border-slate-200 font-display text-sm font-black text-brand-navy tabular-nums">${total}</span>
+                                    <button type="button" data-copy-dist="${escapeHtml(dist)}" class="px-3 py-1.5 rounded-xl bg-brand-navy text-white text-[11px] font-bold hover:bg-brand-deep transition">
+                                        نسخ القائمة
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                ${communes.map((c) => {
+                                    const cnt = allRegistrations.filter((r) => r.commune === c.name).length;
+                                    return `
+                                        <button type="button" data-jump-commune="${escapeHtml(c.name)}" class="text-right px-3 py-2 rounded-xl bg-brand-paper hover:bg-slate-100 border border-slate-200/70 transition flex items-center justify-between gap-2">
+                                            <span class="text-xs font-bold text-brand-navy truncate">${escapeHtml(c.name)}</span>
+                                            <span dir="ltr" class="text-xs font-black tabular-nums ${cnt > 0 ? 'text-brand-green' : 'text-slate-400'}">${cnt}</span>
+                                        </button>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                grid.querySelectorAll('[data-copy-dist]').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const dist = btn.getAttribute('data-copy-dist');
+                        const list = allRegistrations.filter((r) => (r.district || getDistrictForCommune(r.commune)) === dist);
+                        if (!list.length) {
+                            showToast(`لا يوجد مسجّلون في دائرة ${dist} حالياً.`, 'info');
+                            return;
+                        }
+                        const text = `قائمة مسجّلي دائرة ${dist} — مبادرة أنت تستحق (${list.length} مشارك):\n` +
+                            list.map((r, i) => `${i + 1}. ${r.full_name} | ${r.commune} | ${r.contact} | ${getClubMeta(r.club).shortLabel}`).join('\n');
+                        copyText(text, `تم نسخ قائمة دائرة ${dist}.`);
+                    });
+                });
+
+                grid.querySelectorAll('[data-jump-commune]').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        const cName = btn.getAttribute('data-jump-commune') || '';
+                        resetFilters(false);
+                        filters.commune = cName;
+                        const sel = document.getElementById('f-commune');
+                        if (sel) sel.value = cName;
+                        switchTab('contacts');
+                        applyFiltersAndRender();
+                    });
+                });
+            }
+
+            // ==================== 13. التصدير والتقرير التنفيذي ====================
+            function exportToCsv(rows, filename) {
+                if (!rows.length) { showToast('لا توجد بيانات لتصديرها.', 'info'); return; }
+                const headers = [
+                    'الرمز', 'تاريخ التسجيل', 'الاسم الكامل', 'الهاتف / البريد', 'البلدية', 'الدائرة',
+                    'النادي المختار', 'الفئة العمرية', 'الوضعية', 'نتيجة اختبار الشخصية', 'نسبة التوافق %',
+                    'نمط الشخصية', 'الحالة', 'ملاحظات المشارك', 'ملاحظات الإدارة', 'المصدر'
+                ];
+                const lines = [headers.map(csvCell).join(',')];
+                rows.forEach((r) => {
+                    lines.push([
+                        shortRef(r.id),
+                        formatDateTime(r.created_at),
+                        r.full_name || '',
+                        r.contact || '',
+                        r.commune || '',
+                        r.district || getDistrictForCommune(r.commune),
+                        r.club || UNDECIDED_CLUB,
+                        r.age_group || '',
+                        r.education_status || '',
+                        r.quiz_top_club || '',
+                        r.quiz_top_pct ?? '',
+                        r.quiz_archetype || '',
+                        getStatusMeta(r.status).label,
+                        r.notes || '',
+                        r.admin_notes || '',
+                        SOURCE_LABELS[r.source] || r.source || ''
+                    ].map(csvCell).join(','));
+                });
+                const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast(`تم تصدير ${rows.length} سجل بصيغة CSV.`);
+            }
+
+            function exportToJson(rows) {
+                if (!rows.length) { showToast('لا توجد بيانات لتصديرها.', 'info'); return; }
+                const blob = new Blob([JSON.stringify(rows, null, 2)], { type: 'application/json;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `anta-tastahiq-registrations-${new Date().toISOString().slice(0, 10)}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast(`تم تحميل نسخة JSON (${rows.length} سجل).`);
+            }
+
+            function exportQuizCsv(rows, filename) {
+                if (!rows.length) { showToast('لا توجد نتائج اختبار لتصديرها.', 'info'); return; }
+                const clubHeaders = CLUBS.map((c) => `${c.shortLabel} %`);
+                const headers = [
+                    'الرمز', 'التاريخ', 'الاسم الكامل', 'رقم الهاتف', 'البلدية', 'الدائرة',
+                    'النادي الأول', 'نسبة التوافق %', 'النمط', 'المركز الثاني', 'المركز الثالث',
+                    ...clubHeaders, 'ملخص الإجابات (27)'
+                ];
+                const lines = [headers.map(csvCell).join(',')];
+                rows.forEach((s) => {
+                    const scores = (s.scores && typeof s.scores === 'object') ? s.scores : {};
+                    const ansSummary = Array.isArray(s.answers) ? s.answers.map((a) => `س${a.q}:${a.value}`).join(' | ') : '';
+                    lines.push([
+                        shortRef(s.id),
+                        formatDateTime(s.created_at),
+                        s.full_name || '',
+                        s.phone || '',
+                        s.commune || '',
+                        s.district || getDistrictForCommune(s.commune),
+                        s.top_club || '',
+                        s.top_pct ?? '',
+                        s.archetype || '',
+                        s.runner_up_1 || '',
+                        s.runner_up_2 || '',
+                        ...CLUBS.map((c) => scores[c.shortLabel] ?? ''),
+                        ansSummary
+                    ].map(csvCell).join(','));
+                });
+                const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast(`تم تصدير ${rows.length} نتيجة اختبار بصيغة CSV.`);
+            }
+
+            function exportQuizJson(rows) {
+                if (!rows.length) { showToast('لا توجد نتائج اختبار لتصديرها.', 'info'); return; }
+                const blob = new Blob([JSON.stringify(rows, null, 2)], { type: 'application/json;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `anta-tastahiq-quiz-submissions-${new Date().toISOString().slice(0, 10)}.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast(`تم تحميل ملف إجابات الاختبار JSON (${rows.length} نتيجة).`);
+            }
+
+            function buildWaReportText() {
+                const total = allRegistrations.length;
+                const communeCounts = {};
+                const clubCounts = {};
+                let confirmed = 0;
+                let quizDone = 0;
+                allRegistrations.forEach((r) => {
+                    if (r.commune) communeCounts[r.commune] = (communeCounts[r.commune] || 0) + 1;
+                    const cLabel = getClubMeta(r.club).shortLabel;
+                    clubCounts[cLabel] = (clubCounts[cLabel] || 0) + 1;
+                    if (r.status === 'confirmed' || r.status === 'attended') confirmed++;
+                    if (r.quiz_top_club) quizDone++;
+                });
+                const topClubs = Object.entries(clubCounts).sort((a, b) => b[1] - a[1]).slice(0, 3);
+                const topCommunes = Object.entries(communeCounts).sort((a, b) => b[1] - a[1]).slice(0, 5);
+                const covered = Object.keys(communeCounts).length;
+
+                return [
+                    `التقرير الدوري — مبادرة «أنت تستحق» (ولاية سوق أهراس)`,
+                    `التاريخ: ${new Date().toLocaleDateString('ar-DZ', { year: 'numeric', month: 'long', day: 'numeric' })}`,
+                    `--------------------`,
+                    `إجمالي المسجّلين: ${total}`,
+                    `البلديات المغطاة: ${covered} من 26`,
+                    `أتمّوا اختبار الشخصية: ${quizDone}`,
+                    `نتائج الاختبار المحفوظة (مع الإجابات): ${allQuizSubmissions.length}`,
+                    `المؤكدون / الحاضرون: ${confirmed}`,
+                    ``,
+                    `أعلى النوادي طلباً:`,
+                    topClubs.length ? topClubs.map(([k, v], i) => `${i + 1}. ${k}: ${v} مشارك`).join('\n') : '— لا توجد بيانات بعد —',
+                    ``,
+                    `أنشط البلديات:`,
+                    topCommunes.length ? topCommunes.map(([k, v], i) => `${i + 1}. ${k}: ${v} مشارك`).join('\n') : '— لا توجد بيانات بعد —'
+                ].join('\n');
+            }
+
+            function renderReportPreview() {
+                const el = document.getElementById('wa-report-preview');
+                if (el) el.textContent = buildWaReportText();
+            }
+
+            // ==================== 14. تهيئة القوائم المنسدلة والتبويبات والأحداث ====================
+            function populateSelects() {
+                const fDist = document.getElementById('f-district');
+                const fComm = document.getElementById('f-commune');
+                const fClub = document.getElementById('f-club');
+                const mComm = document.getElementById('m-commune');
+                const mClub = document.getElementById('m-club');
+                const qComm = document.getElementById('q-commune');
+                const qClub = document.getElementById('q-club');
+
+                if (fDist) {
+                    DISTRICTS.forEach((d) => {
+                        const opt = document.createElement('option');
+                        opt.value = d;
+                        opt.textContent = `دائرة ${d}`;
+                        fDist.appendChild(opt);
+                    });
+                }
+
+                COMMUNES_DATA.forEach((c) => {
+                    if (fComm) {
+                        const o = document.createElement('option');
+                        o.value = c.name;
+                        o.textContent = `${c.name} (${c.district})`;
+                        fComm.appendChild(o);
+                    }
+                    if (mComm) {
+                        const o = document.createElement('option');
+                        o.value = c.name;
+                        o.textContent = c.name;
+                        mComm.appendChild(o);
+                    }
+                    if (qComm) {
+                        const o = document.createElement('option');
+                        o.value = c.name;
+                        o.textContent = `${c.name} (${c.district})`;
+                        qComm.appendChild(o);
+                    }
+                });
+
+                const clubOptions = [...CLUBS.map((c) => ({ value: c.name, label: c.shortLabel })), { value: UNDECIDED_CLUB, label: 'لم يحدّد بعد (توجيه)' }];
+                clubOptions.forEach((item) => {
+                    if (fClub) {
+                        const o = document.createElement('option');
+                        o.value = item.value;
+                        o.textContent = item.label;
+                        fClub.appendChild(o);
+                    }
+                    if (mClub && item.value !== UNDECIDED_CLUB) {
+                        const o = document.createElement('option');
+                        o.value = item.value;
+                        o.textContent = item.value;
+                        mClub.appendChild(o);
+                    }
+                    if (qClub && item.value !== UNDECIDED_CLUB) {
+                        const o = document.createElement('option');
+                        o.value = item.value;
+                        o.textContent = item.label;
+                        qClub.appendChild(o);
+                    }
+                });
+            }
+
+            function switchTab(tabName) {
+                currentTab = tabName;
+                document.querySelectorAll('.tab-btn').forEach((btn) => {
+                    const active = btn.getAttribute('data-tab') === tabName;
+                    btn.setAttribute('aria-selected', active ? 'true' : 'false');
+                    btn.className = active
+                        ? 'tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-brand-navy text-white transition'
+                        : 'tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 hover:text-brand-navy transition';
+                });
+                document.querySelectorAll('.tab-panel').forEach((panel) => {
+                    panel.classList.toggle('hidden', panel.id !== `tab-${tabName}`);
+                });
+                if (tabName === 'overview') {
+                    window.requestAnimationFrame(() => {
+                        Object.values(charts).forEach((ch) => {
+                            if (ch && typeof ch.resize === 'function') ch.resize();
+                        });
+                    });
+                }
+            }
+
+            function resetFilters(rerender = true) {
+                filters.search = '';
+                filters.district = '';
+                filters.commune = '';
+                filters.club = '';
+                filters.status = '';
+                filters.quiz = '';
+                filters.source = '';
+                filters.sort = 'newest';
+
+                ['f-search', 'f-district', 'f-commune', 'f-club', 'f-status', 'f-quiz', 'f-source'].forEach((id) => {
+                    const el = document.getElementById(id);
+                    if (el) el.value = '';
+                });
+                const sortEl = document.getElementById('f-sort');
+                if (sortEl) sortEl.value = 'newest';
+
+                if (rerender) applyFiltersAndRender();
+            }
+
+            function initEvents() {
+                const header = document.getElementById('dash-header');
+                window.addEventListener('scroll', () => {
+                    header?.classList.toggle('is-scrolled', window.scrollY > 10);
+                }, { passive: true });
+
+                document.querySelectorAll('.tab-btn').forEach((btn) => {
+                    btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+                });
+                document.getElementById('see-all-recent-btn')?.addEventListener('click', () => switchTab('contacts'));
+                document.getElementById('refresh-btn')?.addEventListener('click', () => fetchRegistrations(false));
+
+                const bindFilter = (id, key, evt = 'change') => {
+                    document.getElementById(id)?.addEventListener(evt, (e) => {
+                        filters[key] = e.target.value;
+                        applyFiltersAndRender();
+                    });
+                };
+                bindFilter('f-search', 'search', 'input');
+                bindFilter('f-district', 'district');
+                bindFilter('f-commune', 'commune');
+                bindFilter('f-club', 'club');
+                bindFilter('f-status', 'status');
+                bindFilter('f-quiz', 'quiz');
+                bindFilter('f-source', 'source');
+                bindFilter('f-sort', 'sort');
+
+                document.getElementById('reset-filters-btn')?.addEventListener('click', () => resetFilters(true));
+
+                document.querySelectorAll('.view-btn').forEach((btn) => {
+                    btn.addEventListener('click', () => {
+                        currentView = btn.getAttribute('data-view');
+                        document.querySelectorAll('.view-btn').forEach((b) => {
+                            const active = b === btn;
+                            b.className = active
+                                ? 'view-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-brand-navy shadow-sm'
+                                : 'view-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-brand-navy';
+                        });
+                        renderContactsView();
+                    });
+                });
+
+                document.getElementById('select-all-cb')?.addEventListener('change', (e) => {
+                    if (e.target.checked) filteredRegistrations.forEach((r) => selectedIds.add(r.id));
+                    else filteredRegistrations.forEach((r) => selectedIds.delete(r.id));
+                    renderTable();
+                    renderBulkBar();
+                });
+
+                document.getElementById('bulk-clear-btn')?.addEventListener('click', () => {
+                    selectedIds.clear();
+                    renderTable();
+                    renderBulkBar();
+                });
+
+                document.getElementById('bulk-apply-status-btn')?.addEventListener('click', async () => {
+                    const status = document.getElementById('bulk-status-select')?.value || 'contacted';
+                    await bulkUpdateStatus(Array.from(selectedIds), status);
+                });
+
+                document.getElementById('bulk-copy-phones-btn')?.addEventListener('click', () => {
+                    const nums = allRegistrations.filter((r) => selectedIds.has(r.id)).map((r) => r.contact).filter(Boolean);
+                    copyText(nums.join('\n'), `تم نسخ ${nums.length} وسيلة تواصل.`);
+                });
+
+                document.getElementById('bulk-export-btn')?.addEventListener('click', () => {
+                    const rows = allRegistrations.filter((r) => selectedIds.has(r.id));
+                    exportToCsv(rows, `anta-tastahiq-selected-${new Date().toISOString().slice(0, 10)}.csv`);
+                });
+
+                document.getElementById('quick-copy-phones-btn')?.addEventListener('click', () => {
+                    const nums = filteredRegistrations.map((r) => r.contact).filter(Boolean);
+                    copyText(nums.join('\n'), `تم نسخ ${nums.length} وسيلة تواصل.`);
+                });
+                document.getElementById('quick-csv-btn')?.addEventListener('click', () => {
+                    exportToCsv(filteredRegistrations, `anta-tastahiq-filtered-${new Date().toISOString().slice(0, 10)}.csv`);
+                });
+                document.getElementById('exp-csv-all')?.addEventListener('click', () => {
+                    exportToCsv(allRegistrations, `anta-tastahiq-all-${new Date().toISOString().slice(0, 10)}.csv`);
+                });
+                document.getElementById('exp-csv-filtered')?.addEventListener('click', () => {
+                    exportToCsv(filteredRegistrations, `anta-tastahiq-filtered-${new Date().toISOString().slice(0, 10)}.csv`);
+                });
+                document.getElementById('exp-quiz-csv-all')?.addEventListener('click', () => {
+                    exportQuizCsv(allQuizSubmissions, `anta-tastahiq-quiz-all-${new Date().toISOString().slice(0, 10)}.csv`);
+                });
+                document.getElementById('exp-json-all')?.addEventListener('click', () => exportToJson(allRegistrations));
+
+                const bindQuizFilter = (id, key, evt = 'change') => {
+                    document.getElementById(id)?.addEventListener(evt, (e) => {
+                        quizFilters[key] = e.target.value;
+                        applyQuizFiltersAndRender();
+                    });
+                };
+                bindQuizFilter('q-search', 'search', 'input');
+                bindQuizFilter('q-commune', 'commune');
+                bindQuizFilter('q-club', 'club');
+                bindQuizFilter('q-contact-mode', 'contactMode');
+
+                document.getElementById('q-reset-btn')?.addEventListener('click', () => {
+                    quizFilters.search = '';
+                    quizFilters.commune = '';
+                    quizFilters.club = '';
+                    quizFilters.contactMode = '';
+                    ['q-search', 'q-commune', 'q-club', 'q-contact-mode'].forEach((id) => {
+                        const el = document.getElementById(id);
+                        if (el) el.value = '';
+                    });
+                    applyQuizFiltersAndRender();
+                });
+
+                document.getElementById('q-export-csv-btn')?.addEventListener('click', () => {
+                    exportQuizCsv(filteredQuizSubmissions, `anta-tastahiq-quiz-filtered-${new Date().toISOString().slice(0, 10)}.csv`);
+                });
+                document.getElementById('q-export-json-btn')?.addEventListener('click', () => {
+                    exportQuizJson(filteredQuizSubmissions);
+                });
+                document.getElementById('exp-wa-report')?.addEventListener('click', () => {
+                    copyText(buildWaReportText(), 'تم نسخ تقرير واتساب التنفيذي.');
+                });
+                document.getElementById('exp-print-btn')?.addEventListener('click', () => window.print());
+
+                document.getElementById('drawer-backdrop')?.addEventListener('click', closeDrawer);
+                document.getElementById('close-drawer-btn')?.addEventListener('click', closeDrawer);
+                document.getElementById('drw-close-bottom-btn')?.addEventListener('click', closeDrawer);
+
+                const deleteModal = document.getElementById('delete-modal');
+                const openDel = (id, type = 'registration') => {
+                    if (!deleteModal) return;
+                    const txt = document.getElementById('delete-modal-text');
+                    if (type === 'quiz') {
+                        const sub = allQuizSubmissions.find((q) => q.id === id);
+                        if (!sub) return;
+                        pendingDeleteType = 'quiz';
+                        pendingDeleteId = id;
+                        if (txt) txt.textContent = `هل أنت متأكد من حذف نتيجة اختبار «${sub.full_name || 'مشارك دون اسم'}» نهائياً؟ لا يمكن التراجع عن هذا الإجراء.`;
+                    } else {
+                        const rec = allRegistrations.find((r) => r.id === id);
+                        if (!rec) return;
+                        pendingDeleteType = 'registration';
+                        pendingDeleteId = id;
+                        if (txt) txt.textContent = `هل أنت متأكد من حذف تسجيل «${rec.full_name}» (${rec.commune}) نهائياً؟ لا يمكن التراجع عن هذا الإجراء.`;
+                    }
+                    deleteModal.classList.remove('hidden');
+                    deleteModal.classList.add('flex');
+                };
+                const closeDel = () => {
+                    pendingDeleteId = null;
+                    pendingDeleteType = 'registration';
+                    if (!deleteModal) return;
+                    deleteModal.classList.add('hidden');
+                    deleteModal.classList.remove('flex');
+                };
+                document.getElementById('drw-delete-btn')?.addEventListener('click', () => {
+                    if (activeDrawerId) openDel(activeDrawerId, activeDrawerType);
+                });
+                document.getElementById('cancel-delete-btn')?.addEventListener('click', closeDel);
+                deleteModal?.addEventListener('click', (e) => {
+                    if (e.target === deleteModal) closeDel();
+                });
+                document.getElementById('confirm-delete-btn')?.addEventListener('click', async () => {
+                    const id = pendingDeleteId;
+                    const type = pendingDeleteType;
+                    closeDel();
+                    if (id) {
+                        const ok = type === 'quiz' ? await deleteQuizSubmission(id) : await deleteRecord(id);
+                        if (ok) closeDrawer();
+                    }
+                });
+
+                const addModal = document.getElementById('add-modal');
+                const openAdd = () => {
+                    if (!addModal) return;
+                    addModal.classList.remove('hidden');
+                    addModal.classList.add('flex');
+                };
+                const closeAdd = () => {
+                    if (!addModal) return;
+                    addModal.classList.add('hidden');
+                    addModal.classList.remove('flex');
+                };
+                document.getElementById('open-add-btn')?.addEventListener('click', openAdd);
+                document.getElementById('empty-add-btn')?.addEventListener('click', openAdd);
+                document.getElementById('close-add-modal')?.addEventListener('click', closeAdd);
+                document.getElementById('cancel-add-btn')?.addEventListener('click', closeAdd);
+                addModal?.addEventListener('click', (e) => {
+                    if (e.target === addModal) closeAdd();
+                });
+
+                document.getElementById('manual-add-form')?.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const fullName = (document.getElementById('m-name')?.value || '').trim();
+                    const contact = (document.getElementById('m-contact')?.value || '').trim();
+                    const commune = (document.getElementById('m-commune')?.value || '').trim();
+                    const club = (document.getElementById('m-club')?.value || UNDECIDED_CLUB).trim();
+                    const ageGroup = (document.getElementById('m-age')?.value || '').trim();
+                    const edu = (document.getElementById('m-edu')?.value || '').trim();
+                    const source = (document.getElementById('m-source')?.value || 'manual_dashboard').trim();
+                    const notes = (document.getElementById('m-notes')?.value || '').trim();
+
+                    if (!fullName || !contact || !commune) {
+                        showToast('يرجى ملء الاسم ووسيلة التواصل والبلدية.', 'error');
+                        return;
+                    }
+                    if (!dbClient) {
+                        showToast('الاتصال بقاعدة البيانات غير متاح حالياً.', 'error');
+                        return;
+                    }
+
+                    const payload = {
+                        full_name: fullName,
+                        contact,
+                        commune,
+                        district: getDistrictForCommune(commune),
+                        club,
+                        age_group: ageGroup,
+                        education_status: edu,
+                        notes,
+                        status: 'new',
+                        source
+                    };
+
+                    const btn = document.getElementById('submit-manual-btn');
+                    if (btn) btn.disabled = true;
+
+                    try {
+                        const { data, error } = await dbClient
+                            .from('registrations')
+                            .insert([payload])
+                            .select('*')
+                            .single();
+
+                        if (error) throw error;
+                        if (data && !allRegistrations.some((r) => r.id === data.id)) {
+                            allRegistrations.unshift(data);
+                        }
+                        applyFiltersAndRender();
+                        e.target.reset();
+                        closeAdd();
+                        showToast(`تم حفظ تسجيل ${fullName} بنجاح.`);
+                    } catch (err) {
+                        console.error('Manual insert error:', err);
+                        showToast('تعذر حفظ المسجّل حالياً. تحقق من الاتصال وأعد المحاولة.', 'error');
+                    } finally {
+                        if (btn) btn.disabled = false;
+                    }
+                });
+
+                document.addEventListener('keydown', (e) => {
+                    if (e.key !== 'Escape') return;
+                    closeDrawer();
+                    closeAdd();
+                    closeDel();
+                });
+            }
+
+            // ==================== 15. التشغيل ====================
+            function boot() {
+                try {
+                    populateSelects();
+                    initEvents();
+                    fetchRegistrations(true);
+                } catch (err) {
+                    console.error('Dashboard init error:', err);
+                }
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', boot);
+            } else {
+                boot();
+            }
+        })();
+    </script>
+</body>
+</html>

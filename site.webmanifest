@@ -1,0 +1,26 @@
+{
+  "name": "أنت تستحق — ولاية سوق أهراس",
+  "short_name": "أنت تستحق",
+  "description": "مبادرة شبابية عبر 26 بلدية في ولاية سوق أهراس لاكتشاف 9 نوادٍ شبابية.",
+  "start_url": "/YouDeserve/",
+  "scope": "/YouDeserve/",
+  "display": "standalone",
+  "background_color": "#F7F6F2",
+  "theme_color": "#0F3560",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "assets/images/logos/brand-logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/images/logos/brand-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

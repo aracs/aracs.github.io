@@ -1,0 +1,30 @@
+671:                         <a href="#register" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white font-display text-xs sm:text-sm font-bold transition">
+672:                             <span>سجّل الآن</span>
+673:                         </a>
+674:                     </div>
+675:                 </div>
+676:             </div>
+677: 
+678:             <!-- اكتشف النوادي التسعة (زاوية يسار أسفل الـ Hero) -->
+679:             <a href="#clubs" class="group absolute z-30 left-3 sm:left-5 bottom-3 sm:bottom-4 inline-flex items-center gap-2 px-2 py-1.5 rounded-lg border border-white/30 text-white transition shadow-[0_10px_24px_rgba(0,0,0,0.30)]" style="-webkit-backdrop-filter: blur(14px) saturate(150%); backdrop-filter: blur(14px) saturate(150%); background: linear-gradient(135deg, rgba(15,53,96,0.88), rgba(15,53,96,0.58));">
+680:                 <div class="flex items-center -space-x-1.5 space-x-reverse shrink-0">
+681:                     <span class="w-6 h-6 rounded-full bg-white border border-white/90 shadow-sm overflow-hidden ring-1 ring-black/5">
+682:                         <img src="assets/images/logos/club-basma.png" alt="دروب" class="w-full h-full object-contain p-0.5">
+683:                     </span>
+684:                     <span class="w-6 h-6 rounded-full bg-white border border-white/90 shadow-sm overflow-hidden ring-1 ring-black/5">
+685:                         <img src="assets/images/logos/club-cyberia.png" alt="يقين" class="w-full h-full object-contain p-0.5">
+686:                     </span>
+687:                     <span class="w-6 h-6 rounded-full bg-white border border-white/90 shadow-sm overflow-hidden ring-1 ring-black/5">
+688:                         <img src="assets/images/logos/club-salam.png" alt="صحوة شباب" class="w-full h-full object-contain p-0.5">
+689:                     </span>
+690:                 </div>
+691:                 <span class="font-display text-[9px] sm:text-[10px] font-extrabold leading-[1.2] text-white group-hover:text-brand-gold transition whitespace-nowrap">اكتشف النوادي الـ9 ←</span>
+692:             </a>
+693: 
+694:             <!-- شريط البلديات الـ 26 المتحرك المدمج أسفل الـ Hero -->
+695:             <div class="relative z-10 w-full border-t border-white/10 bg-[#06182C]/55 backdrop-blur-md py-2">
+696:                 <div class="hero-marquee-wrap hero-marquee-mask overflow-hidden">
+697:                     <div id="hero-marquee-track" class="hero-marquee-track items-center gap-2 py-0.5"></div>
+698:                 </div>
+699:             </div>
+700:         </section>
