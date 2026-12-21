@@ -4,9 +4,38 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>أنت تستحق — ولاية سوق أهراس | قافلة DZ Young Leaders</title>
-    <meta name="description" content="أنت تستحق — قافلة DZ Young Leaders عبر 26 بلدية في ولاية سوق أهراس لاكتشاف 9 نوادٍ شبابية وتوجيه شخصيتك نحو مجالك الأنسب.">
-    <link rel="icon" type="image/png" href="assets/images/logos/brand-logo.png">
+    <meta name="description" content="مبادرة «أنت تستحق» — قافلة DZ Young Leaders عبر 26 بلدية في ولاية سوق أهراس لاكتشاف 9 نوادٍ شبابية، مع اختبار شخصية يساعدك على اختيار النادي الأنسب لك.">
     <meta name="theme-color" content="#0F3560">
+    <meta name="application-name" content="أنت تستحق">
+    <meta name="apple-mobile-web-app-title" content="أنت تستحق">
+    <meta name="robots" content="index,follow">
+
+    <!-- Icons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/logos/brand-logo.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/images/logos/brand-logo.png">
+    <link rel="apple-touch-icon" href="assets/images/logos/brand-logo.png">
+    <link rel="manifest" href="site.webmanifest">
+
+    <!-- Open Graph / Social Sharing -->
+    <link rel="canonical" href="https://aracs.github.io/YouDeserve/">
+    <meta property="og:locale" content="ar_DZ">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="أنت تستحق — سوق أهراس">
+    <meta property="og:title" content="أنت تستحق — ولاية سوق أهراس | قافلة DZ Young Leaders">
+    <meta property="og:description" content="قافلة شبابية عبر 26 بلدية في ولاية سوق أهراس لاكتشاف 9 نوادٍ شبابية. خذ اختبار الشخصية واعرف النادي الأنسب لك.">
+    <meta property="og:url" content="https://aracs.github.io/YouDeserve/">
+    <meta property="og:image" content="https://aracs.github.io/YouDeserve/assets/images/og-cover.png">
+    <meta property="og:image:secure_url" content="https://aracs.github.io/YouDeserve/assets/images/og-cover.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="أنت تستحق — مبادرة شبابية في ولاية سوق أهراس">
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="أنت تستحق — ولاية سوق أهراس | قافلة DZ Young Leaders">
+    <meta name="twitter:description" content="قافلة شبابية عبر 26 بلدية في ولاية سوق أهراس لاكتشاف 9 نوادٍ شبابية. خذ اختبار الشخصية واعرف النادي الأنسب لك.">
+    <meta name="twitter:image" content="https://aracs.github.io/YouDeserve/assets/images/og-cover.png">
 
     <!-- خطوط عربية عصرية واضحة -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,6 +75,20 @@
         }
         .no-scrollbar::-webkit-scrollbar {
             display: none;
+        }
+        .line-clamp-3 {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        @media (min-width: 640px) {
+            .sm\:line-clamp-none {
+                display: block !important;
+                -webkit-line-clamp: unset !important;
+                -webkit-box-orient: unset !important;
+                overflow: visible !important;
+            }
         }
 
         /* ==================== الشريط العلوي مع ضبابية التمرير ==================== */
@@ -131,17 +174,20 @@
         }
         .orbit-stage {
             position: relative;
-            width: 248px;
-            height: 248px;
+            width: 148px;
+            height: 148px;
             margin: 0 auto;
             touch-action: pan-y;
             z-index: 3;
         }
-        @media (min-width: 768px) {
-            .orbit-stage {
-                width: 280px;
-                height: 280px;
-            }
+        @media (min-width: 400px) {
+            .orbit-stage { width: 170px; height: 170px; }
+        }
+        @media (min-width: 640px) {
+            .orbit-stage { width: 220px; height: 220px; }
+        }
+        @media (min-width: 1024px) {
+            .orbit-stage { width: 280px; height: 280px; }
         }
         .orbit-medallion {
             position: absolute;
@@ -158,7 +204,7 @@
             height: 100%;
             border-radius: 9999px;
             background: radial-gradient(circle at 32% 28%, #FFFFFF 0%, #FAF9F6 75%, #F1F5F9 100%);
-            padding: 18px;
+            padding: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -167,9 +213,12 @@
                 0 30px 56px -22px rgba(15, 53, 96, 0.28),
                 0 10px 22px -12px rgba(15, 53, 96, 0.16),
                 inset 0 2px 6px rgba(255, 255, 255, 0.9);
-            border: 7px solid #FFFFFF;
+            border: 5px solid #FFFFFF;
             user-select: none;
             -webkit-user-drag: none;
+        }
+        @media (min-width: 640px) {
+            .orbit-disc { padding: 18px; border-width: 7px; }
         }
         .orbit-disc-ring {
             position: absolute;
@@ -216,17 +265,20 @@
             box-shadow: 0 22px 48px -26px rgba(15, 53, 96, 0.26);
         }
         .orbit-num-badge {
-            width: 66px;
-            height: 76px;
-            border-radius: 18px;
+            width: 52px;
+            height: 60px;
+            border-radius: 14px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 3px;
+            gap: 2px;
             position: relative;
             z-index: 10;
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 8px 18px -12px rgba(15, 53, 96, 0.25);
+        }
+        @media (min-width: 640px) {
+            .orbit-num-badge { width: 66px; height: 76px; border-radius: 18px; gap: 3px; }
         }
         .orbit-thumb-win {
             overflow-x: auto;
@@ -242,9 +294,12 @@
         .orbit-thumb-track {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             width: max-content;
-            padding-inline: 12px;
+            padding-inline: 8px;
+        }
+        @media (min-width: 640px) {
+            .orbit-thumb-track { gap: 10px; padding-inline: 12px; }
         }
         .orbit-thumb-btn {
             background-color: rgba(255, 255, 255, 0.72);
@@ -260,6 +315,12 @@
             border-color: rgba(15, 53, 96, 0.28);
             box-shadow: 0 14px 28px -16px rgba(15, 53, 96, 0.3);
             transform: translateY(-2px);
+        }
+        @media (max-width: 639px) {
+            .orbit-thumb-btn { width: 68px !important; padding: 6px 4px !important; gap: 4px !important; border-radius: 14px !important; }
+            .orbit-thumb-btn > div { width: 32px !important; height: 32px !important; padding: 4px !important; }
+            .orbit-thumb-btn span { font-size: 9px !important; line-height: 1.2 !important; }
+            .orbit-title-line { line-height: 1.35; padding-block: 2px; }
         }
 
         /* ==================== قسم اختبار الشخصية — بوصلة الاكتشاف ==================== */
@@ -476,6 +537,21 @@
 </head>
 <body class="font-sans antialiased selection:bg-brand-gold/30 selection:text-brand-navy pb-20">
 
+    <!-- ==================== INTRO GATE ==================== -->
+    <div id="intro-gate" class="fixed inset-0 z-[80] bg-[#071A30]/94 backdrop-blur-[2px] flex items-center justify-center p-6 transition-opacity duration-500">
+        <div class="w-full max-w-sm text-center">
+            <img src="assets/images/logos/brand-logo.png" alt="شعار مبادرة أنت تستحق" class="w-28 h-28 sm:w-36 sm:h-36 mx-auto object-contain drop-shadow-2xl mb-6">
+            <p class="text-[#E2A812] text-xs font-bold tracking-wide mb-2">قافلة DZ Young Leaders · ولاية سوق أهراس</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-black text-white mb-3">أَنْتَ تَسْتَحِقّ</h2>
+            <p class="text-white/75 text-sm leading-relaxed mb-8">اكتشف النوادي الشبابية عبر 26 بلدية في ولاية سوق أهراس.</p>
+            <button id="intro-discover-btn" type="button" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#E2A812] hover:bg-[#d49b0f] text-[#0A2545] font-display text-sm font-extrabold transition shadow-[0_12px_28px_rgba(226,168,18,0.28)]">
+                <span>اكتشف الآن</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11 19l-7-7 7-7M4 12h16"/></svg>
+            </button>
+            <p class="mt-4 text-[11px] text-white/55">لأفضل تجربة، سيتم تشغيل الفيديو بالصوت</p>
+        </div>
+    </div>
+
     <!-- ==================== الشريط العلوي الثابت ==================== -->
     <header id="site-header" class="sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
@@ -533,7 +609,6 @@
                 id="hero-video"
                 class="absolute inset-0 w-full h-full object-cover"
                 src="assets/video/hero.mp4"
-                autoplay
                 muted
                 loop
                 playsinline
@@ -544,6 +619,27 @@
             <!-- تظليل اتجاهي ناعم على الحافة اليمنى والسفلية فقط ليبقى وسط ويسار الفيديو واضحاً تماماً -->
             <div class="absolute inset-0 bg-gradient-to-t from-[#06182C]/75 via-[#06182C]/15 to-transparent pointer-events-none"></div>
             <div class="absolute inset-0 bg-gradient-to-l from-[#06182C]/75 via-[#06182C]/20 to-transparent pointer-events-none"></div>
+
+            <!-- زر الصوت + ملاحظة (عائم أثناء التمرير) -->
+            <div id="hero-sound-wrap" class="fixed top-20 left-4 sm:top-24 sm:left-6 z-[60] flex items-center gap-2 sm:gap-3">
+                <button
+                    id="hero-sound-btn"
+                    type="button"
+                    aria-label="تشغيل الصوت"
+                    aria-pressed="false"
+                    class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-brand-navy/80 hover:bg-brand-navy border border-white/25 backdrop-blur-md text-white flex items-center justify-center transition shadow-[0_10px_24px_rgba(0,0,0,0.25)]"
+                >
+                    <!-- icon injected by JS -->
+                    <svg id="hero-sound-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5 6 9H3v6h3l5 4V5Z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16 9l4 4m0-4-4 4"/>
+                    </svg>
+                </button>
+                <div id="hero-sound-note" class="max-w-[220px] sm:max-w-[280px] rounded-2xl bg-brand-navy/80 border border-white/15 backdrop-blur-md px-3 py-2 text-[11px] sm:text-xs text-white/95 leading-relaxed shadow-[0_10px_24px_rgba(0,0,0,0.2)] transition-opacity duration-500">
+                    <span class="font-bold">التجربة أفضل بالصوت.</span>
+                    <span class="text-white/80"> يمكنك كتمه في أي وقت.</span>
+                </div>
+            </div>
 
             <!-- المحتوى البسيط بمحاذاة اليمين في الأسفل -->
             <div class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 pt-28 pb-7 sm:pb-10">
@@ -756,8 +852,8 @@
         </section>
 
         <!-- ==================== 3. قسم النوادي التسعة — Orbit Carousel ==================== -->
-        <section id="clubs" class="bg-white py-16 sm:py-24">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
+        <section id="clubs" class="bg-white py-10 sm:py-24">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-5 sm:space-y-8">
                 <!-- عنوان القسم -->
                 <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
                     <div class="max-w-2xl">
@@ -765,11 +861,11 @@
                             <span class="w-5 h-[2px] bg-brand-green rounded-full" aria-hidden="true"></span>
                             <span>مسارات التميّز · 9 فضاءات متكاملة</span>
                         </div>
-                        <h2 class="font-display text-2xl sm:text-4xl font-black text-brand-navy leading-[1.35]">
+                        <h2 class="font-display text-[1.35rem] sm:text-4xl font-black text-brand-navy leading-[1.35]">
                             تسعة نوادٍ… تسعة أبواب لاكتشاف مجالك
                         </h2>
                     </div>
-                    <p class="text-xs sm:text-sm text-slate-500 max-w-sm leading-relaxed">
+                    <p class="hidden sm:block text-xs sm:text-sm text-slate-500 max-w-sm leading-relaxed">
                         تنقّل بين الميداليات بالسحب أو الأسهم أو الشريط السفلي لتتعرف على كل نادٍ وأنشطته ومسؤوله.
                     </p>
                 </div>
@@ -777,7 +873,7 @@
                 <!-- مسرح الـ Orbit Carousel -->
                 <div
                     id="orbit-carousel"
-                    class="orbit-shell p-5 sm:p-8 lg:p-10 outline-none focus-visible:ring-2 focus-visible:ring-brand-navy/25"
+                    class="orbit-shell p-4 sm:p-8 lg:p-10 outline-none focus-visible:ring-2 focus-visible:ring-brand-navy/25"
                     tabindex="0"
                     role="region"
                     aria-roledescription="carousel"
@@ -788,36 +884,36 @@
                         <path id="orbit-arc-path" fill="#BFDBFE" style="opacity: 0.42;"></path>
                     </svg>
 
-                    <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-8">
+                    <div class="relative z-10 grid grid-cols-2 lg:grid-cols-12 items-center gap-3 sm:gap-8">
                         <!-- عمود الترقيم الجانبي (ديسكتوب) + الميدالية الدائرة -->
-                        <div class="lg:col-span-4 flex items-center justify-center gap-4">
+                        <div class="col-span-1 lg:col-span-4 flex items-center justify-center gap-2 sm:gap-4">
                             <div id="orbit-pager" class="hidden sm:flex flex-col items-center gap-2 shrink-0" role="tablist" aria-label="اختر نادياً"></div>
 
                             <div id="orbit-stage" class="orbit-stage" aria-label="اسحب يميناً أو يساراً للتنقل"></div>
                         </div>
 
                         <!-- عمود العنوان المزدوج الوزن والأزرار -->
-                        <div class="lg:col-span-4 text-center lg:text-right space-y-5">
-                            <div id="orbit-head-wrap" class="relative min-h-[160px] flex flex-col justify-center">
-                                <p id="orbit-eyebrow" class="text-xs font-bold text-slate-500 mb-2"></p>
+                        <div class="col-span-1 lg:col-span-4 text-right sm:text-center lg:text-right space-y-2 sm:space-y-5 min-w-0">
+                            <div id="orbit-head-wrap" class="relative min-h-[72px] sm:min-h-[160px] flex flex-col justify-center">
+                                <p id="orbit-eyebrow" class="text-[11px] sm:text-xs font-bold text-slate-500 mb-1 sm:mb-2"></p>
                                 <h3 class="font-display m-0">
-                                    <span id="orbit-t1" class="orbit-title-line text-3xl sm:text-4xl font-light text-brand-navy"></span>
-                                    <span id="orbit-t2" class="orbit-title-line text-3xl sm:text-[2.6rem] font-extrabold text-brand-deep"></span>
+                                    <span id="orbit-t1" class="orbit-title-line text-[1.2rem] sm:text-4xl font-light text-brand-navy"></span>
+                                    <span id="orbit-t2" class="orbit-title-line text-[1.2rem] sm:text-[2.6rem] font-extrabold text-brand-deep"></span>
                                 </h3>
                             </div>
 
-                            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                            <div class="flex flex-wrap items-center justify-start sm:justify-center lg:justify-start gap-2 sm:gap-3">
                                 <button
                                     id="orbit-details-btn"
                                     type="button"
-                                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-brand-navy hover:bg-brand-deep text-white font-display text-xs font-bold transition shadow-sm"
+                                    class="inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-brand-navy hover:bg-brand-deep text-white font-display text-[11px] sm:text-xs font-bold transition shadow-sm"
                                 >
                                     <span>تفاصيل النادي</span>
                                 </button>
                                 <button
                                     id="orbit-select-btn"
                                     type="button"
-                                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-slate-50 border border-slate-300 text-brand-navy font-display text-xs font-bold transition"
+                                    class="inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-white hover:bg-slate-50 border border-slate-300 text-brand-navy font-display text-[11px] sm:text-xs font-bold transition"
                                 >
                                     <span>اختره للتسجيل</span>
                                 </button>
@@ -825,10 +921,10 @@
                         </div>
 
                         <!-- عمود البطاقة الزجاجية (Tab نظرة عامة / الأنشطة) -->
-                        <div class="lg:col-span-4">
-                            <div class="orbit-glass-card rounded-3xl p-5 sm:p-6">
+                        <div class="col-span-2 lg:col-span-4">
+                            <div class="orbit-glass-card rounded-2xl sm:rounded-3xl p-3.5 sm:p-6">
                                 <!-- التبويبات -->
-                                <div class="flex items-center justify-between border-b border-slate-200/70 pb-3 mb-4 text-xs" role="tablist">
+                                <div class="flex items-center justify-between border-b border-slate-200/70 pb-2 sm:pb-3 mb-3 sm:mb-4 text-[11px] sm:text-xs" role="tablist">
                                     <div class="flex items-center gap-4">
                                         <button type="button" data-orbit-tab="overview" class="orbit-tab-btn font-bold text-brand-navy transition" aria-selected="true">نظرة عامة</button>
                                         <button type="button" data-orbit-tab="activities" class="orbit-tab-btn font-medium text-slate-400 hover:text-brand-navy transition" aria-selected="false">الأنشطة</button>
@@ -837,7 +933,7 @@
                                 </div>
 
                                 <!-- محتوى البطاقة -->
-                                <div id="orbit-card-body" class="space-y-4">
+                                <div id="orbit-card-body" class="space-y-3 sm:space-y-4">
                                     <div class="flex items-center gap-4">
                                         <!-- المربع الملون مع الرقم (1–9 بدون صفر) متمركز تماماً فوق النجمة -->
                                         <div id="orbit-num-badge" class="orbit-num-badge shrink-0">
@@ -854,8 +950,8 @@
                                     </div>
 
                                     <!-- الوصف أو الأنشطة -->
-                                    <p id="orbit-desc" class="text-xs sm:text-[13px] text-slate-600 leading-relaxed min-h-[76px]"></p>
-                                    <ul id="orbit-activities" class="hidden flex flex-wrap gap-1.5 min-h-[76px] content-start"></ul>
+                                    <p id="orbit-desc" class="text-[12px] sm:text-[13px] text-slate-600 leading-relaxed min-h-0 sm:min-h-[76px] line-clamp-3 sm:line-clamp-none"></p>
+                                    <ul id="orbit-activities" class="hidden flex flex-wrap gap-1.5 min-h-0 sm:min-h-[76px] content-start"></ul>
 
                                     <!-- التفاعل -->
                                     <div class="flex items-center justify-between pt-3 border-t border-slate-200/70">
@@ -884,12 +980,12 @@
                     </div>
 
                     <!-- شريط المصغرات السفلي المتحرك -->
-                    <div class="relative z-10 mt-8 pt-6 border-t border-slate-200/80 flex items-center justify-center gap-2 sm:gap-3">
+                    <div class="relative z-10 mt-3 sm:mt-8 pt-3 sm:pt-6 border-t border-slate-200/80 flex items-center justify-center gap-1.5 sm:gap-3">
                         <button
                             id="orbit-prev-btn"
                             type="button"
                             aria-label="النادي السابق"
-                            class="w-9 h-9 rounded-full bg-white border border-slate-200 hover:border-brand-navy text-brand-navy flex items-center justify-center shrink-0 transition shadow-sm"
+                            class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border border-slate-200 hover:border-brand-navy text-brand-navy flex items-center justify-center shrink-0 transition shadow-sm"
                         >
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                         </button>
@@ -902,7 +998,7 @@
                             id="orbit-next-btn"
                             type="button"
                             aria-label="النادي التالي"
-                            class="w-9 h-9 rounded-full bg-brand-navy hover:bg-brand-deep text-white flex items-center justify-center shrink-0 transition shadow-sm"
+                            class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-brand-navy hover:bg-brand-deep text-white flex items-center justify-center shrink-0 transition shadow-sm"
                         >
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
                         </button>
@@ -1503,6 +1599,12 @@
                 <span class="text-slate-300">|</span>
                 <a href="mailto:aracstechnologies@gmail.com" class="hover:text-brand-navy hover:underline whitespace-nowrap">aracstechnologies@gmail.com</a>
             </p>
+            <p class="mt-2 text-[10px] sm:text-[11px] text-slate-400">
+                developed by
+                <a href="https://www.instagram.com/aracstech/" target="_blank" rel="noopener noreferrer" class="hover:text-brand-navy hover:underline font-semibold">@aracstech</a>
+                <span class="mx-1 text-slate-300">|</span>
+                <a href="https://www.aracs.tech" target="_blank" rel="noopener noreferrer" class="hover:text-brand-navy hover:underline font-semibold">www.aracs.tech</a>
+            </p>
         </div>
     </footer>
 
@@ -2043,6 +2145,122 @@
 
             // ==================== 5. الـ Hero وشريط البلديات المتحرك ====================
             function initHero() {
+                // فيديو الواجهة + بوابة الدخول (الشعار + اكتشف الآن)
+                const video = document.getElementById('hero-video');
+                const soundBtn = document.getElementById('hero-sound-btn');
+                const soundIcon = document.getElementById('hero-sound-icon');
+                const soundNote = document.getElementById('hero-sound-note');
+                const introGate = document.getElementById('intro-gate');
+                const introBtn = document.getElementById('intro-discover-btn');
+                let soundEnabled = false;
+                let noteHidden = false;
+                let introDismissed = false;
+
+                const setIcon = (muted) => {
+                    if (!soundIcon) return;
+                    soundIcon.innerHTML = muted
+                        ? '<path stroke-linecap="round" stroke-linejoin="round" d="M11 5 6 9H3v6h3l5 4V5Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M16 9l4 4m0-4-4 4"/>'
+                        : '<path stroke-linecap="round" stroke-linejoin="round" d="M11 5 6 9H3v6h3l5 4V5Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 9a3 3 0 010 6"/><path stroke-linecap="round" stroke-linejoin="round" d="M18.5 5.5a7 7 0 010 13"/>';
+                };
+                const syncBtn = () => {
+                    if (!soundBtn || !video) return;
+                    const muted = !!video.muted || video.volume === 0;
+                    soundBtn.setAttribute('aria-pressed', String(!muted));
+                    soundBtn.setAttribute('aria-label', muted ? 'تشغيل الصوت' : 'كتم الصوت');
+                    soundBtn.title = muted ? 'تشغيل الصوت' : 'كتم الصوت';
+                    setIcon(muted);
+                };
+                const hideNote = (delay = 0) => {
+                    if (!soundNote || noteHidden) return;
+                    noteHidden = true;
+                    window.setTimeout(() => {
+                        soundNote.classList.add('opacity-0');
+                        window.setTimeout(() => { if (soundNote) soundNote.style.display = 'none'; }, 500);
+                    }, delay);
+                };
+                const tryPlay = () => { if (video) { const p = video.play(); if (p && p.catch) p.catch(() => {}); } };
+                const enableSound = async () => {
+                    if (!video) return;
+                    try {
+                        video.muted = false;
+                        video.volume = 1;
+                        await video.play();
+                        soundEnabled = true;
+                        syncBtn();
+                        hideNote(1800);
+                    } catch (err) {
+                        video.muted = true;
+                        video.volume = 0;
+                        syncBtn();
+                    }
+                };
+                const dismissIntro = async (playWithSound = true) => {
+                    if (introDismissed) return;
+                    introDismissed = true;
+                    try { localStorage.setItem('yd_intro_seen', '1'); } catch (_) {}
+                    if (introGate) {
+                        introGate.classList.add('opacity-0', 'pointer-events-none');
+                        window.setTimeout(() => { introGate.style.display = 'none'; }, 500);
+                    }
+                    if (video) {
+                        try {
+                            if (playWithSound) {
+                                video.muted = false;
+                                video.volume = 1;
+                                video.currentTime = 0;
+                                await video.play();
+                                soundEnabled = true;
+                            } else {
+                                video.muted = true;
+                                video.volume = 0;
+                                await video.play();
+                            }
+                        } catch (err) {
+                            video.muted = !playWithSound ? true : true;
+                            tryPlay();
+                        }
+                        syncBtn();
+                        hideNote(playWithSound ? 2500 : 8000);
+                    }
+                };
+
+                if (video) {
+                    video.muted = true;
+                    video.volume = 0;
+                    video.playsInline = true;
+                    syncBtn();
+                }
+
+                // Show intro gate on load: logo + Discover. Clicking Discover launches video with audio.
+                if (introGate && introBtn) {
+                    if (video) { video.pause(); video.currentTime = 0; }
+                } else {
+                    // Fallback if gate missing: behave as normal.
+                    introDismissed = true;
+                    if (video) tryPlay();
+                }
+
+                if (introBtn) {
+                    introBtn.addEventListener('click', (e) => { e.preventDefault(); dismissIntro(true); });
+                }
+
+                // زر الصوت العائم (يعمل دائماً)
+                if (soundBtn && video) {
+                    soundBtn.addEventListener('click', async (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        if (video.muted || video.volume === 0) {
+                            await enableSound();
+                        } else {
+                            video.muted = true;
+                            video.volume = 0;
+                            soundEnabled = false;
+                            syncBtn();
+                        }
+                        hideNote(0);
+                    });
+                }
+
                 const track = document.getElementById('hero-marquee-track');
                 if (track) {
                     const makePill = (c) => `
@@ -2387,13 +2605,13 @@
                 function syncThumbPosition(smooth = true) {
                     const activeThumb = thumbTrack.querySelector(`[data-orbit-thumb="${activeIdx}"]`);
                     if (!activeThumb || !thumbWin) return;
+                    // Scroll only the horizontal thumbnail container (never the page).
+                    const targetLeft = activeThumb.offsetLeft - (thumbWin.clientWidth / 2) + (activeThumb.clientWidth / 2);
+                    const maxLeft = Math.max(0, thumbWin.scrollWidth - thumbWin.clientWidth);
+                    const left = Math.min(maxLeft, Math.max(0, targetLeft));
                     try {
-                        activeThumb.scrollIntoView({
-                            behavior: smooth && !reducedMotion ? 'smooth' : 'auto',
-                            inline: 'center',
-                            block: 'nearest'
-                        });
-                    } catch (_) {}
+                        thumbWin.scrollTo({ left, behavior: smooth && !reducedMotion ? 'smooth' : 'auto' });
+                    } catch (_) { thumbWin.scrollLeft = left; }
                 }
 
                 function updateCopyAndCard(i) {
@@ -3508,6 +3726,19 @@
                 } catch (err) {
                     console.error('App init error:', err);
                 }
+            }
+
+            // Always open at the hero on a fresh visit (no hash). Prevents browser scroll restoration
+            // and any stray scrollIntoView from landing the user mid-page.
+            if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+            if (!window.location.hash) {
+                window.scrollTo(0, 0);
+                document.addEventListener('DOMContentLoaded', () => {
+                    if (!window.location.hash) window.scrollTo(0, 0);
+                }, { once: true });
+                window.addEventListener('load', () => {
+                    if (!window.location.hash) window.scrollTo(0, 0);
+                }, { once: true });
             }
 
             if (document.readyState === 'loading') {
