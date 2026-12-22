@@ -1,0 +1,537 @@
+ARACS TECHNOLOGIES
+END-TO-END SOLUTIONS
+
+YOU HAVE THE IDEA,
+WE MAKE IT REAL.
+
+A complete identity system for problem-solving, technology, innovation, student development and professional delivery.
+
+VERSION: 1.4
+DATE: November 2026
+STATUS: Working brand system
+Document Reference: ARACS TECHNOLOGIES Brand Guidelines + Brand Kit Version 1.0
+
+================================================================================
+01 / BRAND FOUNDATION
+================================================================================
+
+--- PAGE 02: Brand at a glance ---
+The shortest possible explanation of what ARACS is and why it exists.
+
+- MASTER LINE: You have the idea. We make it real.
+- SUPPORTING: One Idea. One Partner.
+- DESCRIPTOR: End-to-End Solutions.
+- BRAND ROLE: ARACS is a technology problem-solving partner.
+- CORE PRINCIPLE: Problem first, solution second, technology third.
+
+What people should feel:
+"They understand the problem, they know how to build the solution, and they can guide me from the first unclear thought to something real and professional."
+
+Core promise:
+Do not sell technology for its own sake. Sell clarity, execution and outcomes.
+
+Primary audiences:
+University students, young innovators, professionals, companies, agencies, organizations and institutions.
+
+--- PAGE 03: From issue to impact ---
+ARACS is defined by the problem it solves and the confidence it creates in the people who bring the problem.
+
+1. LISTEN
+   Understand the idea, issue, context, constraints and desired outcome.
+2. SHAPE
+   Turn ambiguity into a brief, priorities, architecture, plan and prototype.
+3. BUILD
+   Engineer the right combination of software, hardware, design, AI, automation and content.
+4. PROVE
+   Test, validate, document, present and refine until the solution is credible and useful.
+5. MOVE FORWARD
+   Launch, support, improve and scale when the context requires it. The relationship does not have to end at delivery.
+
+Flow:
+IDEA → PLAN  |  PLAN → PROTOTYPE  |  PROTOTYPE → REAL  |  REAL → GROW
+
+--- PAGE 04: Purpose, mission, vision ---
+Use these statements as the internal north star. Public messaging can stay shorter.
+
+- PURPOSE:
+  Turn problems, ideas and potential into practical, professional outcomes.
+- MISSION:
+  Help people and organizations move from uncertainty to a working solution through thoughtful technology, engineering and guidance.
+- VISION:
+  Make ARACS the trusted bridge between an idea and its real-world execution — from a student project to a professional business system.
+
+Internal test:
+Every new offer, project, partnership or piece of content should answer at least one of these questions:
+- Does it solve a real problem?
+- Does it help someone make an idea more real?
+- Does it increase professionalism, capability or outcomes?
+
+================================================================================
+02 / POSITIONING
+================================================================================
+
+--- PAGE 05: Positioning statement ---
+ARACS should occupy the space between "just an agency" and "just a tech vendor".
+
+ARACS Technologies is a technology problem-solving partner for people and organizations that have an idea, challenge or need but want professional help turning it into something real.
+
+We combine discovery, design, engineering, prototyping and delivery across digital products, software, AI, automation, IoT and technical project support.
+
+What we are NOT:
+- Code-only provider
+- Template agency
+- Hardware-only
+
+What we ARE:
+- Problem solver
+- Builder
+- Partner
+
+Reason to believe:
+The system is intentionally end-to-end: the current brand kit already presents "IDEATE / ENGINEER / BUILD / LAUNCH / SCALE".
+
+Brand position in one line:
+You have the idea. We make it real.
+
+--- PAGE 06: Audience architecture ---
+One core brand, different reasons to believe. The voice changes by context; the promise stays consistent.
+
+- University students:
+  Need: project direction, professionalization, career readiness. ARACS helps turn academic work into credible, well-engineered, well-presented output.
+- Innovators / entrepreneurs:
+  Need: prototype, validation, technical execution. ARACS converts a concept into a tested prototype or digital product.
+- Companies / professionals:
+  Need: solve operational or digital issues. ARACS diagnoses the need and builds the right system instead of selling a fixed template.
+- Agencies / partners:
+  Need: technical delivery capacity. ARACS can operate as a specialized build and technology partner behind the scenes.
+- Organizations / institutions:
+  Need: structured digital or technical solutions. ARACS translates requirements into usable systems, workflows and deliverables.
+
+Common denominator:
+Every audience has something they want to make clearer, better, faster, more professional or more real.
+
+--- PAGE 07: Value proposition and promise ---
+Translate capabilities into outcomes. Avoid leading with a long service list.
+
+- CLARITY: We make the problem understandable before choosing a solution.
+- FIT: We design around the actual context instead of forcing a generic product.
+- EXECUTION: We can move from plan to prototype to a functioning deliverable.
+- PROFESSIONALISM: We care about structure, documentation, presentation and polish — especially for student work.
+- CONTINUITY: When needed, we remain available for iteration, support and growth.
+
+MASTER PROMISE:
+You have the idea. We make it real.
+
+================================================================================
+03 / MESSAGING
+================================================================================
+
+--- PAGE 08: Message hierarchy ---
+Use a disciplined order so ARACS is understood in seconds.
+
+- 01 - MASTER: You have the idea. We make it real.
+- 02 - EXPLANATION: A technology problem-solving partner for people and organizations.
+- 03 - PROOF: Discovery + design + engineering + build + launch + scale.
+- 04 - DETAIL: Digital products, software, AI, automation, IoT, technical project support and more.
+
+MESSAGE DISCIPLINE:
+Lead with the outcome or transformation. Bring the technology vocabulary second.
+
+--- PAGE 09: Brand pillars ---
+Preserve the current five-pillar logic from the supplied brand kit, but explain each in the new problem-to-reality story.
+
+- 01 / IDEATE: Every innovation begins with an idea. Discovery, problem framing, opportunity definition.
+- 02 / ENGINEER: Design the best technical solution. Architecture, UI/UX, system design, electronics, integrations.
+- 03 / BUILD: Develop hardware and software. Implementation, prototyping, testing, refinement.
+- 04 / LAUNCH: Bring products to the real world. Delivery, documentation, presentation, onboarding.
+- 05 / SCALE: Support long-term growth. Iteration, maintenance, optimization, extensions.
+
+Internal use:
+These pillars can become the backbone of proposals, service pages, case studies, project phases and student project roadmaps.
+
+Recommended narrative:
+IDEATE → ENGINEER → BUILD → LAUNCH → SCALE.
+
+--- PAGE 10: Brand personality ---
+A five-axis personality keeps ARACS consistent across a website, proposal, workshop, post or meeting.
+
+- CAPABLE: Not arrogant. Show competence through clarity and proof.
+- TECHNICAL: Not obscure. Explain complex things simply.
+- AMBITIOUS: Not unrealistic. Aim high, scope honestly.
+- HUMAN: Not informal. Warm, direct, respectful.
+- PRACTICAL: Not boring. Focus on what gets built, changed or improved.
+
+Brand archetype:
+The builder-guide. ARACS should feel like the person who can both explain the way forward and actually build the thing.
+
+--- PAGE 11: Voice and writing rules ---
+Professional enough for companies, understandable enough for students.
+
+- CLEAR: Say what it is, who it helps and what changes. "We build a management system for..."
+- DIRECT: Use active verbs. "We diagnose, design and build."
+- SPECIFIC: Use concrete outcomes. "Automate intake and reduce manual entry."
+- SUPPORTIVE: Guide without talking down. "Here is the simplest way to approach it."
+- CONFIDENT: State capability without hype. "We can prototype this." not "We will revolutionize everything."
+
+Avoid:
+Buzzword stacking, fake urgency, excessive exclamation marks, unexplained acronyms, inflated promises, and generic claims such as "best in the world".
+
+--- PAGE 12: Message examples ---
+Same brand, adapted language.
+
+- WEBSITE HERO:
+  You have the idea. We make it real.
+  From unclear needs to professional technology solutions — strategy, design, engineering and delivery in one partner.
+- COMPANY:
+  Have a process that no longer works? Tell us what is slow, manual, disconnected or unclear. We will help define and build a better system.
+- STUDENT:
+  Your project should look like the work you are capable of. We help students structure, build, document and present serious technical projects that support their next career step.
+- AGENCY PARTNER:
+  Need the technical team behind the delivery? ARACS can support design, development, prototyping, integration and technical execution as a partner.
+
+--- PAGE 13: Taglines, descriptors and naming ---
+A small hierarchy avoids competing slogans.
+
+- PRIMARY MASTER LINE: You have the idea. We make it real.
+- SUPPORTING PROPOSITION: One Idea. One Partner.
+- CURRENT DESCRIPTOR: End-to-End Solutions.
+- PROBLEM-SOLVING CAMPAIGN: They have the issue. We have the solution.
+
+Note: Use the problem-solving line as campaign copy or a section message, not as a competing master slogan.
+
+Naming rule for offers:
+Use descriptive names first; avoid adding "Tech", "AI", "Solutions" or "Pro" to everything. Let the parent brand carry credibility.
+
+================================================================================
+04 / LOGO SYSTEM
+================================================================================
+
+--- PAGE 14: Logo family ---
+The source brand kit shows horizontal, stacked and symbol-only forms.
+
+- Primary horizontal:
+  Default for websites, proposals, invoices, email signatures, presentations and formal documents.
+- Stacked:
+  Use where the available space is portrait or centered; the symbol can sit above the name.
+- Symbol-only:
+  Use for favicons, social avatars, compact navigation, app icons and secondary brand signatures.
+
+Rule:
+Do not rotate, stretch, recolor, add shadows or place on busy backgrounds. The supplied brand kit explicitly shows these as "don't" examples.
+
+--- PAGE 15: Logo anatomy and interpretive reading ---
+The following is a brand-language interpretation, not a claim about a documented original construction grid.
+
+- UPWARD ARROW: Progress, direction, growth.
+- UPPER PEAK: A visual cue for aspiration and ascent.
+- CONTINUOUS LOOP: Connection, continuity, systems.
+- BASE FORMS: A grounded, engineered stance.
+
+Never redraw the symbol by hand. Use the supplied master artwork or official vector artwork. The symbol is an identity, not an illustration.
+
+--- PAGE 16: Clear space and minimum size ---
+A simple, consistent protection zone keeps the logo legible.
+
+CLEAR SPACE = at least the height of the ARACS "A" as a simple visual unit.
+
+- DIGITAL: 120 px+ — Recommended width for primary horizontal use.
+- PRINT: 30 mm+ — Recommended width for small formal print.
+- SYMBOL: 24 px+ — Use symbol-only below the text lockup size.
+
+Practical rule:
+When exact construction specs are unavailable, keep generous breathing room and never let nearby text or graphics touch the logo. Minimum sizes are recommendations for legibility, not replacements for production proofing.
+
+--- PAGE 17: Logo on backgrounds ---
+Color contrast is part of brand consistency.
+
+- PREFERRED: Use the full-color logo on clean light surfaces.
+- PREFERRED DARK: Use the white logo on dark navy or other high-contrast dark fields.
+- BUSY PHOTOGRAPHY: Prefer a quiet image area, add a solid overlay panel or use the symbol as a secondary mark. Never place the full logo over high-detail imagery.
+
+--- PAGE 18: Logo misuse ---
+Consistency means knowing what not to do.
+
+- DO NOT STRETCH: Unequal horizontal / vertical scaling.
+- DO NOT ROTATE: Keep the symbol upright.
+- DO NOT RECOLOR: No arbitrary gradients, neon fills or brand-inconsistent hues.
+- DO NOT ADD EFFECTS: No glow, bevel, drop shadow or 3D treatment.
+- DO NOT CROWD: Respect clear space.
+- DO NOT REBUILD: Do not substitute fonts or redraw components.
+- DO NOT CLUTTER: Avoid busy backgrounds behind the full lockup.
+- DO NOT SEPARATE: Do not scatter symbol, wordmark and descriptor into unrelated pieces.
+
+================================================================================
+05 / VISUAL LANGUAGE
+================================================================================
+
+--- PAGE 19: Core color palette ---
+These six colors are the source-defined palette visible in the supplied brand kit.
+
+- DEEP ENGINEERING BLUE: #0F5E92 — Primary / technology / security / professionalism
+- INNOVATION TEAL: #35C3C7 — Innovation / ideas / creativity / future
+- MIDNIGHT NAVY: #083867 — Headers / backgrounds / premium sections
+- WHITE: #FFFFFF — Clean / simple / modern
+- LIGHT GRAY: #F5F7FA — Subtle surfaces
+- DARK GRAY: #2D3748 — Text / paragraphs / icons / borders
+
+--- PAGE 20: Color strategy and contrast ---
+Use color by job, not by decoration.
+
+Recommended application ratio:
+Conceptual ratio: 45% white/light, 25% navy, 15% blue, 10% teal, 5% supporting tints. This is a recommendation for layout balance, not a fixed numerical brand requirement.
+
+CONTRAST NOTE:
+Teal is an accent color. Avoid using the core teal as long body text on white; the source teal is too light for strong text contrast. For text, prefer Midnight Navy, Deep Engineering Blue or Dark Gray.
+
+- NAVY / WHITE: High contrast, premium, primary
+- BLUE / WHITE: Technical, informative, active
+- DARK / WHITE: Body copy, neutral structure
+- TEAL / WHITE: Accent, highlight, direction
+
+================================================================================
+06 / TYPOGRAPHY
+================================================================================
+
+--- PAGE 21: Type system ---
+The supplied brand kit specifies Poppins as the primary typeface.
+
+POPPINS
+Primary brand typeface. Use a broad range of weights to create hierarchy while keeping the family consistent.
+
+- LIGHT: Titles with restraint / supporting display
+- REGULAR: Primary reading
+- MEDIUM: Subsections / navigation
+- SEMIBOLD: Section titles / emphasis
+- BOLD: Hero statements / key claims
+
+Fallback rendering in the supplied PDF used a clean sans-serif substitute because Poppins font files were not supplied in the source package. Brand applications should use Poppins.
+Do not mix multiple display typefaces. Let the ARACS color system and spacing create variation.
+
+--- PAGE 22: Hierarchy and text proportions ---
+Translate the source pixel hierarchy into reusable layout behavior.
+
+- H1 — 56–72 px / Bold: Hero statements, campaign pages, major titles
+- H2 — 32 px / SemiBold: Section titles, key claims
+- H3 — 24 px / Medium: Subsections, cards, UI groups
+- BODY — 18 px / Regular: Primary reading copy
+- CAPTION — 14 px / Regular: Meta, notes, labels
+
+Recommended print translation:
+Keep display sizes optically large, use generous leading and avoid long all-caps paragraphs.
+
+================================================================================
+07 / LAYOUT
+================================================================================
+
+--- PAGE 23: Grid, spacing and alignment ---
+The brand should feel engineered: consistent edges, measured gaps and purposeful whitespace.
+
+- BASE GRID: 8 px digital rhythm is a useful default. Use multiples of 8 for padding, gaps and component sizing when practical.
+- PAGE MARGINS: Keep formal documents generous. Use a strong left edge and avoid centered layouts by default.
+- HIERARCHY: One dominant statement, one explanation, one action. Avoid giving every element equal weight.
+- WHITESPACE: ARACS should feel precise, not crowded.
+
+--- PAGE 24: Graphic language ---
+Turn the logo vocabulary into a flexible visual system without modifying the logo itself.
+
+- 01 / TRAJECTORY: Recommended shapes: diagonal trajectories. Imply movement, progress and direction.
+- 02 / CONTINUITY: Linked loops and rounded paths. Imply connected systems and continuity.
+- 03 / MODULES: Modular blocks, clean dividers and precise rounded containers. Imply engineered structure.
+
+The look should imply movement and systems, not sci-fi decoration.
+Avoid: random circuit-board lines, excessive 3D chrome, generic "AI brain" imagery, and decorative technology clichés that do not communicate the project.
+
+--- PAGE 25: Iconography ---
+A coherent icon system supports software, proposals, dashboards and social content.
+
+- SYSTEM: Core system / integration
+- MOBILE: Apps / responsive experiences
+- DESKTOP: Software / operations
+- AI / CHIP: AI / intelligence / computing
+- FLOW: Process / workflow
+- SEARCH: Discovery / finding / analysis
+- ANALYTICS: Data / measurement
+- PEOPLE: Students / teams / community
+
+Source direction:
+Outline style, rounded corners, minimal geometry, approximately 2 px digital stroke, using blue + teal as the primary icon colors.
+
+--- PAGE 26: Photography and imagery ---
+Images should show people doing real work, not generic "technology".
+
+- REAL: People solving, building, learning and presenting.
+- PREFERRED SUBJECTS: Student project teams and prototypes; engineers, designers and business users; workshops, testing, deployment and results.
+- VISUAL TREATMENT: Clean crops, purposeful negative space, natural lighting where possible, and brand overlays used sparingly. Teal can act as a directional highlight rather than a universal photo filter.
+- AVOID: Stock "hacker" scenes, exaggerated holograms, hands typing on anonymous keyboards, and image filters that overpower the real subject.
+
+================================================================================
+08 / DIGITAL EXPERIENCE
+================================================================================
+
+--- PAGE 27: UI and product design ---
+ARACS digital products should feel structured, fast to understand and visually connected to the parent brand.
+
+- UI PRINCIPLE: One clear primary action; left-aligned information architecture; strong contrast; minimal decoration; 8 px spacing rhythm.
+- CONTAINERS: Rounded but not playful containers; consistent iconography.
+- STATUS: Clear status, clear next step, clear outcome.
+- EXPERIENCE: Design for quick comprehension and obvious progression.
+
+Example product framing:
+PROJECTS: 12  |  IN PROGRESS: 5  |  DELIVERED: 7
+
+--- PAGE 28: Social media system ---
+ARACS should look recognizable even when the logo is small or absent.
+
+- 01 / HOOK (IDEA): "The problem was not the software. The problem was the workflow."
+- 02 / PROCESS (BUILD): Show one stage of engineering, prototyping or testing.
+- 03 / RESULT (REAL): Show the outcome, lesson, metric or deliverable.
+
+Content rule:
+The feed should show how ARACS thinks and builds, not only what ARACS sells. Behind-the-scenes, case studies, before/after workflows, student project journeys and technical lessons are powerful proof.
+
+Suggested recurring series:
+"Problem / Solution", "From Idea to Prototype", "Project Clinic", "Built with ARACS", "Career Ready", "Behind the Build".
+
+================================================================================
+09 / APPLICATIONS
+================================================================================
+
+--- PAGE 29: Corporate communications ---
+Make every formal touchpoint feel like the same organization.
+
+- PROPOSAL COVER: Logo + project title + master line; generous whitespace.
+- QUOTATION / INVOICE: Primary horizontal logo; clean hierarchy; dark navy headers and teal status accents.
+- EMAIL SIGNATURE: Symbol or horizontal lockup; name, role, contacts; avoid clutter.
+- PRESENTATION DECK: Strong opening statement, numbered sections, one message per slide, consistent footer.
+- CASE STUDY: Issue → approach → build → result → next step.
+- LETTERHEAD: White base, disciplined top area, small symbol watermark only when useful.
+
+Formal communications should feel 70% structured, 20% expressive and 10% decorative. This keeps the technology message in front.
+
+--- PAGE 30: Student and career system ---
+ARACS can be a professionalization layer for university work without replacing the student's ownership of the project.
+
+- 01 / DISCOVER: Project scope, requirements, research question, deliverables and deadlines.
+- 02 / STRUCTURE: Architecture, milestones, roles, documentation plan and prototype path.
+- 03 / BUILD: Technical development, testing, iteration and presentation assets.
+- 04 / PROFESSIONALIZE: Clean README, diagrams, demo flow, slides, report polish and portfolio story.
+
+Ethical rule:
+The student should understand, own and be able to explain their work. ARACS should support capability and quality, not encourage academic misrepresentation.
+
+Career message:
+"Your project is not only a grade. It can become evidence of what you can do."
+
+--- PAGE 31: Agencies, companies and partners ---
+ARACS can sit in front of the client, behind another agency, or beside an internal team — as long as the role is clear.
+
+PARTNER PRINCIPLE:
+Bring the gap. We bring the technical capability.
+
+- WHITE-LABEL: Build under partner brand when contractually agreed.
+- CO-DELIVERY: Work alongside an internal or agency team.
+- SPECIALIST: Provide specific engineering, AI, IoT or product expertise.
+- END-TO-END: Own the journey from discovery to launch when appropriate.
+
+Partner communications should never imply a relationship that does not exist. Be precise about ownership, delivery and credits.
+
+================================================================================
+10 / BRAND ARCHITECTURE
+================================================================================
+
+--- PAGE 32: Projects under ARACS ---
+The parent brand should carry trust; individual products can have their own names without breaking the system.
+
+PARENT BRAND: ARACS TECHNOLOGIES
+
+- ARACS / PRODUCT: Product name + descriptor. Keep ARACS visible.
+- ARACS / SERVICE: ARACS service name, no competing standalone identity unless strategic.
+- PARTNER DELIVERY: "Delivered by ARACS Technologies" or agreed crediting language.
+- STUDENT PROGRAM: Use an ARACS educational/program descriptor rather than creating a confusing sub-brand.
+
+Logo rule:
+Do not create improvised symbol combinations by modifying the master ARACS logo. Use the parent logo as a signature next to the project identity.
+
+--- PAGE 33: Experience journey ---
+Brand consistency includes the service experience, not only graphics.
+
+- 01 / CONTACT: The client/student can explain the issue or idea in simple words.
+- 02 / DISCOVERY: ARACS asks the right questions and defines scope.
+- 03 / SOLUTION: A clear plan, estimate, architecture or prototype appears.
+- 04 / BUILD: Progress is visible; communication is structured.
+- 05 / DELIVER: The result is usable, documented and presented professionally.
+- 06 / EVOLVE: Feedback becomes improvement, support or a next phase.
+
+The customer should repeatedly feel:
+"I know what is happening, why it is happening, and what comes next."
+
+================================================================================
+11 / CONTENT & PROOF
+================================================================================
+
+--- PAGE 34: Case study and portfolio framework ---
+Show the transformation, not only the finished screenshot.
+
+- PROBLEM: What was unclear, slow, manual, risky or missing?
+- CONTEXT: Who used it? What constraints mattered?
+- APPROACH: Why this solution? Which technologies or methods mattered?
+- BUILD: What was designed, engineered, tested and changed?
+- RESULT: What improved? What was delivered?
+- LESSON: What was learned or what comes next?
+
+Student case studies:
+Include the student role, project ownership, technical decisions, demo, documentation and learning outcome.
+
+Company case studies:
+Include the business issue, workflow before/after, delivered solution, adoption and next-step potential.
+
+================================================================================
+12 / BRAND KIT
+================================================================================
+
+--- PAGE 35: Brand kit inventory ---
+What the team should keep together so the system stays usable six months from now.
+
+- 01 / LOGO MASTERS: Primary horizontal, stacked, symbol-only; full color + white + navy.
+- 02 / COLOR TOKENS: HEX values, usage guidance and accessibility note.
+- 03 / TYPOGRAPHY: Poppins hierarchy, weights and fallback behavior.
+- 04 / MESSAGING: Master line, supporting proposition, descriptor, problem-solving campaign line.
+- 05 / ICONOGRAPHY: Outline icons, rounded corners, blue/teal stroke direction.
+- 06 / TEMPLATES: Social post, presentation, proposal, report, case study, email signature.
+- 07 / GUIDELINES: This document: rules, examples, governance and checklist.
+- 08 / SOURCE: Original supplied brand kit retained as reference until vector masters are available.
+
+Folder recommendation:
+/01_LOGOS /02_COLORS /03_TYPE /04_MESSAGING /05_ICONS /06_TEMPLATES /07_GUIDELINES /08_SOURCE
+
+--- PAGE 36: Final brand checklist ---
+A compact approval gate for anything published as ARACS.
+
+- MESSAGE: Can someone understand the problem solved or the idea made real?
+- LOGO: Is the correct lockup used with enough space and contrast?
+- TYPE: Is Poppins used in brand applications with a clear hierarchy?
+- COLOR: Are navy/blue carrying the information while teal accents the system?
+- LAYOUT: Is there one primary message and enough breathing room?
+- TONE: Is the copy direct, confident, human and specific?
+- PROOF: Does the content show what was actually built, learned or improved?
+- OWNERSHIP: Are project credits and partner roles represented accurately?
+- GOVERNANCE: One owner approves final public-facing identity decisions. New sub-brands, campaigns and templates should be checked against this system before release.
+
+================================================================================
+BACK COVER / CONTACT (PAGE 37)
+================================================================================
+
+ARACS TECHNOLOGIES
+END-TO-END SOLUTIONS
+
+YOU HAVE THE IDEA.
+WE MAKE IT REAL.
+
+One Idea. One Partner. End-to-End Solutions.
+
+Email: aracstechnologies@gmail.com
+Phone: +213 (0) 550 0440 08
+Website: www.aracs.tech
+Social: @aracstech
+
+ARACS TECHNOLOGIES Brand Guidelines + Brand Kit Version 1.0

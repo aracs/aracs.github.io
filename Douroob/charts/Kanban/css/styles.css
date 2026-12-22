@@ -1,0 +1,6 @@
+body { font-family: 'Cairo', sans-serif; background-color: #F5F7F8; }
+        .kanban-column { min-height: 500px; transition: background-color 0.2s; }
+        .kanban-column.drag-over { background-color: rgba(212, 161, 92, 0.1); border: 2px dashed #D4A15C; }
+        .task-card { cursor: grab; transition: transform 0.2s, box-shadow 0.2s; }
+        .task-card:active { cursor: grabbing; transform: scale(1.02); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+        .task-card.dragging { opacity: 0.5; }
