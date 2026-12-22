@@ -1,8 +1,0 @@
-body { font-family: 'Cairo', sans-serif; background-color: #F5F7F8; }
-        .bone-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
-        .bone-card:hover { transform: scale(1.02); box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1); }
-        .rib-right::before { content: ''; position: absolute; left: -2rem; top: 2rem; width: 2rem; height: 4px; z-index: 0; }
-        .rib-left::after { content: ''; position: absolute; right: -2rem; top: 2rem; width: 2rem; height: 4px; z-index: 0; }
-    
-
-.${ribClass}:nth-child(${index+1})::${isRight?'before':'after'} { background-color: ${cat.color} !important; }
