@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yaqeen | Navigate the Noise</title>
+    <meta name="description" content="Yaqeen is an AI-powered fact-checking engine. Paste a news article, headline, link, or claim and verify it with live web search and transparent AI reasoning.">
+    <meta name="keywords" content="Yaqeen, fact check, misinformation, verification, AI, news, source checking">
+    <meta name="author" content="NeoChip Dev">
+    <meta name="theme-color" content="#0f0f0f">
+    <link rel="canonical" href="https://aracs.github.io/Yaqeen/">
+
+    <!-- Open Graph (Facebook, LinkedIn, WhatsApp, Discord, Telegram) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Yaqeen">
+    <meta property="og:url" content="https://aracs.github.io/Yaqeen/">
+    <meta property="og:title" content="Yaqeen | Navigate the Noise">
+    <meta property="og:description" content="AI-powered fact-checking with live web verification. Paste a claim, headline, or link and separate signal from noise.">
+    <meta property="og:image" content="https://aracs.github.io/Yaqeen/assets/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Yaqeen - Navigate the Noise. AI-powered fact checking.">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://aracs.github.io/Yaqeen/">
+    <meta name="twitter:title" content="Yaqeen | Navigate the Noise">
+    <meta name="twitter:description" content="AI-powered fact-checking with live web verification. Paste a claim, headline, or link and separate signal from noise.">
+    <meta name="twitter:image" content="https://aracs.github.io/Yaqeen/assets/og-image.png">
+    <meta name="twitter:image:alt" content="Yaqeen - Navigate the Noise. AI-powered fact checking.">
+
+    <!-- Icons -->
+    <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600&family=Playfair+Display:ital,wght@0,400;0,600;0,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600&display=swap" rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<!-- Toast Notification Container -->
+<div id="toast-container"></div>
+
+<!-- Navigation -->
+<nav>
+    <div style="display: flex; flex-direction: column;">
+        <div class="logo">
+            <img src="assets/yaqeen-logo.png" alt="Yaqeen Logo" class="yaqeen-icon">
+            YAQEEN
+        </div>
+        <div class="logo-slogan" data-i18n="slogan">Navigate the Noise</div>
+    </div>
+    <div class="nav-actions">
+        <span class="greeting" id="nav-greeting"><i data-lucide="shield-check"></i> <span></span></span>
+        <!-- Mobile Menu Toggle -->
+        <button class="btn-outline mobile-menu-toggle" onclick="toggleMobileSidebar()" style="padding: 0.4rem; border: none; background: transparent;">
+            <i data-lucide="menu"></i>
+        </button>
+        <button class="btn-outline" id="auth-btn" onclick="handleAuthClick()">
+            <i data-lucide="log-in" id="auth-btn-icon"></i> <span id="auth-btn-text" data-i18n="signin_btn">Sign In</span>
+        </button>
+    </div>
+</nav>
+
+<!-- App Layout Container -->
+<div class="app-layout">
+    
+    <!-- Sidebar (History Panel) -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <button class="icon-btn" id="sidebar-collapse-btn" onclick="toggleSidebarCollapse()" title="Toggle Sidebar" style="padding: 0.4rem; border: none; color: var(--text-main); flex-shrink: 0; margin-right: 0.5rem;">
+                <i data-lucide="panel-left-close" id="sidebar-collapse-icon"></i>
+            </button>
+            <div class="sidebar-title-wrapper" id="sidebar-title-wrapper">
+                <i data-lucide="database" style="color: var(--text-muted); flex-shrink: 0;"></i>
+                <div class="sidebar-title" id="sidebar-main-title" data-i18n="log_title">Intelligence Log</div>
+            </div>
+            <button id="archive-toggle-btn" class="btn-outline" style="padding: 0.4rem; border: none; color: var(--text-main); flex-shrink: 0;" onclick="toggleArchiveView()" title="Toggle Archives">
+                <i data-lucide="archive"></i>
+            </button>
+        </div>
+        
+        <!-- NEW: Search in History -->
+        <div class="sidebar-search" id="sidebar-search-container" style="padding: 1rem; border-bottom: 1px solid var(--border);">
+            <div style="position: relative; display: flex; align-items: center;">
+                <i data-lucide="search" style="position: absolute; left: 0.75rem; color: var(--text-muted); width: 14px; height: 14px;"></i>
+                <input type="text" id="history-search" class="form-input" style="padding: 0.5rem 0.5rem 0.5rem 2rem; font-size: 0.8rem; width: 100%; border-radius: 4px;" data-i18n-placeholder="search_log" placeholder="Search logs..." oninput="renderHistory()">
+            </div>
+        </div>
+
+        <div class="history-list" id="history-list">
+            <!-- History Items Injected Here -->
+        </div>
+        <div class="sidebar-footer">
+            <div class="settings-dropdown" id="settings-dropdown">
+                <button onclick="manageProfile()"><i data-lucide="user-cog"></i> <span data-i18n="manage_profile">Manage Profile</span></button>
+                <button onclick="openPreferencesModal()"><i data-lucide="sliders"></i> <span data-i18n="pref_sec">Preferences</span></button>
+                <button onclick="openDataModal()"><i data-lucide="hard-drive"></i> <span data-i18n="data_sec">Data Management</span></button>
+                <button onclick="handleAuthClick()"><i data-lucide="power"></i> <span data-i18n="logout_sys">Logout Systems</span></button>
+            </div>
+            <button class="btn-outline" style="width: 100%;" onclick="toggleSettings(event)">
+                <i data-lucide="menu"></i> <span data-i18n="agent_menu">Agent Menu</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        
+        <!-- App Tabs -->
+        <div class="app-tabs-container">
+            <div class="app-tabs">
+                <button class="app-tab active" id="tab-analysis" onclick="switchView('analysis')">
+                    <i data-lucide="scan"></i> <span data-i18n="tab_analysis">Analysis Engine</span>
+                </button>
+                <button class="app-tab" id="tab-trending" onclick="switchView('trending')">
+                    <i data-lucide="radar"></i> <span data-i18n="tab_trending">Trending Radar</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="content-wrapper" id="analysis-view" style="display: flex; flex-direction: column;">
+            <!-- Hero & Input Area -->
+            <div id="input-section" class="hero">
+                <h1 data-i18n="hero_title">Navigate the Noise.</h1>
+                <p class="subtitle" style="margin-bottom: 2.5rem;" data-i18n="hero_sub">Paste a news article, headline, link, or claim. We'll check it.</p>
+                
+                <div class="error-banner" id="error-banner">
+                    <i data-lucide="alert-circle"></i> <span data-i18n="error_banner">Analysis failed. Please try again.</span>
+                </div>
+
+                <!-- Enhanced Rich Input -->
+                <div class="rich-input-wrapper">
+                    <textarea id="prompt-input" data-i18n-placeholder="input_placeholder" placeholder="Enter claim, link, or drop a file..."></textarea>
+                    
+                    <div class="attachment-zone" id="top-attachment-zone" style="display:none;"></div>
+                    
+                    <div class="recording-zone" id="top-recording-zone" style="display:none;">
+                        <div class="rec-pulse"></div>
+                        <span class="rec-time" id="top-rec-time">00:00</span>
+                        <button class="btn-outline rec-btn" onclick="stopRecording('top')">
+                            <i data-lucide="square"></i> <span data-i18n="stop_rec">Stop</span>
+                        </button>
+                        <button class="btn-outline rec-btn" style="border-color: var(--danger); color: var(--danger);" onclick="cancelRecording('top')">
+                            <i data-lucide="trash-2"></i>
+                        </button>
+                    </div>
+
+                    <div class="input-actions-bar" id="top-actions-bar">
+                        <div style="display: flex; gap: 0.5rem;">
+                            <button class="icon-btn" onclick="triggerFileSelect('top')" title="Attach File">
+                                <i data-lucide="paperclip"></i>
+                            </button>
+                            <button class="icon-btn" onclick="startRecording('top')" title="Record Voice">
+                                <i data-lucide="mic"></i>
+                            </button>
+                            <input type="file" id="top-file-input" hidden accept="image/*,video/*,audio/*,.pdf" onchange="handleFile(event, 'top')">
+                        </div>
+                        <div style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); display: flex; align-items: center; gap: 0.25rem;">
+                            <i data-lucide="shield-check" style="width:12px;height:12px;"></i> <span data-i18n="secure_conn">Secure Analysis</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <button id="analyze-btn" class="btn-primary" onclick="startAnalysis()">
+                    <span class="spinner"></span>
+                    <i data-lucide="search" id="btn-icon"></i>
+                    <span id="btn-text" data-i18n="analyze_btn">Analyze Claim</span>
+                </button>
+                <p class="powered-by"><i data-lucide="cpu"></i> <span data-i18n="powered_by">Powered by live web search + AI reasoning</span></p>
+
+                <!-- Loading Animation -->
+                <div id="loading-area" class="loading-container">
+                    <div class="scanning-panel">
+                        <div class="scanning-line"></div>
+                    </div>
+                    <div id="loading-text" class="loading-text">Initializing parameters...</div>
+                </div>
+            </div>
+
+            <!-- Results Panel -->
+            <div id="results-panel">
+                <div class="verdict-banner" id="verdict-banner">
+                    <div class="verdict-title" id="verdict-title">
+                        <!-- Injected via JS -->
+                    </div>
+                </div>
+
+                <div class="score-cards">
+                    <div class="card">
+                        <div class="card-label"><i data-lucide="activity"></i> <span data-i18n="score_trust">Trust Score</span></div>
+                        <div class="card-value" id="trust-score-val">0%</div>
+                        <div class="bar-bg"><div class="bar-fill" id="trust-bar"></div></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-label"><i data-lucide="bar-chart-2"></i> <span data-i18n="score_confidence">Confidence</span></div>
+                        <div class="card-value" id="confidence-val">0%</div>
+                        <div class="bar-bg"><div class="bar-fill" id="confidence-bar"></div></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-label"><i data-lucide="layers"></i> <span data-i18n="score_ref">References</span></div>
+                        <div class="card-value" id="references-val">0</div>
+                    </div>
+                </div>
+                
+                <!-- Export Verdict Card action -->
+                <div style="display: flex; justify-content: flex-end; margin-bottom: 2rem;">
+                    <button class="btn-outline" onclick="generateVerdictCard()">
+                        <i data-lucide="image"></i> <span data-i18n="export_card">Export Verdict Card</span>
+                    </button>
+                </div>
+
+                <div class="section-title">
+                    <span style="display:flex; align-items:center; gap: 0.5rem;"><i data-lucide="brain-circuit"></i> <span data-i18n="title_reasoning">AI Reasoning</span></span>
+                </div>
+                <div class="analysis-details" id="analysis-details">
+                    <!-- AI details populated here -->
+                </div>
+
+                <div class="section-title">
+                    <span style="display:flex; align-items:center; gap: 0.5rem;"><i data-lucide="link"></i> <span data-i18n="title_sources">Sources Checked</span></span>
+                    <span id="sources-count" style="font-family: var(--font-mono); color: var(--text-main);">0</span>
+                </div>
+                <div class="sources-list" id="sources-list">
+                    <!-- Sources populated here -->
+                </div>
+
+                <div class="new-analysis-bottom" style="margin-top: 4rem; padding-top: 3rem; border-top: 1px solid var(--border);">
+                    <h3 style="font-family: var(--font-head); font-size: 1.75rem; margin-bottom: 1.5rem; color: var(--text-main); display: flex; align-items: center; justify-content: center; gap: 0.75rem;">
+                        <i data-lucide="refresh-cw" style="color: var(--accent);"></i> <span data-i18n="check_another">Check Another Claim</span>
+                    </h3>
+                    
+                    <!-- Bottom Rich Input -->
+                    <div class="rich-input-wrapper">
+                        <textarea id="bottom-prompt-input" data-i18n-placeholder="input_placeholder" placeholder="Enter claim, link, or drop a file..."></textarea>
+                        
+                        <div class="attachment-zone" id="bottom-attachment-zone" style="display:none;"></div>
+                        
+                        <div class="recording-zone" id="bottom-recording-zone" style="display:none;">
+                            <div class="rec-pulse"></div>
+                            <span class="rec-time" id="bottom-rec-time">00:00</span>
+                            <button class="btn-outline rec-btn" onclick="stopRecording('bottom')">
+                                <i data-lucide="square"></i> <span data-i18n="stop_rec">Stop</span>
+                            </button>
+                            <button class="btn-outline rec-btn" style="border-color: var(--danger); color: var(--danger);" onclick="cancelRecording('bottom')">
+                                <i data-lucide="trash-2"></i>
+                            </button>
+                        </div>
+
+                        <div class="input-actions-bar" id="bottom-actions-bar">
+                            <div style="display: flex; gap: 0.5rem;">
+                                <button class="icon-btn" onclick="triggerFileSelect('bottom')" title="Attach File">
+                                    <i data-lucide="paperclip"></i>
+                                </button>
+                                <button class="icon-btn" onclick="startRecording('bottom')" title="Record Voice">
+                                    <i data-lucide="mic"></i>
+                                </button>
+                                <input type="file" id="bottom-file-input" hidden accept="image/*,video/*,audio/*,.pdf" onchange="handleFile(event, 'bottom')">
+                            </div>
+                            <div style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); display: flex; align-items: center; gap: 0.25rem;">
+                                <i data-lucide="shield-check" style="width:12px;height:12px;"></i> <span data-i18n="secure_conn">Secure Analysis</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fixed Layout for the actions row -->
+                    <div class="bottom-action-group">
+                        <button class="btn-primary" style="flex: 2;" onclick="startBottomAnalysis()">
+                            <i data-lucide="search"></i> <span data-i18n="analyze_new">Analyze New Claim</span>
+                        </button>
+                        <button class="btn-outline" style="flex: 1;" onclick="resetUI()">
+                            <i data-lucide="arrow-up"></i> <span data-i18n="back_top">Back to Top</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TRENDING RADAR VIEW -->
+        <div class="content-wrapper locked" id="trending-view" style="display: none; flex-direction: column; position: relative;">
+            
+            <!-- Locked Overlay -->
+            <div class="locked-overlay">
+                <div class="locked-overlay-content">
+                    <i data-lucide="lock" style="width: 48px; height: 48px; color: var(--accent); margin-bottom: 1rem;"></i>
+                    <h3 data-i18n="trend_locked_title" style="font-family: var(--font-head); font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--text-main);">Agent Access Required</h3>
+                    <p data-i18n="trend_locked_desc" style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 2rem; max-width: 320px; line-height: 1.6;">You must be logged in to a valid Agent profile to access the global intelligence radar.</p>
+                    <button class="btn-primary" onclick="handleAuthClick()" style="width: auto; padding: 0.75rem 2rem;">
+                        <i data-lucide="log-in"></i> <span data-i18n="signin_btn">Sign In</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="trending-content-wrapper">
+                <div class="trending-header-bar">
+                    <h2>
+                        <div class="radar-container"><i data-lucide="radar"></i></div>
+                        <span data-i18n="trend_header">Trending Intel</span>
+                    </h2>
+                    <div class="trending-filters">
+                        <button class="filter-btn active" id="filter-global" onclick="setTrendingScope('global')" data-i18n="filter_global">Global</button>
+                        <button class="filter-btn" id="filter-local" onclick="setTrendingScope('local')" data-i18n="filter_local">Algeria</button>
+                    </div>
+                </div>
+                
+                <div id="trending-feed">
+                    <!-- Cards injected via JS -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main App Footer -->
+        <footer class="main-footer">
+            <a href="https://neochipclub.oneapp.dev" target="_blank">© 2026 Yaqeen | NeoChip Dev | NeoChip Smart Club - All Rights Reserved.</a>
+        </footer>
+    </main>
+</div>
+
+<!-- Sign In / Register Modal -->
+<div class="modal-overlay" id="auth-modal">
+    <div class="modal-content">
+        <button class="close-modal" onclick="closeModal()">
+            <i data-lucide="x"></i>
+        </button>
+        <h2 class="modal-title" id="modal-title">
+            <i data-lucide="shield"></i> Agent Login
+        </h2>
+        
+        <div class="auth-form" id="auth-form">
+            <div class="form-error" id="form-error">
+                <i data-lucide="alert-triangle"></i> <span>Invalid credentials.</span>
+            </div>
+            <input type="text" id="auth-username" class="form-input" placeholder="Username / Agent ID" autocomplete="off">
+            <input type="text" id="auth-contact" class="form-input" placeholder="Email or Phone Number" autocomplete="off" style="display: none;">
+            <input type="password" id="auth-password" class="form-input" placeholder="Passcode">
+            <input type="password" id="auth-password-confirm" class="form-input" placeholder="Confirm Passcode" style="display: none;">
+            <button class="btn-primary" style="width: 100%; margin-top: 0.5rem;" onclick="processAuth()" id="auth-submit-btn">
+                <i data-lucide="unlock"></i> Access Systems
+            </button>
+        </div>
+        
+        <div class="auth-toggle" onclick="toggleAuthMode()">
+            <div id="auth-toggle-text">No account? <span>Initialize a new agent profile.</span></div>
+        </div>
+    </div>
+</div>
+
+<!-- Profile Management Modal -->
+<div class="modal-overlay" id="profile-modal">
+    <div class="modal-content profile-modal-content" style="max-width: 550px;">
+        <button class="close-modal" onclick="closeProfileModal()">
+            <i data-lucide="x"></i>
+        </button>
+        <h2 class="modal-title" style="margin-bottom: 1.5rem;">
+            <i data-lucide="user-cog"></i> <span data-i18n="profile_settings">Profile Settings</span>
+        </h2>
+        
+        <!-- Profile Form -->
+        <div class="auth-form" style="gap: 1rem;">
+            <!-- NEW: Profile Photo Section (Centered & Circular) -->
+            <div class="profile-photo-section" style="display: flex; justify-content: center; margin-bottom: 1.5rem;">
+                <div style="position: relative; width: 88px; height: 88px;">
+                    <div class="avatar-preview" id="profile-avatar-preview" onclick="document.getElementById('profile-photo-input').click()" style="width: 100%; height: 100%; border-radius: 50%; background: var(--surface-hover); border: 2px dashed var(--border); display: flex; justify-content: center; align-items: center; overflow: hidden; cursor: pointer; transition: var(--transition-smooth);" title="Click to upload">
+                        <i data-lucide="user" style="width: 36px; height: 36px; color: var(--text-muted);"></i>
+                    </div>
+                    <div id="profile-photo-action" style="position: absolute; right: -4px; bottom: -4px; display: flex;">
+                        <!-- Injected by JS -->
+                    </div>
+                    <input type="file" id="profile-photo-input" hidden accept="image/*" onchange="handleProfilePhoto(event)">
+                </div>
+            </div>
+
+            <div class="form-row-2">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" id="profile-fullname" class="form-input" placeholder="Agent Name">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Username (Agent ID)</label>
+                    <input type="text" id="profile-username" class="form-input" placeholder="Unique ID">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Email Address</label>
+                <input type="email" id="profile-email" class="form-input" placeholder="agent@yaqeen.net">
+            </div>
+            <div class="form-group">
+                <label class="form-label" data-i18n="phone_label">Phone Number</label>
+                <div style="display: flex; gap: 0.5rem;">
+                    <select id="profile-phone-code" class="form-input" style="width: 140px; padding-right: 0.5rem; cursor: pointer;">
+                        <!-- Populated via JS -->
+                    </select>
+                    <input type="tel" id="profile-phone" class="form-input" style="flex: 1;" placeholder="555 000 000">
+                </div>
+            </div>
+            
+            <hr style="border-top: 1px solid var(--border); border-bottom: none; margin: 0.5rem 0;">
+            
+            <div class="form-group">
+                <label class="form-label" data-i18n="curr_pass">Current Passcode</label>
+                <input type="password" id="profile-current-password" class="form-input" placeholder="Required to change passcode">
+            </div>
+            <div class="form-group">
+                <label class="form-label" data-i18n="new_pass">New Passcode</label>
+                <input type="password" id="profile-new-password" class="form-input" placeholder="Leave blank to keep current">
+            </div>
+            
+            <button class="btn-primary" onclick="saveProfile()" style="margin-top: 1rem;">
+                <i data-lucide="save"></i> <span data-i18n="save_changes">Save Changes</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Preferences Modal -->
+<div class="modal-overlay" id="preferences-modal">
+    <div class="modal-content profile-modal-content" style="max-width: 500px;">
+        <button class="close-modal" onclick="closePreferencesModal()">
+            <i data-lucide="x"></i>
+        </button>
+        <h2 class="modal-title" style="margin-bottom: 1.5rem;">
+            <i data-lucide="sliders"></i> <span data-i18n="pref_sec">Preferences</span>
+        </h2>
+        
+        <div style="display: flex; flex-direction: column; gap: 2rem;">
+            
+            <!-- Creative Language Segmented Control -->
+            <div class="form-group">
+                <label class="form-label" style="margin-bottom: 0.5rem;" data-i18n="lang_label">UI Language</label>
+                <div class="custom-radio-group">
+                    <label class="radio-btn">
+                        <input type="radio" name="ui-lang" value="en" onchange="changeLanguage('en')" checked>
+                        <span class="radio-content">English</span>
+                    </label>
+                    <label class="radio-btn">
+                        <input type="radio" name="ui-lang" value="ar" onchange="changeLanguage('ar')">
+                        <span class="radio-content">العربية</span>
+                    </label>
+                    <label class="radio-btn">
+                        <input type="radio" name="ui-lang" value="fr" onchange="changeLanguage('fr')">
+                        <span class="radio-content">Français</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Creative Theme Toggle Switch -->
+            <div class="theme-switch-container">
+                <div class="label-text">
+                    <i data-lucide="palette"></i>
+                    <span data-i18n="toggle_theme">Toggle Light/Dark Theme</span>
+                </div>
+                <label class="creative-switch">
+                    <input type="checkbox" id="theme-checkbox" onchange="toggleTheme()">
+                    <span class="creative-slider">
+                        <i data-lucide="moon" class="icon"></i>
+                        <i data-lucide="sun" class="icon"></i>
+                    </span>
+                </label>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Data Management Modal -->
+<div class="modal-overlay" id="data-modal">
+    <div class="modal-content profile-modal-content" style="max-width: 500px;">
+        <button class="close-modal" onclick="closeDataModal()">
+            <i data-lucide="x"></i>
+        </button>
+        <h2 class="modal-title" style="margin-bottom: 1.5rem;">
+            <i data-lucide="hard-drive"></i> <span data-i18n="data_sec">Data Management</span>
+        </h2>
+        
+        <div style="display: flex; flex-direction: column; gap: 2rem;">
+            <!-- Data Export -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <button class="btn-outline" onclick="exportDatabank('json')">
+                    <i data-lucide="download-cloud"></i> <span data-i18n="export_json">Export JSON</span>
+                </button>
+                <button class="btn-outline" onclick="exportDatabank('csv')">
+                    <i data-lucide="file-spreadsheet"></i> <span data-i18n="export_csv">Export CSV</span>
+                </button>
+            </div>
+
+            <hr style="border-top: 1px solid var(--border); border-bottom: none; margin: 0;">
+
+            <!-- Danger Zone -->
+            <div>
+                <h3 style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--danger); margin-bottom: 1rem; text-transform: uppercase;" data-i18n="danger_sec">Danger Zone</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <button class="btn-outline danger-action" style="color: var(--danger); border-color: var(--danger);" onclick="clearUserHistory()">
+                        <i data-lucide="eraser"></i> <span data-i18n="clear_log">Clear Log</span>
+                    </button>
+                    <button class="btn-outline danger-action" style="color: var(--danger); border-color: var(--danger);" onclick="deleteAccount()">
+                        <i data-lucide="user-x"></i> <span data-i18n="delete_agent">Delete Agent</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Rename Label Modal -->
+<div class="modal-overlay" id="rename-modal">
+    <div class="modal-content" style="max-width: 400px; padding: 2rem;">
+        <button class="close-modal" onclick="closeRenameModal()">
+            <i data-lucide="x"></i>
+        </button>
+        <h2 class="modal-title" style="margin-bottom: 1.5rem; justify-content: flex-start; font-size: 1.5rem;">
+            <i data-lucide="edit-2"></i> Rename Label
+        </h2>
+        <div class="auth-form">
+            <input type="text" id="rename-input" class="form-input" placeholder="New label name">
+            <button class="btn-primary" onclick="confirmRename()" style="margin-top: 0.5rem;">
+                <i data-lucide="save"></i> Save Name
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Generic Danger Confirmation Modal -->
+<div class="modal-overlay" id="danger-modal">
+    <div class="modal-content" style="max-width: 400px; padding: 2rem; text-align: center;">
+        <div style="width: 48px; height: 48px; background: rgba(224, 92, 92, 0.1); color: var(--danger); border-radius: 50%; display: flex; justify-content: center; align-items: center; margin: 0 auto 1.5rem;">
+            <i data-lucide="alert-triangle" style="width: 24px; height: 24px;"></i>
+        </div>
+        <h2 class="modal-title" id="danger-modal-title" style="margin-bottom: 1rem; font-size: 1.5rem; justify-content: center;">Confirm Action</h2>
+        <p id="danger-modal-desc" style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem;">Are you sure you want to proceed?</p>
+        
+        <div id="danger-modal-options" style="display: none; text-align: left; margin-bottom: 1.5rem; background: var(--surface-hover); padding: 1rem; border-radius: 4px; border: 1px solid var(--border);">
+            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-main);">
+                <input type="checkbox" id="danger-download-check" style="width: 16px; height: 16px; accent-color: var(--accent);">
+                <span data-i18n="download_before_del">Download as PDF before deleting</span>
+            </label>
+        </div>
+
+        <div style="display: flex; gap: 1rem;">
+            <button class="btn-outline" style="flex: 1;" onclick="closeDangerModal()">Cancel</button>
+            <button class="btn-primary" id="danger-modal-confirm" style="flex: 1; background: var(--danger); box-shadow: 0 4px 20px rgba(224, 92, 92, 0.2);" onclick="executeDangerAction()">Confirm</button>
+        </div>
+    </div>
+</div>
+
+<!-- Share Modal -->
+<div class="modal-overlay" id="share-modal">
+    <div class="modal-content" style="max-width: 400px; padding: 2rem; text-align: center;">
+        <button class="close-modal" onclick="closeShareModal()"><i data-lucide="x"></i></button>
+        <h2 class="modal-title" style="margin-bottom: 1.5rem;"><i data-lucide="share-2"></i> Share Intel</h2>
+        
+        <div class="form-group" style="margin-bottom: 1.5rem; text-align: left;">
+            <div style="display: flex; gap: 0.5rem;">
+                <input type="text" id="share-link-input" class="form-input" readonly style="background: var(--bg-color); color: var(--text-muted);">
+                <button class="btn-primary" style="width: auto; padding: 0 1rem;" onclick="copyShareLink()">
+                    <i data-lucide="copy"></i>
+                </button>
+            </div>
+        </div>
+
+        <div style="display: flex; justify-content: center; gap: 1rem;">
+            <button class="icon-btn share-social" onclick="shareSocial('Facebook')" style="background: rgba(24, 119, 242, 0.1); color: #1877F2;"><i data-lucide="facebook"></i></button>
+            <button class="icon-btn share-social" onclick="shareSocial('Instagram')" style="background: rgba(225, 48, 108, 0.1); color: #E1306C;"><i data-lucide="instagram"></i></button>
+            <button class="icon-btn share-social" onclick="shareSocial('WhatsApp')" style="background: rgba(37, 211, 102, 0.1); color: #25D366;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+            </button>
+            <button class="icon-btn share-social" onclick="shareSocial('X')" style="background: rgba(255, 255, 255, 0.1); color: var(--text-main);">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+</div>
+
+    <!-- Vendor Libraries -->
+    <script src="https://unpkg.com/lucide@0.475.0/dist/umd/lucide.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <!-- Application Modules (load order matters: config -> features -> bootstrap) -->
+    <script src="js/config.js"></script>
+    <script src="js/share.js"></script>
+    <script src="js/trending.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/history.js"></script>
+    <script src="js/analysis.js"></script>
+</body>
+</html>
