@@ -1,0 +1,2096 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARACS Vision Pro - Smart Goals</title>
+    
+    <!-- PWA Meta Tags & Manifest -->
+    <meta name="theme-color" content="#1e5a7b">
+    <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Vision Pro">
+    <link rel="apple-touch-icon" href="../assets/aracs-logo.png">
+    <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22ARACS%20Vision%20Pro%22%2C%22short_name%22%3A%22Vision%20Pro%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23121212%22%2C%22theme_color%22%3A%22%231e5a7b%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22../assets/aracs-logo.png%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fpng%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D">
+    
+    <link rel="icon" type="image/png" href="../assets/aracs-logo.png">
+    
+    <!-- Tailwind CSS -->
+    <script src="../assets/vendor/tailwind.js"></script>
+    
+    <!-- Quill JS -->
+    <link href="../assets/vendor/quill.snow.css" rel="stylesheet">
+    <script src="../assets/vendor/quill.min.js" crossorigin="anonymous"></script>
+    
+    <!-- Libraries -->
+    <script src="../assets/vendor/localforage.min.js" crossorigin="anonymous"></script>
+    <script src="../assets/vendor/html2pdf.bundle.min.js" crossorigin="anonymous"></script>
+    <script src="../assets/vendor/lucide.min.js" crossorigin="anonymous"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e5a7b',
+                        accent: '#2fb5a9',
+                        'accent-hover': '#25998f',
+                        darkbg: '#121212',
+                        darkcard: '#1e1e1e'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        @import url('../assets/inter.css');
+        
+        body { font-family: 'Inter', sans-serif; }
+        
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #1e5a7b; border-radius: 10px; }
+        .dark ::-webkit-scrollbar-thumb { background: #2fb5a9; }
+        
+        .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        .dark .custom-scroll::-webkit-scrollbar-thumb { background: #4b5563; }
+
+        .card-enter { animation: fade-in-up 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        @keyframes fade-in-up {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Pinterest Style Masonry */
+        .masonry-grid {
+            column-count: 1;
+            column-gap: 1.5rem;
+        }
+        @media (min-width: 640px) { .masonry-grid { column-count: 2; } }
+        @media (min-width: 1024px) { .masonry-grid { column-count: 3; } }
+        @media (min-width: 1280px) { .masonry-grid { column-count: 4; } }
+        
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Dynamic colors */
+        .color-none { border-color: transparent; }
+        .color-aracs { border-color: #2fb5a9; box-shadow: 0 4px 20px rgba(47, 181, 169, 0.15); }
+        .color-red { border-color: #ef4444; box-shadow: 0 4px 20px rgba(239, 68, 68, 0.15); }
+        .color-yellow { border-color: #f59e0b; box-shadow: 0 4px 20px rgba(245, 158, 11, 0.15); }
+        .color-green { border-color: #10b981; box-shadow: 0 4px 20px rgba(16, 185, 129, 0.15); }
+        .color-blue { border-color: #3b82f6; box-shadow: 0 4px 20px rgba(59, 130, 246, 0.15); }
+        .color-purple { border-color: #8b5cf6; box-shadow: 0 4px 20px rgba(139, 92, 246, 0.15); }
+
+        /* Quill UI */
+        .ql-toolbar { border-top-left-radius: 0.75rem; border-top-right-radius: 0.75rem; background-color: #f9fafb; border-color: #e5e7eb !important; }
+        .ql-container { border-bottom-left-radius: 0.75rem; border-bottom-right-radius: 0.75rem; border-color: #e5e7eb !important; background-color: #f9fafb; font-family: 'Inter', sans-serif; font-size: 14px; min-height: 140px;}
+        .dark .ql-toolbar { background-color: #374151; border-color: #4b5563 !important; }
+        .dark .ql-container { background-color: #374151; border-color: #4b5563 !important; color: #f3f4f6; }
+        .dark .ql-picker, .dark .ql-stroke { color: #f3f4f6; stroke: #f3f4f6; }
+        .dark .ql-fill { fill: #f3f4f6; }
+
+        .image-overlay {
+            background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0) 100%);
+        }
+        
+        .progress-bar-striped {
+            background-image: linear-gradient(45deg,rgba(255,255,255,.15) 25%,transparent 25%,transparent 50%,rgba(255,255,255,.15) 50%,rgba(255,255,255,.15) 75%,transparent 75%,transparent);
+            background-size: 1rem 1rem;
+        }
+    </style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ARACS Technologies">
+<meta property="og:title" content="ARACS Vision Pro — Smart Goals">
+<meta property="og:description" content="Vision boards, goals and ideas, organised and always within reach.">
+<meta property="og:image" content="../assets/aracs-logo.png">
+<meta property="og:image:alt" content="ARACS Technologies logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ARACS Vision Pro — Smart Goals">
+<meta name="twitter:description" content="Vision boards, goals and ideas, organised and always within reach.">
+<meta name="twitter:image" content="../assets/aracs-logo.png">
+<meta name="twitter:image:alt" content="ARACS Technologies logo">
+<style>
+nav>div>div:first-child{display:none!important}
+nav>div{justify-content:flex-end!important;padding-top:8px!important;padding-bottom:8px!important}
+footer{display:none!important}
+nav button[onclick^="triggerInstall"],nav button[onclick^="openInstallModal"],#fabMenu button[onclick^="openInstallModal"]{display:none!important}
+#toast.translate-x-full{transform:translateX(calc(100% + 40px))!important}
+nav{min-height:52px!important}
+nav>div{min-height:52px!important}
+nav>div>div:last-child>button,nav>div>div:last-child>div.relative>button,nav button.icon-btn{height:36px!important;min-height:36px!important;padding:0 12px!important;border-radius:10px!important;font-size:12px!important;line-height:1!important;gap:6px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+nav>div>div:last-child>button svg,nav>div>div:last-child>div.relative>button svg,nav button.icon-btn svg{width:17px!important;height:17px!important}
+nav button.icon-btn{width:36px!important;min-width:36px!important;padding:0!important;display:grid!important;place-items:center!important}
+</style>
+</head>
+<body class="bg-gray-100 dark:bg-darkbg text-gray-800 dark:text-gray-200 transition-colors duration-200 pb-24">
+
+    <!-- Navbar -->
+    <nav class="bg-primary dark:bg-[#113344] text-white shadow-xl sticky top-0 z-40 transition-colors duration-200 no-print">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <a href="https://aracs.github.io" target="_blank" class="block shrink-0 transition-transform hover:scale-105 hover:opacity-90">
+                    <img src="../assets/aracs-logo.png" alt="ARACS TECH logo" class="h-10 w-auto object-contain bg-white rounded-lg p-1 shadow-sm">
+                </a>
+                <h1 class="font-bold text-xl tracking-wide uppercase hidden sm:block">ARACS <span class="text-accent">VISION</span></h1>
+            </div>
+            
+            <div class="flex items-center gap-2 sm:gap-4">
+                
+                <div class="relative group">
+                    <button class="p-2 px-4 bg-white/10 rounded-xl hover:bg-white/20 transition flex items-center gap-2 font-bold shadow-sm border border-transparent dark:border-gray-600">
+                        <i id="currentBoardNavIcon" data-lucide="layout-dashboard" class="w-5 h-5"></i> <span id="currentBoardNavTitle" class="hidden md:inline truncate max-w-[150px]">Main Vision Board</span> <i data-lucide="chevron-down" class="w-4 h-4 opacity-50"></i>
+                    </button>
+                    <div class="fixed left-4 right-4 top-[70px] sm:absolute sm:left-auto sm:right-0 sm:top-auto sm:mt-2 w-auto sm:w-72 bg-white dark:bg-gray-800 rounded-2xl shadow-2xl overflow-hidden hidden group-hover:block z-[100] border border-gray-100 dark:border-gray-700 custom-scroll max-h-[60vh] overflow-y-auto">
+                        <div class="px-4 py-3 text-xs font-bold text-gray-400 uppercase tracking-widest bg-gray-50 dark:bg-gray-900 border-b dark:border-gray-700">Your Vision Boards</div>
+                        <div id="boardDropdownList"></div>
+                        <button onclick="openManageBoardsModal()" class="w-full text-left px-4 py-3 text-sm text-accent dark:text-accent hover:bg-gray-50 dark:hover:bg-gray-700 font-bold border-t dark:border-gray-700 flex items-center gap-2">
+                            <i data-lucide="settings-2" class="w-4 h-4"></i> Manage Boards
+                        </button>
+                    </div>
+                </div>
+
+                <div class="w-px h-6 bg-white/20 mx-1 hidden sm:block"></div>
+                
+                <button onclick="triggerInstall()" class="p-2 px-3 bg-white/10 rounded-lg hover:bg-white/20 transition flex items-center gap-2 text-sm font-semibold text-white shadow-sm" title="Install App">
+                    <i data-lucide="download" class="w-4 h-4"></i> <span class="hidden sm:inline">Install</span>
+                </button>
+                
+                <button onclick="openDownloadChoiceModal()" class="p-2 bg-white/10 rounded-lg hover:bg-white/20 transition flex items-center justify-center text-white shadow-sm" title="Export Data">
+                    <i data-lucide="printer" class="w-5 h-5"></i>
+                </button>
+                <button onclick="openAnalyticsModal()" class="p-2 bg-white/10 rounded-lg hover:bg-white/20 transition flex items-center justify-center text-white shadow-sm" title="Goal Analytics">
+                    <i data-lucide="pie-chart" class="w-5 h-5"></i>
+                </button>
+                <button onclick="toggleDarkMode()" class="p-2 bg-white/10 rounded-lg hover:bg-white/20 transition flex items-center justify-center text-white shadow-sm">
+                    <i data-lucide="moon" id="themeIcon" class="w-5 h-5"></i>
+                </button>
+
+                <!-- Data Dropdown -->
+                <div class="relative group">
+                    <button class="p-2 bg-white/10 rounded-lg hover:bg-white/20 transition flex items-center gap-2 text-sm font-semibold text-white shadow-sm">
+                        <i data-lucide="database" class="w-5 h-5"></i> <span class="hidden sm:inline">Data</span>
+                    </button>
+                    <div class="fixed left-4 right-4 top-[70px] sm:absolute sm:left-auto sm:right-0 sm:top-auto sm:mt-2 w-auto sm:w-56 bg-white dark:bg-gray-800 rounded-2xl shadow-2xl overflow-hidden hidden group-hover:block z-[100] border border-gray-100 dark:border-gray-700">
+                        <button onclick="document.getElementById('importJsonFile').click()" class="w-full text-left px-4 py-3 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 border-b dark:border-gray-700 font-bold"><i data-lucide="upload" class="w-4 h-4 inline mr-2 text-primary dark:text-blue-400"></i> Import JSON</button>
+                        <button onclick="exportData('json')" class="w-full text-left px-4 py-3 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 border-b dark:border-gray-700"><i data-lucide="download" class="w-4 h-4 inline mr-2 text-primary dark:text-blue-400"></i> Export JSON</button>
+                        <button onclick="document.getElementById('importCsvFile').click()" class="w-full text-left px-4 py-3 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 border-b dark:border-gray-700"><i data-lucide="file-spreadsheet" class="w-4 h-4 inline mr-2 text-green-600"></i> Import CSV</button>
+                        <button onclick="exportData('csv')" class="w-full text-left px-4 py-3 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 border-b dark:border-gray-700"><i data-lucide="file-text" class="w-4 h-4 inline mr-2 text-green-600"></i> Export CSV</button>
+                        <button onclick="openEraseAllModal()" class="w-full text-left px-4 py-3 text-sm text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 font-bold border-t border-red-100 dark:border-gray-700"><i data-lucide="trash-2" class="w-4 h-4 inline mr-2"></i> Erase All Data</button>
+                    </div>
+                </div>
+            </div>
+            <input type="file" id="importJsonFile" accept=".json" class="hidden" onchange="importData(event, 'json')">
+            <input type="file" id="importCsvFile" accept=".csv" class="hidden" onchange="importData(event, 'csv')">
+        </div>
+    </nav>
+
+    <!-- Board Header Hero -->
+    <div class="bg-white dark:bg-darkcard border-b border-gray-200 dark:border-gray-800 shadow-sm transition-colors duration-200 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 dark:opacity-5 pointer-events-none" style="background-image: radial-gradient(#2fb5a9 1px, transparent 1px); background-size: 20px 20px;"></div>
+        <div class="container mx-auto px-4 py-8 relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+                <div class="flex-1">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="p-2.5 bg-accent/10 dark:bg-accent/20 text-accent rounded-2xl flex items-center justify-center shrink-0 border border-accent/20">
+                            <i id="heroBoardIcon" data-lucide="layout-dashboard" class="w-7 h-7 md:w-8 md:h-8"></i>
+                        </span>
+                        <h2 class="text-3xl md:text-4xl font-black text-gray-900 dark:text-white" id="heroBoardTitle">Main Vision Board</h2>
+                    </div>
+                    <p class="text-lg text-gray-500 dark:text-gray-400 italic flex items-start gap-2 max-w-2xl">
+                        <i data-lucide="quote" class="w-5 h-5 text-accent opacity-50 shrink-0 mt-1"></i>
+                        <span id="heroBoardQuote">Your vision will become clear only when you can look into your own heart.</span>
+                    </p>
+                </div>
+                
+                <div class="w-full md:w-72 bg-gray-50 dark:bg-gray-800 p-4 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm">
+                    <div class="flex justify-between items-end mb-2">
+                        <span class="text-xs font-bold text-gray-500 uppercase tracking-widest">Board Manifestation</span>
+                        <span class="text-xl font-black text-primary dark:text-accent" id="heroProgressText">0%</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+                        <div id="heroProgressBar" class="h-full bg-accent progress-bar-striped transition-all duration-1000 ease-out" style="width: 0%"></div>
+                    </div>
+                    <div class="mt-2 text-[10px] text-gray-400 font-medium flex justify-between">
+                        <span id="heroCompletedCount">0 Achieved</span>
+                        <span id="heroTotalCount">0 Total Visions</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toolbar Filters & View Mode Switcher -->
+    <div class="sticky top-[68px] sm:top-[74px] bg-gray-50/90 dark:bg-[#121212]/90 backdrop-blur-md z-30 border-b border-gray-200 dark:border-gray-800 transition-colors duration-200 no-print">
+        <div class="container mx-auto px-4 py-2.5 flex flex-wrap gap-3 justify-between items-center">
+            
+            <!-- Status Filter Pills -->
+            <div class="flex flex-wrap gap-2 items-center" id="filterContainer">
+                <button onclick="setFilter('all')" id="btnFilter-all" class="px-4 py-1.5 rounded-full text-sm font-bold shadow-sm transition bg-primary text-white border-transparent">All Visions</button>
+                <button onclick="setFilter('pending')" id="btnFilter-pending" class="px-4 py-1.5 rounded-full text-sm font-bold border border-gray-200 dark:border-gray-700 hover:border-accent transition bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300">In Progress</button>
+                <button onclick="setFilter('achieved')" id="btnFilter-achieved" class="px-4 py-1.5 rounded-full text-sm font-bold border border-gray-200 dark:border-gray-700 hover:border-accent transition bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 flex items-center gap-1.5"><i data-lucide="award" class="w-4 h-4"></i> Achieved</button>
+            </div>
+            
+            <!-- Preview Layout Options & Search -->
+            <div class="flex items-center gap-2 sm:gap-3 w-full sm:w-auto justify-between sm:justify-end">
+                <!-- Preview Switcher -->
+                <div class="flex items-center bg-gray-200/80 dark:bg-gray-800 p-1 rounded-xl border border-gray-200 dark:border-gray-700 shadow-inner" id="viewModeSelector">
+                    <button onclick="setViewMode('detailed')" id="btnView-detailed" class="p-1.5 px-2.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition bg-white dark:bg-gray-700 text-primary dark:text-accent shadow-sm" title="Detailed Cards (Default)">
+                        <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                        <span class="hidden md:inline">Detailed</span>
+                    </button>
+                    <button onclick="setViewMode('compact')" id="btnView-compact" class="p-1.5 px-2.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-white" title="Small Cards">
+                        <i data-lucide="grid-2x2" class="w-4 h-4"></i>
+                        <span class="hidden md:inline">Small Cards</span>
+                    </button>
+                    <button onclick="setViewMode('list')" id="btnView-list" class="p-1.5 px-2.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-white" title="List View">
+                        <i data-lucide="list" class="w-4 h-4"></i>
+                        <span class="hidden md:inline">List</span>
+                    </button>
+                    <button onclick="setViewMode('gallery')" id="btnView-gallery" class="p-1.5 px-2.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-white" title="Moodboard / Visual Gallery">
+                        <i data-lucide="image" class="w-4 h-4"></i>
+                        <span class="hidden md:inline">Moodboard</span>
+                    </button>
+                </div>
+
+                <!-- Reorder By Selector -->
+                <div class="relative flex items-center">
+                    <select id="sortBySelect" onchange="setSortBy(this.value)" class="text-xs font-bold py-1.5 pl-2.5 pr-7 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 outline-none focus:ring-2 focus:ring-accent cursor-pointer transition shadow-sm">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="targetDate">Target Date</option>
+                        <option value="progress">Highest Progress</option>
+                        <option value="alphabetical">Title (A-Z)</option>
+                    </select>
+                </div>
+
+                <!-- Search Input -->
+                <div class="relative flex-1 sm:flex-initial">
+                    <i data-lucide="search" class="absolute left-3 top-2 text-gray-400 w-4 h-4"></i>
+                    <input type="text" id="searchInput" placeholder="Search visions..." class="pl-9 pr-4 py-1.5 rounded-full text-sm border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-accent outline-none w-full sm:w-56 transition">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Vision Board Canvas -->
+    <main class="container mx-auto px-4 mt-8 pb-32">
+        <div id="visionBoardGrid" class="masonry-grid">
+            <!-- Dynamic Vision Cards Rendered Here -->
+        </div>
+
+        <div id="emptyState" class="flex flex-col items-center justify-center py-20 opacity-60 hidden">
+            <i data-lucide="sparkles" class="w-24 h-24 text-gray-300 dark:text-gray-700 mb-6"></i>
+            <h2 class="text-2xl font-bold text-gray-500 dark:text-gray-400">Your canvas is blank</h2>
+            <p class="text-sm text-gray-400 mt-2 max-w-md text-center">Click the button below to add your first vision, goal, or inspiration to this board.</p>
+        </div>
+    </main>
+
+    <!-- FAB Add Vision -->
+    <div id="fabContainer" class="fixed bottom-6 right-6 z-30 no-print">
+        <button onclick="openVisionModal()" class="bg-accent hover:bg-accent-hover text-white p-4 rounded-full shadow-[0_8px_30px_rgb(0,0,0,0.3)] transition transform hover:scale-110 flex items-center justify-center border border-transparent dark:border-gray-600" title="Add Vision">
+            <i data-lucide="plus" class="w-8 h-8"></i>
+        </button>
+    </div>
+
+    <!-- Add/Edit Vision Modal (Expanded, Wide & Clean To-Do Window) -->
+    <div id="visionModal" class="hidden fixed inset-0 bg-black/70 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 z-50 no-print">
+        <div class="bg-white dark:bg-gray-800 rounded-3xl w-full max-w-5xl xl:max-w-6xl shadow-2xl overflow-hidden flex flex-col max-h-[95vh] card-enter">
+            
+            <div class="bg-primary dark:bg-gray-900 text-white p-4 flex justify-between items-center z-10 shadow-sm border-b dark:border-gray-700">
+                <h2 id="modalTitle" class="font-bold text-lg flex items-center gap-2"><i data-lucide="target" class="text-accent"></i> Manifest Vision</h2>
+                <button onclick="closeVisionModal()" class="text-white/80 hover:text-white bg-white/10 p-1.5 rounded-lg"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            
+            <div class="flex-1 overflow-y-auto bg-gray-50 dark:bg-darkbg flex flex-col lg:flex-row custom-scroll relative">
+                <input type="hidden" id="editItemIndex" value="">
+                
+                <!-- Left: Visuals & Core Information -->
+                <div class="w-full lg:w-4/12 p-6 border-b lg:border-b-0 lg:border-r border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 flex flex-col gap-5">
+                    
+                    <div class="relative group cursor-pointer w-full aspect-[4/3] rounded-2xl overflow-hidden bg-gray-100 dark:bg-gray-900 border-2 border-dashed border-gray-300 dark:border-gray-600 flex items-center justify-center shadow-inner" onclick="document.getElementById('visionPhotoInput').click()">
+                        <img id="visionPhotoPreview" src="" class="w-full h-full object-cover transition group-hover:scale-105 hidden">
+                        <div id="visionPhotoPlaceholder" class="flex flex-col items-center justify-center text-gray-400 group-hover:text-accent transition">
+                            <i data-lucide="image-plus" class="w-10 h-10 mb-2"></i>
+                            <span class="text-xs font-bold uppercase tracking-wide">Upload Inspiration</span>
+                        </div>
+                        <div class="absolute inset-0 bg-black/40 hidden group-hover:flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                            <span class="text-white font-bold bg-black/50 px-4 py-2 rounded-lg backdrop-blur-sm"><i data-lucide="edit" class="w-4 h-4 inline mr-1"></i> Change Image</span>
+                        </div>
+                        <input type="file" id="visionPhotoInput" accept="image/*" class="hidden" onchange="handleVisionPhotoUpload(event)">
+                        <input type="hidden" id="visionPhotoData" value="">
+                        <button type="button" onclick="clearVisionPhoto(event)" id="clearVisionPhotoBtn" class="absolute top-2 right-2 bg-red-500 hover:bg-red-600 text-white rounded-full w-8 h-8 flex items-center justify-center shadow-lg transition z-10 hidden"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Vision Title *</label>
+                        <input type="text" id="visionTitle" placeholder="e.g., Expand to Dubai Market" class="w-full p-3 border dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-gray-700 dark:text-white focus:bg-white focus:ring-2 focus:ring-accent outline-none font-bold text-base">
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Target Date</label>
+                            <input type="date" id="visionDate" class="w-full p-2.5 border dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-gray-700 dark:text-white outline-none focus:ring-2 focus:ring-accent text-sm font-medium">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 uppercase mb-1">Highlight Color</label>
+                            <select id="visionColor" class="w-full p-2.5 border dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-gray-700 dark:text-white outline-none focus:ring-2 focus:ring-accent text-sm font-bold cursor-pointer">
+                                <option value="none">Default</option>
+                                <option value="aracs">ARACS Teal</option>
+                                <option value="blue">Blue</option>
+                                <option value="purple">Purple</option>
+                                <option value="yellow">Yellow</option>
+                                <option value="red">Red</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-auto flex flex-col gap-2">
+                        <div class="bg-gray-50 dark:bg-gray-900 p-3 rounded-xl border dark:border-gray-700">
+                            <label class="flex items-center gap-3 cursor-pointer">
+                                <input type="checkbox" id="visionPriority" class="w-5 h-5 rounded text-accent focus:ring-accent bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600">
+                                <span class="font-bold text-gray-800 dark:text-white flex items-center gap-2"><i data-lucide="pin" class="w-5 h-5 text-accent"></i> Pin as Priority</span>
+                            </label>
+                        </div>
+                        <div class="bg-gray-50 dark:bg-gray-900 p-3 rounded-xl border dark:border-gray-700">
+                            <label class="flex items-center gap-3 cursor-pointer">
+                                <input type="checkbox" id="visionAchieved" class="w-5 h-5 rounded text-accent focus:ring-accent bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600">
+                                <span class="font-bold text-gray-800 dark:text-white flex items-center gap-2"><i data-lucide="award" class="w-5 h-5 text-accent"></i> Mark as Achieved</span>
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right: Wide, Clean To-Do Window & Manifestation Journal -->
+                <div class="w-full lg:w-8/12 flex flex-col bg-white dark:bg-gray-800 min-h-[480px]">
+                    
+                    <!-- Clean Window Navigation Bar for Action Plan / Journal -->
+                    <div class="flex items-center justify-between px-6 pt-4 pb-0 border-b border-gray-200 dark:border-gray-700 bg-gray-50/70 dark:bg-gray-900/40">
+                        <div class="flex gap-2 sm:gap-6">
+                            <button type="button" onclick="switchModalTab('tasks')" id="tabBtnTasks" class="pb-3 text-sm font-bold flex items-center gap-2 border-b-2 border-accent text-accent transition">
+                                <i data-lucide="list-checks" class="w-4 h-4"></i> To-Do List & Action Plan
+                                <span id="tabTasksBadge" class="bg-accent/15 text-accent dark:bg-teal-900/40 text-xs px-2 py-0.5 rounded-full font-bold">0/0</span>
+                            </button>
+                            <button type="button" onclick="switchModalTab('notes')" id="tabBtnNotes" class="pb-3 text-sm font-bold flex items-center gap-2 border-b-2 border-transparent text-gray-500 hover:text-gray-800 dark:text-gray-400 dark:hover:text-white transition">
+                                <i data-lucide="book-open" class="w-4 h-4"></i> Manifestation Journal
+                            </button>
+                        </div>
+                        
+                        <!-- To-Do Filter Buttons -->
+                        <div id="taskFilterButtons" class="flex items-center gap-1 pb-3">
+                            <button type="button" onclick="setTaskFilter('all')" id="taskFilter-all" class="text-[11px] font-bold px-3 py-1 rounded-lg bg-primary text-white transition">All</button>
+                            <button type="button" onclick="setTaskFilter('pending')" id="taskFilter-pending" class="text-[11px] font-bold px-3 py-1 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:text-accent transition">Active</button>
+                            <button type="button" onclick="setTaskFilter('done')" id="taskFilter-done" class="text-[11px] font-bold px-3 py-1 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:text-accent transition">Done</button>
+                        </div>
+                    </div>
+
+                    <!-- TAB 1: Wide To-Do List Window -->
+                    <div id="tabContentTasks" class="p-6 flex flex-col flex-1">
+                        
+                        <!-- Progress Banner -->
+                        <div class="bg-gray-50 dark:bg-gray-900/50 p-4 rounded-2xl border border-gray-200 dark:border-gray-700 mb-4">
+                            <div class="flex justify-between items-center mb-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Action Plan Progress</span>
+                                    <span class="text-xs font-black text-accent" id="actionProgressPercent">0%</span>
+                                </div>
+                                <span class="text-xs font-bold bg-blue-50 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 px-2.5 py-0.5 rounded-full" id="actionProgressText">0/0 Done</span>
+                            </div>
+                            <div class="w-full h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+                                <div id="actionProgressBar" class="h-full bg-accent transition-all duration-300" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Add Task Input Bar -->
+                        <div class="flex gap-2 mb-4">
+                            <div class="relative flex-1">
+                                <i data-lucide="plus-circle" class="w-4 h-4 absolute left-3.5 top-3.5 text-gray-400"></i>
+                                <input type="text" id="newActionInput" placeholder="Add a specific task or micro-step... (Press Enter)" class="w-full pl-10 pr-4 py-2.5 border border-gray-300 dark:border-gray-600 rounded-xl text-sm bg-gray-50 dark:bg-gray-700 dark:text-white outline-none focus:ring-2 focus:ring-accent transition font-medium" onkeypress="if(event.key === 'Enter') addActionStep()">
+                            </div>
+                            <button type="button" onclick="addActionStep()" class="bg-accent hover:bg-accent-hover text-white px-5 rounded-xl text-sm font-bold transition flex items-center gap-1.5 shadow-sm shrink-0">
+                                <i data-lucide="plus" class="w-4 h-4"></i> <span>Add Task</span>
+                            </button>
+                        </div>
+
+                        <!-- Wide Scrollable Tasks Area -->
+                        <div id="actionStepsContainer" class="flex-1 overflow-y-auto custom-scroll flex flex-col gap-2.5 pr-1 min-h-[240px] max-h-[440px]">
+                            <!-- Steps Injected Dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: Manifestation Journal Window -->
+                    <div id="tabContentNotes" class="p-6 flex flex-col flex-1 hidden">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-xs font-bold text-gray-500 uppercase tracking-wider flex items-center gap-2">
+                                <i data-lucide="edit-3" class="w-4 h-4 text-accent"></i> Detailed Thoughts & Manifestation Notes
+                            </span>
+                        </div>
+                        <div class="flex-1 flex flex-col min-h-[300px]">
+                            <div id="visionNotesEditor" class="flex-1 bg-white dark:bg-gray-700 rounded-b-xl border-gray-200 dark:border-gray-600"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            
+            <div class="bg-gray-50 dark:bg-gray-900 p-4 border-t dark:border-gray-700 flex justify-between items-center z-10 shadow-[0_-4px_10px_rgba(0,0,0,0.02)]">
+                <button onclick="deleteVisionItem()" id="btnDeleteVision" class="text-red-500 hover:bg-red-50 dark:hover:bg-red-900/20 p-2.5 rounded-xl transition hidden" title="Delete Vision"><i data-lucide="trash-2" class="w-5 h-5"></i></button>
+                <div class="flex-1 flex justify-end gap-3">
+                    <button onclick="closeVisionModal()" class="px-6 py-2.5 rounded-xl font-bold text-gray-500 hover:bg-gray-200 dark:hover:bg-gray-700 transition">Cancel</button>
+                    <button onclick="saveVisionItem()" class="bg-accent hover:bg-accent-hover text-white px-8 py-2.5 rounded-xl font-bold shadow-md flex items-center gap-2 transition"><i data-lucide="save" class="w-5 h-5"></i> Save Vision</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Journey Timeline Modal -->
+    <div id="timelineModal" class="hidden fixed inset-0 bg-black/70 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 z-[60] no-print">
+        <div class="bg-white dark:bg-gray-800 rounded-3xl w-full max-w-md shadow-2xl overflow-hidden flex flex-col max-h-[90vh] card-enter">
+            <div class="bg-primary dark:bg-gray-900 text-white p-4 flex justify-between items-center border-b dark:border-gray-700">
+                <h2 class="font-bold text-lg flex items-center gap-2"><i data-lucide="history" class="text-accent w-5 h-5"></i> Journey Timeline</h2>
+                <button onclick="closeTimelineModal()" class="text-white/80 hover:text-white bg-white/10 p-1.5 rounded-lg"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <div class="p-6 overflow-y-auto flex-1 bg-gray-50 dark:bg-darkbg custom-scroll" id="timelineContainer"></div>
+            <div class="p-4 bg-white dark:bg-gray-800 border-t dark:border-gray-700">
+                <input type="hidden" id="timelineVisionId">
+                <div class="flex gap-2">
+                    <select id="logActionType" class="p-2 border border-gray-300 dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-accent outline-none text-sm font-medium cursor-pointer">
+                        <option value="Action">Action Taken</option>
+                        <option value="Milestone">Milestone</option>
+                        <option value="Insight">Insight</option>
+                        <option value="Setback">Setback</option>
+                        <option value="Review">Review</option>
+                    </select>
+                    <input type="text" id="logNote" placeholder="Log a step forward..." class="flex-1 p-2 border border-gray-300 dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-accent outline-none text-sm" onkeypress="if(event.key === 'Enter') addVisionLog()">
+                    <button onclick="addVisionLog()" class="bg-accent hover:bg-accent-hover text-white px-3 rounded-xl transition shadow-sm flex items-center justify-center"><i data-lucide="plus" class="w-5 h-5"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Analytics Modal -->
+    <div id="analyticsModal" class="hidden fixed inset-0 bg-black/70 backdrop-blur-md flex items-center justify-center p-4 z-[60] no-print">
+        <div class="bg-white dark:bg-gray-800 rounded-3xl w-full max-w-2xl shadow-2xl overflow-hidden flex flex-col card-enter">
+            <div class="bg-primary dark:bg-gray-900 text-white p-4 flex justify-between items-center border-b dark:border-gray-700">
+                <h2 class="font-bold text-lg flex items-center gap-2"><i data-lucide="pie-chart" class="text-accent w-5 h-5"></i> Board Analytics</h2>
+                <button onclick="closeAnalyticsModal()" class="text-white/80 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="p-6 bg-gray-50 dark:bg-darkbg flex-1 flex flex-col gap-6" id="analyticsContainer">
+                <!-- Analytics content injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Manage Boards Modal -->
+    <div id="manageBoardsModal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 z-[60] no-print">
+        <div class="bg-white dark:bg-gray-800 rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden flex flex-col card-enter">
+            <div class="bg-primary dark:bg-gray-900 text-white p-4 flex justify-between items-center border-b dark:border-gray-700">
+                <h2 class="font-bold text-lg flex items-center gap-2"><i data-lucide="layers" class="w-5 h-5 text-accent"></i> Manage Vision Boards</h2>
+                <button onclick="closeManageBoardsModal()" class="text-white/80 hover:text-white bg-white/10 p-1.5 rounded-lg"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            
+            <div class="p-6 bg-gray-50 dark:bg-darkbg flex-1 overflow-y-auto custom-scroll max-h-[80vh]">
+                <!-- Create New Board Box with Icon Picker -->
+                <div class="mb-6 bg-white dark:bg-gray-800 p-4 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm">
+                    <span class="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider block mb-2">Create New Board</span>
+                    <div class="flex gap-2">
+                        <button type="button" onclick="toggleNewBoardIconPicker()" id="newBoardIconBtn" class="p-2.5 bg-gray-50 hover:bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-xl hover:border-accent text-accent flex items-center justify-center min-w-[48px] transition" title="Choose Icon">
+                            <i id="newBoardIconPreview" data-lucide="layout-dashboard" class="w-5 h-5"></i>
+                        </button>
+                        <input type="text" id="newBoardInput" placeholder="New board name (e.g. Health 2026)" class="flex-1 p-2.5 border border-gray-300 dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-gray-700 dark:text-white outline-none focus:ring-2 focus:ring-accent font-medium text-sm" onkeypress="if(event.key === 'Enter') createNewBoard()">
+                        <button onclick="createNewBoard()" class="bg-accent hover:bg-accent-hover text-white px-4 rounded-xl font-bold transition shadow-sm flex items-center gap-1.5 shrink-0 text-sm">
+                            <i data-lucide="plus" class="w-4 h-4"></i> Add
+                        </button>
+                    </div>
+
+                    <!-- Collapsible Icon Selection Grid for New Board -->
+                    <div id="newBoardIconGridContainer" class="hidden mt-3 pt-3 border-t border-gray-100 dark:border-gray-700">
+                        <span class="text-[11px] font-bold text-gray-400 uppercase tracking-wider block mb-2">Select Board Icon</span>
+                        <div id="newBoardIconGrid" class="grid grid-cols-8 gap-1.5">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex justify-between items-center mb-3">
+                    <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest">Existing Boards</h3>
+                    <span class="text-[11px] text-gray-400 font-medium">Click a board to switch to it</span>
+                </div>
+                <div id="boardsManagerList" class="flex flex-col gap-2.5 overflow-y-auto custom-scroll pr-1">
+                    <!-- Boards injected here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 z-[100] no-print">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl w-full max-w-sm p-6 text-center shadow-2xl card-enter">
+            <div class="w-16 h-16 bg-red-100 text-red-500 rounded-full flex items-center justify-center mx-auto mb-4"><i data-lucide="alert-triangle" class="w-8 h-8"></i></div>
+            <h3 id="deleteModalTitle" class="text-xl font-bold text-gray-900 dark:text-white mb-2">Delete Item?</h3>
+            <p id="deleteModalText" class="text-gray-500 dark:text-gray-400 mb-6">This action cannot be undone. Are you sure?</p>
+            <div class="flex gap-3">
+                <button onclick="confirmDeleteAction()" class="flex-1 bg-red-500 hover:bg-red-600 text-white py-3 rounded-xl font-bold transition shadow-md">Delete</button>
+                <button onclick="closeDeleteModal()" class="flex-1 bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-800 dark:text-gray-200 py-3 rounded-xl font-bold transition">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Download Options Modal -->
+    <div id="downloadChoiceModal" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 z-[100] no-print">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl w-full max-w-sm p-6 shadow-2xl border border-gray-200 dark:border-gray-700 card-enter">
+            <div class="flex justify-between items-center mb-5">
+                <h3 class="text-xl font-bold text-gray-900 dark:text-white flex items-center gap-2"><i data-lucide="download-cloud" class="w-6 h-6 text-primary dark:text-accent"></i> Export Board</h3>
+                <button onclick="closeDownloadChoiceModal()" class="text-gray-400 hover:text-gray-800 dark:hover:text-white transition"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <p class="text-sm text-gray-500 dark:text-gray-300 mb-6">Choose how you would like to save your vision board:</p>
+            <div class="flex flex-col gap-3">
+                <button onclick="downloadBoardPDF()" class="w-full bg-red-500 hover:bg-red-600 text-white py-3 rounded-xl font-semibold flex justify-center items-center gap-2 transition shadow-sm">
+                    <i data-lucide="file-text" class="w-5 h-5"></i> High-Res PDF
+                </button>
+                <button onclick="downloadAsTXT()" class="w-full bg-blue-500 hover:bg-blue-600 text-white py-3 rounded-xl font-semibold flex justify-center items-center gap-2 transition shadow-sm">
+                    <i data-lucide="align-left" class="w-5 h-5"></i> Plain Text (TXT)
+                </button>
+                <button onclick="closeDownloadChoiceModal()" class="w-full bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-800 dark:text-gray-200 py-3 rounded-xl font-semibold transition mt-2">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Erase All Modal -->
+    <div id="eraseAllModal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 z-[110] no-print">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl w-full max-w-sm p-6 text-center shadow-2xl card-enter border border-red-500">
+            <div class="w-16 h-16 bg-red-100 text-red-500 rounded-full flex items-center justify-center mx-auto mb-4"><i data-lucide="alert-triangle" class="w-8 h-8"></i></div>
+            <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">Erase All Data?</h3>
+            <p class="text-gray-500 dark:text-gray-400 mb-6">This will permanently wipe ALL your vision boards, goals, and images. This action cannot be undone. Are you absolutely sure?</p>
+            <div class="flex gap-3">
+                <button onclick="confirmEraseAll()" class="flex-1 bg-red-500 hover:bg-red-600 text-white py-3 rounded-xl font-bold transition shadow-md">Yes, Erase All</button>
+                <button onclick="closeEraseAllModal()" class="flex-1 bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 text-gray-800 dark:text-gray-200 py-3 rounded-xl font-bold transition">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Install Guide Modal -->
+    <div id="installModal" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 z-[120] no-print">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl w-full max-w-sm p-6 shadow-2xl border border-gray-200 dark:border-gray-700 card-enter">
+            <div class="flex justify-between items-center mb-5">
+                <h3 class="text-xl font-bold text-gray-900 dark:text-white flex items-center gap-2"><i data-lucide="download" class="w-6 h-6 text-primary dark:text-accent"></i> Install App</h3>
+                <button onclick="closeInstallModal()" class="text-gray-400 hover:text-gray-800 dark:hover:text-white transition"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="text-sm text-gray-600 dark:text-gray-300 space-y-4">
+                <p>To install this app on your device for offline use and quick access:</p>
+                <div class="bg-gray-50 dark:bg-gray-700/50 p-3 rounded-xl border border-gray-100 dark:border-gray-600">
+                    <h4 class="font-bold text-gray-800 dark:text-white mb-1 flex items-center gap-1.5"><i data-lucide="smartphone" class="w-4 h-4 text-accent"></i> iOS (Safari)</h4>
+                    <p class="text-xs">Tap the <strong>Share</strong> button at the bottom, then scroll down and tap <strong>"Add to Home Screen"</strong>.</p>
+                </div>
+                <div class="bg-gray-50 dark:bg-gray-700/50 p-3 rounded-xl border border-gray-100 dark:border-gray-600">
+                    <h4 class="font-bold text-gray-800 dark:text-white mb-1 flex items-center gap-1.5"><i data-lucide="tablet" class="w-4 h-4 text-accent"></i> Android (Chrome)</h4>
+                    <p class="text-xs">Tap the <strong>Menu</strong> (3 dots) at the top right, then tap <strong>"Add to Home screen"</strong> or <strong>"Install app"</strong>.</p>
+                </div>
+                <div class="bg-gray-50 dark:bg-gray-700/50 p-3 rounded-xl border border-gray-100 dark:border-gray-600">
+                    <h4 class="font-bold text-gray-800 dark:text-white mb-1 flex items-center gap-1.5"><i data-lucide="monitor" class="w-4 h-4 text-accent"></i> Desktop (Chrome/Edge)</h4>
+                    <p class="text-xs">Click the <strong>Install icon</strong> on the right side of the browser's address bar.</p>
+                </div>
+            </div>
+            <button onclick="closeInstallModal()" class="w-full bg-primary hover:bg-[#144059] text-white py-3 rounded-xl font-bold transition mt-5">Got it!</button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-24 right-4 bg-gray-900 text-white px-6 py-3 rounded-xl shadow-2xl transform translate-x-full transition-transform duration-300 z-[100] flex items-center gap-3 no-print">
+        <span id="toastIconWrapper"></span>
+        <span id="toastMsg" class="font-medium">Success</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="w-full text-center py-8 text-gray-500 dark:text-gray-400 text-sm mt-12 border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-darkcard transition-colors duration-200 no-print">
+        <p>© 2026 ARACS Vision Pro | <a href="https://aracs.github.io" target="_blank" class="hover:text-primary dark:hover:text-accent transition-colors">Aracs Tech</a> | <a href="https://neochipclub.oneapp.dev" target="_blank" class="hover:text-primary dark:hover:text-accent transition-colors">NeoChip Club</a> - All Rights Reserved.</p>
+        <p class="mt-2 font-medium">
+            <a href="https://aracs.github.io" target="_blank" class="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-accent transition-colors">Aracs Tech</a> X <a href="https://neochipclub.oneapp.dev" target="_blank" class="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-accent transition-colors">NeoChip Club</a>
+        </p>
+    </footer>
+
+    <script>
+        // Data State
+        let boards = [];
+        let currentBoardId = null;
+        let visionItems = [];
+        
+        const BOARD_ICONS = [
+            'layout-dashboard', 'target', 'sparkles', 'heart', 'briefcase', 
+            'plane', 'dollar-sign', 'dumbbell', 'graduation-cap', 'home', 
+            'trophy', 'palette', 'star', 'rocket', 'sun', 'book-open'
+        ];
+        let selectedNewBoardIcon = 'layout-dashboard';
+        let editingBoardId = null;
+        let editingBoardIcon = 'layout-dashboard';
+
+        let currentEditingSteps = [];
+        let quillEditor;
+        let currentFilterMode = 'all'; // all, pending, achieved
+        let currentTaskFilter = 'all'; // all, pending, done
+        let currentModalTab = 'tasks'; // 'tasks' or 'notes'
+        let currentViewMode = localStorage.getItem('aracs_vision_view_mode') || 'detailed'; // detailed, compact, list, gallery
+        let currentSortBy = localStorage.getItem('aracs_vision_sort_by') || 'newest'; // newest, oldest, targetDate, progress, alphabetical
+
+        // DB Init
+        localforage.config({ name: 'AracsVisionPro', storeName: 'vision_db_v1' });
+
+        async function initApp() {
+            initTheme();
+            initQuill();
+            updateViewButtonsUI();
+            
+            const sortEl = document.getElementById('sortBySelect');
+            if (sortEl) sortEl.value = currentSortBy;
+            
+            try {
+                // Load Boards
+                let dbBoards = await localforage.getItem('boards_v1');
+                if (!dbBoards || dbBoards.length === 0) {
+                    dbBoards = [{ id: 'b_default', title: 'Main Vision Board', icon: 'layout-dashboard', createdAt: Date.now() }];
+                } else {
+                    // Ensure icon property exists for backwards compatibility
+                    dbBoards.forEach(b => { if (!b.icon) b.icon = 'layout-dashboard'; });
+                }
+                boards = dbBoards;
+                
+                // Load active board selection
+                let savedBoardId = localStorage.getItem('aracs_vision_current_board');
+                if (boards.find(b => b.id === savedBoardId)) {
+                    currentBoardId = savedBoardId;
+                } else {
+                    currentBoardId = boards[0].id;
+                }
+
+                // Load Items
+                let dbItems = await localforage.getItem('items_v1');
+                if (!dbItems) {
+                    dbItems = [
+                        { id: crypto.randomUUID(), boardId: 'b_default', title: 'Launch Startup', targetDate: '2026-12-31', color: 'blue', status: 'pending', isPriority: true, photo: '', notes: '<p>Secure funding and launch MVP.</p>', steps: [{id: 's1', title: 'Write Business Plan', done: true}, {id: 's2', title: 'Hire Developer', done: false}], logs: [], createdAt: Date.now() }
+                    ];
+                }
+                visionItems = dbItems;
+
+                updateUI();
+            } catch (err) {
+                console.error("DB Init Error", err);
+                showToast("Failed to load data", true);
+            }
+        }
+
+        async function saveData() {
+            try {
+                await localforage.setItem('boards_v1', boards);
+                await localforage.setItem('items_v1', visionItems);
+                localStorage.setItem('aracs_vision_current_board', currentBoardId);
+                updateUI();
+            } catch (err) {
+                showToast("Error saving data!", true);
+            }
+        }
+
+        // --- STREAMING_CHUNK:Managing themes and editor configurations... ---
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.contains('dark');
+            localStorage.setItem('aracs_theme_v6', isDark ? 'dark' : 'light');
+            document.getElementById('themeIcon').setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+            refreshIcons();
+        }
+        
+        function initTheme() {
+            if (localStorage.getItem('aracs_theme_v6') === 'dark') {
+                document.documentElement.classList.add('dark');
+                document.getElementById('themeIcon').setAttribute('data-lucide', 'sun');
+            } else {
+                document.documentElement.classList.remove('dark');
+                document.getElementById('themeIcon').setAttribute('data-lucide', 'moon');
+            }
+        }
+
+        function refreshIcons() {
+            if (typeof window.lucide !== 'undefined') window.lucide.createIcons();
+            else setTimeout(refreshIcons, 100);
+        }
+
+        function initQuill() {
+            if (typeof Quill === 'undefined') { setTimeout(initQuill, 100); return; }
+            if (quillEditor) return;
+            
+            document.querySelectorAll('.ql-toolbar').forEach(el => el.remove());
+            const editorEl = document.getElementById('visionNotesEditor');
+            if (editorEl) editorEl.className = 'flex-1 bg-white dark:bg-gray-700 rounded-b-xl border-gray-200 dark:border-gray-600';
+
+            quillEditor = new Quill('#visionNotesEditor', {
+                theme: 'snow',
+                modules: { toolbar: [ [{ 'size': ['small', false, 'large'] }], ['bold', 'italic', 'underline'], [{ 'color': [] }], [{ 'list': 'ordered'}, { 'list': 'bullet' }], [{ 'align': [] }], ['clean'] ] }
+            });
+        }
+
+        // --- STREAMING_CHUNK:Rendering navigation and header analytics... ---
+        function updateUI() {
+            renderNavBoards();
+            renderBoardHero();
+            renderVisionGrid();
+        }
+
+        function switchBoard(id) {
+            currentBoardId = id;
+            saveData();
+        }
+
+        function renderNavBoards() {
+            const list = document.getElementById('boardDropdownList');
+            const currentBoard = boards.find(b => b.id === currentBoardId) || boards[0];
+            const curIcon = currentBoard.icon || 'layout-dashboard';
+            
+            document.getElementById('currentBoardNavTitle').innerText = currentBoard.title;
+            const navIconEl = document.getElementById('currentBoardNavIcon');
+            if (navIconEl) navIconEl.setAttribute('data-lucide', curIcon);
+            
+            let html = '';
+            boards.forEach(b => {
+                const isActive = b.id === currentBoardId;
+                const bIcon = b.icon || 'layout-dashboard';
+                html += `
+                <button onclick="switchBoard('${b.id}')" class="w-full text-left px-4 py-3 text-sm ${isActive ? 'bg-blue-50 dark:bg-blue-900/20 text-primary dark:text-accent font-bold' : 'text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 font-medium'} border-b dark:border-gray-700 flex items-center justify-between transition">
+                    <span class="truncate pr-2 flex items-center gap-2.5">
+                        <i data-lucide="${bIcon}" class="w-4 h-4 shrink-0 text-accent"></i>
+                        <span class="truncate">${b.title}</span>
+                    </span>
+                    ${isActive ? '<i data-lucide="check" class="w-4 h-4 shrink-0 text-accent"></i>' : ''}
+                </button>`;
+            });
+            list.innerHTML = html;
+            refreshIcons();
+        }
+
+        function renderBoardHero() {
+            const currentBoard = boards.find(b => b.id === currentBoardId) || boards[0];
+            document.getElementById('heroBoardTitle').innerText = currentBoard.title;
+            const heroIcon = document.getElementById('heroBoardIcon');
+            if (heroIcon) heroIcon.setAttribute('data-lucide', currentBoard.icon || 'layout-dashboard');
+            
+            const boardItems = visionItems.filter(i => i.boardId === currentBoardId);
+            const total = boardItems.length;
+            const achieved = boardItems.filter(i => i.status === 'achieved').length;
+            
+            let progress = total === 0 ? 0 : Math.round((achieved / total) * 100);
+            
+            document.getElementById('heroProgressText').innerText = `${progress}%`;
+            document.getElementById('heroProgressBar').style.width = `${progress}%`;
+            document.getElementById('heroCompletedCount').innerText = `${achieved} Achieved`;
+            document.getElementById('heroTotalCount').innerText = `${total} Total Visions`;
+        }
+
+        function openAnalyticsModal() {
+            const board = boards.find(b => b.id === currentBoardId) || boards[0];
+            const boardItems = visionItems.filter(i => i.boardId === currentBoardId);
+            const total = boardItems.length;
+            const achieved = boardItems.filter(i => i.status === 'achieved').length;
+            const pending = total - achieved;
+            const priority = boardItems.filter(i => i.isPriority).length;
+            const progress = total === 0 ? 0 : Math.round((achieved / total) * 100);
+            const allSteps = boardItems.flatMap(i => i.steps || []);
+            const doneSteps = allSteps.filter(s => s.done).length;
+            const overdue = boardItems.filter(i => i.status !== 'achieved' && i.targetDate && new Date(i.targetDate + 'T23:59:59') < new Date()).length;
+            const upcoming = boardItems
+                .filter(i => i.status !== 'achieved' && i.targetDate)
+                .sort((a, b) => a.targetDate.localeCompare(b.targetDate))
+                .slice(0, 5);
+
+            const card = (label, value, icon) => `
+                <div class="bg-white dark:bg-gray-800 p-4 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-accent/10 text-accent flex items-center justify-center shrink-0"><i data-lucide="${icon}" class="w-5 h-5"></i></div>
+                    <div><div class="text-2xl font-extrabold text-gray-800 dark:text-white leading-tight">${value}</div><div class="text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">${label}</div></div>
+                </div>`;
+
+            document.getElementById('analyticsContainer').innerHTML = `
+                <div>
+                    <div class="text-xs font-bold uppercase tracking-widest text-accent mb-1">${(board ? board.title : '').replace(/</g, '&lt;')}</div>
+                    <div class="flex items-end justify-between mb-2"><span class="text-sm font-bold text-gray-700 dark:text-gray-200">Overall Progress</span><span class="text-xl font-extrabold text-primary dark:text-accent">${progress}%</span></div>
+                    <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3 overflow-hidden"><div class="bg-accent h-3 rounded-full transition-all" style="width:${progress}%"></div></div>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    ${card('Total Visions', total, 'target')}
+                    ${card('Achieved', achieved, 'check-circle')}
+                    ${card('Pending', pending, 'clock')}
+                    ${card('Priority', priority, 'pin')}
+                </div>
+                <div class="bg-white dark:bg-gray-800 p-4 rounded-2xl border border-gray-200 dark:border-gray-700 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-sm font-bold text-gray-700 dark:text-gray-200">Action Steps Completed</span>
+                        <span class="text-xs font-bold text-accent">${doneSteps} / ${allSteps.length}</span>
+                    </div>
+                    <div class="w-full bg-gray-100 dark:bg-gray-700 rounded-full h-2 overflow-hidden"><div class="bg-emerald-500 h-2 rounded-full" style="width:${allSteps.length ? Math.round((doneSteps / allSteps.length) * 100) : 0}%"></div></div>
+                    ${overdue ? `<div class="mt-3 text-xs font-bold text-red-500 flex items-center gap-1.5"><i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i> ${overdue} overdue vision${overdue > 1 ? 's' : ''}</div>` : ''}
+                </div>
+                <div>
+                    <div class="text-xs font-bold uppercase tracking-widest text-gray-400 mb-2">Upcoming Targets</div>
+                    ${upcoming.length ? upcoming.map(i => `
+                        <div class="bg-white dark:bg-gray-800 px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 mb-2 flex items-center justify-between gap-2">
+                            <span class="text-sm font-semibold text-gray-800 dark:text-white truncate">${(i.title || '').replace(/</g, '&lt;')}</span>
+                            <span class="text-xs font-bold text-accent shrink-0">${i.targetDate}</span>
+                        </div>`).join('') : '<div class="text-sm text-gray-500 dark:text-gray-400 italic">No upcoming targets on this board.</div>'}
+                </div>`;
+            document.getElementById('analyticsModal').classList.remove('hidden');
+            refreshIcons();
+        }
+
+        function closeAnalyticsModal() {
+            document.getElementById('analyticsModal').classList.add('hidden');
+        }
+
+        function setFilter(mode) {
+            currentFilterMode = mode;
+            ['all', 'pending', 'achieved'].forEach(m => {
+                const btn = document.getElementById('btnFilter-' + m);
+                if (m === mode) {
+                    btn.classList.add('bg-primary', 'text-white', 'border-transparent');
+                    btn.classList.remove('bg-white', 'dark:bg-gray-800', 'text-gray-600', 'dark:text-gray-300');
+                } else {
+                    btn.classList.remove('bg-primary', 'text-white', 'border-transparent');
+                    btn.classList.add('bg-white', 'dark:bg-gray-800', 'text-gray-600', 'dark:text-gray-300');
+                }
+            });
+            renderVisionGrid();
+        }
+
+        function setViewMode(mode) {
+            currentViewMode = mode;
+            localStorage.setItem('aracs_vision_view_mode', mode);
+            updateViewButtonsUI();
+            renderVisionGrid();
+        }
+
+        function setSortBy(sortMethod) {
+            currentSortBy = sortMethod;
+            localStorage.setItem('aracs_vision_sort_by', sortMethod);
+            renderVisionGrid();
+        }
+
+        function togglePriority(id, event) {
+            if (event) event.stopPropagation();
+            const item = visionItems.find(i => i.id === id);
+            if (!item) return;
+            item.isPriority = !item.isPriority;
+            item.updatedAt = Date.now();
+            saveData();
+            showToast(item.isPriority ? "Vision Pinned to Top" : "Vision Unpinned");
+        }
+
+        function updateViewButtonsUI() {
+            ['detailed', 'compact', 'list', 'gallery'].forEach(m => {
+                const btn = document.getElementById('btnView-' + m);
+                if (!btn) return;
+                if (m === currentViewMode) {
+                    btn.className = 'p-1.5 px-2.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition bg-white dark:bg-gray-700 text-primary dark:text-accent shadow-sm';
+                } else {
+                    btn.className = 'p-1.5 px-2.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-white';
+                }
+            });
+        }
+
+        document.getElementById('searchInput').addEventListener('input', renderVisionGrid);
+
+        function renderVisionGrid() {
+            const grid = document.getElementById('visionBoardGrid');
+            const emptyState = document.getElementById('emptyState');
+            const term = document.getElementById('searchInput').value.toLowerCase();
+            
+            let filtered = visionItems.filter(i => i.boardId === currentBoardId);
+            
+            if (currentFilterMode !== 'all') {
+                filtered = filtered.filter(i => i.status === currentFilterMode);
+            }
+            
+            if (term) {
+                filtered = filtered.filter(i => i.title.toLowerCase().includes(term) || (i.notes && i.notes.toLowerCase().includes(term)));
+            }
+
+            // Sorting logic: Priority items are ALWAYS pinned first regardless of filters or sorting criteria!
+            filtered.sort((a, b) => {
+                const aPri = a.isPriority ? 1 : 0;
+                const bPri = b.isPriority ? 1 : 0;
+                if (aPri !== bPri) {
+                    return bPri - aPri; // Pinned Priority always strictly on top
+                }
+
+                // Sub-sorting within priority and standard groups
+                if (currentSortBy === 'targetDate') {
+                    if (!a.targetDate && !b.targetDate) return 0;
+                    if (!a.targetDate) return 1;
+                    if (!b.targetDate) return -1;
+                    return new Date(a.targetDate) - new Date(b.targetDate);
+                } else if (currentSortBy === 'progress') {
+                    const getPct = itm => {
+                        if (!itm.steps || itm.steps.length === 0) return itm.status === 'achieved' ? 100 : 0;
+                        return Math.round((itm.steps.filter(s => s.done).length / itm.steps.length) * 100);
+                    };
+                    return getPct(b) - getPct(a);
+                } else if (currentSortBy === 'alphabetical') {
+                    return a.title.localeCompare(b.title);
+                } else if (currentSortBy === 'oldest') {
+                    return (a.createdAt || 0) - (b.createdAt || 0);
+                } else {
+                    // 'newest' (default)
+                    return (b.createdAt || 0) - (a.createdAt || 0);
+                }
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            // Apply responsive grid layout depending on the chosen view mode
+            if (currentViewMode === 'detailed') {
+                grid.className = 'masonry-grid';
+            } else if (currentViewMode === 'compact') {
+                grid.className = 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3.5';
+            } else if (currentViewMode === 'list') {
+                grid.className = 'flex flex-col gap-3 max-w-5xl mx-auto';
+            } else if (currentViewMode === 'gallery') {
+                grid.className = 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5';
+            }
+
+            let html = '';
+            filtered.forEach(item => {
+                const isAchieved = item.status === 'achieved';
+                const isPriority = !!item.isPriority;
+                const colorClass = item.color !== 'none' ? `color-${item.color} border-2 border-transparent` : 'border border-gray-200 dark:border-gray-700';
+                
+                let stepsDone = 0;
+                const totalSteps = item.steps ? item.steps.length : 0;
+                if (totalSteps > 0) stepsDone = item.steps.filter(s => s.done).length;
+                const pct = totalSteps > 0 ? Math.round((stepsDone / totalSteps) * 100) : 0;
+
+                // Priority Pin Button & Badge Markup
+                const pinButtonHtml = `
+                    <button onclick="togglePriority('${item.id}', event)" class="p-1.5 rounded-xl transition ${isPriority ? 'bg-amber-400 text-amber-950 shadow-md ring-2 ring-amber-300' : 'bg-white/80 dark:bg-black/60 text-gray-400 hover:text-accent backdrop-blur'}" title="${isPriority ? 'Unpin Priority' : 'Pin to Top'}">
+                        <i data-lucide="pin" class="w-3.5 h-3.5 ${isPriority ? 'fill-current' : ''}"></i>
+                    </button>`;
+
+                // Date badge
+                let dateBadge = '';
+                if (item.targetDate) {
+                    const d = new Date(item.targetDate);
+                    const isPast = d < new Date() && !isAchieved;
+                    dateBadge = `<div class="bg-white/90 dark:bg-black/80 backdrop-blur text-[10px] font-bold px-2 py-0.5 rounded-lg flex items-center gap-1 shadow-sm ${isPast ? 'text-red-500' : 'text-gray-700 dark:text-gray-300'}"><i data-lucide="calendar" class="w-3 h-3"></i> ${d.toLocaleDateString(undefined, {month:'short', year:'numeric'})}</div>`;
+                }
+
+                // ==================== VIEW 1: DETAILED CARDS (DEFAULT) ====================
+                if (currentViewMode === 'detailed') {
+                    let stepsHtml = '';
+                    if (item.steps && item.steps.length > 0) {
+                        const previewSteps = item.steps.slice(0, 3);
+                        const remainingCount = item.steps.length - previewSteps.length;
+                        
+                        let stepsItemsHtml = '';
+                        previewSteps.forEach(s => {
+                            stepsItemsHtml += `
+                            <div class="flex items-center gap-2 py-1 px-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700/60 transition" onclick="event.stopPropagation()">
+                                <input type="checkbox" ${s.done ? 'checked' : ''} onchange="toggleCardActionStep('${item.id}', '${s.id}', event)" class="w-4 h-4 rounded text-accent focus:ring-accent bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-500 cursor-pointer shrink-0 transition">
+                                <span class="text-xs truncate flex-1 text-gray-700 dark:text-gray-300 ${s.done ? 'line-through opacity-50' : 'font-medium'}">${s.title}</span>
+                            </div>`;
+                        });
+
+                        if (remainingCount > 0) {
+                            stepsItemsHtml += `
+                            <div class="text-[11px] font-bold text-accent hover:underline pt-1 pl-1 cursor-pointer" onclick="event.stopPropagation(); editVisionItem('${item.id}', 'tasks')">
+                                + ${remainingCount} more action steps...
+                            </div>`;
+                        }
+
+                        stepsHtml = `
+                        <div class="mt-3 bg-gray-50 dark:bg-gray-800/80 p-3 rounded-xl border border-gray-200 dark:border-gray-700 shadow-inner">
+                            <div class="flex justify-between items-center text-[10px] font-bold text-gray-500 dark:text-gray-400 mb-1.5 uppercase tracking-wider">
+                                <span class="flex items-center gap-1.5"><i data-lucide="list-checks" class="w-3.5 h-3.5 text-accent"></i> Action Plan (${stepsDone}/${item.steps.length})</span>
+                                <span class="text-accent font-black">${pct}%</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden mb-2">
+                                <div class="h-full bg-accent transition-all" style="width: ${pct}%"></div>
+                            </div>
+                            <div class="flex flex-col gap-0.5">
+                                ${stepsItemsHtml}
+                            </div>
+                        </div>`;
+                    } else {
+                        stepsHtml = `
+                        <div class="mt-3" onclick="event.stopPropagation(); editVisionItem('${item.id}', 'tasks')">
+                            <button class="w-full py-2 px-3 rounded-xl border border-dashed border-gray-300 dark:border-gray-700 text-xs font-semibold text-gray-400 hover:text-accent hover:border-accent hover:bg-gray-50 dark:hover:bg-gray-800 transition flex items-center justify-center gap-1.5">
+                                <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i> Add Action Plan Steps
+                            </button>
+                        </div>`;
+                    }
+
+                    const photoHtml = item.photo ? `
+                        <div class="w-full relative aspect-[4/3] sm:aspect-auto overflow-hidden">
+                            <img src="${item.photo}" class="w-full h-full object-cover sm:max-h-64 ${isAchieved ? 'grayscale opacity-80' : ''} transition duration-500 group-hover:scale-105">
+                            <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5 z-20">
+                                ${dateBadge}
+                            </div>
+                            <div class="absolute top-2.5 right-2.5 z-20">
+                                ${pinButtonHtml}
+                            </div>
+                            <div class="absolute inset-0 image-overlay opacity-50"></div>
+                        </div>` : `
+                        <div class="w-full h-24 bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-800 dark:to-gray-900 relative">
+                            <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5 z-20">
+                                ${dateBadge}
+                            </div>
+                            <div class="absolute top-2.5 right-2.5 z-20">
+                                ${pinButtonHtml}
+                            </div>
+                        </div>`;
+
+                    html += `
+                    <div class="masonry-item card-enter group cursor-pointer" onclick="editVisionItem('${item.id}')">
+                        <div class="bg-white dark:bg-darkcard rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col relative ${colorClass} ${isPriority ? 'ring-2 ring-accent/60 shadow-md' : ''} ${isAchieved ? 'opacity-75' : ''}">
+                            ${isAchieved ? '<div class="absolute top-12 right-3 bg-yellow-400 text-yellow-900 text-[10px] font-black uppercase px-2.5 py-1 rounded-lg z-10 shadow-sm flex items-center gap-1"><i data-lucide="trophy" class="w-3 h-3"></i> Achieved</div>' : ''}
+                            ${photoHtml}
+                            <div class="p-4 flex flex-col flex-1 relative z-10 ${item.photo ? '-mt-10 bg-white dark:bg-darkcard rounded-t-2xl' : ''}">
+                                <div class="flex items-center gap-2 mb-1.5">
+                                    ${isPriority ? '<span class="bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-[10px] font-black uppercase px-2 py-0.5 rounded-md flex items-center gap-1 shrink-0"><i data-lucide="pin" class="w-2.5 h-2.5 fill-current"></i> Priority</span>' : ''}
+                                    <h3 class="font-black text-gray-900 dark:text-white text-lg leading-tight truncate flex-1 ${isAchieved ? 'line-through text-gray-500 dark:text-gray-400' : ''}">${item.title}</h3>
+                                </div>
+                                ${item.notes ? `<div class="text-xs text-gray-500 dark:text-gray-400 line-clamp-3 note-content-rendered italic border-l-2 border-gray-200 dark:border-gray-700 pl-2 mb-2">${item.notes.replace(/<[^>]*>?/gm, ' ')}</div>` : ''}
+                                ${stepsHtml}
+                                <div class="mt-4 pt-3 border-t border-gray-100 dark:border-gray-700 flex justify-between items-center">
+                                    <button onclick="openTimelineModal('${item.id}', event)" class="text-gray-500 hover:text-accent dark:text-gray-400 dark:hover:text-accent transition flex items-center gap-1.5 text-xs font-bold bg-gray-50 hover:bg-teal-50 dark:bg-gray-800 dark:hover:bg-teal-900/30 px-3 py-1.5 rounded-lg">
+                                        <i data-lucide="history" class="w-3.5 h-3.5"></i> Journey Log <span class="bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-300 px-1.5 rounded-full text-[10px] ml-1">${item.logs ? item.logs.length : 0}</span>
+                                    </button>
+                                    <button onclick="editVisionItem('${item.id}', 'tasks'); event.stopPropagation();" class="text-accent hover:text-accent-hover text-xs font-bold flex items-center gap-1">
+                                        <i data-lucide="check-square" class="w-3.5 h-3.5"></i> Tasks
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`;
+                }
+
+                // ==================== VIEW 2: SMALL CARDS (COMPACT GRID) ====================
+                else if (currentViewMode === 'compact') {
+                    const smallPhotoHtml = item.photo ? `
+                        <div class="w-full h-24 sm:h-28 overflow-hidden relative bg-gray-100 dark:bg-gray-800">
+                            <img src="${item.photo}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300 ${isAchieved ? 'grayscale opacity-75' : ''}">
+                            <div class="absolute top-2 left-2 z-10">${dateBadge}</div>
+                            <div class="absolute top-2 right-2 z-10">${pinButtonHtml}</div>
+                        </div>` : `
+                        <div class="w-full h-16 bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-800 dark:to-gray-900 relative flex items-center justify-center">
+                            <div class="absolute top-2 left-2 z-10">${dateBadge}</div>
+                            <div class="absolute top-2 right-2 z-10">${pinButtonHtml}</div>
+                            <i data-lucide="target" class="w-6 h-6 text-gray-400/40"></i>
+                        </div>`;
+
+                    html += `
+                    <div class="card-enter group cursor-pointer" onclick="editVisionItem('${item.id}')">
+                        <div class="bg-white dark:bg-darkcard rounded-2xl overflow-hidden shadow-sm hover:shadow-lg border ${colorClass} ${isPriority ? 'ring-2 ring-accent/60' : ''} transition flex flex-col h-full ${isAchieved ? 'opacity-80' : ''}">
+                            ${smallPhotoHtml}
+                            <div class="p-3 flex flex-col flex-1 justify-between">
+                                <div>
+                                    <div class="flex items-start justify-between gap-1 mb-1.5">
+                                        <h3 class="font-bold text-gray-900 dark:text-white text-xs sm:text-sm line-clamp-2 leading-tight ${isAchieved ? 'line-through text-gray-400' : ''}">${item.title}</h3>
+                                        ${isAchieved ? '<i data-lucide="trophy" class="w-3.5 h-3.5 text-yellow-500 shrink-0 mt-0.5"></i>' : ''}
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-2 pt-2 border-t border-gray-100 dark:border-gray-800">
+                                    <div class="flex justify-between items-center text-[10px] text-gray-400 font-bold mb-1">
+                                        <span class="flex items-center gap-1"><i data-lucide="list-checks" class="w-3 h-3 text-accent"></i> ${stepsDone}/${totalSteps}</span>
+                                        <span class="text-accent">${pct}%</span>
+                                    </div>
+                                    <div class="w-full h-1 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
+                                        <div class="h-full bg-accent transition-all duration-300" style="width: ${pct}%"></div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-2.5 flex items-center justify-between text-[11px] text-gray-400">
+                                    <button onclick="openTimelineModal('${item.id}', event)" class="flex items-center gap-1 hover:text-accent transition">
+                                        <i data-lucide="history" class="w-3 h-3"></i>
+                                        <span>${item.logs ? item.logs.length : 0}</span>
+                                    </button>
+                                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${isAchieved ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' : 'bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400'}">${isAchieved ? 'Done' : 'Active'}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`;
+                }
+
+                // ==================== VIEW 3: STREAMLINED LIST VIEW ====================
+                else if (currentViewMode === 'list') {
+                    const firstPendingStep = item.steps ? item.steps.find(s => !s.done) : null;
+
+                    html += `
+                    <div class="card-enter group cursor-pointer bg-white dark:bg-darkcard rounded-2xl p-3 sm:p-4 border ${colorClass} ${isPriority ? 'ring-2 ring-accent/60' : ''} shadow-sm hover:shadow-md transition flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 ${isAchieved ? 'opacity-80' : ''}" onclick="editVisionItem('${item.id}')">
+                        
+                        <!-- Left: Thumbnail & Info -->
+                        <div class="flex items-center gap-3.5 flex-1 min-w-0">
+                            <div class="w-12 h-12 rounded-xl overflow-hidden shrink-0 bg-gray-100 dark:bg-gray-800 flex items-center justify-center relative">
+                                ${item.photo ? `<img src="${item.photo}" class="w-full h-full object-cover">` : `<i data-lucide="target" class="w-6 h-6 text-accent"></i>`}
+                                ${isAchieved ? `<div class="absolute inset-0 bg-black/40 flex items-center justify-center"><i data-lucide="trophy" class="w-4 h-4 text-yellow-400"></i></div>` : ''}
+                            </div>
+                            
+                            <div class="truncate flex-1">
+                                <div class="flex items-center gap-2">
+                                    ${isPriority ? '<span class="bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-[10px] font-black uppercase px-2 py-0.5 rounded-md flex items-center gap-1 shrink-0"><i data-lucide="pin" class="w-2.5 h-2.5 fill-current"></i> Priority</span>' : ''}
+                                    <h3 class="font-bold text-gray-900 dark:text-white text-sm sm:text-base truncate ${isAchieved ? 'line-through text-gray-400' : ''}">${item.title}</h3>
+                                    ${isAchieved ? '<span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400 shrink-0">Achieved</span>' : ''}
+                                </div>
+                                
+                                <div class="flex items-center gap-3 mt-1 text-xs text-gray-400">
+                                    ${item.targetDate ? `<span class="flex items-center gap-1 font-medium"><i data-lucide="calendar" class="w-3 h-3 text-gray-400"></i> ${new Date(item.targetDate).toLocaleDateString(undefined, {month:'short', day:'numeric', year:'numeric'})}</span>` : ''}
+                                    ${firstPendingStep ? `<span class="hidden sm:inline-block truncate max-w-xs text-gray-500 dark:text-gray-400 italic">Next: ${firstPendingStep.title}</span>` : ''}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Middle: Action Plan Progress -->
+                        <div class="flex items-center gap-4 w-full md:w-64 shrink-0 px-2 sm:px-0">
+                            <div class="flex-1">
+                                <div class="flex justify-between items-center text-[11px] font-bold text-gray-500 dark:text-gray-400 mb-1">
+                                    <span class="flex items-center gap-1.5"><i data-lucide="list-checks" class="w-3.5 h-3.5 text-accent"></i> Tasks (${stepsDone}/${totalSteps})</span>
+                                    <span class="text-accent font-black">${pct}%</span>
+                                </div>
+                                <div class="w-full h-2 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
+                                    <div class="h-full bg-accent transition-all duration-300" style="width: ${pct}%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Actions & Journey Log -->
+                        <div class="flex items-center justify-between md:justify-end gap-2 pt-2 md:pt-0 border-t md:border-t-0 border-gray-100 dark:border-gray-800 shrink-0">
+                            ${pinButtonHtml}
+                            <button onclick="openTimelineModal('${item.id}', event)" class="text-gray-500 hover:text-accent dark:text-gray-400 dark:hover:text-accent transition flex items-center gap-1 text-xs font-bold bg-gray-50 hover:bg-teal-50 dark:bg-gray-800 dark:hover:bg-teal-900/30 px-3 py-1.5 rounded-xl" title="Journey Logs">
+                                <i data-lucide="history" class="w-3.5 h-3.5"></i>
+                                <span>${item.logs ? item.logs.length : 0}</span>
+                            </button>
+                            <button onclick="editVisionItem('${item.id}', 'tasks'); event.stopPropagation();" class="text-accent hover:bg-accent/10 px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1">
+                                <i data-lucide="check-square" class="w-3.5 h-3.5"></i>
+                                <span>Tasks</span>
+                            </button>
+                        </div>
+
+                    </div>`;
+                }
+
+                // ==================== VIEW 4: MOODBOARD / VISUAL TILES ====================
+                else if (currentViewMode === 'gallery') {
+                    const galleryPhoto = item.photo || '../assets/img/vision-placeholder.svg';
+
+                    html += `
+                    <div class="card-enter group cursor-pointer aspect-square sm:aspect-[4/5] rounded-3xl overflow-hidden relative shadow-md hover:shadow-2xl transition-all duration-300 border ${colorClass} ${isPriority ? 'ring-2 ring-accent/60' : ''} ${isAchieved ? 'opacity-85' : ''}" onclick="editVisionItem('${item.id}')">
+                        <img src="${galleryPhoto}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500 ${isAchieved ? 'grayscale' : ''}">
+                        
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/20 group-hover:via-black/40 transition"></div>
+                        
+                        <!-- Top Bar -->
+                        <div class="absolute top-3 left-3 right-3 flex justify-between items-center z-10">
+                            <div class="flex items-center gap-1.5">
+                                ${pinButtonHtml}
+                                ${item.targetDate ? `<span class="bg-black/60 backdrop-blur-md text-white text-[10px] font-bold px-2.5 py-1 rounded-full border border-white/20">${new Date(item.targetDate).toLocaleDateString(undefined, {month:'short', year:'numeric'})}</span>` : ''}
+                            </div>
+                            ${isAchieved ? `<span class="bg-yellow-400 text-yellow-950 text-[10px] font-black uppercase px-2 py-0.5 rounded-full flex items-center gap-1 shadow-sm"><i data-lucide="trophy" class="w-3 h-3"></i> Done</span>` : `<span class="bg-accent/80 backdrop-blur text-white text-[10px] font-black px-2 py-0.5 rounded-full">${pct}%</span>`}
+                        </div>
+
+                        <!-- Bottom Content -->
+                        <div class="absolute bottom-0 inset-x-0 p-4 z-10 flex flex-col justify-end text-white">
+                            <h3 class="font-black text-base sm:text-lg leading-tight mb-1.5 drop-shadow-sm line-clamp-2 ${isAchieved ? 'line-through text-gray-300' : ''}">${item.title}</h3>
+                            
+                            <div class="w-full h-1.5 bg-white/20 rounded-full overflow-hidden mb-2">
+                                <div class="h-full bg-accent transition-all duration-300" style="width: ${pct}%"></div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between text-[11px] text-white/80 pt-1">
+                                <span class="flex items-center gap-1"><i data-lucide="list-checks" class="w-3.5 h-3.5 text-accent"></i> ${stepsDone}/${totalSteps} steps</span>
+                                <button onclick="openTimelineModal('${item.id}', event)" class="hover:text-accent transition flex items-center gap-1 bg-white/10 hover:bg-white/20 px-2 py-0.5 rounded-md backdrop-blur">
+                                    <i data-lucide="history" class="w-3.5 h-3.5"></i> ${item.logs ? item.logs.length : 0}
+                                </button>
+                            </div>
+                        </div>
+                    </div>`;
+                }
+            });
+
+            grid.innerHTML = html;
+            refreshIcons();
+        }
+
+        // Direct toggle of action steps on the vision board cards
+        function toggleCardActionStep(visionId, stepId, event) {
+            if (event) event.stopPropagation();
+            const item = visionItems.find(i => i.id === visionId);
+            if (!item || !item.steps) return;
+            const step = item.steps.find(s => s.id === stepId);
+            if (step) {
+                step.done = !step.done;
+                const total = item.steps.length;
+                const doneCount = item.steps.filter(s => s.done).length;
+                if (total > 0 && doneCount === total && item.status !== 'achieved') {
+                    item.status = 'achieved';
+                    showToast(`Vision "${item.title}" 100% Achieved!`);
+                } else if (total > 0 && doneCount < total && item.status === 'achieved') {
+                    item.status = 'pending';
+                }
+                item.updatedAt = Date.now();
+                saveData();
+            }
+        }
+
+        // --- STREAMING_CHUNK:Handling image uploads and compressions... ---
+        function handleVisionPhotoUpload(event) {
+            const file = event.target.files[0]; if (!file) return; 
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image(); 
+                img.onload = () => {
+                    const canvas = document.createElement('canvas'); const ctx = canvas.getContext('2d');
+                    let width = img.width; let height = img.height;
+                    const MAX_WIDTH = 800;
+                    if (width > MAX_WIDTH) { height *= MAX_WIDTH / width; width = MAX_WIDTH; }
+                    
+                    canvas.width = width; canvas.height = height; 
+                    ctx.drawImage(img, 0, 0, width, height);
+                    
+                    const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+                    document.getElementById('visionPhotoData').value = dataUrl; 
+                    document.getElementById('visionPhotoPreview').src = dataUrl;
+                    document.getElementById('visionPhotoPreview').classList.remove('hidden'); 
+                    document.getElementById('visionPhotoPlaceholder').classList.add('hidden'); 
+                    document.getElementById('clearVisionPhotoBtn').classList.remove('hidden');
+                }; 
+                img.src = e.target.result;
+            }; 
+            reader.readAsDataURL(file);
+        }
+
+        function clearVisionPhoto(e) {
+            if(e) e.stopPropagation(); 
+            document.getElementById('visionPhotoData').value = ''; 
+            document.getElementById('visionPhotoPreview').src = '';
+            document.getElementById('visionPhotoPreview').classList.add('hidden'); 
+            document.getElementById('visionPhotoPlaceholder').classList.remove('hidden'); 
+            document.getElementById('clearVisionPhotoBtn').classList.add('hidden'); 
+            document.getElementById('visionPhotoInput').value = '';
+        }
+
+        // --- STREAMING_CHUNK:Managing Modal operations and tab switching... ---
+        function switchModalTab(tab) {
+            currentModalTab = tab;
+            const isTasks = tab === 'tasks';
+            const tabBtnTasks = document.getElementById('tabBtnTasks');
+            const tabBtnNotes = document.getElementById('tabBtnNotes');
+            const tabContentTasks = document.getElementById('tabContentTasks');
+            const tabContentNotes = document.getElementById('tabContentNotes');
+            const taskFilters = document.getElementById('taskFilterButtons');
+
+            if (isTasks) {
+                tabBtnTasks.className = 'pb-3 text-sm font-bold flex items-center gap-2 border-b-2 border-accent text-accent transition';
+                tabBtnNotes.className = 'pb-3 text-sm font-bold flex items-center gap-2 border-b-2 border-transparent text-gray-500 hover:text-gray-800 dark:text-gray-400 dark:hover:text-white transition';
+                tabContentTasks.classList.remove('hidden');
+                tabContentNotes.classList.add('hidden');
+                if (taskFilters) taskFilters.classList.remove('hidden');
+            } else {
+                tabBtnTasks.className = 'pb-3 text-sm font-bold flex items-center gap-2 border-b-2 border-transparent text-gray-500 hover:text-gray-800 dark:text-gray-400 dark:hover:text-white transition';
+                tabBtnNotes.className = 'pb-3 text-sm font-bold flex items-center gap-2 border-b-2 border-accent text-accent transition';
+                tabContentTasks.classList.add('hidden');
+                tabContentNotes.classList.remove('hidden');
+                if (taskFilters) taskFilters.classList.add('hidden');
+            }
+            refreshIcons();
+        }
+
+        function openVisionModal() {
+            document.getElementById('modalTitle').innerHTML = `<i data-lucide="target" class="text-accent"></i> Manifest Vision`;
+            document.getElementById('editItemIndex').value = "";
+            document.getElementById('visionTitle').value = "";
+            document.getElementById('visionDate').value = "";
+            document.getElementById('visionColor').value = "none";
+            document.getElementById('visionPriority').checked = false;
+            document.getElementById('visionAchieved').checked = false;
+            
+            clearVisionPhoto();
+            quillEditor.root.innerHTML = "";
+            currentEditingSteps = [];
+            currentTaskFilter = 'all';
+            
+            document.getElementById('btnDeleteVision').classList.add('hidden');
+            setTaskFilter('all');
+            switchModalTab('tasks');
+            renderActionSteps();
+            document.getElementById('visionModal').classList.remove('hidden');
+            refreshIcons();
+        }
+
+        function closeVisionModal() {
+            document.getElementById('visionModal').classList.add('hidden');
+        }
+
+        function editVisionItem(id, initialTab = 'tasks') {
+            const item = visionItems.find(i => i.id === id);
+            if (!item) return;
+
+            document.getElementById('modalTitle').innerHTML = `<i data-lucide="edit-3" class="text-accent"></i> Edit Vision`;
+            document.getElementById('editItemIndex').value = item.id;
+            document.getElementById('visionTitle').value = item.title;
+            document.getElementById('visionDate').value = item.targetDate || '';
+            document.getElementById('visionColor').value = item.color || 'none';
+            document.getElementById('visionPriority').checked = !!item.isPriority;
+            document.getElementById('visionAchieved').checked = item.status === 'achieved';
+            
+            if (item.photo) {
+                document.getElementById('visionPhotoData').value = item.photo;
+                document.getElementById('visionPhotoPreview').src = item.photo;
+                document.getElementById('visionPhotoPreview').classList.remove('hidden');
+                document.getElementById('visionPhotoPlaceholder').classList.add('hidden');
+                document.getElementById('clearVisionPhotoBtn').classList.remove('hidden');
+            } else {
+                clearVisionPhoto();
+            }
+
+            quillEditor.root.innerHTML = item.notes || '';
+            currentEditingSteps = JSON.parse(JSON.stringify(item.steps || []));
+            currentTaskFilter = 'all';
+            
+            document.getElementById('btnDeleteVision').classList.remove('hidden');
+            setTaskFilter('all');
+            switchModalTab(initialTab);
+            renderActionSteps();
+            document.getElementById('visionModal').classList.remove('hidden');
+            refreshIcons();
+        }
+
+        function saveVisionItem() {
+            const id = document.getElementById('editItemIndex').value;
+            const title = document.getElementById('visionTitle').value.trim();
+            
+            if (!title) {
+                showToast("Vision Title is required!", true);
+                return;
+            }
+
+            let notesHtml = quillEditor.root.innerHTML;
+            if (notesHtml === '<p><br></p>') notesHtml = '';
+
+            const data = {
+                id: id || crypto.randomUUID(),
+                boardId: currentBoardId,
+                title: title,
+                targetDate: document.getElementById('visionDate').value,
+                color: document.getElementById('visionColor').value,
+                isPriority: document.getElementById('visionPriority').checked,
+                status: document.getElementById('visionAchieved').checked ? 'achieved' : 'pending',
+                photo: document.getElementById('visionPhotoData').value,
+                notes: notesHtml,
+                steps: currentEditingSteps,
+                updatedAt: Date.now()
+            };
+
+            if (id) {
+                const idx = visionItems.findIndex(i => i.id === id);
+                data.createdAt = visionItems[idx].createdAt;
+                data.logs = visionItems[idx].logs || [];
+                visionItems[idx] = data;
+            } else {
+                data.createdAt = Date.now();
+                data.logs = [];
+                visionItems.unshift(data);
+            }
+
+            saveData();
+            closeVisionModal();
+            showToast("Vision Saved!");
+        }
+
+        let itemToDelete = { type: null, id: null };
+
+        function openDeleteModal(type, id, title, text) {
+            itemToDelete = { type, id };
+            document.getElementById('deleteModalTitle').innerText = title;
+            document.getElementById('deleteModalText').innerText = text;
+            document.getElementById('deleteModal').classList.remove('hidden');
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('deleteModal').classList.add('hidden');
+            itemToDelete = { type: null, id: null };
+        }
+
+        function confirmDeleteAction() {
+            if (itemToDelete.type === 'vision') {
+                visionItems = visionItems.filter(i => i.id !== itemToDelete.id);
+                saveData();
+                closeVisionModal();
+                showToast("Vision Deleted");
+            } else if (itemToDelete.type === 'board') {
+                boards = boards.filter(b => b.id !== itemToDelete.id);
+                visionItems = visionItems.filter(i => i.boardId !== itemToDelete.id);
+                if (currentBoardId === itemToDelete.id) currentBoardId = boards[0].id;
+                saveData();
+                renderBoardsManagerList();
+                showToast("Board Deleted");
+            }
+            closeDeleteModal();
+        }
+
+        function deleteVisionItem() {
+            const id = document.getElementById('editItemIndex').value;
+            openDeleteModal('vision', id, 'Delete Vision?', 'Permanently delete this vision and all its steps?');
+        }
+
+        // --- STREAMING_CHUNK:Implementing expansive Action Plan and To-Do list logic... ---
+        function setTaskFilter(filter) {
+            currentTaskFilter = filter;
+            ['all', 'pending', 'done'].forEach(f => {
+                const btn = document.getElementById('taskFilter-' + f);
+                if (!btn) return;
+                if (f === filter) {
+                    btn.className = 'text-[11px] font-bold px-3 py-1 rounded-lg bg-primary text-white transition';
+                } else {
+                    btn.className = 'text-[11px] font-bold px-3 py-1 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:text-accent transition';
+                }
+            });
+            renderActionSteps();
+        }
+
+        function addActionStep() {
+            const input = document.getElementById('newActionInput');
+            const title = input.value.trim();
+            if (!title) return;
+            
+            currentEditingSteps.push({
+                id: crypto.randomUUID(),
+                title: title,
+                done: false
+            });
+            input.value = '';
+            renderActionSteps();
+        }
+
+        function toggleActionStep(id) {
+            const step = currentEditingSteps.find(s => s.id === id);
+            if (step) {
+                step.done = !step.done;
+                renderActionSteps();
+                
+                // Smart auto-achieve synchronization
+                const total = currentEditingSteps.length;
+                const doneCount = currentEditingSteps.filter(s => s.done).length;
+                const achievedCheckbox = document.getElementById('visionAchieved');
+                
+                if (total > 0 && doneCount === total && !achievedCheckbox.checked) {
+                    achievedCheckbox.checked = true;
+                    showToast("100% Complete! Auto-marked as Achieved");
+                } else if (total > 0 && doneCount < total && achievedCheckbox.checked) {
+                    achievedCheckbox.checked = false;
+                }
+            }
+        }
+
+        function deleteActionStep(id) {
+            currentEditingSteps = currentEditingSteps.filter(s => s.id !== id);
+            renderActionSteps();
+            
+            const total = currentEditingSteps.length;
+            const doneCount = currentEditingSteps.filter(s => s.done).length;
+            const achievedCheckbox = document.getElementById('visionAchieved');
+            
+            if (total > 0 && doneCount === total && !achievedCheckbox.checked) {
+                achievedCheckbox.checked = true;
+                showToast("100% Complete! Auto-marked as Achieved");
+            } else if (achievedCheckbox.checked && doneCount < total) {
+                achievedCheckbox.checked = false;
+            }
+        }
+
+        function renderActionSteps() {
+            const container = document.getElementById('actionStepsContainer');
+            const progressText = document.getElementById('actionProgressText');
+            const progressPercent = document.getElementById('actionProgressPercent');
+            const progressBar = document.getElementById('actionProgressBar');
+            const badge = document.getElementById('tabTasksBadge');
+
+            const total = currentEditingSteps ? currentEditingSteps.length : 0;
+            const doneCount = currentEditingSteps ? currentEditingSteps.filter(s => s.done).length : 0;
+            const pct = total === 0 ? 0 : Math.round((doneCount / total) * 100);
+
+            if (progressText) progressText.innerText = `${doneCount}/${total} Done`;
+            if (progressPercent) progressPercent.innerText = `${pct}%`;
+            if (progressBar) progressBar.style.width = `${pct}%`;
+            if (badge) badge.innerText = `${doneCount}/${total}`;
+
+            if (!currentEditingSteps || currentEditingSteps.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 flex flex-col items-center justify-center text-gray-400">
+                        <i data-lucide="check-circle-2" class="w-12 h-12 mb-3 text-gray-300 dark:text-gray-600 stroke-[1.5]"></i>
+                        <p class="font-bold text-sm text-gray-600 dark:text-gray-300">No action steps added yet</p>
+                        <p class="text-xs text-gray-400 mt-1 max-w-xs text-center">Use the input bar above to add specific, achievable micro-tasks to this vision.</p>
+                    </div>`;
+                refreshIcons();
+                return;
+            }
+
+            let filtered = currentEditingSteps;
+            if (currentTaskFilter === 'pending') {
+                filtered = currentEditingSteps.filter(s => !s.done);
+            } else if (currentTaskFilter === 'done') {
+                filtered = currentEditingSteps.filter(s => s.done);
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10 text-xs text-gray-400 italic">
+                        No ${currentTaskFilter === 'pending' ? 'active' : 'completed'} tasks to display.
+                    </div>`;
+                refreshIcons();
+                return;
+            }
+
+            let html = '';
+            filtered.forEach(step => {
+                html += `
+                <div class="flex items-center gap-3 p-3 bg-gray-50 dark:bg-gray-700/50 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-xl border border-gray-200 dark:border-gray-600 transition group shadow-sm">
+                    <input type="checkbox" onchange="toggleActionStep('${step.id}')" ${step.done ? 'checked' : ''} class="w-5 h-5 rounded text-accent focus:ring-accent bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-500 cursor-pointer shrink-0 transition">
+                    <span class="text-sm font-medium flex-1 text-gray-800 dark:text-gray-200 leading-snug ${step.done ? 'line-through text-gray-400 dark:text-gray-500' : ''}">${step.title}</span>
+                    <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${step.done ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' : 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400'}">${step.done ? 'Done' : 'To Do'}</span>
+                    <button type="button" onclick="deleteActionStep('${step.id}')" title="Delete step" class="text-gray-400 hover:text-red-500 p-1.5 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 opacity-80 group-hover:opacity-100 transition shrink-0">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                </div>`;
+            });
+
+            container.innerHTML = html;
+            refreshIcons();
+        }
+
+        // --- STREAMING_CHUNK:Handling Timeline logs, boards, and analytics... ---
+        function openTimelineModal(id, event) {
+            if(event) event.stopPropagation();
+            document.getElementById('timelineVisionId').value = id;
+            renderVisionTimeline(id);
+            document.getElementById('timelineModal').classList.remove('hidden');
+        }
+
+        function closeTimelineModal() {
+            document.getElementById('timelineModal').classList.add('hidden');
+        }
+
+        function renderVisionTimeline(id) {
+            const container = document.getElementById('timelineContainer');
+            const item = visionItems.find(i => i.id === id);
+            
+            if (!item || !item.logs || item.logs.length === 0) {
+                container.innerHTML = `<div class="text-center text-gray-500 dark:text-gray-400 py-10 flex flex-col items-center"><i data-lucide="footprints" class="w-12 h-12 mb-3 opacity-20"></i><span class="italic text-sm">No journey logs yet. Record your progress!</span></div>`;
+                refreshIcons();
+                return;
+            }
+
+            const sortedLogs = [...item.logs].sort((a,b) => b.timestamp - a.timestamp);
+            let html = '<div class="space-y-4 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-gray-200 dark:before:via-gray-700 before:to-transparent">';
+
+            sortedLogs.forEach(log => {
+                let icon = 'zap';
+                let iconColor = 'text-blue-500 bg-blue-100 dark:bg-blue-900/30';
+                
+                if(log.type === 'Milestone') { icon = 'trophy'; iconColor = 'text-yellow-600 bg-yellow-100 dark:bg-yellow-900/30'; }
+                else if(log.type === 'Insight') { icon = 'lightbulb'; iconColor = 'text-purple-500 bg-purple-100 dark:bg-purple-900/30'; }
+                else if(log.type === 'Setback') { icon = 'trending-down'; iconColor = 'text-red-500 bg-red-100 dark:bg-red-900/30'; }
+                else if(log.type === 'Review') { icon = 'eye'; iconColor = 'text-green-500 bg-green-100 dark:bg-green-900/30'; }
+
+                html += `
+                <div class="relative flex items-start gap-4 group">
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-gray-50 dark:border-darkbg shrink-0 shadow-sm z-10 ${iconColor}">
+                        <i data-lucide="${icon}" class="w-4 h-4"></i>
+                    </div>
+                    <div class="flex-1 bg-white dark:bg-gray-800 p-3.5 rounded-xl shadow-sm border border-gray-100 dark:border-gray-700 mt-1 transition hover:shadow-md">
+                        <div class="flex justify-between items-start mb-1">
+                            <span class="font-bold text-sm text-gray-800 dark:text-white">${log.type}</span>
+                            <span class="text-[10px] text-gray-400 font-bold uppercase tracking-wide">${new Date(log.timestamp).toLocaleString(undefined, {month:'short', day:'numeric', hour:'2-digit', minute:'2-digit'})}</span>
+                        </div>
+                        <p class="text-sm text-gray-600 dark:text-gray-300">${log.note}</p>
+                    </div>
+                </div>`;
+            });
+            html += '</div>';
+            container.innerHTML = html;
+            refreshIcons();
+        }
+
+        function addVisionLog() {
+            const id = document.getElementById('timelineVisionId').value;
+            const type = document.getElementById('logActionType').value;
+            const note = document.getElementById('logNote').value.trim();
+
+            if(!note) {
+                showToast("Please enter a log note", true);
+                return;
+            }
+
+            const itemIndex = visionItems.findIndex(i => i.id === id);
+            if(itemIndex > -1) {
+                if(!visionItems[itemIndex].logs) visionItems[itemIndex].logs = [];
+                
+                visionItems[itemIndex].logs.push({
+                    id: crypto.randomUUID(),
+                    timestamp: Date.now(),
+                    type: type,
+                    note: note
+                });
+
+                document.getElementById('logNote').value = '';
+                saveData();
+                renderVisionTimeline(id);
+                showToast("Journey Log Added!");
+            }
+        }
+
+        function openManageBoardsModal() {
+            editingBoardId = null;
+            selectedNewBoardIcon = 'layout-dashboard';
+            updateNewBoardIconUI();
+            renderNewBoardIconPicker();
+            renderBoardsManagerList();
+            document.getElementById('manageBoardsModal').classList.remove('hidden');
+            refreshIcons();
+        }
+        function closeManageBoardsModal() {
+            editingBoardId = null;
+            document.getElementById('manageBoardsModal').classList.add('hidden');
+        }
+
+        function toggleNewBoardIconPicker() {
+            const container = document.getElementById('newBoardIconGridContainer');
+            if (container) container.classList.toggle('hidden');
+            refreshIcons();
+        }
+
+        function updateNewBoardIconUI() {
+            const preview = document.getElementById('newBoardIconPreview');
+            if (preview) preview.setAttribute('data-lucide', selectedNewBoardIcon);
+            refreshIcons();
+        }
+
+        function renderNewBoardIconPicker() {
+            const grid = document.getElementById('newBoardIconGrid');
+            if (!grid) return;
+            grid.innerHTML = BOARD_ICONS.map(ic => `
+                <button type="button" onclick="selectNewBoardIcon('${ic}')" class="p-2 rounded-xl flex items-center justify-center transition border ${selectedNewBoardIcon === ic ? 'bg-accent/20 border-accent text-accent scale-105 shadow-sm' : 'bg-gray-50 dark:bg-gray-700 border-gray-200 dark:border-gray-600 text-gray-500 hover:text-accent hover:border-accent'}">
+                    <i data-lucide="${ic}" class="w-4 h-4"></i>
+                </button>
+            `).join('');
+            refreshIcons();
+        }
+
+        function selectNewBoardIcon(iconName) {
+            selectedNewBoardIcon = iconName;
+            updateNewBoardIconUI();
+            renderNewBoardIconPicker();
+        }
+
+        function createNewBoard() {
+            const input = document.getElementById('newBoardInput');
+            const title = input.value.trim();
+            if (!title) return;
+            
+            const newId = 'b_' + crypto.randomUUID();
+            boards.push({
+                id: newId,
+                title: title,
+                icon: selectedNewBoardIcon || 'layout-dashboard',
+                createdAt: Date.now()
+            });
+            
+            input.value = '';
+            selectedNewBoardIcon = 'layout-dashboard';
+            updateNewBoardIconUI();
+            const gridContainer = document.getElementById('newBoardIconGridContainer');
+            if (gridContainer) gridContainer.classList.add('hidden');
+            
+            currentBoardId = newId;
+            saveData();
+            renderBoardsManagerList();
+            showToast("New Board Created");
+        }
+
+        function startEditBoard(boardId) {
+            editingBoardId = boardId;
+            const b = boards.find(item => item.id === boardId);
+            editingBoardIcon = (b && b.icon) ? b.icon : 'layout-dashboard';
+            renderBoardsManagerList();
+        }
+
+        function cancelEditBoard() {
+            editingBoardId = null;
+            renderBoardsManagerList();
+        }
+
+        function selectEditBoardIcon(iconName) {
+            editingBoardIcon = iconName;
+            renderBoardsManagerList();
+        }
+
+        function saveEditBoard(boardId) {
+            const input = document.getElementById(`editBoardInput-${boardId}`);
+            if (!input) return;
+            const newTitle = input.value.trim();
+            if (!newTitle) {
+                showToast("Board title cannot be empty", true);
+                return;
+            }
+            const b = boards.find(item => item.id === boardId);
+            if (b) {
+                b.title = newTitle;
+                b.icon = editingBoardIcon;
+                editingBoardId = null;
+                saveData();
+                renderBoardsManagerList();
+                showToast("Board Updated!");
+            }
+        }
+
+        function renderBoardsManagerList() {
+            const list = document.getElementById('boardsManagerList');
+            let html = '';
+            boards.forEach(b => {
+                const isEditing = editingBoardId === b.id;
+                const bIcon = b.icon || 'layout-dashboard';
+                const itemCount = visionItems.filter(v => v.boardId === b.id).length;
+                const isActive = b.id === currentBoardId;
+                
+                if (isEditing) {
+                    html += `
+                    <div class="bg-white dark:bg-gray-800 p-4 rounded-2xl border-2 border-accent shadow-md flex flex-col gap-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-accent uppercase tracking-wider flex items-center gap-1.5">
+                                <i data-lucide="edit-3" class="w-3.5 h-3.5"></i> Edit Board
+                            </span>
+                            <span class="text-[11px] text-gray-400 font-medium">${itemCount} visions inside</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <div class="p-2.5 bg-gray-100 dark:bg-gray-700 rounded-xl text-accent border border-gray-300 dark:border-gray-600 flex items-center justify-center shrink-0">
+                                <i data-lucide="${editingBoardIcon}" class="w-5 h-5"></i>
+                            </div>
+                            <input type="text" id="editBoardInput-${b.id}" value="${b.title.replace(/"/g, '&quot;')}" class="flex-1 p-2.5 border border-gray-300 dark:border-gray-600 rounded-xl bg-gray-50 dark:bg-gray-700 dark:text-white outline-none focus:ring-2 focus:ring-accent font-bold text-sm" onkeypress="if(event.key === 'Enter') saveEditBoard('${b.id}')">
+                        </div>
+                        <div>
+                            <div class="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-2">Choose Board Icon:</div>
+                            <div class="grid grid-cols-8 gap-1.5 bg-gray-50 dark:bg-gray-900/50 p-2 rounded-xl border border-gray-200 dark:border-gray-700">
+                                ${BOARD_ICONS.map(ic => `
+                                    <button type="button" onclick="selectEditBoardIcon('${ic}')" class="p-2 rounded-lg flex items-center justify-center transition border ${editingBoardIcon === ic ? 'bg-accent text-white border-accent shadow-sm' : 'bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 text-gray-500 hover:text-accent hover:border-accent'}">
+                                        <i data-lucide="${ic}" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                        <div class="flex justify-end gap-2 pt-2 border-t border-gray-100 dark:border-gray-700">
+                            <button type="button" onclick="cancelEditBoard()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold text-gray-500 hover:bg-gray-100 dark:hover:bg-gray-700 transition">Cancel</button>
+                            <button type="button" onclick="saveEditBoard('${b.id}')" class="px-4 py-1.5 rounded-xl text-xs font-bold bg-accent hover:bg-accent-hover text-white transition flex items-center gap-1 shadow-sm"><i data-lucide="check" class="w-3.5 h-3.5"></i> Save Changes</button>
+                        </div>
+                    </div>`;
+                } else {
+                    html += `
+                    <div class="flex justify-between items-center bg-white dark:bg-gray-800 p-3 rounded-xl border ${isActive ? 'border-accent/50 shadow-sm ring-1 ring-accent/30' : 'border-gray-200 dark:border-gray-700'} hover:border-accent transition group">
+                        <div class="flex items-center gap-3 flex-1 min-w-0 pr-2 cursor-pointer" onclick="switchBoard('${b.id}'); renderBoardsManagerList();" title="Switch to this board">
+                            <div class="p-2.5 rounded-xl ${isActive ? 'bg-accent/15 text-accent' : 'bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 group-hover:text-accent'} shrink-0 transition">
+                                <i data-lucide="${bIcon}" class="w-4 h-4"></i>
+                            </div>
+                            <div class="truncate">
+                                <div class="font-bold text-sm text-gray-800 dark:text-white truncate flex items-center gap-2">
+                                    <span class="truncate">${b.title}</span>
+                                    ${isActive ? '<span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-accent/20 text-accent shrink-0">Active</span>' : ''}
+                                </div>
+                                <div class="text-[11px] text-gray-400 font-medium">${itemCount} ${itemCount === 1 ? 'vision' : 'visions'}</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button onclick="startEditBoard('${b.id}')" class="p-2 text-gray-400 hover:text-accent hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition" title="Edit Board"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                            ${boards.length > 1 ? `<button onclick="deleteBoard('${b.id}')" class="p-2 text-red-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition" title="Delete Board"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : ''}
+                        </div>
+                    </div>`;
+                }
+            });
+            list.innerHTML = html;
+            refreshIcons();
+        }
+
+        function deleteBoard(id) {
+            if (boards.length <= 1) return;
+            openDeleteModal('board', id, 'Delete Board?', 'Delete this board and ALL visions inside it? This is permanent.');
+        }
+
+        // --- STREAMING_CHUNK:Managing PDF, Text export, and backup handlers... ---
+        function openDownloadChoiceModal() { document.getElementById('downloadChoiceModal').classList.remove('hidden'); }
+        function closeDownloadChoiceModal() { document.getElementById('downloadChoiceModal').classList.add('hidden'); }
+
+        function downloadAsTXT() {
+            closeDownloadChoiceModal();
+            let txtContent = "ARACS Vision Pro - Board Export\n=================================\n\n";
+            const currentBoard = boards.find(b => b.id === currentBoardId) || boards[0];
+            txtContent += `Board: ${currentBoard.title}\n`;
+            txtContent += `Date: ${new Date().toLocaleDateString()}\n\n`;
+            
+            const boardItems = visionItems.filter(i => i.boardId === currentBoardId);
+            boardItems.forEach(item => {
+                txtContent += `Vision: ${item.title} [${item.status.toUpperCase()}]${item.isPriority ? ' [PRIORITY]' : ''}\n`;
+                if(item.targetDate) txtContent += `Target Date: ${item.targetDate}\n`;
+                if(item.notes) {
+                    const temp = document.createElement('div'); temp.innerHTML = item.notes;
+                    txtContent += `Notes: ${(temp.textContent || temp.innerText).replace(/\n+/g, ' ').trim()}\n`;
+                }
+                if(item.steps && item.steps.length > 0) {
+                    txtContent += `Action Plan:\n`;
+                    item.steps.forEach(s => {
+                        txtContent += ` - [${s.done ? 'X' : ' '}] ${s.title}\n`;
+                    });
+                }
+                txtContent += "---------------------------------\n\n";
+            });
+            const blob = new Blob([txtContent], { type: 'text/plain;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = `Vision_Board_${currentBoard.title.replace(/\s+/g, '_')}.txt`;
+            a.click(); URL.revokeObjectURL(url);
+            showToast("TXT Downloaded!");
+        }
+
+        function exportData(type) {
+            let dataStr, fileName, mimeType;
+            if (type === 'json') {
+                const exportObj = { boards, visionItems };
+                dataStr = JSON.stringify(exportObj, null, 2);
+                fileName = 'aracs_vision_backup.json';
+                mimeType = 'application/json';
+            } else if (type === 'csv') {
+                let csv = "ID,BoardID,Title,Status,TargetDate,Color,IsPriority,CreatedAt\n";
+                visionItems.forEach(i => {
+                    csv += `"${i.id}","${i.boardId}","${i.title.replace(/"/g, '""')}","${i.status}","${i.targetDate||''}","${i.color}","${i.isPriority||false}","${i.createdAt}"\n`;
+                });
+                dataStr = csv;
+                fileName = 'aracs_visions.csv';
+                mimeType = 'text/csv;charset=utf-8;';
+            }
+            const blob = new Blob([dataStr], { type: mimeType });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = fileName;
+            a.click(); URL.revokeObjectURL(url);
+            showToast(`Exported ${type.toUpperCase()}`);
+        }
+
+        function importData(event, type) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async (e) => {
+                try {
+                    if (type === 'json') {
+                        const imported = JSON.parse(e.target.result);
+                        if (imported.boards && imported.visionItems) {
+                            boards = imported.boards;
+                            visionItems = imported.visionItems;
+                            if(boards.length > 0) currentBoardId = boards[0].id;
+                            await saveData();
+                            updateUI();
+                            showToast("Data Imported Successfully!");
+                        } else {
+                            showToast("Invalid JSON structure", true);
+                        }
+                    } else {
+                        showToast("CSV import is currently unsupported.", true);
+                    }
+                } catch (err) {
+                    showToast("Error parsing file", true);
+                }
+                event.target.value = '';
+            };
+            reader.readAsText(file);
+        }
+
+        function openEraseAllModal() { document.getElementById('eraseAllModal').classList.remove('hidden'); }
+        function closeEraseAllModal() { document.getElementById('eraseAllModal').classList.add('hidden'); }
+        
+        async function confirmEraseAll() {
+            boards = [{ id: 'b_default', title: 'Main Vision Board', icon: 'layout-dashboard', createdAt: Date.now() }];
+            currentBoardId = 'b_default';
+            visionItems = [];
+            await saveData();
+            closeEraseAllModal();
+            updateUI();
+            showToast("All data permanently erased.");
+        }
+
+        function downloadBoardPDF() {
+            closeDownloadChoiceModal();
+            showToast("Generating Detailed PDF Report...");
+            
+            const tempDiv = document.createElement('div');
+            tempDiv.style.width = '800px';
+            tempDiv.style.padding = '40px';
+            tempDiv.style.fontFamily = 'Helvetica, Arial, sans-serif';
+            tempDiv.style.backgroundColor = '#ffffff';
+            tempDiv.style.color = '#333333';
+            
+            const currentBoard = boards.find(b => b.id === currentBoardId) || boards[0];
+            const boardItems = visionItems.filter(i => i.boardId === currentBoardId);
+            const total = boardItems.length;
+            const achieved = boardItems.filter(i => i.status === 'achieved').length;
+            
+            let html = `
+            <div style="border-bottom: 3px solid #1e5a7b; padding-bottom: 20px; margin-bottom: 30px; display: flex; justify-content: space-between; align-items: flex-end;">
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <img src="../assets/aracs-logo.png" style="height: 50px; object-fit: contain;">
+                    <div>
+                        <h1 style="color: #1e5a7b; margin: 0; font-size: 26px; text-transform: uppercase; letter-spacing: 1px;">${currentBoard.title}</h1>
+                        <p style="margin: 5px 0 0 0; color: #2fb5a9; font-weight: bold; font-size: 14px;">DETAILED MANIFESTATION REPORT</p>
+                    </div>
+                </div>
+                <div style="text-align: right; font-size: 12px; color: #666;">
+                    <strong>Date:</strong> ${new Date().toLocaleDateString()}<br>
+                    <strong>Progress:</strong> ${achieved} / ${total} Achieved
+                </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 40px;">`;
+
+            const sortedItems = [...boardItems].sort((a, b) => {
+                if (a.status === 'achieved' && b.status !== 'achieved') return 1;
+                if (a.status !== 'achieved' && b.status === 'achieved') return -1;
+                return b.createdAt - a.createdAt;
+            });
+
+            sortedItems.forEach(item => {
+                const isDone = item.status === 'achieved';
+                const statusColor = isDone ? '#10b981' : '#f59e0b';
+                const statusText = isDone ? 'ACHIEVED' : 'IN PROGRESS';
+                
+                const imgHtml = item.photo ? `<img src="${item.photo}" style="width: 100%; max-height: 250px; object-fit: cover; border-radius: 8px; margin-bottom: 15px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">` : '';
+                
+                let notesHtml = '';
+                if (item.notes && item.notes !== '<p><br></p>') {
+                    notesHtml = `<div style="background: #f9fafb; padding: 15px; border-left: 4px solid #cbd5e1; font-size: 14px; color: #475569; margin-bottom: 15px; border-radius: 0 8px 8px 0;">${item.notes}</div>`;
+                }
+
+                let stepsHtml = '';
+                if (item.steps && item.steps.length > 0) {
+                    const completed = item.steps.filter(s => s.done).length;
+                    stepsHtml = `<div style="margin-bottom: 15px;">
+                        <h4 style="margin: 0 0 10px 0; font-size: 14px; color: #1e5a7b; text-transform: uppercase;">Action Plan (${completed}/${item.steps.length} Done)</h4>
+                        <ul style="list-style-type: none; padding: 0; margin: 0;">`;
+                    item.steps.forEach(s => {
+                        stepsHtml += `<li style="margin-bottom: 6px; font-size: 13px; color: #333; display: flex; align-items: flex-start; gap: 8px;">
+                            <span style="display: inline-block; width: 14px; height: 14px; border: 1px solid #94a3b8; border-radius: 3px; background: ${s.done ? '#2fb5a9' : 'transparent'}; color: white; text-align: center; line-height: 14px; font-size: 10px; margin-top: 2px;">${s.done ? '✓' : ''}</span>
+                            <span style="${s.done ? 'text-decoration: line-through; color: #94a3b8;' : ''}">${s.title}</span>
+                        </li>`;
+                    });
+                    stepsHtml += `</ul></div>`;
+                }
+
+                let timelineHtml = '';
+                if (item.logs && item.logs.length > 0) {
+                    const sortedLogs = [...item.logs].sort((a,b) => b.timestamp - a.timestamp).slice(0, 5);
+                    timelineHtml = `<div>
+                        <h4 style="margin: 0 0 10px 0; font-size: 14px; color: #1e5a7b; text-transform: uppercase;">Recent Journey Logs</h4>
+                        <div style="border-left: 2px solid #e2e8f0; padding-left: 15px; margin-left: 5px;">`;
+                    sortedLogs.forEach(log => {
+                        timelineHtml += `<div style="margin-bottom: 12px; position: relative;">
+                            <div style="position: absolute; left: -21px; top: 2px; width: 10px; height: 10px; border-radius: 50%; background: #2fb5a9; border: 2px solid white;"></div>
+                            <div style="font-size: 11px; font-weight: bold; color: #64748b;">${log.type} - ${new Date(log.timestamp).toLocaleDateString()}</div>
+                            <div style="font-size: 13px; color: #333; margin-top: 2px;">${log.note}</div>
+                        </div>`;
+                    });
+                    timelineHtml += `</div></div>`;
+                }
+
+                html += `
+                <div style="page-break-inside: avoid; border: 1px solid #e2e8f0; border-radius: 12px; padding: 25px; background: #ffffff;">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px;">
+                        <div>
+                            <h2 style="margin: 0 0 5px 0; font-size: 22px; color: #0f172a;">${item.title}</h2>
+                            ${item.targetDate ? `<div style="font-size: 12px; color: #64748b; font-weight: bold;">Target Date: ${new Date(item.targetDate).toLocaleDateString()}</div>` : ''}
+                        </div>
+                        <div style="background: ${statusColor}15; color: ${statusColor}; padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: 800; border: 1px solid ${statusColor}40;">
+                            ${statusText}
+                        </div>
+                    </div>
+                    ${imgHtml}
+                    ${notesHtml}
+                    <div style="display: flex; gap: 30px;">
+                        <div style="flex: 1;">${stepsHtml}</div>
+                        <div style="flex: 1;">${timelineHtml}</div>
+                    </div>
+                </div>`;
+            });
+            
+            html += `</div><div style="text-align: center; margin-top: 40px; font-size: 10px; color: #94a3b8; border-top: 1px solid #e2e8f0; padding-top: 20px;">© ARACS Vision Pro | Generated automatically on ${new Date().toLocaleDateString()}</div>`;
+            tempDiv.innerHTML = html;
+            
+            document.body.appendChild(tempDiv);
+            tempDiv.style.position = 'absolute';
+            tempDiv.style.left = '-10000px';
+            tempDiv.style.top = '0';
+            
+            const opt = { 
+                margin: 10, 
+                filename: `Vision_Board_${currentBoard.title.replace(/\s+/g, '_')}.pdf`, 
+                image: { type: 'jpeg', quality: 0.98 }, 
+                html2canvas: { scale: 2, useCORS: true, logging: false, windowWidth: 800 }, 
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' } 
+            };
+            
+            setTimeout(() => {
+                html2pdf().set(opt).from(tempDiv).save().then(() => {
+                    document.body.removeChild(tempDiv);
+                    showToast("PDF Document Downloaded!");
+                }).catch(err => {
+                    console.error(err);
+                    if(document.body.contains(tempDiv)) document.body.removeChild(tempDiv);
+                    showToast("Error generating PDF", true);
+                });
+            }, 500);
+        }
+
+        // --- STREAMING_CHUNK:Finalizing toasts, install triggers, and app boot... ---
+        let toastTimeout;
+        function showToast(msg, isError = false) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').innerText = msg;
+            toast.classList.remove('translate-x-full');
+            document.getElementById('toastIconWrapper').innerHTML = isError ? '<i data-lucide="x-circle" class="text-red-500 w-5 h-5"></i>' : '<i data-lucide="check-circle" class="text-accent w-5 h-5"></i>';
+            refreshIcons();
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => toast.classList.add('translate-x-full'), 3000);
+        }
+
+        // PWA Install Logic
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {if (window.top !== window.self) return; 
+            e.preventDefault();
+            deferredPrompt = e;
+        });
+
+        function triggerInstall() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult.outcome === 'accepted') console.log('User accepted the install prompt');
+                    deferredPrompt = null;
+                });
+            } else {
+                document.getElementById('installModal').classList.remove('hidden');
+            }
+        }
+        function closeInstallModal() { document.getElementById('installModal').classList.add('hidden'); }
+
+        // Boot
+        initApp();
+        refreshIcons();
+    </script>
+</body>
+</html>
