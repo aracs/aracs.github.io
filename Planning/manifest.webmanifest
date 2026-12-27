@@ -1,0 +1,32 @@
+{
+  "name": "ARACS • 100 video ideas",
+  "short_name": "ARACS",
+  "lang": "en",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#f6f9fb",
+  "background_color": "#f6f9fb",
+  "description": "Browse ARACS video ideas, record Darija scripts and track publishing in order.",
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    }
+  ]
+}
