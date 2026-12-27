@@ -43,6 +43,10 @@ git push -u origin main
    - Click **Save**.
 4. After a minute, open **https://aracs.github.io/Tools**.
 
+## Installable PWA
+
+The app is installable on Android (Chrome), iPhone/iPad (Safari → Add to Home Screen), and desktop (Chrome/Edge). It ships with `manifest.json`, an offline service worker (`sw.js`), maskable app icons, and a compact install button in the header when the browser supports install prompts. Install requires HTTPS (GitHub Pages provides it) or `localhost`.
+
 Social sharing thumbnails use `assets/og-image.jpg` (1200×630) via Open Graph and Twitter Card meta tags with the absolute URL `https://aracs.github.io/Tools/assets/og-image.jpg`. Once Pages is live, sharing the link on WhatsApp, Facebook, X, Discord, LinkedIn, or Telegram will show the thumbnail. (Some platforms cache previews; use their debugger/refresh tool if you shared the link before deploying.)
 
 To update later: `git add . && git commit -m "Update" && git push`.

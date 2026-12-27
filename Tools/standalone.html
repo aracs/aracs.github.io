@@ -21,6 +21,10 @@
     <meta name="twitter:description" content="100% Local — No uploads, no servers. All-in-one offline web app for PDF, image, video, and text tools.">
     <meta name="twitter:image" content="https://aracs.github.io/Tools/assets/og-image.jpg">
     <meta name="twitter:image:alt" content="Aracs PRO Tools — 143 tools, 100% local in your browser">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Aracs Tools">
+    <meta name="mobile-web-app-capable" content="yes">
     <style>
 * {
     margin: 0;
@@ -151,23 +155,23 @@ header::after {
 }
 
 main {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 2rem;
+    width: auto;
+    margin: 0 0 0 240px;
+    padding: 1.5rem 2rem;
     transition: margin-left var(--duration-slow) var(--ease-out);
 }
 
 .section-title {
     font-size: 1.1rem;
     color: var(--text-secondary);
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.25rem;
     font-weight: 500;
 }
 
 .tools-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 0.9rem;
 }
 
 .tool-card {
@@ -806,14 +810,11 @@ input[type="checkbox"] {
 
 @media (max-width: 768px) {
     main {
-        padding: 1rem;
+        padding: 1rem 0.75rem;
     }
     .tools-grid {
         grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    }
-    .header-content {
-        flex-direction: column;
-        align-items: flex-start;
+        gap: 0.75rem;
     }
     .form-row {
         flex-direction: column;
@@ -1306,6 +1307,38 @@ body.theme-light .toast.error {
 .theme-toggle:active {
     transform: rotate(30deg) scale(0.95);
     transition-duration: 60ms;
+}
+
+/*  PWA Install Button  */
+.install-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--accent-solid);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--duration-fast) var(--ease-smooth);
+    flex-shrink: 0;
+}
+
+.install-btn:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--accent-solid);
+    transform: translateY(-1px);
+}
+
+.install-btn:active {
+    transform: scale(0.94);
+    transition-duration: 60ms;
+}
+
+.install-btn svg {
+    width: 18px;
+    height: 18px;
 }
 
 /*  1. Search Bar  */
@@ -2335,19 +2368,140 @@ body.has-sidebar {
     }
 }
 
+/* ================================================================
+   COMPACT MOBILE HEADER (placed last to override base styles)
+   ================================================================ */
+@media (max-width: 768px) {
+    header {
+        padding: max(0.4rem, env(safe-area-inset-top)) 0.75rem max(0.4rem, env(safe-area-inset-bottom));
+        background: rgba(22, 22, 24, 0.94);
+    }
+    .header-content {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 0.5rem;
+        min-height: 40px;
+    }
+    .header-content > .badge {
+        display: none;
+    }
+    .logo {
+        flex: 1;
+        min-width: 0;
+        gap: 0.45rem;
+    }
+    .logo:hover {
+        transform: none;
+    }
+    .header-logo-img {
+        width: 28px;
+        height: 28px;
+    }
+    .logo h1 {
+        font-size: 1.02rem;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .tool-count-badge {
+        font-size: 0.6rem;
+        padding: 0.14rem 0.4rem;
+        animation: none;
+    }
+    .header-controls {
+        gap: 0.35rem;
+    }
+    .hamburger-btn,
+    .theme-toggle,
+    .install-btn {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        font-size: 1rem;
+    }
+    .hamburger-btn svg,
+    .install-btn svg {
+        width: 16px;
+        height: 16px;
+    }
+    /* Fluid, edge-to-edge dashboard spacing */
+    main {
+        padding: 0.85rem 0.75rem 1.5rem;
+    }
+    .search-container {
+        margin-bottom: 1.1rem;
+    }
+    .section-title {
+        margin-bottom: 0.85rem;
+        font-size: 1rem;
+    }
+    .tool-card {
+        padding: 1.05rem 0.75rem;
+    }
+    .tool-icon {
+        width: 42px;
+        height: 42px;
+        margin-bottom: 0.55rem;
+    }
+    .tool-icon svg {
+        width: 22px;
+        height: 22px;
+    }
+    .tool-card h3 {
+        font-size: 0.9rem;
+    }
+    .tool-card p {
+        font-size: 0.74rem;
+    }
+}
+
+@media (max-width: 420px) {
+    header {
+        padding-left: 0.6rem;
+        padding-right: 0.6rem;
+    }
+    main {
+        padding-left: 0.6rem;
+        padding-right: 0.6rem;
+    }
+    .header-content {
+        gap: 0.35rem;
+    }
+    .logo {
+        gap: 0.35rem;
+    }
+    .header-logo-img {
+        width: 24px;
+        height: 24px;
+    }
+    .logo h1 {
+        font-size: 0.9rem;
+    }
+    .tool-count-badge {
+        font-size: 0.55rem;
+        padding: 0.1rem 0.3rem;
+    }
+    .hamburger-btn,
+    .theme-toggle,
+    .install-btn {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+@media (max-width: 340px) {
+    .tool-count-badge {
+        display: none;
+    }
+}
+
 </style>
     <meta name="theme-color" content="#1a1a2e">
     <link rel="icon" href="./assets/favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png">
     <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Aracs PRO T♾️LS - 100% Local">
-    <meta property="og:description" content="100% Local — No uploads, no servers. All-in-one offline web app for PDF, image, video, and text tools.">
-    <meta property="og:image" content="./assets/icon-512x512.png">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Aracs PRO T♾️LS - 100% Local">
-    <meta name="twitter:description" content="100% Local — No uploads, no servers. All-in-one offline web app for PDF, image, video, and text tools.">
-    <meta name="twitter:image" content="./assets/icon-512x512.png">
 </head>
 <body>
 
@@ -2441,6 +2595,11 @@ body.has-sidebar {
             <button class="hamburger-btn" id="hamburger-btn" title="Menu">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+                </svg>
+            </button>
+            <button class="install-btn hidden" id="install-btn" title="Install app" aria-label="Install app" onclick="promptInstall()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
                 </svg>
             </button>
             <button class="theme-toggle" id="theme-toggle" title="Toggle theme">
@@ -5396,8 +5555,9 @@ body.has-sidebar {
             </button>
 </div>
         <div class="option-group" style="margin-bottom:1rem;">
-            <label>Text or URL:</label>
-            <textarea id="qr-input" rows="3" placeholder="Enter text or URL..." style="width:100%;background:var(--bg-input);border:1px solid var(--border);color:var(--text-primary);padding:0.75rem;border-radius:var(--radius-sm);font-size:0.85rem;resize:vertical;outline:none;font-family:inherit;"></textarea>
+            <label for="qr-input">Website URL:</label>
+            <input type="text" id="qr-input" inputmode="url" autocomplete="url" spellcheck="false" placeholder="https://example.com" style="width:100%;background:var(--bg-input);border:1px solid var(--border);color:var(--text-primary);padding:0.75rem;border-radius:var(--radius-sm);font-size:0.85rem;outline:none;font-family:inherit;">
+            <small style="display:block;margin-top:0.4rem;">Only website links are encoded. Scanning opens the site directly.</small>
         </div>
         <div class="form-row">
             <div class="option-group">
@@ -5417,8 +5577,12 @@ body.has-sidebar {
         <div style="text-align:center;margin:1rem 0;">
             <canvas id="qr-canvas"></canvas>
         </div>
+        <div id="qr-link-wrap" style="text-align:center;margin-bottom:1rem;display:none;word-break:break-all;">
+            <small style="color:var(--text-muted);">Encoded link: </small>
+            <a id="qr-link" href="#" target="_blank" rel="noopener noreferrer" style="font-size:0.8rem;"></a>
+        </div>
         <div class="actions">
-            <button class="btn-primary" onclick="generateQRCode()">Generate</button>
+            <button class="btn-primary" onclick="generateQRCode(true)">Generate</button>
             <button class="btn-primary" onclick="downloadQRCode()" style="background:linear-gradient(135deg,#6b7280,#9ca3af);">Download PNG</button>
         </div>
     </section>
@@ -11541,30 +11705,55 @@ const QRCodeGen = (() => {
     const ALIGNMENT_PATTERNS = {
         1: [], 2: [6,18], 3: [6,22], 4: [6,26], 5: [6,30],
         6: [6,34], 7: [6,22,38], 8: [6,24,42], 9: [6,26,46],
-        10: [6,28,50]
+        10: [6,28,50], 11: [6,30,54], 12: [6,32,58], 13: [6,34,62],
+        14: [6,26,46,66], 15: [6,26,48,70], 16: [6,26,50,74],
+        17: [6,30,54,78], 18: [6,30,56,82], 19: [6,30,58,86],
+        20: [6,34,62,90]
     };
-    const EC_CODEWORDS = {
-        1:{L:7,M:10,Q:13,H:17},2:{L:10,M:16,Q:22,H:28},3:{L:15,M:26,Q:18,H:22},
-        4:{L:20,M:18,Q:26,H:16},5:{L:26,M:24,Q:18,H:22},6:{L:18,M:16,Q:24,H:28},
-        7:{L:20,M:18,Q:18,H:26},8:{L:24,M:22,Q:22,H:26},9:{L:30,M:22,Q:20,H:24},
-        10:{L:18,M:26,Q:24,H:28}
+    // RS_BLOCKS[version][ec] = [blockCount, totalCodewords, dataCodewords, ...]
+    const RS_BLOCKS = {
+        1:{L:[1,26,19],M:[1,26,16],Q:[1,26,13],H:[1,26,9]},
+        2:{L:[1,44,34],M:[1,44,28],Q:[1,44,22],H:[1,44,16]},
+        3:{L:[1,70,55],M:[1,70,44],Q:[2,35,17],H:[2,35,13]},
+        4:{L:[1,100,80],M:[2,50,32],Q:[2,50,24],H:[4,25,9]},
+        5:{L:[1,134,108],M:[2,67,43],Q:[2,33,15,2,34,16],H:[2,33,11,2,34,12]},
+        6:{L:[2,86,68],M:[4,43,27],Q:[4,43,19],H:[4,43,15]},
+        7:{L:[2,98,78],M:[4,49,31],Q:[2,32,14,4,33,15],H:[4,39,13,1,40,14]},
+        8:{L:[2,121,97],M:[2,60,38,2,61,39],Q:[4,40,18,2,41,19],H:[4,40,14,2,41,15]},
+        9:{L:[2,146,116],M:[3,58,36,2,59,37],Q:[4,36,16,4,37,17],H:[4,36,12,4,37,13]},
+        10:{L:[2,86,68,2,87,69],M:[4,69,43,1,70,44],Q:[6,43,19,2,44,20],H:[6,43,15,2,44,16]},
+        11:{L:[4,101,81],M:[1,80,50,4,81,51],Q:[4,50,22,4,51,23],H:[3,36,12,8,37,13]},
+        12:{L:[2,116,92,2,117,93],M:[6,58,36,2,59,37],Q:[4,46,20,6,47,21],H:[7,42,14,4,43,15]},
+        13:{L:[4,133,107],M:[8,59,37,1,60,38],Q:[8,44,20,4,45,21],H:[12,33,11,4,34,12]},
+        14:{L:[3,145,115,1,146,116],M:[4,64,40,5,65,41],Q:[11,36,16,5,37,17],H:[11,36,12,5,37,13]},
+        15:{L:[5,109,87,1,110,88],M:[5,65,41,5,66,42],Q:[5,54,24,7,55,25],H:[11,36,12,7,37,13]},
+        16:{L:[5,122,98,1,123,99],M:[7,73,45,3,74,46],Q:[15,43,19,2,44,20],H:[3,45,15,13,46,16]},
+        17:{L:[1,135,107,5,136,108],M:[10,74,46,1,75,47],Q:[1,50,22,15,51,23],H:[2,42,14,17,43,15]},
+        18:{L:[5,150,120,1,151,121],M:[9,69,43,4,70,44],Q:[17,50,22,1,51,23],H:[2,42,14,19,43,15]},
+        19:{L:[3,141,113,4,142,114],M:[3,70,44,11,71,45],Q:[17,47,21,4,48,22],H:[9,39,13,16,40,14]},
+        20:{L:[3,135,107,5,136,108],M:[3,67,41,13,68,42],Q:[15,54,24,5,55,25],H:[15,43,15,10,44,16]}
     };
-    const DATA_CODEWORDS = {
-        1:{L:19,M:16,Q:13,H:9},2:{L:34,M:28,Q:22,H:16},3:{L:55,M:44,Q:34,H:26},
-        4:{L:80,M:64,Q:48,H:36},5:{L:108,M:86,Q:62,H:46},6:{L:136,M:108,Q:76,H:60},
-        7:{L:156,M:124,Q:88,H:66},8:{L:194,M:154,Q:110,H:86},9:{L:232,M:182,Q:132,H:100},
-        10:{L:274,M:216,Q:154,H:122}
-    };
-    const NUM_EC_BLOCKS = {
-        1:{L:1,M:1,Q:1,H:1},2:{L:1,M:1,Q:1,H:1},3:{L:1,M:1,Q:2,H:2},
-        4:{L:1,M:2,Q:2,H:4},5:{L:1,M:2,Q:2,H:2},6:{L:2,M:4,Q:4,H:4},
-        7:{L:2,M:4,Q:2,H:4},8:{L:2,M:2,Q:4,H:4},9:{L:2,M:3,Q:4,H:4},
-        10:{L:2,M:4,Q:6,H:6}
-    };
+    function getBlocks(version, ecLevel) {
+        const spec = RS_BLOCKS[version][ecLevel];
+        const blocks = [];
+        let totalData = 0;
+        for (let i = 0; i < spec.length; i += 3) {
+            for (let j = 0; j < spec[i]; j++) {
+                const total = spec[i + 1], data = spec[i + 2];
+                blocks.push({ total, data, ec: total - data });
+                totalData += data;
+            }
+        }
+        return { blocks, totalData };
+    }
     const EC_INDICATOR = { L: 1, M: 0, Q: 3, H: 2 };
-    const VERSION_INFO = {
-        7:0x07C94,8:0x085BC,9:0x09A99,10:0x0A4D3
-    };
+    function versionInfoBCH(version) {
+        let rem = version << 12;
+        for (let i = 11; i >= 0; i--) {
+            if (rem & (1 << (i + 12))) rem ^= 0x1F25 << i;
+        }
+        return (version << 12) | rem;
+    }
 
     const GF_EXP = new Uint8Array(512);
     const GF_LOG = new Uint8Array(256);
@@ -11616,14 +11805,13 @@ const QRCodeGen = (() => {
     }
 
     function getVersion(textLen, ecLevel) {
-        for (let v = 1; v <= 10; v++) {
-            const dc = DATA_CODEWORDS[v][ecLevel];
-            const bits = dc * 8;
+        for (let v = 1; v <= 20; v++) {
+            const bits = getBlocks(v, ecLevel).totalData * 8;
             const headerBits = 4 + (v <= 9 ? 8 : 16);
             const maxBytes = Math.floor((bits - headerBits) / 8);
             if (textLen <= maxBytes) return v;
         }
-        return 10;
+        throw new Error('URL is too long for a QR code');
     }
 
     function formatInfoBCH(ecLevel, mask) {
@@ -11641,7 +11829,7 @@ const QRCodeGen = (() => {
         const bytes = new TextEncoder().encode(text);
         const version = getVersion(bytes.length, ecLevel);
         const size = version * 4 + 17;
-        const dataCapacity = DATA_CODEWORDS[version][ecLevel];
+        const { blocks: blockSpecs, totalData: dataCapacity } = getBlocks(version, ecLevel);
 
         const bits = [];
         function writeBits(val, len) { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); }
@@ -11651,6 +11839,10 @@ const QRCodeGen = (() => {
         for (const b of bytes) writeBits(b, 8);
 
         const totalBits = dataCapacity * 8;
+        // Terminator (up to 4 zero bits) + pad to byte boundary
+        const terminator = Math.min(4, totalBits - bits.length);
+        for (let i = 0; i < terminator; i++) bits.push(0);
+        while (bits.length % 8 !== 0) bits.push(0);
         let pad = 0;
         while (bits.length < totalBits) {
             writeBits(pad === 0 ? 0xEC : 0x11, 8);
@@ -11665,30 +11857,28 @@ const QRCodeGen = (() => {
             dataBytes[i] = val;
         }
 
-        const ecPerBlock = EC_CODEWORDS[version][ecLevel];
-        const numBlocks = NUM_EC_BLOCKS[version][ecLevel];
-        const dataPerBlock = Math.floor(dataCapacity / numBlocks);
         const ecBlocks = [];
         const dataBlocks = [];
-
         let offset = 0;
-        for (let i = 0; i < numBlocks; i++) {
-            const blockLen = dataPerBlock + (i < dataCapacity % numBlocks ? 1 : 0);
-            const block = dataBytes.slice(offset, offset + blockLen);
-            offset += blockLen;
+        for (const spec of blockSpecs) {
+            const block = dataBytes.slice(offset, offset + spec.data);
+            offset += spec.data;
             dataBlocks.push(block);
-            ecBlocks.push(rsEncode(block, ecPerBlock));
+            ecBlocks.push(rsEncode(block, spec.ec));
         }
 
         bits.length = 0;
         const maxDataLen = Math.max(...dataBlocks.map(b => b.length));
         for (let i = 0; i < maxDataLen; i++) {
-            for (let j = 0; j < numBlocks; j++) {
+            for (let j = 0; j < dataBlocks.length; j++) {
                 if (i < dataBlocks[j].length) writeBits(dataBlocks[j][i], 8);
             }
         }
-        for (let i = 0; i < ecPerBlock; i++) {
-            for (let j = 0; j < numBlocks; j++) writeBits(ecBlocks[j][i], 8);
+        const maxEcLen = Math.max(...ecBlocks.map(b => b.length));
+        for (let i = 0; i < maxEcLen; i++) {
+            for (let j = 0; j < ecBlocks.length; j++) {
+                if (i < ecBlocks[j].length) writeBits(ecBlocks[j][i], 8);
+            }
         }
 
         const finalBits = bits;
@@ -11720,11 +11910,6 @@ const QRCodeGen = (() => {
         drawFinderPattern(0, size - 7);
         drawFinderPattern(size - 7, 0);
 
-        for (let i = 8; i < size - 8; i++) {
-            setModule(6, i, i % 2 === 0);
-            setModule(i, 6, i % 2 === 0);
-        }
-
         if (version >= 2) {
             const positions = ALIGNMENT_PATTERNS[version];
             for (const r of positions) {
@@ -11738,6 +11923,11 @@ const QRCodeGen = (() => {
                     }
                 }
             }
+        }
+
+        for (let i = 8; i < size - 8; i++) {
+            if (!reserved[6][i]) setModule(6, i, i % 2 === 0);
+            if (!reserved[i][6]) setModule(i, 6, i % 2 === 0);
         }
 
         for (let i = 0; i < 8; i++) {
@@ -11754,13 +11944,13 @@ const QRCodeGen = (() => {
         for (let i = 0; i < 6; i++) setModule(i, 8, false);
 
         if (version >= 7) {
-            const vi = VERSION_INFO[version];
+            const vi = versionInfoBCH(version);
             for (let i = 0; i < 18; i++) {
                 const bit = (vi >> i) & 1;
                 const row = Math.floor(i / 3);
                 const col = i % 3;
-                setModule(size - 11 + col, row, !!bit);
-                setModule(row, size - 11 + col, !!bit);
+                setModule(row, size - 11 + col, !!bit);      // top-right copy
+                setModule(size - 11 + col, row, !!bit);      // bottom-left copy
             }
         }
 
@@ -11773,20 +11963,13 @@ const QRCodeGen = (() => {
         let bitIdx = 0;
         let col = size - 1;
         let goingUp = true;
-        while (col >= 0) {
-            if (col === 6) col--;
-            const startRow = goingUp ? size - 1 : 0;
-            const endRow = goingUp ? -1 : size;
-            const step = goingUp ? -1 : 1;
-            for (let r = startRow; r !== endRow; r += step) {
+        while (col >= 1) {
+            if (col === 6) col = 5; // skip vertical timing column
+            for (let vert = 0; vert < size; vert++) {
+                const row = goingUp ? size - 1 - vert : vert;
                 for (const cc of [col, col - 1]) {
-                    if (cc < 0 || cc >= size) continue;
-                    if (reserved[r][cc] !== -1) continue;
-                    if (bitIdx < finalBits.length) {
-                        matrix[r][cc] = finalBits[bitIdx++];
-                    } else {
-                        matrix[r][cc] = 0;
-                    }
+                    if (reserved[row][cc] !== -1) continue;
+                    matrix[row][cc] = bitIdx < finalBits.length ? finalBits[bitIdx++] : 0;
                 }
             }
             goingUp = !goingUp;
@@ -11799,8 +11982,8 @@ const QRCodeGen = (() => {
             m[8][8] = (fv >> 7) & 1;
             m[7][8] = (fv >> 6) & 1;
             for (let i = 0; i < 6; i++) m[i][8] = (fv >> i) & 1;
-            for (let i = 0; i < 7; i++) m[size - 1 - i][8] = (fv >> i) & 1;
-            for (let i = 0; i < 8; i++) m[8][size - 8 + i] = (fv >> (7 + i)) & 1;
+            for (let i = 0; i < 8; i++) m[8][size - 1 - i] = (fv >> i) & 1;
+            for (let i = 8; i < 15; i++) m[size - 15 + i][8] = (fv >> i) & 1;
         }
 
         function penaltyScore(m) {
@@ -11902,30 +12085,60 @@ const QRCodeGen = (() => {
     return { encode };
 })();
 
-function generateQRCode() {
-    const text = document.getElementById('qr-input').value.trim();
-    if (!text) { showToast('Enter text or URL', 'error'); return; }
+function normalizeQRUrl(raw) {
+    let value = (raw || '').trim();
+    if (!value) throw new Error('Enter a website URL');
+    if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(value)) value = 'https://' + value;
+    let url;
+    try { url = new URL(value); } catch (_) { throw new Error('Enter a valid website URL'); }
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') {
+        throw new Error('Only http:// and https:// website links are supported');
+    }
+    if (!url.hostname || (url.hostname !== 'localhost' && !url.hostname.includes('.'))) {
+        throw new Error('Enter a valid website domain');
+    }
+    return url.href;
+}
+
+function generateQRCode(showErrors = false) {
+    const linkWrap = document.getElementById('qr-link-wrap');
+    const linkEl = document.getElementById('qr-link');
+    let normalized;
+    try {
+        normalized = normalizeQRUrl(document.getElementById('qr-input').value);
+    } catch (e) {
+        if (showErrors) showToast(e.message, 'error');
+        linkWrap.style.display = 'none';
+        return;
+    }
     const ecLevel = document.getElementById('qr-ec-level').value;
     try {
-        const { matrix, size } = QRCodeGen.encode(text, ecLevel);
+        const { matrix, size } = QRCodeGen.encode(normalized, ecLevel);
         const displaySize = parseInt(document.getElementById('qr-size').value);
+        const quiet = 4;
+        const modules = size + quiet * 2;
+        const scale = Math.max(1, Math.floor(displaySize / modules));
+        const pixelSize = modules * scale;
         const canvas = document.getElementById('qr-canvas');
         const ctx = canvas.getContext('2d');
-        canvas.width = displaySize;
-        canvas.height = displaySize;
+        canvas.width = pixelSize;
+        canvas.height = pixelSize;
+        ctx.imageSmoothingEnabled = false;
         ctx.fillStyle = '#ffffff';
-        ctx.fillRect(0, 0, displaySize, displaySize);
-        const cellSize = displaySize / size;
+        ctx.fillRect(0, 0, pixelSize, pixelSize);
         ctx.fillStyle = '#000000';
         for (let r = 0; r < size; r++) {
             for (let c = 0; c < size; c++) {
                 if (matrix[r][c] === 1) {
-                    ctx.fillRect(c * cellSize, r * cellSize, cellSize + 0.5, cellSize + 0.5);
+                    ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
                 }
             }
         }
+        linkEl.href = normalized;
+        linkEl.textContent = normalized;
+        linkWrap.style.display = 'block';
     } catch (e) {
-        showToast('Error: ' + e.message, 'error');
+        if (showErrors) showToast(e.message, 'error');
     }
 }
 
@@ -11935,13 +12148,14 @@ function downloadQRCode() {
     canvas.toBlob(blob => downloadBlob(blob, 'qrcode.png'), 'image/png');
 }
 
-document.getElementById('qr-input').addEventListener('input', () => generateQRCode());
+document.getElementById('qr-input').addEventListener('input', () => generateQRCode(false));
 document.getElementById('qr-size').addEventListener('input', function() {
     document.getElementById('qr-size-val').textContent = this.value;
-    generateQRCode();
+    generateQRCode(false);
 });
+document.getElementById('qr-ec-level').addEventListener('change', () => generateQRCode(false));
 document.getElementById('qr-input').value = 'https://example.com';
-setTimeout(generateQRCode, 200);
+setTimeout(() => generateQRCode(false), 200);
 
 //  PLACEHOLDER IMAGE GENERATOR 
 function generatePlaceholder() {
@@ -17640,20 +17854,58 @@ const ExportHistoryDB = (() => {
 // Single-file build: service worker registration disabled (inline build has no sw.js).
 
 
-//  PWA install prompt (optional) 
+//  PWA install prompt + install button 
 let deferredInstallPrompt = null;
+const isIOSDevice = /iphone|ipad|ipod/i.test(navigator.userAgent);
+const isPWAStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+
+function updateInstallButton() {
+    const btn = document.getElementById('install-btn');
+    if (!btn) return;
+    const canShow = !isPWAStandalone && (deferredInstallPrompt || isIOSDevice);
+    btn.classList.toggle('hidden', !canShow);
+}
+
 window.addEventListener('beforeinstallprompt', e => {
     e.preventDefault();
     deferredInstallPrompt = e;
+    updateInstallButton();
 });
+
+window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    updateInstallButton();
+    if (typeof showToast === 'function') showToast('App installed! You can now launch it from your home screen.');
+});
+
+document.addEventListener('DOMContentLoaded', updateInstallButton);
+updateInstallButton();
 
 function promptInstall() {
     if (deferredInstallPrompt) {
-        deferredInstallPrompt.prompt();
-        deferredInstallPrompt.userChoice.finally(() => {
-            deferredInstallPrompt = null;
-        });
+        const prompt = deferredInstallPrompt;
+        deferredInstallPrompt = null;
+        prompt.prompt();
+        prompt.userChoice.then(choice => {
+            if (choice.outcome !== 'accepted') updateInstallButton();
+        }).catch(() => updateInstallButton());
+        return;
     }
+    showInstallHelp();
+}
+
+function showInstallHelp() {
+    const modal = document.getElementById('help-modal');
+    const body = document.getElementById('help-modal-body');
+    if (!modal || !body) return;
+    modal.querySelector('.help-modal-title').textContent = 'Install Aracs PRO Tools';
+    body.innerHTML =
+        '<p>Add this app to your home screen for offline, full-screen access — no app store needed.</p>' +
+        '<div class="help-step"><div class="help-step-number">1</div><div class="help-step-content"><strong>iPhone / iPad (Safari)</strong><span>Tap the Share button, then choose &ldquo;Add to Home Screen&rdquo;.</span></div></div>' +
+        '<div class="help-step"><div class="help-step-number">2</div><div class="help-step-content"><strong>Android (Chrome)</strong><span>Open the browser menu (&vdots;) and tap &ldquo;Install app&rdquo; or &ldquo;Add to Home screen&rdquo;.</span></div></div>' +
+        '<div class="help-step"><div class="help-step-number">3</div><div class="help-step-content"><strong>Desktop (Chrome / Edge)</strong><span>Click the install icon in the address bar, or use the browser menu &rarr; &ldquo;Install Aracs PRO Tools&rdquo;.</span></div></div>' +
+        '<div class="help-tip"><strong>Note:</strong> Install requires HTTPS (or localhost). Once installed, the tools work offline.</div>';
+    modal.classList.remove('hidden');
 }
 
 //  IndexedDB history initialization & hook 
@@ -18854,10 +19106,10 @@ const helpContent = {
     qrcode: {
         title: "QR Code Generator",
         steps: [
-            { title: "Enter content", desc: "Type a URL, text, email, phone number, or Wi-Fi credentials." },
-            { title: "Customize", desc: "Choose size and colors if available." },
-            { title: "Generate", desc: "Click <strong>Generate QR Code</strong>. The QR code image will be displayed." },
-            { title: "Download", desc: "Click <strong>Download</strong> to save the QR code as PNG or SVG." }
+            { title: "Enter a website URL", desc: "Type a link such as <strong>https://example.com</strong> or <strong>example.com</strong> (https:// is added automatically). Only website links are accepted." },
+            { title: "Customize", desc: "Choose the QR size and error correction level." },
+            { title: "Scan to open", desc: "The encoded link is shown below the QR code. Scanning it with any phone camera opens the website directly, not plain text." },
+            { title: "Download", desc: "Click <strong>Download PNG</strong> to save the QR image with a quiet zone for reliable scanning." }
         ]
     },
     placeholderimg: {

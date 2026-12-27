@@ -127,23 +127,23 @@ header::after {
 }
 
 main {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 2rem;
+    width: auto;
+    margin: 0 0 0 240px;
+    padding: 1.5rem 2rem;
     transition: margin-left var(--duration-slow) var(--ease-out);
 }
 
 .section-title {
     font-size: 1.1rem;
     color: var(--text-secondary);
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.25rem;
     font-weight: 500;
 }
 
 .tools-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 0.9rem;
 }
 
 .tool-card {
@@ -782,14 +782,11 @@ input[type="checkbox"] {
 
 @media (max-width: 768px) {
     main {
-        padding: 1rem;
+        padding: 1rem 0.75rem;
     }
     .tools-grid {
         grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-    }
-    .header-content {
-        flex-direction: column;
-        align-items: flex-start;
+        gap: 0.75rem;
     }
     .form-row {
         flex-direction: column;
@@ -1282,6 +1279,38 @@ body.theme-light .toast.error {
 .theme-toggle:active {
     transform: rotate(30deg) scale(0.95);
     transition-duration: 60ms;
+}
+
+/*  PWA Install Button  */
+.install-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--accent-solid);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--duration-fast) var(--ease-smooth);
+    flex-shrink: 0;
+}
+
+.install-btn:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--accent-solid);
+    transform: translateY(-1px);
+}
+
+.install-btn:active {
+    transform: scale(0.94);
+    transition-duration: 60ms;
+}
+
+.install-btn svg {
+    width: 18px;
+    height: 18px;
 }
 
 /*  1. Search Bar  */
@@ -2308,5 +2337,134 @@ body.has-sidebar {
         transition: none !important;
         opacity: 1 !important;
         transform: none !important;
+    }
+}
+
+/* ================================================================
+   COMPACT MOBILE HEADER (placed last to override base styles)
+   ================================================================ */
+@media (max-width: 768px) {
+    header {
+        padding: max(0.4rem, env(safe-area-inset-top)) 0.75rem max(0.4rem, env(safe-area-inset-bottom));
+        background: rgba(22, 22, 24, 0.94);
+    }
+    .header-content {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 0.5rem;
+        min-height: 40px;
+    }
+    .header-content > .badge {
+        display: none;
+    }
+    .logo {
+        flex: 1;
+        min-width: 0;
+        gap: 0.45rem;
+    }
+    .logo:hover {
+        transform: none;
+    }
+    .header-logo-img {
+        width: 28px;
+        height: 28px;
+    }
+    .logo h1 {
+        font-size: 1.02rem;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .tool-count-badge {
+        font-size: 0.6rem;
+        padding: 0.14rem 0.4rem;
+        animation: none;
+    }
+    .header-controls {
+        gap: 0.35rem;
+    }
+    .hamburger-btn,
+    .theme-toggle,
+    .install-btn {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        font-size: 1rem;
+    }
+    .hamburger-btn svg,
+    .install-btn svg {
+        width: 16px;
+        height: 16px;
+    }
+    /* Fluid, edge-to-edge dashboard spacing */
+    main {
+        padding: 0.85rem 0.75rem 1.5rem;
+    }
+    .search-container {
+        margin-bottom: 1.1rem;
+    }
+    .section-title {
+        margin-bottom: 0.85rem;
+        font-size: 1rem;
+    }
+    .tool-card {
+        padding: 1.05rem 0.75rem;
+    }
+    .tool-icon {
+        width: 42px;
+        height: 42px;
+        margin-bottom: 0.55rem;
+    }
+    .tool-icon svg {
+        width: 22px;
+        height: 22px;
+    }
+    .tool-card h3 {
+        font-size: 0.9rem;
+    }
+    .tool-card p {
+        font-size: 0.74rem;
+    }
+}
+
+@media (max-width: 420px) {
+    header {
+        padding-left: 0.6rem;
+        padding-right: 0.6rem;
+    }
+    main {
+        padding-left: 0.6rem;
+        padding-right: 0.6rem;
+    }
+    .header-content {
+        gap: 0.35rem;
+    }
+    .logo {
+        gap: 0.35rem;
+    }
+    .header-logo-img {
+        width: 24px;
+        height: 24px;
+    }
+    .logo h1 {
+        font-size: 0.9rem;
+    }
+    .tool-count-badge {
+        font-size: 0.55rem;
+        padding: 0.1rem 0.3rem;
+    }
+    .hamburger-btn,
+    .theme-toggle,
+    .install-btn {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+@media (max-width: 340px) {
+    .tool-count-badge {
+        display: none;
     }
 }

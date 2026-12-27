@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aracsprotools-v6';
+const CACHE_NAME = 'aracsprotools-v9';
 
 const STATIC_ASSETS = [
   './',
