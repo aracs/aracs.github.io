@@ -11,7 +11,10 @@ Feedback/
 │   └── index.html              # Private guestbook dashboard (account sign-in required)
 ├── assets/images/
 │   ├── logo.png                # Polished Copper Tree Emblem (header & footer)
-│   └── favicon.png
+│   ├── favicon.png
+│   ├── og-image.png            # 1200×630 social share card (guest form)
+│   └── og-image-admin.png      # 1200×630 social share card (admin studio)
+├── og-image.png                # Root fallback for link-preview crawlers
 ├── css/
 │   ├── tailwind.css            # Precompiled utility styles (local, no CDN)
 │   └── styles.css              # Design tokens & shared styles
