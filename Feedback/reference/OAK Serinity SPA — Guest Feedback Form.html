@@ -1,0 +1,2001 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OAK Serinity SPA — Guest Reflections</title>
+
+  <!-- Editorial & Readable Typography: Cormorant Garamond + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom Design Tokens (Anti-Slop Earthy Linen & Aged Oak Palette) -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            linen: '#F6F3ED',
+            paper: '#FBF9F5',
+            stone: '#EAE4DA',
+            sand: '#D8D0C3',
+            bark: '#8C8175',
+            oak: '#2D2722',
+            espresso: '#1E1A17',
+            sage: '#586657',
+            'sage-soft': '#E7ECE6',
+            clay: '#A67856',
+            'clay-soft': '#F3EAE2',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          boxShadow: {
+            paper: '0 1px 2px rgba(30, 26, 23, 0.04), 0 12px 32px -12px rgba(45, 39, 34, 0.08)',
+            polaroid: '0 10px 28px -8px rgba(30, 26, 23, 0.14), 0 2px 6px rgba(30, 26, 23, 0.06)',
+          },
+        },
+      },
+    };
+  </script>
+</head>
+
+<body class="bg-linen text-oak font-sans antialiased selection:bg-sage-soft selection:text-espresso min-h-screen flex flex-col">
+
+  <!-- =====================================================================
+       TOP EDITORIAL BAR (Minimalist navigation, EN/FR switcher, Test Archive)
+       ===================================================================== -->
+  <header class="w-full border-b border-sand/70 bg-linen/90 backdrop-blur-sm sticky top-0 z-30">
+    <div class="max-w-3xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Signature -->
+      <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+        <!-- Minimal Inline SVG Oak Botanical Mark -->
+        <svg class="w-6 h-6 text-oak transition-transform duration-500 group-hover:rotate-6" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M16 28V11" />
+          <path d="M16 20C11.5 20 8.5 16.5 9.5 12C10.5 7.5 14 5.5 16 4C18 5.5 21.5 7.5 22.5 12C23.5 16.5 20.5 20 16 20Z" />
+          <path d="M16 14.5L12.5 11.5" />
+          <path d="M16 17L19.5 14" />
+        </svg>
+        <div class="leading-tight">
+          <span class="block font-serif text-lg tracking-[0.14em] uppercase text-espresso font-medium">OAK Serinity</span>
+          <span class="block text-[10px] tracking-[0.26em] uppercase text-bark">Spa &amp; Sanctuary</span>
+        </div>
+      </a>
+
+      <!-- Controls: Quiet Language Switcher + Test Archive Drawer Trigger -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Language Toggle (EN / FR) -->
+        <div class="inline-flex items-center rounded-full border border-sand bg-paper p-0.5 text-xs" role="group" aria-label="Language switcher">
+          <button type="button" id="langEnBtn" class="px-2.5 py-1 rounded-full font-medium transition-colors bg-oak text-paper">EN</button>
+          <button type="button" id="langFrBtn" class="px-2.5 py-1 rounded-full font-medium transition-colors text-bark hover:text-oak">FR</button>
+        </div>
+
+        <!-- Test Mode Archive Button -->
+        <button type="button" id="openArchiveBtn" class="inline-flex items-center gap-1.5 rounded-full border border-sand bg-paper px-3 py-1.5 text-xs text-oak hover:border-oak transition-colors min-h-[34px]">
+          <span class="w-1.5 h-1.5 rounded-full bg-sage"></span>
+          <span data-i18n="archiveBtn">Test Log</span>
+          <span id="archiveCount" class="text-bark font-medium">(0)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       MAIN CONTENT CONTAINER
+       ===================================================================== -->
+  <main id="top" class="flex-1 w-full max-w-3xl mx-auto px-5 sm:px-8 py-10 sm:py-16">
+
+    <!-- Editorial Intro Header -->
+    <section id="introSection" class="mb-12 sm:mb-16 border-b border-sand pb-10">
+      <div class="flex items-center gap-3 text-[11px] uppercase tracking-[0.22em] text-bark mb-4">
+        <span data-i18n="eyebrow">Guestbook &amp; Impressions</span>
+        <span class="h-px w-8 bg-sand"></span>
+        <span data-i18n="testBadge">Preview Edition</span>
+      </div>
+      <h1 class="font-serif text-4xl sm:text-5xl font-normal text-espresso tracking-tight leading-[1.12] mb-4" data-i18n="heroTitle">
+        How did stillness feel today?
+      </h1>
+      <p class="text-sm sm:text-base text-bark leading-relaxed max-w-xl font-light" data-i18n="heroSubtitle">
+        Thank you for spending time within OAK Serinity SPA. Share a quiet reflection on your treatments, the atmosphere, and—if you wish—leave a souvenir photograph from your visit.
+      </p>
+
+      <!-- Editorial Sanctuary Diptych (Warm stone & herbal lounge photography) -->
+      <div class="mt-8 grid grid-cols-1 sm:grid-cols-12 gap-3.5 sm:gap-4">
+        <figure class="sm:col-span-8 group overflow-hidden rounded-2xl border border-sand bg-paper p-2 shadow-paper">
+          <div class="aspect-[16/10] w-full overflow-hidden rounded-xl bg-stone">
+            <img
+              src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=85"
+              onerror="this.onerror=null;this.src='https://placehold.co/960x600/EAE4DA/2D2722?text=OAK+Serinity+Sanctuary';"
+              alt="OAK Serinity SPA calm stone sanctuary"
+              class="w-full h-full object-cover sepia-[.06] contrast-[.98] transition-transform duration-700 group-hover:scale-[1.02]"
+            />
+          </div>
+          <figcaption class="flex items-center justify-between px-2 pt-2.5 pb-1 text-[11px] tracking-[0.14em] uppercase text-bark">
+            <span data-i18n="heroImg1Caption">Warm Stone &amp; Cedar Suite</span>
+            <span class="font-serif italic normal-case tracking-normal text-xs text-oak/80">I</span>
+          </figcaption>
+        </figure>
+
+        <figure class="sm:col-span-4 group overflow-hidden rounded-2xl border border-sand bg-paper p-2 shadow-paper flex flex-col">
+          <div class="aspect-[16/10] sm:aspect-auto sm:flex-1 w-full overflow-hidden rounded-xl bg-stone">
+            <img
+              src="https://images.unsplash.com/photo-1601823984263-b87b59798b70?auto=format&fit=crop&w=900&q=85"
+              onerror="this.onerror=null;this.src='https://placehold.co/600x600/E7ECE6/2D2722?text=Herbal+Infusion+Lounge';"
+              alt="Ceramic herbal tea infusion at OAK Serinity SPA"
+              class="w-full h-full object-cover sepia-[.08] contrast-[.98] transition-transform duration-700 group-hover:scale-[1.02]"
+            />
+          </div>
+          <figcaption class="flex items-center justify-between px-2 pt-2.5 pb-1 text-[11px] tracking-[0.14em] uppercase text-bark">
+            <span data-i18n="heroImg2Caption">Botanical Lounge</span>
+            <span class="font-serif italic normal-case tracking-normal text-xs text-oak/80">II</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         FEEDBACK FORM VIEW
+         =================================================================== -->
+    <form id="spaFeedbackForm" novalidate class="space-y-14 sm:space-y-16">
+
+      <!-- Inline Validation Banner (Never uses alert()) -->
+      <div id="formErrorBanner" class="hidden rounded-xl border border-clay/40 bg-clay-soft px-5 py-4 text-sm text-espresso flex items-start gap-3" role="alert">
+        <svg class="w-5 h-5 text-clay shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <div>
+          <p class="font-medium" id="formErrorTitle"></p>
+          <p class="text-xs text-bark mt-0.5" id="formErrorDetail"></p>
+        </div>
+      </div>
+
+      <!-- -----------------------------------------------------------------
+           SECTION 01: OVERALL EXPERIENCE & RITUALS
+           ----------------------------------------------------------------- -->
+      <section aria-labelledby="sec1-heading" class="space-y-8">
+        <div class="flex items-baseline justify-between border-b border-sand/70 pb-3">
+          <h2 id="sec1-heading" class="font-serif text-2xl sm:text-3xl text-espresso font-normal">
+            <span class="italic text-bark mr-2.5 text-xl">01</span>
+            <span data-i18n="sec1Title">Your Visit &amp; Overall Feeling</span>
+          </h2>
+          <span class="text-[11px] uppercase tracking-[0.18em] text-clay" data-i18n="required">Required</span>
+        </div>
+
+        <!-- Rituals / Treatments Experienced (Visual editorial selection cards) -->
+        <div class="space-y-3">
+          <label class="block text-sm font-medium text-espresso" data-i18n="ritualsLabel">
+            Which rituals were part of your visit?
+          </label>
+          <p class="text-xs text-bark" data-i18n="ritualsHint">Select all that apply.</p>
+          <div id="ritualChips" class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-1">
+            <!-- Populated by JS for clean i18n support -->
+          </div>
+        </div>
+
+        <!-- Overall Impression Scale (5 calm tactile cards) -->
+        <div class="space-y-3 pt-2">
+          <div class="flex items-baseline justify-between gap-2">
+            <label class="block text-sm font-medium text-espresso" data-i18n="overallLabel">
+              How was your overall experience at OAK Serinity?
+            </label>
+            <span id="overallSelectedText" class="text-xs font-serif italic text-sage text-base min-h-[24px]"></span>
+          </div>
+
+          <div id="overallScale" class="grid grid-cols-5 gap-2 sm:gap-3" role="radiogroup" aria-label="Overall Experience Rating">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Recommendation / Return Intention -->
+        <div class="space-y-3 pt-2">
+          <label class="block text-sm font-medium text-espresso" data-i18n="returnLabel">
+            Would you return or recommend OAK Serinity to someone close?
+          </label>
+          <div id="returnOptions" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" role="radiogroup">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- -----------------------------------------------------------------
+           SECTION 02: SERVICE & ATMOSPHERE RATINGS
+           ----------------------------------------------------------------- -->
+      <section aria-labelledby="sec2-heading" class="space-y-6">
+        <div class="flex items-baseline justify-between border-b border-sand/70 pb-3">
+          <h2 id="sec2-heading" class="font-serif text-2xl sm:text-3xl text-espresso font-normal">
+            <span class="italic text-bark mr-2.5 text-xl">02</span>
+            <span data-i18n="sec2Title">Impressions by Detail</span>
+          </h2>
+          <span class="text-[11px] uppercase tracking-[0.18em] text-bark" data-i18n="scaleLegend">Tap leaves to rate</span>
+        </div>
+
+        <p class="text-xs sm:text-sm text-bark font-light" data-i18n="sec2Hint">
+          Tap the oak leaves to rate each aspect you experienced. You may skip any line that did not apply.
+        </p>
+
+        <!-- Clean Architectural Rating Ledger -->
+        <div id="serviceRatingsContainer" class="divide-y divide-sand/70 rounded-2xl border border-sand bg-paper px-5 sm:px-7 shadow-paper">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </section>
+
+      <!-- -----------------------------------------------------------------
+           SECTION 03: PERSONAL NOTE & GUEST DETAILS
+           ----------------------------------------------------------------- -->
+      <section aria-labelledby="sec3-heading" class="space-y-6">
+        <div class="flex items-baseline justify-between border-b border-sand/70 pb-3">
+          <h2 id="sec3-heading" class="font-serif text-2xl sm:text-3xl text-espresso font-normal">
+            <span class="italic text-bark mr-2.5 text-xl">03</span>
+            <span data-i18n="sec3Title">Leave a Written Note</span>
+          </h2>
+          <span class="text-[11px] uppercase tracking-[0.18em] text-bark" data-i18n="optional">Optional</span>
+        </div>
+
+        <!-- Note Textarea -->
+        <div class="space-y-2">
+          <label for="guestNote" class="block text-sm font-medium text-espresso" data-i18n="noteLabel">
+            A moment, a detail, or a suggestion you would like to share
+          </label>
+          <div class="relative rounded-2xl border border-sand bg-paper focus-within:border-oak transition-colors shadow-paper">
+            <textarea
+              id="guestNote"
+              name="guestNote"
+              rows="5"
+              maxlength="800"
+              class="w-full rounded-2xl bg-transparent px-5 py-4 text-sm sm:text-base text-espresso placeholder:text-bark/60 focus:outline-none resize-y leading-relaxed"
+              placeholder="The eucalyptus steam room felt restorative, and Nadia's massage eased weeks of tension..."
+            ></textarea>
+            <div class="flex items-center justify-between border-t border-sand/50 px-5 py-2.5 text-[11px] text-bark">
+              <span data-i18n="noteSubtle">Read personally by our spa host team.</span>
+              <span id="noteCharCount">0 / 800</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Guest Name & Visit Date (Two-column balanced layout) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+          <div class="space-y-1.5">
+            <label for="guestName" class="block text-xs uppercase tracking-[0.14em] text-bark" data-i18n="nameLabel">
+              Your Name (or stay anonymous)
+            </label>
+            <input
+              type="text"
+              id="guestName"
+              name="guestName"
+              maxlength="60"
+              autocomplete="name"
+              class="w-full rounded-xl border border-sand bg-paper px-4 py-3 text-sm text-espresso placeholder:text-bark/50 focus:border-oak focus:outline-none transition-colors"
+              placeholder="e.g., Amira B."
+            />
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="visitDate" class="block text-xs uppercase tracking-[0.14em] text-bark" data-i18n="dateLabel">
+              Date of Visit
+            </label>
+            <input
+              type="date"
+              id="visitDate"
+              name="visitDate"
+              class="w-full rounded-xl border border-sand bg-paper px-4 py-3 text-sm text-espresso focus:border-oak focus:outline-none transition-colors"
+            />
+          </div>
+        </div>
+
+        <!-- Privacy / Guestbook Consent Toggle -->
+        <label class="flex items-start gap-3.5 cursor-pointer rounded-xl border border-sand/80 bg-paper/70 p-4 hover:border-sand transition-colors">
+          <input
+            type="checkbox"
+            id="allowShowcase"
+            class="mt-0.5 h-4 w-4 rounded border-sand text-oak accent-oak focus:ring-oak cursor-pointer"
+          />
+          <span class="text-xs sm:text-sm text-bark leading-relaxed">
+            <strong class="font-medium text-espresso block" data-i18n="consentTitle">Share in the OAK Guestbook</strong>
+            <span data-i18n="consentDesc">You may display my note anonymously (first name or initials only) inside our reception guestbook.</span>
+          </span>
+        </label>
+      </section>
+
+      <!-- -----------------------------------------------------------------
+           SECTION 04: SOUVENIR PHOTOGRAPH (TEST UPLOAD + SAMPLE GENERATOR)
+           ----------------------------------------------------------------- -->
+      <section aria-labelledby="sec4-heading" class="space-y-6">
+        <div class="flex items-baseline justify-between border-b border-sand/70 pb-3">
+          <h2 id="sec4-heading" class="font-serif text-2xl sm:text-3xl text-espresso font-normal">
+            <span class="italic text-bark mr-2.5 text-xl">04</span>
+            <span data-i18n="sec4Title">A Souvenir Photograph</span>
+          </h2>
+          <span class="text-[11px] uppercase tracking-[0.18em] text-bark" data-i18n="optionalTest">Optional · Test Upload</span>
+        </div>
+
+        <p class="text-xs sm:text-sm text-bark font-light leading-relaxed" data-i18n="sec4Hint">
+          Captured a calm corner, your herbal tea, or a quiet post-spa glow? Attach up to 3 photographs to frame them as keepsake prints on your submission card. Everything stays locally in your browser during this test.
+        </p>
+
+        <!-- Dropzone State (Visible when no photos are loaded) -->
+        <div
+          id="photoDropzone"
+          tabindex="0"
+          role="button"
+          aria-label="Upload souvenir photographs"
+          class="group relative rounded-2xl border border-dashed border-sand hover:border-oak bg-paper/80 px-6 py-10 text-center transition-all cursor-pointer focus:outline-none focus:border-oak"
+        >
+          <input
+            type="file"
+            id="photoInput"
+            accept="image/jpeg,image/png,image/webp,image/heic"
+            multiple
+            class="hidden"
+          />
+
+          <div class="mx-auto mb-4 w-12 h-12 rounded-full border border-sand bg-linen flex items-center justify-center text-bark group-hover:text-oak group-hover:border-oak transition-colors">
+            <!-- Minimal Camera / Frame SVG -->
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+              <circle cx="12" cy="13" r="4"></circle>
+            </svg>
+          </div>
+
+          <p class="text-sm font-medium text-espresso mb-1" data-i18n="dropTitle">
+            Tap to choose photos, or drop them here
+          </p>
+          <p class="text-xs text-bark mb-5" data-i18n="dropHint">
+            Up to 3 images · JPG, PNG or WEBP · Stored locally for testing
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-2.5">
+            <span class="inline-flex items-center rounded-full bg-oak text-paper px-4 py-2 text-xs font-medium tracking-wide group-hover:bg-espresso transition-colors" data-i18n="choosePhotoBtn">
+              Select Photographs
+            </span>
+            <button
+              type="button"
+              id="generateSamplePhotoBtn"
+              class="inline-flex items-center rounded-full border border-sand bg-linen px-4 py-2 text-xs font-medium text-oak hover:border-oak transition-colors"
+              data-i18n="samplePhotoBtn"
+            >
+              Add Test Souvenir Print
+            </button>
+          </div>
+        </div>
+
+        <!-- Photo Error Notice -->
+        <p id="photoErrorMsg" class="hidden text-xs text-clay"></p>
+
+        <!-- Souvenir Keepsake Gallery State (Visible once 1–3 photos are loaded) -->
+        <div id="photoGalleryWrapper" class="hidden rounded-2xl border border-sand bg-stone/40 p-5 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="text-xs uppercase tracking-[0.16em] text-sage font-medium">
+                <span data-i18n="photoReady">Souvenir Prints Attached</span>
+                <span id="photoCountBadge" class="ml-1 text-bark">(1 / 3)</span>
+              </p>
+              <p class="text-xs text-bark mt-0.5" data-i18n="galleryCaptionHint">
+                Add an optional handwritten caption beneath each keepsake print.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                id="addMorePhotoBtn"
+                class="rounded-full border border-sand bg-paper px-3.5 py-2 text-xs font-medium text-oak hover:border-oak transition-colors min-h-[36px]"
+                data-i18n="addAnotherPhoto"
+              >
+                + Add Photo
+              </button>
+              <button
+                type="button"
+                id="addAnotherSampleBtn"
+                class="rounded-full border border-sand bg-linen px-3.5 py-2 text-xs font-medium text-bark hover:text-oak hover:border-oak transition-colors min-h-[36px]"
+                data-i18n="addSampleShort"
+              >
+                + Test Print
+              </button>
+            </div>
+          </div>
+
+          <!-- Grid of Framed Analog Keepsake Prints -->
+          <div id="photoGalleryGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- -----------------------------------------------------------------
+           SUBMIT FOOTER
+           ----------------------------------------------------------------- -->
+      <div class="pt-6 border-t border-sand flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <p class="text-xs text-bark max-w-sm leading-relaxed" data-i18n="submitDisclaimer">
+          Test environment: submitting generates your keepsake card and saves a local copy in your browser's test log.
+        </p>
+        <button
+          type="submit"
+          id="submitFeedbackBtn"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full bg-oak hover:bg-espresso text-paper px-8 py-3.5 text-sm font-medium tracking-wide transition-all min-h-[48px] shadow-paper focus:outline-none focus:ring-2 focus:ring-oak focus:ring-offset-2 focus:ring-offset-linen"
+        >
+          <span data-i18n="submitBtn">Leave My Reflection</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </div>
+    </form>
+
+    <!-- ===================================================================
+         SUBMISSION RECEIPT / SOUVENIR KEEPSAKE VIEW (Hidden until submitted)
+         =================================================================== -->
+    <section id="receiptSection" class="hidden space-y-8" aria-live="polite">
+      <div class="text-center max-w-lg mx-auto space-y-3">
+        <div class="mx-auto w-11 h-11 rounded-full bg-sage-soft text-sage flex items-center justify-center">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <p class="text-[11px] uppercase tracking-[0.22em] text-sage font-medium" data-i18n="receiptEyebrow">Reflection Received</p>
+        <h2 class="font-serif text-3xl sm:text-4xl text-espresso font-normal" data-i18n="receiptTitle">
+          Thank you for sharing your calm with us.
+        </h2>
+        <p class="text-sm text-bark font-light" data-i18n="receiptSubtitle">
+          Below is the formatted keepsake recorded in your local test log.
+        </p>
+      </div>
+
+      <!-- Keepsake Editorial Card -->
+      <article id="keepsakeCard" class="rounded-2xl border border-sand bg-paper p-6 sm:p-10 shadow-paper space-y-8">
+        <!-- Dynamically populated after submission -->
+      </article>
+
+      <!-- Developer / Tester Payload Inspector (Collapsible) -->
+      <div class="rounded-2xl border border-sand bg-paper/70 overflow-hidden">
+        <button
+          type="button"
+          id="toggleJsonBtn"
+          class="w-full px-5 py-3.5 flex items-center justify-between text-xs uppercase tracking-[0.16em] text-bark hover:text-oak transition-colors"
+        >
+          <span data-i18n="inspectJson">Inspect Test JSON Payload</span>
+          <span id="jsonToggleCaret">+</span>
+        </button>
+        <div id="jsonPanel" class="hidden border-t border-sand/70 p-5 bg-espresso text-linen/90">
+          <div class="flex justify-end mb-2">
+            <button type="button" id="copyJsonBtn" class="text-[11px] uppercase tracking-wider px-3 py-1 rounded-full border border-linen/25 hover:border-linen/60 transition-colors">
+              Copy JSON
+            </button>
+          </div>
+          <pre id="jsonOutput" class="text-xs font-mono overflow-x-auto leading-relaxed whitespace-pre-wrap break-words max-h-64"></pre>
+        </div>
+      </div>
+
+      <!-- Post-submit Actions -->
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <button
+          type="button"
+          id="newEntryBtn"
+          class="rounded-full bg-oak hover:bg-espresso text-paper px-7 py-3 text-sm font-medium transition-colors min-h-[46px]"
+          data-i18n="submitAnother"
+        >
+          Submit Another Test
+        </button>
+        <button
+          type="button"
+          id="receiptOpenArchiveBtn"
+          class="rounded-full border border-sand bg-paper hover:border-oak text-oak px-6 py-3 text-sm font-medium transition-colors min-h-[46px]"
+          data-i18n="viewAllTests"
+        >
+          View Test Log
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       SUBTLE FOOTER
+       ===================================================================== -->
+  <footer class="w-full border-t border-sand/70 py-8 mt-auto">
+    <div class="max-w-3xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-bark">
+      <span class="font-serif tracking-[0.14em] uppercase text-oak">OAK Serinity SPA</span>
+      <span data-i18n="footerNote">Quiet craft · Customer Avis Test Prototype</span>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       TEST LOG ARCHIVE MODAL / DRAWER (View & clear saved test submissions)
+       ===================================================================== -->
+  <div id="archiveModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-espresso/45 backdrop-blur-[2px] p-0 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="archiveModalTitle">
+    <div class="w-full max-w-2xl max-h-[85vh] bg-linen rounded-t-3xl sm:rounded-2xl border border-sand shadow-2xl flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b border-sand bg-paper flex items-center justify-between">
+        <div>
+          <h3 id="archiveModalTitle" class="font-serif text-2xl text-espresso" data-i18n="archiveTitle">Saved Test Reflections</h3>
+          <p class="text-xs text-bark" data-i18n="archiveSub">Stored locally in this browser for testing.</p>
+        </div>
+        <button type="button" id="closeArchiveBtn" class="w-9 h-9 rounded-full border border-sand flex items-center justify-center text-bark hover:text-oak hover:border-oak transition-colors" aria-label="Close">
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal List Body -->
+      <div id="archiveList" class="flex-1 overflow-y-auto p-6 space-y-4">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-3.5 border-t border-sand bg-paper flex items-center justify-between gap-3">
+        <button type="button" id="clearArchiveBtn" class="text-xs text-clay hover:underline py-1.5" data-i18n="clearLog">
+          Clear Test Log
+        </button>
+        <button type="button" id="closeArchiveFooterBtn" class="rounded-full bg-oak text-paper px-5 py-2 text-xs font-medium hover:bg-espresso transition-colors" data-i18n="close">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quiet Toast Notification (Replaces alert/confirm) -->
+  <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-2 transition-all duration-300 rounded-full bg-espresso text-paper px-5 py-2.5 text-xs tracking-wide shadow-lg">
+  </div>
+
+  <!-- =====================================================================
+       APPLICATION LOGIC (Clean state, i18n, canvas photo compression, test log)
+       ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -------------------------------------------------------------------
+         1. BILINGUAL DICTIONARY (EN / FR) FOR AUTHENTIC SPA CONTEXT
+         ------------------------------------------------------------------- */
+      const I18N = {
+        en: {
+          archiveBtn: 'Test Log',
+          eyebrow: 'Guestbook & Impressions',
+          testBadge: 'Preview Edition',
+          heroTitle: 'How did stillness feel today?',
+          heroSubtitle:
+            'Thank you for spending time within OAK Serinity SPA. Share a quiet reflection on your treatments, the atmosphere, and—if you wish—leave a souvenir photograph from your visit.',
+          heroImg1Caption: 'Warm Stone & Cedar Suite',
+          heroImg2Caption: 'Botanical Lounge',
+          sec1Title: 'Your Visit & Overall Feeling',
+          required: 'Required',
+          ritualsLabel: 'Which rituals were part of your visit?',
+          ritualsHint: 'Select all that apply.',
+          overallLabel: 'How was your overall experience at OAK Serinity?',
+          returnLabel: 'Would you return or recommend OAK Serinity to someone close?',
+          sec2Title: 'Impressions by Detail',
+          scaleLegend: 'Tap leaves to rate',
+          sec2Hint: 'Tap the oak leaves to rate each aspect you experienced. You may skip any line that did not apply.',
+          sec3Title: 'Leave a Written Note',
+          optional: 'Optional',
+          noteLabel: 'A moment, a detail, or a suggestion you would like to share',
+          notePlaceholder: 'The eucalyptus steam room felt restorative, and the warm tea in the lounge was a lovely touch...',
+          noteSubtle: 'Read personally by our spa host team.',
+          nameLabel: 'Your Name (or stay anonymous)',
+          namePlaceholder: 'e.g., Amira B.',
+          sec4Title: 'Souvenir Photographs',
+          optionalTest: 'Optional · Up to 3 Photos',
+          sec4Hint:
+            'Captured a calm corner, your herbal tea, or a quiet post-spa glow? Attach up to 3 photographs to frame them as keepsake prints on your submission card. Everything stays locally in your browser during this test.',
+          dropTitle: 'Tap to choose photos, or drop them here',
+          dropHint: 'Up to 3 images · JPG, PNG or WEBP · Stored locally for testing',
+          choosePhotoBtn: 'Select Photographs',
+          samplePhotoBtn: 'Add Test Souvenir Print',
+          photoReady: 'Souvenir Prints Attached',
+          galleryCaptionHint: 'Add an optional handwritten caption beneath each keepsake print.',
+          addAnotherPhoto: '+ Add Photo',
+          addSampleShort: '+ Test Print',
+          captionLabel: 'Handwritten Caption (Optional)',
+          captionPlaceholder: 'Mint tea after the hammam...',
+          replacePhoto: 'Replace Photo',
+          removePhoto: 'Remove',
+          submitDisclaimer:
+            "Test environment: submitting generates your keepsake card and saves a local copy in your browser's test log.",
+          submitBtn: 'Leave My Reflection',
+          receiptEyebrow: 'Reflection Received',
+          receiptTitle: 'Thank you for sharing your calm with us.',
+          receiptSubtitle: 'Below is the formatted keepsake recorded in your local test log.',
+          inspectJson: 'Inspect Test JSON Payload',
+          submitAnother: 'Submit Another Test',
+          viewAllTests: 'View Test Log',
+          footerNote: 'Quiet craft · Customer Avis Test Prototype',
+          archiveTitle: 'Saved Test Reflections',
+          archiveSub: 'Stored locally in this browser for testing.',
+          clearLog: 'Clear Test Log',
+          close: 'Close',
+          emptyArchive: 'No test reflections recorded yet. Submit the form to see how entries appear here.',
+          anonymous: 'Anonymous Guest',
+          errorOverallTitle: 'Please share your overall feeling first.',
+          errorOverallDetail: 'Select one of the five impressions in Section 01 before submitting.',
+          errorPhotoType: 'Please select a valid image file (JPG, PNG, or WEBP).',
+          errorPhotoSize: 'That photo is larger than 10 MB. Please choose a smaller image.',
+          errorPhotoLimit: 'You can attach up to 3 souvenir photographs per reflection.',
+          copiedToast: 'JSON payload copied to clipboard',
+          clearedToast: 'Test log cleared',
+          sampleToast: 'Sample souvenir print added',
+          rituals: [
+            { id: 'massage', label: 'Signature Oak Massage' },
+            { id: 'hammam', label: 'Traditional Hammam' },
+            { id: 'facial', label: 'Botanical Facial Care' },
+            { id: 'thermal', label: 'Thermal Pool & Steam' },
+            { id: 'couples', label: 'Couples Sanctuary' },
+            { id: 'lounge', label: 'Herbal Tea Lounge' },
+          ],
+          overallOptions: [
+            { value: 1, short: '1', label: 'Unsettled' },
+            { value: 2, short: '2', label: 'Modest' },
+            { value: 3, short: '3', label: 'Calm' },
+            { value: 4, short: '4', label: 'Serene' },
+            { value: 5, short: '5', label: 'Sublime' },
+          ],
+          returnChoices: [
+            { id: 'certainly', label: 'Certainly' },
+            { id: 'likely', label: 'Likely' },
+            { id: 'unsure', label: 'Not sure yet' },
+          ],
+          services: [
+            { id: 'therapist', title: 'Therapist Care & Mastery', desc: 'Attentiveness, technique, and personal rhythm' },
+            { id: 'atmosphere', title: 'Atmosphere & Tranquility', desc: 'Lighting, natural scent, and quiet acoustics' },
+            { id: 'reception', title: 'Welcome & Hospitality', desc: 'Arrival ease, tea service, and warmth' },
+            { id: 'cleanliness', title: 'Cleanliness & Linen', desc: 'Hygiene of suites, robes, and thermal areas' },
+            { id: 'pacing', title: 'Pacing & Overall Value', desc: 'Unhurried transitions and worth of the ritual' },
+          ],
+        },
+        fr: {
+          archiveBtn: 'Journal Test',
+          eyebrow: "Livre d'Or & Avis",
+          testBadge: 'Édition Test',
+          heroTitle: 'Comment avez-vous vécu ce moment ?',
+          heroSubtitle:
+            "Merci d'avoir partagé un instant chez OAK Serinity SPA. Laissez-nous votre avis sur les soins, l'atmosphère, et—si vous le souhaitez—une photo souvenir de votre passage.",
+          heroImg1Caption: 'Suite Pierre & Cèdre',
+          heroImg2Caption: 'Salon Botanique',
+          sec1Title: 'Votre Visite & Ressenti Global',
+          required: 'Requis',
+          ritualsLabel: 'Quels rituels avez-vous vécus ?',
+          ritualsHint: 'Sélectionnez tout ce qui correspond.',
+          overallLabel: 'Comment qualifiez-vous votre expérience globale chez OAK Serinity ?',
+          returnLabel: 'Souhaiteriez-vous revenir ou recommander OAK Serinity ?',
+          sec2Title: 'Évaluation des Services',
+          scaleLegend: 'Touchez les feuilles pour noter',
+          sec2Hint: 'Touchez les feuilles de chêne pour évaluer chaque détail vécu. Vous pouvez ignorer ce qui ne vous concerne pas.',
+          sec3Title: 'Votre Note Personnelle',
+          optional: 'Optionnel',
+          noteLabel: 'Un détail marquant, un ressenti ou une suggestion',
+          notePlaceholder: "Le hammam à l'eucalyptus était apaisant et l'accueil autour de la tisane très attentionné...",
+          noteSubtle: 'Lu personnellement par notre équipe.',
+          nameLabel: 'Votre Prénom (ou rester anonyme)',
+          namePlaceholder: 'ex. Amira B.',
+          sec4Title: 'Photos Souvenirs',
+          optionalTest: "Optionnel · Jusqu'à 3 Photos",
+          sec4Hint:
+            "Un coin paisible, votre tisane ou un instant de sérénité ? Ajoutez jusqu'à 3 photos souvenirs pour les encadrer sur votre carte avis. Tout reste en local dans votre navigateur pour ce test.",
+          dropTitle: 'Touchez pour choisir des photos, ou déposez-les ici',
+          dropHint: "Jusqu'à 3 images · JPG, PNG ou WEBP · Enregistrées localement",
+          choosePhotoBtn: 'Choisir des photos',
+          samplePhotoBtn: 'Ajouter une photo test',
+          photoReady: 'Souvenirs ajoutés',
+          galleryCaptionHint: 'Ajoutez une courte légende manuscrite sous chaque tirage.',
+          addAnotherPhoto: '+ Ajouter photo',
+          addSampleShort: '+ Photo test',
+          captionLabel: 'Légende manuscrite (Optionnel)',
+          captionPlaceholder: 'Thé à la menthe après le hammam...',
+          replacePhoto: 'Changer la photo',
+          removePhoto: 'Retirer',
+          submitDisclaimer:
+            "Mode test : l'envoi génère votre carte souvenir et sauvegarde une copie locale dans le journal de test.",
+          submitBtn: 'Envoyer mon avis',
+          receiptEyebrow: 'Avis enregistré',
+          receiptTitle: 'Merci pour ce partage plein de douceur.',
+          receiptSubtitle: 'Voici la carte souvenir enregistrée dans votre journal de test local.',
+          inspectJson: 'Inspecter les données JSON (Test)',
+          submitAnother: 'Faire un autre test',
+          viewAllTests: 'Voir le journal test',
+          footerNote: 'Savoir-faire calme · Prototype Formulaire Avis',
+          archiveTitle: 'Avis de Test Enregistrés',
+          archiveSub: 'Stockés localement dans ce navigateur pour vos essais.',
+          clearLog: 'Vider le journal',
+          close: 'Fermer',
+          emptyArchive: 'Aucun avis enregistré pour le moment. Envoyez le formulaire pour visualiser le résultat ici.',
+          anonymous: 'Invité(e) anonyme',
+          errorOverallTitle: 'Merci de choisir votre ressenti global.',
+          errorOverallDetail: 'Sélectionnez une note dans la section 01 avant de valider.',
+          errorPhotoType: 'Veuillez choisir une image valide (JPG, PNG ou WEBP).',
+          errorPhotoSize: 'Cette photo dépasse 10 Mo. Veuillez sélectionner un fichier plus léger.',
+          errorPhotoLimit: "Vous pouvez ajouter jusqu'à 3 photos souvenirs par avis.",
+          copiedToast: 'Données JSON copiées',
+          clearedToast: 'Journal de test vidé',
+          sampleToast: 'Photo souvenir test ajoutée',
+          rituals: [
+            { id: 'massage', label: 'Massage Signature Oak' },
+            { id: 'hammam', label: 'Hammam Traditionnel' },
+            { id: 'facial', label: 'Soin Visage Botanique' },
+            { id: 'thermal', label: 'Bassin Thermal & Vapeur' },
+            { id: 'couples', label: 'Sanctuaire Duo' },
+            { id: 'lounge', label: 'Salon Tisane & Repos' },
+          ],
+          overallOptions: [
+            { value: 1, short: '1', label: 'Décevant' },
+            { value: 2, short: '2', label: 'Correct' },
+            { value: 3, short: '3', label: 'Apaisant' },
+            { value: 4, short: '4', label: 'Serein' },
+            { value: 5, short: '5', label: 'Sublime' },
+          ],
+          returnChoices: [
+            { id: 'certainly', label: 'Certainement' },
+            { id: 'likely', label: 'Probablement' },
+            { id: 'unsure', label: 'Pas encore sûr(e)' },
+          ],
+          services: [
+            { id: 'therapist', title: 'Savoir-faire des Praticiens', desc: 'Écoute, toucher et maîtrise du soin' },
+            { id: 'atmosphere', title: 'Atmosphère & Sérénité', desc: 'Lumière, senteurs naturelles et calme' },
+            { id: 'reception', title: 'Accueil & Hospitalité', desc: 'Chaleur de réception et service tisane' },
+            { id: 'cleanliness', title: 'Propreté & Linge', desc: 'Hygiène des cabines, peignoirs et thermes' },
+            { id: 'pacing', title: 'Rythme & Rapport Qualité', desc: 'Temps respecté et valeur du rituel' },
+          ],
+        },
+      };
+
+      /* -------------------------------------------------------------------
+         1B. CURATED RITUAL PHOTOGRAPHY & TEST SOUVENIR PRESETS
+         ------------------------------------------------------------------- */
+      const RITUAL_MEDIA = {
+        massage: {
+          url: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=640&q=80',
+          fallback: 'https://placehold.co/640x400/EAE4DA/2D2722?text=Oak+Massage',
+        },
+        hammam: {
+          url: 'https://images.unsplash.com/photo-1631889993959-41b4e9c6e3c5?auto=format&fit=crop&w=640&q=80',
+          fallback: 'https://placehold.co/640x400/EAE4DA/2D2722?text=Hammam',
+        },
+        facial: {
+          url: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=640&q=80',
+          fallback: 'https://placehold.co/640x400/E7ECE6/2D2722?text=Botanical+Facial',
+        },
+        thermal: {
+          url: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=640&q=80',
+          fallback: 'https://placehold.co/640x400/EAE4DA/2D2722?text=Thermal+Pool',
+        },
+        couples: {
+          url: 'https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=640&q=80',
+          fallback: 'https://placehold.co/640x400/F3EAE2/2D2722?text=Sanctuary+Suite',
+        },
+        lounge: {
+          url: 'https://images.unsplash.com/photo-1601823984263-b87b59798b70?auto=format&fit=crop&w=640&q=80',
+          fallback: 'https://placehold.co/640x400/E7ECE6/2D2722?text=Tea+Lounge',
+        },
+      };
+
+      const TEST_SOUVENIR_SCENES = [
+        {
+          id: 'tea-canvas',
+          type: 'canvas',
+          captionEn: 'Quiet tea after the ritual',
+          captionFr: 'Tisane au salon calme',
+          meta: 'oak-sanctuary-tea.jpg · 800×600px · Test Print',
+        },
+        {
+          id: 'stone-suite',
+          type: 'url',
+          url: 'https://images.unsplash.com/photo-1631889993959-41b4e9c6e3c5?auto=format&fit=crop&w=900&q=85',
+          fallback: 'https://placehold.co/800x600/EAE4DA/2D2722?text=Thermal+Stone+Suite',
+          captionEn: 'Warm limestone & steam',
+          captionFr: 'Pierre chaude & vapeur',
+          meta: 'oak-thermal-suite.jpg · Curated Test Photo',
+        },
+        {
+          id: 'massage-glow',
+          type: 'url',
+          url: 'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?auto=format&fit=crop&w=900&q=85',
+          fallback: 'https://placehold.co/800x600/F3EAE2/2D2722?text=Evening+Massage+Glow',
+          captionEn: 'Candlelight & eucalyptus oil',
+          captionFr: 'Lueur de bougie & eucalyptus',
+          meta: 'oak-candlelight-ritual.jpg · Curated Test Photo',
+        },
+      ];
+
+      /* -------------------------------------------------------------------
+         2. APPLICATION STATE
+         ------------------------------------------------------------------- */
+      const STORAGE_KEY = 'oak_serinity_spa_test_avis_v1';
+      const MAX_PHOTOS = 3;
+
+      const state = {
+        lang: 'en',
+        selectedRituals: new Set(),
+        overallRating: null,
+        returnIntent: null,
+        serviceRatings: {}, // { therapist: 5, ... }
+        souvenirPhotos: [], // [{ id, dataUrl, fallbackUrl, meta, caption }]
+        sampleCursor: 0,
+        lastSubmittedEntry: null,
+      };
+
+      /* -------------------------------------------------------------------
+         3. DOM REFERENCES
+         ------------------------------------------------------------------- */
+      const dom = {
+        langEnBtn: document.getElementById('langEnBtn'),
+        langFrBtn: document.getElementById('langFrBtn'),
+        introSection: document.getElementById('introSection'),
+        form: document.getElementById('spaFeedbackForm'),
+        formErrorBanner: document.getElementById('formErrorBanner'),
+        formErrorTitle: document.getElementById('formErrorTitle'),
+        formErrorDetail: document.getElementById('formErrorDetail'),
+        ritualChips: document.getElementById('ritualChips'),
+        overallScale: document.getElementById('overallScale'),
+        overallSelectedText: document.getElementById('overallSelectedText'),
+        returnOptions: document.getElementById('returnOptions'),
+        serviceRatingsContainer: document.getElementById('serviceRatingsContainer'),
+        guestNote: document.getElementById('guestNote'),
+        noteCharCount: document.getElementById('noteCharCount'),
+        guestName: document.getElementById('guestName'),
+        visitDate: document.getElementById('visitDate'),
+        allowShowcase: document.getElementById('allowShowcase'),
+        photoDropzone: document.getElementById('photoDropzone'),
+        photoInput: document.getElementById('photoInput'),
+        generateSamplePhotoBtn: document.getElementById('generateSamplePhotoBtn'),
+        photoErrorMsg: document.getElementById('photoErrorMsg'),
+        photoGalleryWrapper: document.getElementById('photoGalleryWrapper'),
+        photoGalleryGrid: document.getElementById('photoGalleryGrid'),
+        photoCountBadge: document.getElementById('photoCountBadge'),
+        addMorePhotoBtn: document.getElementById('addMorePhotoBtn'),
+        addAnotherSampleBtn: document.getElementById('addAnotherSampleBtn'),
+        receiptSection: document.getElementById('receiptSection'),
+        keepsakeCard: document.getElementById('keepsakeCard'),
+        toggleJsonBtn: document.getElementById('toggleJsonBtn'),
+        jsonToggleCaret: document.getElementById('jsonToggleCaret'),
+        jsonPanel: document.getElementById('jsonPanel'),
+        jsonOutput: document.getElementById('jsonOutput'),
+        copyJsonBtn: document.getElementById('copyJsonBtn'),
+        newEntryBtn: document.getElementById('newEntryBtn'),
+        openArchiveBtn: document.getElementById('openArchiveBtn'),
+        receiptOpenArchiveBtn: document.getElementById('receiptOpenArchiveBtn'),
+        archiveCount: document.getElementById('archiveCount'),
+        archiveModal: document.getElementById('archiveModal'),
+        archiveList: document.getElementById('archiveList'),
+        closeArchiveBtn: document.getElementById('closeArchiveBtn'),
+        closeArchiveFooterBtn: document.getElementById('closeArchiveFooterBtn'),
+        clearArchiveBtn: document.getElementById('clearArchiveBtn'),
+        toast: document.getElementById('toast'),
+      };
+
+      /* -------------------------------------------------------------------
+         4. HELPER UTILITIES
+         ------------------------------------------------------------------- */
+      function t(key) {
+        return I18N[state.lang][key];
+      }
+
+      function showToast(message) {
+        dom.toast.textContent = message;
+        dom.toast.classList.remove('opacity-0', 'translate-y-2');
+        dom.toast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          dom.toast.classList.remove('opacity-100', 'translate-y-0');
+          dom.toast.classList.add('opacity-0', 'translate-y-2');
+        }, 2600);
+      }
+
+      function getTodayISO() {
+        const now = new Date();
+        const offset = now.getTimezoneOffset() * 60000;
+        return new Date(now - offset).toISOString().split('T')[0];
+      }
+
+      function formatDisplayDate(isoDate) {
+        if (!isoDate) return '';
+        try {
+          const [y, m, d] = isoDate.split('-').map(Number);
+          const dateObj = new Date(y, m - 1, d);
+          return dateObj.toLocaleDateString(state.lang === 'fr' ? 'fr-FR' : 'en-GB', {
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+          });
+        } catch {
+          return isoDate;
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function loadArchive() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveArchive(entries) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+        } catch {
+          // If localStorage quota is tight because of photos, trim oldest entries gracefully
+          try {
+            const trimmed = entries.slice(0, 5);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(trimmed));
+          } catch {
+            // Silently ignore storage quota limits in restricted environments
+          }
+        }
+        updateArchiveCounter();
+      }
+
+      function updateArchiveCounter() {
+        const count = loadArchive().length;
+        dom.archiveCount.textContent = `(${count})`;
+      }
+
+      /**
+       * Minimalist thin-stroke serenity icons for the 5-level overall feeling scale.
+       */
+      function getOverallIconSvg(value, sizeClass = 'w-7 h-7') {
+        const common = `class="${sizeClass}" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"`;
+        switch (value) {
+          case 1:
+            return `<svg ${common}>
+              <circle cx="14" cy="14" r="10.2" />
+              <circle cx="10.4" cy="12" r="0.85" fill="currentColor" stroke="none" />
+              <circle cx="17.6" cy="12" r="0.85" fill="currentColor" stroke="none" />
+              <path d="M10.2 18.4C11.5 16.6 16.5 16.6 17.8 18.4" />
+            </svg>`;
+          case 2:
+            return `<svg ${common}>
+              <circle cx="14" cy="14" r="10.2" />
+              <circle cx="10.4" cy="12" r="0.85" fill="currentColor" stroke="none" />
+              <circle cx="17.6" cy="12" r="0.85" fill="currentColor" stroke="none" />
+              <line x1="10.4" y1="17.4" x2="17.6" y2="17.4" />
+            </svg>`;
+          case 3:
+            return `<svg ${common}>
+              <circle cx="14" cy="14" r="10.2" />
+              <circle cx="10.4" cy="12" r="0.85" fill="currentColor" stroke="none" />
+              <circle cx="17.6" cy="12" r="0.85" fill="currentColor" stroke="none" />
+              <path d="M10.2 16.4C11.6 18.2 16.4 18.2 17.8 16.4" />
+            </svg>`;
+          case 4:
+            return `<svg ${common}>
+              <circle cx="14" cy="14" r="10.2" />
+              <path d="M9.1 12.6Q10.6 11.1 12.1 12.6" />
+              <path d="M15.9 12.6Q17.4 11.1 18.9 12.6" />
+              <path d="M10.2 16.2C11.8 18.4 16.2 18.4 17.8 16.2" />
+            </svg>`;
+          case 5:
+          default:
+            return `<svg ${common}>
+              <circle cx="13.5" cy="14.8" r="9.6" />
+              <path d="M9.1 13.4Q10.5 11.9 11.9 13.4" />
+              <path d="M15.1 13.4Q16.5 11.9 17.9 13.4" />
+              <path d="M9.9 16.8C11.5 19.1 15.5 19.1 17.1 16.8" />
+              <path d="M22.5 3.4V7.2M20.6 5.3H24.4" stroke-width="1.35" />
+            </svg>`;
+        }
+      }
+
+      /**
+       * Botanical oak leaf icon echoing the OAK Serinity emblem for service ratings.
+       */
+      function getOakLeafSvg(filled, sizeClass = 'w-5 h-5') {
+        if (filled) {
+          return `<svg class="${sizeClass}" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 17.8C7.7 17.8 5.2 14.5 6.1 10.3C7 6.1 10.2 4.1 12 2.6C13.8 4.1 17 6.1 17.9 10.3C18.8 14.5 16.3 17.8 12 17.8Z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" />
+            <path d="M12 21.2V17.4" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" />
+            <path d="M12 16.4V9.2M12 12.6L9.4 10.4M12 14.6L14.6 12.4" stroke="#FBF9F5" stroke-width="1.15" stroke-linecap="round" stroke-opacity="0.88" />
+          </svg>`;
+        }
+        return `<svg class="${sizeClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 21.2V9.2" />
+          <path d="M12 17.8C7.7 17.8 5.2 14.5 6.1 10.3C7 6.1 10.2 4.1 12 2.6C13.8 4.1 17 6.1 17.9 10.3C18.8 14.5 16.3 17.8 12 17.8Z" />
+          <path d="M12 12.6L9.4 10.4" />
+          <path d="M12 14.6L14.6 12.4" />
+        </svg>`;
+      }
+
+      /**
+       * Renders a compact row of 5 botanical oak leaves for receipts & summaries.
+       */
+      function renderLeafRowHtml(score, sizeClass = 'w-4 h-4') {
+        let html = `<span class="inline-flex items-center gap-0.5" aria-label="${score} / 5">`;
+        for (let i = 1; i <= 5; i++) {
+          const filled = i <= score;
+          html += `<span class="${filled ? 'text-oak' : 'text-sand'}">${getOakLeafSvg(filled, sizeClass)}</span>`;
+        }
+        html += '</span>';
+        return html;
+      }
+
+      /* -------------------------------------------------------------------
+         5. RENDER INTERACTIVE FORM CONTROLS
+         ------------------------------------------------------------------- */
+      function renderRitualChips() {
+        const rituals = t('rituals');
+        dom.ritualChips.innerHTML = '';
+
+        rituals.forEach((item) => {
+          const isActive = state.selectedRituals.has(item.id);
+          const media = RITUAL_MEDIA[item.id] || {
+            url: 'https://placehold.co/640x400/EAE4DA/2D2722?text=OAK+Ritual',
+            fallback: 'https://placehold.co/640x400/EAE4DA/2D2722?text=OAK+Ritual',
+          };
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('aria-pressed', String(isActive));
+          btn.className = isActive
+            ? 'group text-left rounded-2xl border border-oak bg-oak text-paper p-2 transition-all shadow-paper focus:outline-none'
+            : 'group text-left rounded-2xl border border-sand bg-paper text-oak hover:border-oak p-2 transition-all focus:outline-none';
+
+          btn.innerHTML = `
+            <div class="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-stone mb-2.5">
+              <img
+                src="${media.url}"
+                onerror="this.onerror=null;this.src='${media.fallback}';"
+                alt="${escapeHtml(item.label)}"
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04] ${isActive ? 'opacity-95' : 'sepia-[.08]'}"
+              />
+              <span class="absolute top-2 right-2 w-6 h-6 rounded-full flex items-center justify-center text-[11px] transition-all ${
+                isActive
+                  ? 'bg-paper text-oak shadow'
+                  : 'bg-linen/80 text-transparent border border-sand/80'
+              }" aria-hidden="true">✓</span>
+            </div>
+            <span class="block px-1 pb-1 text-xs sm:text-[13px] font-medium leading-snug">
+              ${escapeHtml(item.label)}
+            </span>
+          `;
+
+          btn.addEventListener('click', () => {
+            if (state.selectedRituals.has(item.id)) {
+              state.selectedRituals.delete(item.id);
+            } else {
+              state.selectedRituals.add(item.id);
+            }
+            renderRitualChips();
+          });
+
+          dom.ritualChips.appendChild(btn);
+        });
+      }
+
+      function renderOverallScale() {
+        const options = t('overallOptions');
+        dom.overallScale.innerHTML = '';
+
+        const activeOpt = options.find((o) => o.value === state.overallRating);
+        dom.overallSelectedText.textContent = activeOpt ? activeOpt.label : '';
+
+        options.forEach((opt) => {
+          const selected = state.overallRating === opt.value;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('role', 'radio');
+          btn.setAttribute('aria-checked', String(selected));
+          btn.className = selected
+            ? 'group flex flex-col items-center justify-center rounded-2xl border border-oak bg-oak text-paper py-3.5 sm:py-4 px-1.5 transition-all shadow-paper min-h-[76px]'
+            : 'group flex flex-col items-center justify-center rounded-2xl border border-sand bg-paper text-oak hover:border-oak py-3.5 sm:py-4 px-1.5 transition-all min-h-[76px]';
+
+          btn.innerHTML = `
+            <span class="mb-1.5 transition-transform duration-300 group-hover:scale-110 ${selected ? 'text-paper' : 'text-oak/85 group-hover:text-oak'}">
+              ${getOverallIconSvg(opt.value, 'w-7 h-7 sm:w-8 sm:h-8')}
+            </span>
+            <span class="text-[10px] sm:text-[11px] tracking-wide ${selected ? 'text-linen/95 font-medium' : 'text-bark group-hover:text-oak'}">${opt.label}</span>
+          `;
+
+          btn.addEventListener('click', () => {
+            state.overallRating = opt.value;
+            hideFormError();
+            renderOverallScale();
+          });
+
+          dom.overallScale.appendChild(btn);
+        });
+      }
+
+      function renderReturnOptions() {
+        const choices = t('returnChoices');
+        dom.returnOptions.innerHTML = '';
+
+        choices.forEach((choice) => {
+          const selected = state.returnIntent === choice.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('role', 'radio');
+          btn.setAttribute('aria-checked', String(selected));
+          btn.className = selected
+            ? 'rounded-xl border border-sage bg-sage-soft text-espresso font-medium px-4 py-3 text-xs sm:text-sm transition-all min-h-[44px] flex items-center justify-center gap-2'
+            : 'rounded-xl border border-sand bg-paper text-oak hover:border-oak px-4 py-3 text-xs sm:text-sm transition-all min-h-[44px] flex items-center justify-center gap-2';
+
+          btn.innerHTML = `
+            <span class="w-2 h-2 rounded-full ${selected ? 'bg-sage' : 'bg-sand'}"></span>
+            <span>${choice.label}</span>
+          `;
+
+          btn.addEventListener('click', () => {
+            state.returnIntent = state.returnIntent === choice.id ? null : choice.id;
+            renderReturnOptions();
+          });
+
+          dom.returnOptions.appendChild(btn);
+        });
+      }
+
+      function renderServiceRatings() {
+        const services = t('services');
+        const overallOpts = t('overallOptions');
+        dom.serviceRatingsContainer.innerHTML = '';
+
+        services.forEach((service) => {
+          const currentVal = state.serviceRatings[service.id] || 0;
+          const activeLabel = currentVal
+            ? (overallOpts.find((o) => o.value === currentVal) || {}).label || ''
+            : '';
+
+          const row = document.createElement('div');
+          row.className = 'py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4';
+
+          const info = document.createElement('div');
+          info.className = 'space-y-0.5';
+          info.innerHTML = `
+            <p class="text-sm font-medium text-espresso">${service.title}</p>
+            <p class="text-xs text-bark font-light">${service.desc}</p>
+          `;
+
+          const controlsWrap = document.createElement('div');
+          controlsWrap.className = 'flex items-center justify-between sm:justify-end gap-3 shrink-0';
+
+          const statusTag = document.createElement('span');
+          statusTag.className = 'text-xs font-serif italic text-sage min-w-[64px] sm:text-right';
+          statusTag.textContent = activeLabel;
+
+          const controls = document.createElement('div');
+          controls.className = 'flex items-center gap-1.5 shrink-0';
+          controls.setAttribute('role', 'radiogroup');
+          controls.setAttribute('aria-label', service.title);
+
+          const buttons = [];
+
+          const applyPreview = (previewVal) => {
+            const effective = previewVal || currentVal;
+            const previewOpt = overallOpts.find((o) => o.value === effective);
+            statusTag.textContent = previewOpt ? previewOpt.label : '';
+            buttons.forEach((b, idx) => {
+              const scoreNum = idx + 1;
+              const isFilled = scoreNum <= effective;
+              b.innerHTML = getOakLeafSvg(isFilled, 'w-5 h-5');
+              b.className = isFilled
+                ? 'w-10 h-10 sm:w-9 sm:h-9 rounded-full border border-oak/25 bg-sage-soft/75 text-oak transition-all duration-200 flex items-center justify-center hover:scale-105 focus:outline-none focus:ring-1 focus:ring-oak'
+                : 'w-10 h-10 sm:w-9 sm:h-9 rounded-full border border-sand/90 bg-linen/70 text-bark/75 hover:border-oak/60 hover:text-oak transition-all duration-200 flex items-center justify-center hover:scale-105 focus:outline-none focus:ring-1 focus:ring-oak';
+            });
+          };
+
+          for (let score = 1; score <= 5; score++) {
+            const isExact = score === currentVal;
+            const optMeta = overallOpts.find((o) => o.value === score);
+
+            const leafBtn = document.createElement('button');
+            leafBtn.type = 'button';
+            leafBtn.setAttribute('role', 'radio');
+            leafBtn.setAttribute('aria-checked', String(isExact));
+            leafBtn.setAttribute('aria-label', `${service.title}: ${optMeta ? optMeta.label : score}`);
+            leafBtn.setAttribute('title', optMeta ? optMeta.label : '');
+
+            leafBtn.addEventListener('mouseenter', () => applyPreview(score));
+            leafBtn.addEventListener('focus', () => applyPreview(score));
+            leafBtn.addEventListener('click', () => {
+              // Tapping the same selected leaf clears it gently
+              if (state.serviceRatings[service.id] === score) {
+                delete state.serviceRatings[service.id];
+              } else {
+                state.serviceRatings[service.id] = score;
+              }
+              renderServiceRatings();
+            });
+
+            buttons.push(leafBtn);
+            controls.appendChild(leafBtn);
+          }
+
+          controls.addEventListener('mouseleave', () => applyPreview(0));
+          controls.addEventListener('focusout', () => applyPreview(0));
+          applyPreview(0);
+
+          controlsWrap.appendChild(statusTag);
+          controlsWrap.appendChild(controls);
+          row.appendChild(info);
+          row.appendChild(controlsWrap);
+          dom.serviceRatingsContainer.appendChild(row);
+        });
+      }
+
+      /* -------------------------------------------------------------------
+         6. PHOTO UPLOAD, CLIENT-SIDE COMPRESSION & SAMPLE SOUVENIR GENERATOR
+         ------------------------------------------------------------------- */
+      function showPhotoError(msg) {
+        dom.photoErrorMsg.textContent = msg;
+        dom.photoErrorMsg.classList.remove('hidden');
+      }
+
+      function clearPhotoError() {
+        dom.photoErrorMsg.textContent = '';
+        dom.photoErrorMsg.classList.add('hidden');
+      }
+
+      /**
+       * Processes one or more uploaded images, resizing via canvas for crisp
+       * previews and lightweight localStorage saving (up to MAX_PHOTOS).
+       */
+      function processImageFiles(fileList) {
+        clearPhotoError();
+        if (!fileList || !fileList.length) return;
+
+        const remainingSlots = MAX_PHOTOS - state.souvenirPhotos.length;
+        if (remainingSlots <= 0) {
+          showPhotoError(t('errorPhotoLimit'));
+          return;
+        }
+
+        const files = Array.from(fileList);
+        if (files.length > remainingSlots) {
+          showPhotoError(t('errorPhotoLimit'));
+        }
+
+        files.slice(0, remainingSlots).forEach((file) => {
+          const validTypes = ['image/jpeg', 'image/png', 'image/webp'];
+          if (!validTypes.includes(file.type)) {
+            showPhotoError(t('errorPhotoType'));
+            return;
+          }
+          if (file.size > 10 * 1024 * 1024) {
+            showPhotoError(t('errorPhotoSize'));
+            return;
+          }
+
+          const reader = new FileReader();
+          reader.onload = function (evt) {
+            const img = new Image();
+            img.onload = function () {
+              try {
+                const MAX_DIM = 960;
+                let { width, height } = img;
+                if (width > MAX_DIM || height > MAX_DIM) {
+                  if (width > height) {
+                    height = Math.round((height * MAX_DIM) / width);
+                    width = MAX_DIM;
+                  } else {
+                    width = Math.round((width * MAX_DIM) / height);
+                    height = MAX_DIM;
+                  }
+                }
+
+                const canvas = document.createElement('canvas');
+                canvas.width = width;
+                canvas.height = height;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, width, height);
+
+                const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+                const kbSize = Math.round((compressedDataUrl.length * 3) / 4 / 1024);
+
+                addSouvenirPhoto({
+                  dataUrl: compressedDataUrl,
+                  fallbackUrl: 'https://placehold.co/800x600/EAE4DA/2D2722?text=Souvenir+Photo',
+                  meta: `${file.name} · ${width}×${height}px · ~${kbSize} KB`,
+                  caption: '',
+                });
+              } catch {
+                addSouvenirPhoto({
+                  dataUrl: evt.target.result,
+                  fallbackUrl: 'https://placehold.co/800x600/EAE4DA/2D2722?text=Souvenir+Photo',
+                  meta: `${file.name}`,
+                  caption: '',
+                });
+              }
+            };
+            img.onerror = function () {
+              showPhotoError(t('errorPhotoType'));
+            };
+            img.src = evt.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      /**
+       * Creates the calm artistic canvas print for the first test preset.
+       */
+      function createTeaLoungeCanvasDataUrl() {
+        const canvas = document.createElement('canvas');
+        canvas.width = 800;
+        canvas.height = 600;
+        const ctx = canvas.getContext('2d');
+
+        // Warm morning sunlight gradient on limestone wall
+        const bgGrad = ctx.createLinearGradient(0, 0, 800, 600);
+        bgGrad.addColorStop(0, '#E8DFD2');
+        bgGrad.addColorStop(0.55, '#D7CBB9');
+        bgGrad.addColorStop(1, '#BFAEA0');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, 800, 600);
+
+        // Soft architectural arch shadow
+        ctx.fillStyle = 'rgba(45, 39, 34, 0.08)';
+        ctx.beginPath();
+        ctx.arc(400, 320, 210, Math.PI, 0);
+        ctx.lineTo(610, 600);
+        ctx.lineTo(190, 600);
+        ctx.closePath();
+        ctx.fill();
+
+        // Warm stone tabletop
+        ctx.fillStyle = '#C9B9A6';
+        ctx.fillRect(0, 440, 800, 160);
+        ctx.fillStyle = 'rgba(45, 39, 34, 0.08)';
+        ctx.fillRect(0, 440, 800, 3);
+
+        // Ceramic tea vessel silhouette
+        ctx.fillStyle = '#4B4138';
+        ctx.beginPath();
+        ctx.ellipse(360, 455, 62, 16, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#6A5D52';
+        ctx.beginPath();
+        ctx.moveTo(300, 410);
+        ctx.quadraticCurveTo(305, 462, 360, 462);
+        ctx.quadraticCurveTo(415, 462, 420, 410);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#E5DACB';
+        ctx.beginPath();
+        ctx.ellipse(360, 410, 60, 13, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#7C876F';
+        ctx.beginPath();
+        ctx.ellipse(360, 411, 50, 9, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Subtle rising steam wisps
+        ctx.strokeStyle = 'rgba(255, 252, 247, 0.55)';
+        ctx.lineWidth = 3;
+        ctx.lineCap = 'round';
+        [345, 372].forEach((x, idx) => {
+          ctx.beginPath();
+          ctx.moveTo(x, 385);
+          ctx.bezierCurveTo(x - 14, 345, x + 16, 315, x - 4, 270 - idx * 18);
+          ctx.stroke();
+        });
+
+        // Botanical eucalyptus sprig in warm clay vase
+        ctx.strokeStyle = '#556353';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(495, 445);
+        ctx.quadraticCurveTo(505, 310, 540, 210);
+        ctx.stroke();
+
+        // Leaves along stem
+        const leaves = [
+          [502, 355, -0.7],
+          [512, 325, 0.65],
+          [515, 290, -0.6],
+          [526, 260, 0.55],
+          [532, 230, -0.5],
+        ];
+        ctx.fillStyle = '#647361';
+        leaves.forEach(([lx, ly, angle]) => {
+          ctx.save();
+          ctx.translate(lx, ly);
+          ctx.rotate(angle);
+          ctx.beginPath();
+          ctx.ellipse(16, 0, 18, 9, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+
+        // Minimalist clay bud vase
+        ctx.fillStyle = '#9D7356';
+        ctx.beginPath();
+        ctx.moveTo(478, 375);
+        ctx.quadraticCurveTo(458, 425, 470, 458);
+        ctx.lineTo(520, 458);
+        ctx.quadraticCurveTo(532, 425, 512, 375);
+        ctx.closePath();
+        ctx.fill();
+
+        // Subtle editorial watermark
+        ctx.fillStyle = 'rgba(45, 39, 34, 0.35)';
+        ctx.font = 'italic 22px Georgia, serif';
+        ctx.fillText('OAK Serinity · Sanctuary Lounge', 42, 558);
+
+        return canvas.toDataURL('image/jpeg', 0.88);
+      }
+
+      /**
+       * Cycles through 3 curated OAK Serinity test souvenir prints so testers
+       * can preview single or multi-photo keepsakes in one tap.
+       */
+      function addSampleSouvenirPrint() {
+        clearPhotoError();
+        if (state.souvenirPhotos.length >= MAX_PHOTOS) {
+          showPhotoError(t('errorPhotoLimit'));
+          return;
+        }
+
+        const preset = TEST_SOUVENIR_SCENES[state.sampleCursor % TEST_SOUVENIR_SCENES.length];
+        state.sampleCursor += 1;
+
+        const dataUrl = preset.type === 'canvas' ? createTeaLoungeCanvasDataUrl() : preset.url;
+        const caption = state.lang === 'fr' ? preset.captionFr : preset.captionEn;
+
+        addSouvenirPhoto({
+          dataUrl,
+          fallbackUrl: preset.fallback || 'https://placehold.co/800x600/EAE4DA/2D2722?text=OAK+Souvenir',
+          meta: preset.meta,
+          caption,
+        });
+        showToast(t('sampleToast'));
+      }
+
+      function addSouvenirPhoto({ dataUrl, fallbackUrl, meta, caption }) {
+        if (state.souvenirPhotos.length >= MAX_PHOTOS) return;
+        state.souvenirPhotos.push({
+          id: 'ph-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6),
+          dataUrl,
+          fallbackUrl: fallbackUrl || 'https://placehold.co/800x600/EAE4DA/2D2722?text=OAK+Souvenir',
+          meta,
+          caption: caption || '',
+        });
+        renderPhotoGallery();
+      }
+
+      function removeSouvenirPhoto(photoId) {
+        state.souvenirPhotos = state.souvenirPhotos.filter((p) => p.id !== photoId);
+        clearPhotoError();
+        renderPhotoGallery();
+      }
+
+      function clearSouvenirPhotos() {
+        state.souvenirPhotos = [];
+        dom.photoInput.value = '';
+        clearPhotoError();
+        renderPhotoGallery();
+      }
+
+      function renderPhotoGallery() {
+        const count = state.souvenirPhotos.length;
+
+        if (count === 0) {
+          dom.photoGalleryWrapper.classList.add('hidden');
+          dom.photoDropzone.classList.remove('hidden');
+          dom.photoGalleryGrid.innerHTML = '';
+          return;
+        }
+
+        dom.photoDropzone.classList.add('hidden');
+        dom.photoGalleryWrapper.classList.remove('hidden');
+        dom.photoCountBadge.textContent = `(${count} / ${MAX_PHOTOS})`;
+
+        // Hide "add more" buttons cleanly when limit is reached
+        const atLimit = count >= MAX_PHOTOS;
+        dom.addMorePhotoBtn.classList.toggle('hidden', atLimit);
+        dom.addAnotherSampleBtn.classList.toggle('hidden', atLimit);
+
+        const dateLabel = formatDisplayDate(dom.visitDate.value);
+        dom.photoGalleryGrid.innerHTML = '';
+
+        state.souvenirPhotos.forEach((photo) => {
+          const card = document.createElement('div');
+          card.className =
+            'bg-paper p-3 pb-3.5 rounded-xl border border-sand/90 shadow-polaroid flex flex-col justify-between gap-2.5';
+
+          card.innerHTML = `
+            <div>
+              <div class="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-stone">
+                <img
+                  src="${photo.dataUrl}"
+                  onerror="this.onerror=null;this.src='${photo.fallbackUrl}';"
+                  alt="Souvenir photograph preview"
+                  class="w-full h-full object-cover"
+                />
+                <button
+                  type="button"
+                  data-remove-photo="${photo.id}"
+                  aria-label="${escapeHtml(t('removePhoto'))}"
+                  class="absolute top-2 right-2 w-7 h-7 rounded-full bg-espresso/75 hover:bg-espresso text-paper text-xs flex items-center justify-center transition-colors"
+                >✕</button>
+              </div>
+              <div class="mt-2.5 flex items-baseline justify-between gap-2 px-0.5">
+                <span class="font-serif italic text-sm text-espresso truncate" data-caption-preview="${photo.id}">${escapeHtml(photo.caption || 'OAK Serinity')}</span>
+                <span class="text-[10px] tracking-widest uppercase text-bark shrink-0">${escapeHtml(dateLabel)}</span>
+              </div>
+            </div>
+            <div class="pt-1 border-t border-sand/60">
+              <input
+                type="text"
+                maxlength="50"
+                value="${escapeHtml(photo.caption)}"
+                data-caption-input="${photo.id}"
+                placeholder="${escapeHtml(t('captionPlaceholder'))}"
+                class="w-full rounded-lg border border-sand/80 bg-linen/70 px-2.5 py-1.5 text-xs text-espresso placeholder:text-bark/55 focus:border-oak focus:bg-paper focus:outline-none transition-colors"
+              />
+            </div>
+          `;
+
+          const removeBtn = card.querySelector(`[data-remove-photo="${photo.id}"]`);
+          removeBtn.addEventListener('click', () => removeSouvenirPhoto(photo.id));
+
+          const captionInput = card.querySelector(`[data-caption-input="${photo.id}"]`);
+          const captionPreview = card.querySelector(`[data-caption-preview="${photo.id}"]`);
+          captionInput.addEventListener('input', (e) => {
+            photo.caption = e.target.value;
+            captionPreview.textContent = photo.caption.trim() || 'OAK Serinity';
+          });
+
+          dom.photoGalleryGrid.appendChild(card);
+        });
+      }
+
+      /* -------------------------------------------------------------------
+         7. VALIDATION & SUBMISSION FLOW
+         ------------------------------------------------------------------- */
+      function showFormError(title, detail) {
+        dom.formErrorTitle.textContent = title;
+        dom.formErrorDetail.textContent = detail;
+        dom.formErrorBanner.classList.remove('hidden');
+        dom.formErrorBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      function hideFormError() {
+        dom.formErrorBanner.classList.add('hidden');
+      }
+
+      function handleSubmit(event) {
+        event.preventDefault();
+        hideFormError();
+
+        if (!state.overallRating) {
+          showFormError(t('errorOverallTitle'), t('errorOverallDetail'));
+          return;
+        }
+
+        const servicesList = t('services');
+        const ratedScores = Object.values(state.serviceRatings);
+        const averageDetailScore = ratedScores.length
+          ? Number((ratedScores.reduce((a, b) => a + b, 0) / ratedScores.length).toFixed(1))
+          : null;
+
+        const overallObj = t('overallOptions').find((o) => o.value === state.overallRating);
+        const returnObj = t('returnChoices').find((c) => c.id === state.returnIntent);
+
+        const entry = {
+          id: 'OAK-' + Date.now().toString(36).toUpperCase(),
+          submittedAt: new Date().toISOString(),
+          language: state.lang,
+          guestName: dom.guestName.value.trim() || t('anonymous'),
+          visitDate: dom.visitDate.value || getTodayISO(),
+          rituals: Array.from(state.selectedRituals).map((id) => {
+            const match = t('rituals').find((r) => r.id === id);
+            return match ? match.label : id;
+          }),
+          overallRating: state.overallRating,
+          overallLabel: overallObj ? overallObj.label : '',
+          returnIntent: returnObj ? returnObj.label : null,
+          serviceRatings: servicesList
+            .filter((s) => state.serviceRatings[s.id])
+            .map((s) => ({
+              id: s.id,
+              title: s.title,
+              score: state.serviceRatings[s.id],
+            })),
+          averageDetailScore,
+          note: dom.guestNote.value.trim(),
+          allowShowcase: dom.allowShowcase.checked,
+          souvenirPhotos: state.souvenirPhotos.map((p) => ({
+            caption: (p.caption || '').trim() || 'OAK Serinity',
+            meta: p.meta,
+            dataUrl: p.dataUrl,
+            fallbackUrl: p.fallbackUrl,
+          })),
+        };
+
+        state.lastSubmittedEntry = entry;
+
+        // Persist into local test archive
+        const archive = loadArchive();
+        archive.unshift(entry);
+        saveArchive(archive);
+
+        renderReceipt(entry);
+
+        dom.introSection.classList.add('hidden');
+        dom.form.classList.add('hidden');
+        dom.receiptSection.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function renderReceipt(entry) {
+        const ritualsHtml = entry.rituals.length
+          ? `<div class="flex flex-wrap gap-1.5">
+              ${entry.rituals
+                .map(
+                  (r) =>
+                    `<span class="rounded-full bg-linen border border-sand px-3 py-1 text-[11px] text-oak">${escapeHtml(r)}</span>`
+                )
+                .join('')}
+            </div>`
+          : '';
+
+        const servicesHtml = entry.serviceRatings.length
+          ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 pt-4 border-t border-sand/70">
+              ${entry.serviceRatings
+                .map(
+                  (s) => `
+                  <div class="flex items-center justify-between gap-3 text-xs sm:text-sm">
+                    <span class="text-bark">${escapeHtml(s.title)}</span>
+                    ${renderLeafRowHtml(s.score, 'w-4 h-4')}
+                  </div>`
+                )
+                .join('')}
+            </div>`
+          : '';
+
+        const noteHtml = entry.note
+          ? `<blockquote class="border-l-2 border-sage pl-4 py-1 font-serif italic text-xl sm:text-2xl text-espresso leading-relaxed">
+              “${escapeHtml(entry.note)}”
+            </blockquote>`
+          : '';
+
+        // Support both new multi-photo entries and any legacy single-photo test logs
+        const photos = Array.isArray(entry.souvenirPhotos)
+          ? entry.souvenirPhotos
+          : entry.souvenirPhoto
+          ? [entry.souvenirPhoto]
+          : [];
+
+        const photoHtml = photos.length
+          ? `<div class="pt-4 border-t border-sand/70">
+              <div class="grid grid-cols-1 ${photos.length === 1 ? 'sm:max-w-[300px]' : photos.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'} gap-4">
+                ${photos
+                  .map(
+                    (ph) => `
+                  <figure class="bg-linen p-3 pb-4 rounded-xl border border-sand shadow-polaroid">
+                    <div class="aspect-[4/3] overflow-hidden rounded-lg bg-stone">
+                      <img
+                        src="${ph.dataUrl}"
+                        onerror="this.onerror=null;this.src='${ph.fallbackUrl || 'https://placehold.co/800x600/EAE4DA/2D2722?text=OAK+Souvenir'}';"
+                        alt="Souvenir photograph"
+                        class="w-full h-full object-cover"
+                      />
+                    </div>
+                    <figcaption class="mt-3 flex items-baseline justify-between gap-2 px-0.5">
+                      <span class="font-serif italic text-sm text-espresso truncate">${escapeHtml(ph.caption || 'OAK Serinity')}</span>
+                      <span class="text-[10px] uppercase tracking-widest text-bark shrink-0">${escapeHtml(formatDisplayDate(entry.visitDate))}</span>
+                    </figcaption>
+                  </figure>`
+                  )
+                  .join('')}
+              </div>
+            </div>`
+          : '';
+
+        dom.keepsakeCard.innerHTML = `
+          <div class="flex flex-wrap items-start justify-between gap-4 border-b border-sand/70 pb-6">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.2em] text-bark mb-1">${escapeHtml(entry.id)} · ${escapeHtml(formatDisplayDate(entry.visitDate))}</p>
+              <h3 class="font-serif text-2xl sm:text-3xl text-espresso">${escapeHtml(entry.guestName)}</h3>
+              ${entry.returnIntent ? `<p class="text-xs text-sage mt-1">${state.lang === 'fr' ? 'Recommandation :' : 'Would return:'} ${escapeHtml(entry.returnIntent)}</p>` : ''}
+            </div>
+            <div class="text-left sm:text-right rounded-2xl bg-linen border border-sand px-4 py-3 min-w-[120px] flex sm:flex-col items-center sm:items-end justify-between gap-2">
+              <span class="text-oak">${getOverallIconSvg(entry.overallRating, 'w-8 h-8')}</span>
+              <span class="block text-[11px] uppercase tracking-[0.16em] text-sage">${escapeHtml(entry.overallLabel)}</span>
+            </div>
+          </div>
+
+          ${ritualsHtml}
+          ${noteHtml}
+          ${servicesHtml}
+          ${photoHtml}
+        `;
+
+        // Build clean JSON view (truncate base64 image strings for readability)
+        const jsonPreview = {
+          ...entry,
+          souvenirPhotos: photos.map((ph) => ({
+            caption: ph.caption,
+            meta: ph.meta,
+            dataUrl: ph.dataUrl.startsWith('data:')
+              ? ph.dataUrl.slice(0, 64) + '... [base64 image]'
+              : ph.dataUrl,
+          })),
+        };
+        dom.jsonOutput.textContent = JSON.stringify(jsonPreview, null, 2);
+        dom.jsonPanel.classList.add('hidden');
+        dom.jsonToggleCaret.textContent = '+';
+      }
+
+      function resetFormForNewTest() {
+        state.selectedRituals.clear();
+        state.overallRating = null;
+        state.returnIntent = null;
+        state.serviceRatings = {};
+        clearSouvenirPhotos();
+
+        dom.guestNote.value = '';
+        dom.noteCharCount.textContent = '0 / 800';
+        dom.guestName.value = '';
+        dom.visitDate.value = getTodayISO();
+        dom.allowShowcase.checked = false;
+        hideFormError();
+
+        renderRitualChips();
+        renderOverallScale();
+        renderReturnOptions();
+        renderServiceRatings();
+
+        dom.receiptSection.classList.add('hidden');
+        dom.introSection.classList.remove('hidden');
+        dom.form.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      /* -------------------------------------------------------------------
+         8. TEST LOG ARCHIVE MODAL
+         ------------------------------------------------------------------- */
+      function openArchiveModal() {
+        renderArchiveList();
+        dom.archiveModal.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+      }
+
+      function closeArchiveModal() {
+        dom.archiveModal.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+      }
+
+      function renderArchiveList() {
+        const entries = loadArchive();
+        if (!entries.length) {
+          dom.archiveList.innerHTML = `
+            <div class="rounded-2xl border border-dashed border-sand bg-paper/70 px-6 py-12 text-center text-sm text-bark">
+              ${escapeHtml(t('emptyArchive'))}
+            </div>`;
+          return;
+        }
+
+        dom.archiveList.innerHTML = entries
+          .map((item) => {
+            const photos = Array.isArray(item.souvenirPhotos)
+              ? item.souvenirPhotos
+              : item.souvenirPhoto
+              ? [item.souvenirPhoto]
+              : [];
+
+            const thumb = photos.length
+              ? `<div class="relative shrink-0">
+                  <img
+                    src="${photos[0].dataUrl}"
+                    onerror="this.onerror=null;this.src='${photos[0].fallbackUrl || 'https://placehold.co/160x160/EAE4DA/2D2722?text=OAK'}';"
+                    alt="Souvenir"
+                    class="w-16 h-16 rounded-lg object-cover border border-sand"
+                  />
+                  ${
+                    photos.length > 1
+                      ? `<span class="absolute -bottom-1.5 -right-1.5 rounded-full bg-oak text-paper text-[10px] font-medium px-1.5 py-0.5 shadow">+${photos.length - 1}</span>`
+                      : ''
+                  }
+                </div>`
+              : '';
+
+            return `
+              <div class="rounded-2xl border border-sand bg-paper p-4 sm:p-5 flex gap-4 items-start">
+                ${thumb}
+                <div class="flex-1 min-w-0 space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <p class="font-serif text-lg text-espresso truncate">${escapeHtml(item.guestName)}</p>
+                    <span class="inline-flex items-center gap-1.5 text-xs font-medium text-sage shrink-0">
+                      <span class="text-oak">${getOverallIconSvg(item.overallRating, 'w-4 h-4')}</span>
+                      <span>${escapeHtml(item.overallLabel)}</span>
+                    </span>
+                  </div>
+                  <p class="text-[11px] uppercase tracking-wider text-bark">${escapeHtml(item.id)} · ${escapeHtml(formatDisplayDate(item.visitDate))}</p>
+                  ${item.note ? `<p class="text-xs sm:text-sm text-oak/90 line-clamp-2 italic">“${escapeHtml(item.note)}”</p>` : ''}
+                  ${
+                    item.serviceRatings && item.serviceRatings.length
+                      ? `<div class="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1">
+                          ${item.serviceRatings
+                            .map(
+                              (s) =>
+                                `<span class="inline-flex items-center gap-1 text-[11px] text-bark"><span>${escapeHtml(s.title.split(' ')[0])}</span>${renderLeafRowHtml(s.score, 'w-3 h-3')}</span>`
+                            )
+                            .join('')}
+                        </div>`
+                      : ''
+                  }
+                </div>
+              </div>`;
+          })
+          .join('');
+      }
+
+      /* -------------------------------------------------------------------
+         9. LANGUAGE SWITCHER (EN / FR)
+         ------------------------------------------------------------------- */
+      function applyLanguage(lang) {
+        state.lang = lang;
+        document.documentElement.lang = lang;
+
+        // Toggle active button styles
+        if (lang === 'en') {
+          dom.langEnBtn.className = 'px-2.5 py-1 rounded-full font-medium transition-colors bg-oak text-paper';
+          dom.langFrBtn.className = 'px-2.5 py-1 rounded-full font-medium transition-colors text-bark hover:text-oak';
+        } else {
+          dom.langFrBtn.className = 'px-2.5 py-1 rounded-full font-medium transition-colors bg-oak text-paper';
+          dom.langEnBtn.className = 'px-2.5 py-1 rounded-full font-medium transition-colors text-bark hover:text-oak';
+        }
+
+        // Update static i18n text nodes
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (I18N[lang][key]) {
+            el.textContent = I18N[lang][key];
+          }
+        });
+
+        // Update input placeholders
+        dom.guestNote.placeholder = t('notePlaceholder');
+        dom.guestName.placeholder = t('namePlaceholder');
+
+        // Re-render dynamic interactive controls preserving user selections
+        renderRitualChips();
+        renderOverallScale();
+        renderReturnOptions();
+        renderServiceRatings();
+        renderPhotoGallery();
+
+        if (!dom.receiptSection.classList.contains('hidden') && state.lastSubmittedEntry) {
+          renderReceipt(state.lastSubmittedEntry);
+        }
+      }
+
+      /* -------------------------------------------------------------------
+         10. EVENT LISTENERS & INITIALIZATION
+         ------------------------------------------------------------------- */
+      function bindEvents() {
+        // Language buttons
+        dom.langEnBtn.addEventListener('click', () => applyLanguage('en'));
+        dom.langFrBtn.addEventListener('click', () => applyLanguage('fr'));
+
+        // Character counter
+        dom.guestNote.addEventListener('input', () => {
+          dom.noteCharCount.textContent = `${dom.guestNote.value.length} / 800`;
+        });
+
+        // Date sync with souvenir gallery polaroid stamps
+        dom.visitDate.addEventListener('change', renderPhotoGallery);
+
+        // Photo dropzone click & keyboard
+        dom.photoDropzone.addEventListener('click', (e) => {
+          if (e.target.closest('#generateSamplePhotoBtn')) return;
+          dom.photoInput.click();
+        });
+        dom.photoDropzone.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            dom.photoInput.click();
+          }
+        });
+
+        // Drag & drop support (single or multiple photos)
+        ['dragenter', 'dragover'].forEach((evtName) => {
+          dom.photoDropzone.addEventListener(evtName, (e) => {
+            e.preventDefault();
+            dom.photoDropzone.classList.add('border-oak', 'bg-sage-soft/40');
+          });
+        });
+        ['dragleave', 'drop'].forEach((evtName) => {
+          dom.photoDropzone.addEventListener(evtName, (e) => {
+            e.preventDefault();
+            dom.photoDropzone.classList.remove('border-oak', 'bg-sage-soft/40');
+          });
+        });
+        dom.photoDropzone.addEventListener('drop', (e) => {
+          if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+            processImageFiles(e.dataTransfer.files);
+          }
+        });
+
+        // File picker input
+        dom.photoInput.addEventListener('change', (e) => {
+          if (e.target.files && e.target.files.length) {
+            processImageFiles(e.target.files);
+            dom.photoInput.value = '';
+          }
+        });
+
+        // Sample print generators & add-more controls
+        dom.generateSamplePhotoBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          addSampleSouvenirPrint();
+        });
+        dom.addMorePhotoBtn.addEventListener('click', () => dom.photoInput.click());
+        dom.addAnotherSampleBtn.addEventListener('click', addSampleSouvenirPrint);
+
+        // Form submit
+        dom.form.addEventListener('submit', handleSubmit);
+
+        // Receipt actions
+        dom.newEntryBtn.addEventListener('click', resetFormForNewTest);
+        dom.toggleJsonBtn.addEventListener('click', () => {
+          const isHidden = dom.jsonPanel.classList.toggle('hidden');
+          dom.jsonToggleCaret.textContent = isHidden ? '+' : '−';
+        });
+
+        // Copy JSON safely using execCommand fallback (iframe compatible)
+        dom.copyJsonBtn.addEventListener('click', () => {
+          try {
+            const temp = document.createElement('textarea');
+            temp.value = dom.jsonOutput.textContent;
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast(t('copiedToast'));
+          } catch {
+            showToast('Copy unavailable');
+          }
+        });
+
+        // Test Archive Modal
+        dom.openArchiveBtn.addEventListener('click', openArchiveModal);
+        dom.receiptOpenArchiveBtn.addEventListener('click', openArchiveModal);
+        dom.closeArchiveBtn.addEventListener('click', closeArchiveModal);
+        dom.closeArchiveFooterBtn.addEventListener('click', closeArchiveModal);
+        dom.archiveModal.addEventListener('click', (e) => {
+          if (e.target === dom.archiveModal) closeArchiveModal();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !dom.archiveModal.classList.contains('hidden')) {
+            closeArchiveModal();
+          }
+        });
+
+        // Clear local test archive
+        dom.clearArchiveBtn.addEventListener('click', () => {
+          saveArchive([]);
+          renderArchiveList();
+          showToast(t('clearedToast'));
+        });
+      }
+
+      // Initialize app on load
+      function init() {
+        dom.visitDate.value = getTodayISO();
+        bindEvents();
+        applyLanguage('en');
+        updateArchiveCounter();
+      }
+
+      window.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>

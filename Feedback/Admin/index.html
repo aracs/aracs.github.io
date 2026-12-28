@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F6F3ED" />
+  <title>OAK Serinity SPA — Guestbook Dashboard</title>
+  <link rel="icon" type="image/png" href="../assets/images/favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../css/tailwind.css" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+
+<body class="bg-linen text-oak font-sans antialiased selection:bg-sage-soft selection:text-espresso min-h-screen flex flex-col paper-grain">
+
+  <!-- Top bar -->
+  <header class="w-full border-b border-sand/70 bg-linen/95 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="../index.html" class="brand-mark flex items-center gap-3 min-w-0 focus:outline-none">
+        <img src="../assets/images/logo.png" alt="OAK Serinity emblem" class="brand-logo shrink-0" />
+        <div class="leading-tight min-w-0">
+          <span class="block font-serif text-base sm:text-lg tracking-[0.14em] uppercase text-espresso font-medium truncate">OAK Serinity</span>
+          <span class="block text-[10px] tracking-[0.22em] uppercase text-bark truncate" data-admin-i18n="brandSub">Guestbook Studio</span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="connectionBadge" class="inline-flex items-center gap-1.5 rounded-full border border-sand bg-paper px-3 py-1.5 text-[11px] sm:text-xs text-bark whitespace-nowrap">
+          <span class="w-1.5 h-1.5 rounded-full bg-bark"></span>
+          <span>Connecting…</span>
+        </span>
+        <button type="button" id="langToggleBtn" class="rounded-full border border-sand bg-paper px-3 py-1.5 text-[11px] font-medium text-oak hover:border-oak transition-colors min-h-[34px]" aria-label="Switch language">EN / FR</button>
+        <span id="adminUser" class="hidden lg:inline text-xs text-bark max-w-[160px] truncate"></span>
+        <button type="button" id="signOutBtn" class="hidden rounded-full border border-sand bg-paper px-3 sm:px-3.5 py-1.5 text-[11px] sm:text-xs text-oak hover:border-oak transition-colors min-h-[34px] items-center gap-1.5" data-admin-i18n="signOut">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9">
+
+    <!-- Sign-in gate -->
+    <section id="authPanel" class="max-w-md mx-auto pt-6 sm:pt-14">
+      <div class="rounded-2xl border border-sand bg-paper p-7 sm:p-9 shadow-paper space-y-6">
+        <div class="text-center space-y-2">
+          <img src="../assets/images/logo.png" alt="OAK Serinity emblem" class="w-14 h-14 object-contain mx-auto" />
+          <p class="text-[11px] uppercase tracking-[0.22em] text-bark" data-admin-i18n="signInEyebrow">Sanctuary Management</p>
+          <h1 class="font-serif text-3xl sm:text-4xl text-espresso" data-admin-i18n="signInTitle">Administrator Access</h1>
+          <p class="text-xs sm:text-sm text-bark font-light leading-relaxed" data-admin-i18n="signInHint">Sign in with your authorized account to view guest reflections.</p>
+        </div>
+        <form id="signInForm" class="space-y-4" novalidate>
+          <div class="space-y-1.5">
+            <label for="adminEmail" class="block text-[11px] uppercase tracking-[0.14em] text-bark" data-admin-i18n="emailLabel">Email</label>
+            <input type="email" id="adminEmail" autocomplete="email" required class="form-field" placeholder="admin@example.com" />
+          </div>
+          <div class="space-y-1.5">
+            <label for="adminPassword" class="block text-[11px] uppercase tracking-[0.14em] text-bark" data-admin-i18n="passwordLabel">Password</label>
+            <div class="relative">
+              <input type="password" id="adminPassword" autocomplete="current-password" required class="form-field pr-14" placeholder="••••••••" />
+              <button type="button" id="togglePasswordBtn" class="absolute right-2 top-1/2 -translate-y-1/2 px-2.5 py-1.5 text-[11px] text-bark hover:text-oak min-h-[36px] rounded-lg" data-admin-i18n="show">Show</button>
+            </div>
+          </div>
+          <p id="signInError" class="hidden rounded-xl border border-clay/35 bg-clay-soft px-4 py-2.5 text-xs text-espresso" role="alert"></p>
+          <button type="submit" id="signInBtn" class="w-full rounded-full bg-oak hover:bg-espresso text-paper px-6 py-3 text-sm font-medium transition-colors min-h-[46px]" data-admin-i18n="signInBtn">Sign in</button>
+        </form>
+        <p class="text-[11px] text-bark text-center"><a href="../index.html" class="hover:text-oak underline underline-offset-2">← <span data-admin-i18n="backToForm">Guest feedback form</span></a></p>
+      </div>
+    </section>
+
+    <!-- Signed-in workspace -->
+    <div id="adminPanel" class="hidden">
+      <div class="lg:grid lg:grid-cols-[232px_minmax(0,1fr)] lg:gap-7">
+
+        <!-- Desktop sidebar -->
+        <aside class="hidden lg:block">
+          <div class="sticky top-24 rounded-2xl border border-sand bg-paper p-3 shadow-paper space-y-1">
+            <p class="px-3 pt-2 pb-1 text-[10px] uppercase tracking-[0.2em] text-bark" data-admin-i18n="navigation">Workspace</p>
+            <button type="button" class="admin-nav-btn active" data-view="overview"><span data-admin-i18n="navOverview">Overview</span><span id="navCountOverview" class="admin-nav-count">0</span></button>
+            <button type="button" class="admin-nav-btn" data-view="reflections"><span data-admin-i18n="navReflections">Reflections</span><span id="navCountReflections" class="admin-nav-count">0</span></button>
+            <button type="button" class="admin-nav-btn" data-view="guests"><span data-admin-i18n="navGuests">Guests</span><span id="navCountGuests" class="admin-nav-count">0</span></button>
+            <button type="button" class="admin-nav-btn" data-view="souvenirs"><span data-admin-i18n="navSouvenirs">Souvenirs</span><span id="navCountSouvenirs" class="admin-nav-count">0</span></button>
+            <div class="border-t border-sand my-2"></div>
+            <button type="button" id="sidebarRefreshBtn" class="admin-nav-btn"><span data-admin-i18n="refresh">Refresh</span></button>
+            <button type="button" id="sidebarExportBtn" class="admin-nav-btn"><span data-admin-i18n="exportJson">Export JSON</span></button>
+          </div>
+        </aside>
+
+        <!-- Main column -->
+        <div class="min-w-0 space-y-6">
+
+          <!-- Mobile / tablet navigation -->
+          <nav class="lg:hidden -mx-4 sm:-mx-6 px-4 sm:px-6 overflow-x-auto no-scrollbar sticky top-16 bg-linen/95 backdrop-blur-md py-2 z-20" aria-label="Sections">
+            <div class="flex items-center gap-2 w-max">
+              <button type="button" class="admin-tab-btn active" data-view="overview" data-admin-i18n="navOverview">Overview</button>
+              <button type="button" class="admin-tab-btn" data-view="reflections" data-admin-i18n="navReflections">Reflections</button>
+              <button type="button" class="admin-tab-btn" data-view="guests" data-admin-i18n="navGuests">Guests</button>
+              <button type="button" class="admin-tab-btn" data-view="souvenirs" data-admin-i18n="navSouvenirs">Souvenirs</button>
+            </div>
+          </nav>
+
+          <!-- Page title + quick actions -->
+          <section class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-sand pb-5">
+            <div class="min-w-0">
+              <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-bark mb-2" data-admin-i18n="eyebrow">Sanctuary Management</p>
+              <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-espresso tracking-tight leading-[1.1]" data-admin-i18n="title">Guest Reflections</h1>
+              <p class="text-xs sm:text-sm text-bark font-light mt-2 max-w-2xl" data-admin-i18n="subtitle"></p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="refreshBtn" class="btn-outline" data-admin-i18n="refresh">Refresh</button>
+              <button type="button" id="exportJsonBtn" class="btn-outline" data-admin-i18n="exportJson">Export JSON</button>
+              <button type="button" id="exportCsvBtn" class="btn-primary" data-admin-i18n="exportCsv">Export CSV</button>
+            </div>
+          </section>
+
+          <div id="offlineNotice" class="hidden rounded-xl border border-clay/40 bg-clay-soft px-4 py-3 text-xs text-espresso flex items-center gap-2.5">
+            <svg class="w-4 h-4 text-clay shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <span data-admin-i18n="offlineNotice">Connection unavailable. Showing local test entries only.</span>
+          </div>
+
+          <!-- OVERVIEW -->
+          <section id="view-overview" class="admin-view space-y-6">
+            <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3">
+              <div class="kpi-card">
+                <p class="kpi-label" data-admin-i18n="countLabel">Reflections</p>
+                <p id="statCount" class="kpi-value">0</p>
+                <p class="kpi-foot" data-admin-i18n="kpiAllTime">All recorded</p>
+              </div>
+              <div class="kpi-card">
+                <p class="kpi-label" data-admin-i18n="statsAvg">Average feeling</p>
+                <p id="statAvg" class="kpi-value">—</p>
+                <p id="statAvgTrend" class="kpi-foot"></p>
+              </div>
+              <div class="kpi-card">
+                <p class="kpi-label" data-admin-i18n="statsPhotos">Souvenir photos</p>
+                <p id="statPhotos" class="kpi-value">0</p>
+                <p id="statPhotoBytes" class="kpi-foot"></p>
+              </div>
+              <div class="kpi-card">
+                <p class="kpi-label" data-admin-i18n="statsNotes">Written notes</p>
+                <p id="statNotes" class="kpi-value">0</p>
+                <p id="statNotePct" class="kpi-foot"></p>
+              </div>
+              <div class="kpi-card">
+                <p class="kpi-label" data-admin-i18n="statsRecommend">Would return</p>
+                <p id="statReturn" class="kpi-value">—</p>
+                <p class="kpi-foot" data-admin-i18n="kpiReturnFoot">Intent to revisit</p>
+              </div>
+              <div class="kpi-card">
+                <p class="kpi-label" data-admin-i18n="statsShowcase">Showcase consent</p>
+                <p id="statShowcase" class="kpi-value">—</p>
+                <p class="kpi-foot" data-admin-i18n="kpiShowcaseFoot">Shared in guestbook</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+              <div class="panel-card space-y-4">
+                <div class="flex items-center justify-between gap-3">
+                  <div>
+                    <h2 class="panel-title" data-admin-i18n="chartRatingTitle">Feeling distribution</h2>
+                    <p class="panel-sub" data-admin-i18n="chartRatingSub">How guests rated their visit</p>
+                  </div>
+                  <span class="panel-pill" id="ratingChartTotal">0</span>
+                </div>
+                <div id="ratingChart" class="space-y-2.5"></div>
+              </div>
+
+              <div class="panel-card space-y-4">
+                <div class="flex items-center justify-between gap-3">
+                  <div>
+                    <h2 class="panel-title" data-admin-i18n="chartRitualTitle">Popular rituals</h2>
+                    <p class="panel-sub" data-admin-i18n="chartRitualSub">Most chosen experiences</p>
+                  </div>
+                  <span class="panel-pill" id="ritualChartTotal">0</span>
+                </div>
+                <div id="ritualChart" class="space-y-2.5"></div>
+              </div>
+
+              <div class="panel-card space-y-4">
+                <div>
+                  <h2 class="panel-title" data-admin-i18n="chartDetailTitle">Detail ratings</h2>
+                  <p class="panel-sub" data-admin-i18n="chartDetailSub">Average across all reflections</p>
+                </div>
+                <div id="detailChart" class="space-y-3"></div>
+              </div>
+
+              <div class="panel-card space-y-4">
+                <div>
+                  <h2 class="panel-title" data-admin-i18n="chartActivityTitle">Recent activity</h2>
+                  <p class="panel-sub" data-admin-i18n="chartActivitySub">Submissions over the last 14 days</p>
+                </div>
+                <div id="activityChart" class="flex items-end justify-between gap-1.5 h-36 pt-2"></div>
+              </div>
+            </div>
+
+            <div class="panel-card space-y-4">
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <h2 class="panel-title" data-admin-i18n="recentTitle">Latest reflections</h2>
+                  <p class="panel-sub" data-admin-i18n="recentSub">Newest notes received</p>
+                </div>
+                <button type="button" class="text-xs text-oak underline underline-offset-2 hover:text-espresso min-h-[36px]" data-goto="reflections" data-admin-i18n="viewAll">View all →</button>
+              </div>
+              <div id="recentList" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+            </div>
+          </section>
+
+          <!-- REFLECTIONS -->
+          <section id="view-reflections" class="admin-view hidden space-y-5">
+            <div class="panel-card space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-12 gap-2.5">
+                <input type="search" id="searchInput" class="form-field xl:col-span-4" data-admin-i18n-placeholder="searchPlaceholder" placeholder="Search name, note, reference…" />
+                <select id="ratingFilter" class="form-field xl:col-span-2" aria-label="Rating filter"></select>
+                <select id="sortSelect" class="form-field xl:col-span-2" aria-label="Sort"></select>
+                <select id="langFilter" class="form-field xl:col-span-2" aria-label="Language filter"></select>
+                <input type="date" id="dateFrom" class="form-field xl:col-span-1" aria-label="From date" />
+                <input type="date" id="dateTo" class="form-field xl:col-span-1" aria-label="To date" />
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" data-filter="showcase" class="filter-chip" data-admin-i18n="filterShowcase">Showcase only</button>
+                <button type="button" data-filter="photos" class="filter-chip" data-admin-i18n="filterPhotos">With photos</button>
+                <button type="button" data-filter="notes" class="filter-chip" data-admin-i18n="filterNotes">With notes</button>
+                <button type="button" id="clearFiltersBtn" class="text-xs text-bark hover:text-oak underline underline-offset-2 min-h-[36px] px-2" data-admin-i18n="clearFilters">Clear filters</button>
+                <span id="resultCount" class="ml-auto text-[11px] uppercase tracking-[0.14em] text-bark"></span>
+              </div>
+            </div>
+
+            <div id="entriesContainer" class="space-y-4">
+              <div class="skeleton-card h-40"></div>
+            </div>
+          </section>
+
+          <!-- GUESTS -->
+          <section id="view-guests" class="admin-view hidden space-y-5">
+            <div class="panel-card flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 class="panel-title" data-admin-i18n="guestsTitle">Guest directory</h2>
+                <p class="panel-sub" data-admin-i18n="guestsSub">Grouped by guest, with visit history</p>
+              </div>
+              <input type="search" id="guestSearch" class="form-field sm:w-72" data-admin-i18n-placeholder="guestSearchPlaceholder" placeholder="Find a guest…" />
+            </div>
+            <div id="guestsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+          </section>
+
+          <!-- SOUVENIRS -->
+          <section id="view-souvenirs" class="admin-view hidden space-y-5">
+            <div class="panel-card flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 class="panel-title" data-admin-i18n="mediaTitle">Souvenir gallery</h2>
+                <p class="panel-sub" id="mediaCount"></p>
+              </div>
+              <input type="search" id="mediaSearch" class="form-field sm:w-72" data-admin-i18n-placeholder="guestSearchPlaceholder" placeholder="Find a photo or guest…" />
+            </div>
+            <div id="mediaContainer" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="w-full border-t border-sand/70 py-6 mt-auto">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-bark">
+      <span class="flex items-center gap-2 font-serif tracking-[0.14em] uppercase text-oak">
+        <img src="../assets/images/logo.png" alt="" class="w-5 h-5 object-contain" /> OAK Serinity SPA
+      </span>
+      <span data-admin-i18n="footerNote">Quiet craft · OAK Serinity SPA Guestbook</span>
+    </div>
+  </footer>
+
+  <!-- Reflection detail drawer -->
+  <div id="detailModal" class="hidden fixed inset-0 z-[55] flex justify-end bg-espresso/50 backdrop-blur-[2px]" role="dialog" aria-modal="true" aria-label="Reflection details">
+    <div class="relative w-full sm:max-w-2xl h-full bg-linen shadow-2xl overflow-y-auto p-5 sm:p-8 detail-drawer" id="detailBody"></div>
+  </div>
+
+  <!-- Photo lightbox -->
+  <div id="lightbox" class="hidden fixed inset-0 z-[60] flex flex-col items-center justify-center bg-espresso/90 p-4 sm:p-6" role="dialog" aria-modal="true" aria-label="Souvenir photograph">
+    <div class="absolute top-3 sm:top-5 right-3 sm:right-5 flex items-center gap-2">
+      <a id="lightboxDownload" href="#" download class="lightbox-btn" aria-label="Download photograph">↓</a>
+      <button type="button" id="lightboxClose" class="lightbox-btn" aria-label="Close">✕</button>
+    </div>
+    <button type="button" id="lightboxPrev" class="lightbox-nav left-2 sm:left-6" aria-label="Previous photograph">‹</button>
+    <button type="button" id="lightboxNext" class="lightbox-nav right-2 sm:right-6" aria-label="Next photograph">›</button>
+    <figure class="max-w-4xl max-h-[88vh] flex flex-col items-center gap-3">
+      <img id="lightboxImg" src="" alt="Souvenir photograph" class="max-w-full max-h-[74vh] rounded-xl border-4 border-paper shadow-polaroid object-contain bg-paper" />
+      <figcaption class="text-center space-y-1">
+        <p id="lightboxCaption" class="font-serif italic text-paper text-base sm:text-lg"></p>
+        <p id="lightboxCounter" class="text-[11px] uppercase tracking-[0.18em] text-paper/60"></p>
+      </figcaption>
+    </figure>
+  </div>
+
+  <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] opacity-0 translate-y-2 transition-all duration-300 rounded-full bg-espresso text-paper px-5 py-2.5 text-xs tracking-wide shadow-lg max-w-[92vw] text-center"></div>
+
+  <script type="module" src="../js/admin.js"></script>
+</body>
+</html>

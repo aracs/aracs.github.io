@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#F6F3ED" />
+  <title>OAK Serinity SPA — Guest Reflections</title>
+  <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/tailwind.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body class="bg-linen text-oak font-sans antialiased selection:bg-sage-soft selection:text-espresso min-h-screen flex flex-col paper-grain">
+
+  <!-- Top editorial bar -->
+  <header class="w-full border-b border-sand/70 bg-linen/90 backdrop-blur-sm sticky top-0 z-30">
+    <div class="max-w-3xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="brand-mark flex items-center gap-3 group focus:outline-none">
+        <img src="assets/images/logo.png" alt="OAK Serinity emblem" class="brand-logo" />
+        <div class="leading-tight">
+          <span class="block font-serif text-lg tracking-[0.14em] uppercase text-espresso font-medium">OAK Serinity</span>
+          <span class="block text-[10px] tracking-[0.26em] uppercase text-bark">Spa &amp; Sanctuary</span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="inline-flex items-center rounded-full border border-sand bg-paper p-0.5 text-xs" role="group" aria-label="Language switcher">
+          <button type="button" id="langEnBtn" class="px-2.5 py-1 rounded-full font-medium transition-colors bg-oak text-paper">EN</button>
+          <button type="button" id="langFrBtn" class="px-2.5 py-1 rounded-full font-medium transition-colors text-bark hover:text-oak">FR</button>
+        </div>
+
+        <button type="button" id="openArchiveBtn" class="inline-flex items-center gap-1.5 rounded-full border border-sand bg-paper px-3 py-1.5 text-xs text-oak hover:border-oak transition-colors min-h-[34px]">
+          <span class="w-1.5 h-1.5 rounded-full bg-sage"></span>
+          <span data-i18n="archiveBtn">Test Log</span>
+          <span id="archiveCount" class="text-bark font-medium">(0)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1 w-full max-w-3xl mx-auto px-5 sm:px-8 py-10 sm:py-16">
+
+    <!-- Editorial intro -->
+    <section id="introSection" class="mb-12 sm:mb-16 border-b border-sand pb-10">
+      <div class="flex items-center gap-3 text-[11px] uppercase tracking-[0.22em] text-bark mb-4">
+        <span data-i18n="eyebrow">Guestbook &amp; Impressions</span>
+        <span class="h-px w-8 bg-sand"></span>
+        <span data-i18n="testBadge">Preview Edition</span>
+      </div>
+      <h1 class="font-serif text-4xl sm:text-5xl font-normal text-espresso tracking-tight leading-[1.12] mb-4" data-i18n="heroTitle">
+        How did stillness feel today?
+      </h1>
+      <p class="text-sm sm:text-base text-bark leading-relaxed max-w-xl font-light" data-i18n="heroSubtitle">
+        Thank you for spending time within OAK Serinity SPA. Share a quiet reflection on your treatments, the atmosphere, and—if you wish—leave a souvenir photograph from your visit.
+      </p>
+
+      <div class="mt-8 grid grid-cols-1 sm:grid-cols-12 gap-3.5 sm:gap-4">
+        <figure class="sm:col-span-8 group overflow-hidden rounded-2xl border border-sand bg-paper p-2 shadow-paper">
+          <div class="aspect-[16/10] w-full overflow-hidden rounded-xl bg-stone">
+            <img
+              src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=85"
+              onerror="this.onerror=null;this.src='https://placehold.co/960x600/EAE4DA/2D2722?text=OAK+Serinity+Sanctuary';"
+              alt="OAK Serinity SPA calm stone sanctuary"
+              class="w-full h-full object-cover sepia-[.06] contrast-[.98] transition-transform duration-700 group-hover:scale-[1.02]"
+            />
+          </div>
+          <figcaption class="flex items-center justify-between px-2 pt-2.5 pb-1 text-[11px] tracking-[0.14em] uppercase text-bark">
+            <span data-i18n="heroImg1Caption">Warm Stone &amp; Cedar Suite</span>
+            <span class="font-serif italic normal-case tracking-normal text-xs text-oak/80">I</span>
+          </figcaption>
+        </figure>
+
+        <figure class="sm:col-span-4 group overflow-hidden rounded-2xl border border-sand bg-paper p-2 shadow-paper flex flex-col">
+          <div class="aspect-[16/10] sm:aspect-auto sm:flex-1 w-full overflow-hidden rounded-xl bg-stone">
+            <img
+              src="https://images.unsplash.com/photo-1601823984263-b87b59798b70?auto=format&fit=crop&w=900&q=85"
+              onerror="this.onerror=null;this.src='https://placehold.co/600x600/E7ECE6/2D2722?text=Herbal+Infusion+Lounge';"
+              alt="Ceramic herbal tea infusion at OAK Serinity SPA"
+              class="w-full h-full object-cover sepia-[.08] contrast-[.98] transition-transform duration-700 group-hover:scale-[1.02]"
+            />
+          </div>
+          <figcaption class="flex items-center justify-between px-2 pt-2.5 pb-1 text-[11px] tracking-[0.14em] uppercase text-bark">
+            <span data-i18n="heroImg2Caption">Botanical Lounge</span>
+            <span class="font-serif italic normal-case tracking-normal text-xs text-oak/80">II</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Feedback form -->
+    <form id="spaFeedbackForm" novalidate class="space-y-14 sm:space-y-16">
+
+      <div id="formErrorBanner" class="hidden rounded-xl border border-clay/40 bg-clay-soft px-5 py-4 text-sm text-espresso flex items-start gap-3" role="alert">
+        <svg class="w-5 h-5 text-clay shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <div>
+          <p class="font-medium" id="formErrorTitle"></p>
+          <p class="text-xs text-bark mt-0.5" id="formErrorDetail"></p>
+        </div>
+      </div>
+
+      <!-- 01 Overall experience -->
+      <section aria-labelledby="sec1-heading" class="space-y-8">
+        <div class="flex items-baseline justify-between border-b border-sand/70 pb-3">
+          <h2 id="sec1-heading" class="font-serif text-2xl sm:text-3xl text-espresso font-normal">
+            <span class="italic text-bark mr-2.5 text-xl">01</span>
+            <span data-i18n="sec1Title">Your Visit &amp; Overall Feeling</span>
+          </h2>
+          <span class="text-[11px] uppercase tracking-[0.18em] text-clay" data-i18n="required">Required</span>
+        </div>
+
+        <div class="space-y-3">
+          <label class="block text-sm font-medium text-espresso" data-i18n="ritualsLabel">Which rituals were part of your visit?</label>
+          <p class="text-xs text-bark" data-i18n="ritualsHint">Select all that apply.</p>
+          <div id="ritualChips" class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-1"></div>
+        </div>
+
+        <div class="space-y-3 pt-2">
+          <div class="flex items-baseline justify-between gap-2">
+            <label class="block text-sm font-medium text-espresso" data-i18n="overallLabel">How was your overall experience at OAK Serinity?</label>
+            <span id="overallSelectedText" class="text-xs font-serif italic text-sage text-base min-h-[24px]"></span>
+          </div>
+          <div id="overallScale" class="grid grid-cols-5 gap-2 sm:gap-3" role="radiogroup" aria-label="Overall Experience Rating"></div>
+        </div>
+
+        <div class="space-y-3 pt-2">
+          <label class="block text-sm font-medium text-espresso" data-i18n="returnLabel">Would you return or recommend OAK Serinity to someone close?</label>
+          <div id="returnOptions" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" role="radiogroup"></div>
+        </div>
+      </section>
+
+      <!-- 02 Detail ratings -->
+      <section aria-labelledby="sec2-heading" class="space-y-6">
+        <div class="flex items-baseline justify-between border-b border-sand/70 pb-3">
+          <h2 id="sec2-heading" class="font-serif text-2xl sm:text-3xl text-espresso font-normal">
+            <span class="italic text-bark mr-2.5 text-xl">02</span>
+            <span data-i18n="sec2Title">Impressions by Detail</span>
+          </h2>
+          <span class="text-[11px] uppercase tracking-[0.18em] text-bark" data-i18n="scaleLegend">Tap leaves to rate</span>
+        </div>
+        <p class="text-xs sm:text-sm text-bark font-light" data-i18n="sec2Hint">
+          Tap the oak leaves to rate each aspect you experienced. You may skip any line that did not apply.
+        </p>
+        <div id="serviceRatingsContainer" class="divide-y divide-sand/70 rounded-2xl border border-sand bg-paper px-5 sm:px-7 shadow-paper"></div>
+      </section>
+
+      <!-- 03 Written note & guest details -->
+      <section aria-labelledby="sec3-heading" class="space-y-6">
+        <div class="flex items-baseline justify-between border-b border-sand/70 pb-3">
+          <h2 id="sec3-heading" class="font-serif text-2xl sm:text-3xl text-espresso font-normal">
+            <span class="italic text-bark mr-2.5 text-xl">03</span>
+            <span data-i18n="sec3Title">Leave a Written Note</span>
+          </h2>
+          <span class="text-[11px] uppercase tracking-[0.18em] text-bark" data-i18n="optional">Optional</span>
+        </div>
+
+        <div class="space-y-2">
+          <label for="guestNote" class="block text-sm font-medium text-espresso" data-i18n="noteLabel">A moment, a detail, or a suggestion you would like to share</label>
+          <div class="relative rounded-2xl border border-sand bg-paper focus-within:border-oak transition-colors shadow-paper">
+            <textarea
+              id="guestNote" name="guestNote" rows="5" maxlength="800"
+              class="w-full rounded-2xl bg-transparent px-5 py-4 text-sm sm:text-base text-espresso placeholder:text-bark/60 focus:outline-none resize-y leading-relaxed"
+              placeholder="The eucalyptus steam room felt restorative, and the warm tea in the lounge was a lovely touch..."
+            ></textarea>
+            <div class="flex items-center justify-between border-t border-sand/50 px-5 py-2.5 text-[11px] text-bark">
+              <span data-i18n="noteSubtle">Read personally by our spa host team.</span>
+              <span id="noteCharCount">0 / 800</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+          <div class="space-y-1.5">
+            <label for="guestName" class="block text-xs uppercase tracking-[0.14em] text-bark" data-i18n="nameLabel">Your Name (or stay anonymous)</label>
+            <input type="text" id="guestName" name="guestName" maxlength="60" autocomplete="name"
+              class="w-full rounded-xl border border-sand bg-paper px-4 py-3 text-sm text-espresso placeholder:text-bark/50 focus:border-oak focus:outline-none transition-colors"
+              placeholder="e.g., Amira B." />
+          </div>
+          <div class="space-y-1.5">
+            <label for="visitDate" class="block text-xs uppercase tracking-[0.14em] text-bark" data-i18n="dateLabel">Date of Visit</label>
+            <input type="date" id="visitDate" name="visitDate"
+              class="w-full rounded-xl border border-sand bg-paper px-4 py-3 text-sm text-espresso focus:border-oak focus:outline-none transition-colors" />
+          </div>
+        </div>
+
+        <label class="flex items-start gap-3.5 cursor-pointer rounded-xl border border-sand/80 bg-paper/70 p-4 hover:border-sand transition-colors">
+          <input type="checkbox" id="allowShowcase" class="mt-0.5 h-4 w-4 rounded border-sand text-oak accent-oak focus:ring-oak cursor-pointer" />
+          <span class="text-xs sm:text-sm text-bark leading-relaxed">
+            <strong class="font-medium text-espresso block" data-i18n="consentTitle">Share in the OAK Guestbook</strong>
+            <span data-i18n="consentDesc">You may display my note anonymously (first name or initials only) inside our reception guestbook.</span>
+          </span>
+        </label>
+      </section>
+
+      <!-- 04 Souvenir photos -->
+      <section aria-labelledby="sec4-heading" class="space-y-6">
+        <div class="flex items-baseline justify-between border-b border-sand/70 pb-3">
+          <h2 id="sec4-heading" class="font-serif text-2xl sm:text-3xl text-espresso font-normal">
+            <span class="italic text-bark mr-2.5 text-xl">04</span>
+            <span data-i18n="sec4Title">Souvenir Photographs</span>
+          </h2>
+          <span class="text-[11px] uppercase tracking-[0.18em] text-bark" data-i18n="optionalTest">Optional · Up to 3 Photos</span>
+        </div>
+
+        <p class="text-xs sm:text-sm text-bark font-light leading-relaxed" data-i18n="sec4Hint">
+          Captured a calm corner, your herbal tea, or a quiet post-spa glow? Attach up to 3 photographs to frame them as keepsake prints on your submission card. Photos are compressed and securely uploaded to the OAK guestbook.
+        </p>
+
+        <div id="photoDropzone" tabindex="0" role="button" aria-label="Upload souvenir photographs"
+          class="group relative rounded-2xl border border-dashed border-sand hover:border-oak bg-paper/80 px-6 py-10 text-center transition-all cursor-pointer focus:outline-none focus:border-oak">
+          <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp,image/heic" multiple class="hidden" />
+
+          <div class="mx-auto mb-4 w-12 h-12 rounded-full border border-sand bg-linen flex items-center justify-center text-bark group-hover:text-oak group-hover:border-oak transition-colors">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+              <circle cx="12" cy="13" r="4"></circle>
+            </svg>
+          </div>
+
+          <p class="text-sm font-medium text-espresso mb-1" data-i18n="dropTitle">Tap to choose photos, or drop them here</p>
+          <p class="text-xs text-bark mb-5" data-i18n="dropHint">Up to 3 images · JPG, PNG or WEBP · Compressed before upload</p>
+
+          <div class="flex flex-wrap items-center justify-center gap-2.5">
+            <span class="inline-flex items-center rounded-full bg-oak text-paper px-4 py-2 text-xs font-medium tracking-wide group-hover:bg-espresso transition-colors" data-i18n="choosePhotoBtn">Select Photographs</span>
+            <button type="button" id="generateSamplePhotoBtn"
+              class="inline-flex items-center rounded-full border border-sand bg-linen px-4 py-2 text-xs font-medium text-oak hover:border-oak transition-colors"
+              data-i18n="samplePhotoBtn">Add Test Souvenir Print</button>
+          </div>
+        </div>
+
+        <p id="photoErrorMsg" class="hidden text-xs text-clay"></p>
+
+        <div id="photoGalleryWrapper" class="hidden rounded-2xl border border-sand bg-stone/40 p-5 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="text-xs uppercase tracking-[0.16em] text-sage font-medium">
+                <span data-i18n="photoReady">Souvenir Prints Attached</span>
+                <span id="photoCountBadge" class="ml-1 text-bark">(1 / 3)</span>
+              </p>
+              <p class="text-xs text-bark mt-0.5" data-i18n="galleryCaptionHint">Add an optional handwritten caption beneath each keepsake print.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="addMorePhotoBtn" class="rounded-full border border-sand bg-paper px-3.5 py-2 text-xs font-medium text-oak hover:border-oak transition-colors min-h-[36px]" data-i18n="addAnotherPhoto">+ Add Photo</button>
+              <button type="button" id="addAnotherSampleBtn" class="rounded-full border border-sand bg-linen px-3.5 py-2 text-xs font-medium text-bark hover:text-oak hover:border-oak transition-colors min-h-[36px]" data-i18n="addSampleShort">+ Test Print</button>
+            </div>
+          </div>
+          <div id="photoGalleryGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+        </div>
+      </section>
+
+      <div class="pt-6 border-t border-sand flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <p class="text-xs text-bark max-w-sm leading-relaxed" data-i18n="submitDisclaimer">
+          Your reflection and compressed souvenir photographs are saved to the OAK Serinity guestbook.
+        </p>
+        <button type="submit" id="submitFeedbackBtn"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full bg-oak hover:bg-espresso text-paper px-8 py-3.5 text-sm font-medium tracking-wide transition-all min-h-[48px] shadow-paper focus:outline-none focus:ring-2 focus:ring-oak focus:ring-offset-2 focus:ring-offset-linen disabled:opacity-60">
+          <span id="submitBtnText" data-i18n="submitBtn">Leave My Reflection</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </div>
+    </form>
+
+    <!-- Submission receipt -->
+    <section id="receiptSection" class="hidden space-y-8" aria-live="polite">
+      <div class="text-center max-w-lg mx-auto space-y-3">
+        <div class="mx-auto w-11 h-11 rounded-full bg-sage-soft text-sage flex items-center justify-center">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <p class="text-[11px] uppercase tracking-[0.22em] text-sage font-medium" data-i18n="receiptEyebrow">Reflection Received</p>
+        <h2 class="font-serif text-3xl sm:text-4xl text-espresso font-normal" data-i18n="receiptTitle">Thank you for sharing your calm with us.</h2>
+        <p class="text-sm text-bark font-light" data-i18n="receiptSubtitle">
+          Below is the keepsake recorded in the OAK Serinity guestbook.
+        </p>
+      </div>
+
+      <article id="keepsakeCard" class="rounded-2xl border border-sand bg-paper p-6 sm:p-10 shadow-paper space-y-8"></article>
+
+      <div class="rounded-2xl border border-sand bg-paper/70 overflow-hidden no-print">
+        <button type="button" id="toggleJsonBtn" class="w-full px-5 py-3.5 flex items-center justify-between text-xs uppercase tracking-[0.16em] text-bark hover:text-oak transition-colors">
+          <span data-i18n="inspectJson">Inspect Submission Payload</span>
+          <span id="jsonToggleCaret">+</span>
+        </button>
+        <div id="jsonPanel" class="hidden border-t border-sand/70 p-5 bg-espresso text-linen/90">
+          <div class="flex justify-end mb-2">
+            <button type="button" id="copyJsonBtn" class="text-[11px] uppercase tracking-wider px-3 py-1 rounded-full border border-linen/25 hover:border-linen/60 transition-colors">Copy JSON</button>
+          </div>
+          <pre id="jsonOutput" class="text-xs font-mono overflow-x-auto leading-relaxed whitespace-pre-wrap break-words max-h-64"></pre>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2 no-print">
+        <button type="button" id="newEntryBtn" class="rounded-full bg-oak hover:bg-espresso text-paper px-7 py-3 text-sm font-medium transition-colors min-h-[46px]" data-i18n="submitAnother">Leave Another Reflection</button>
+        <button type="button" id="receiptOpenArchiveBtn" class="rounded-full border border-sand bg-paper hover:border-oak text-oak px-6 py-3 text-sm font-medium transition-colors min-h-[46px]" data-i18n="viewAllTests">View Test Log</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="w-full border-t border-sand/70 py-8 mt-auto no-print">
+    <div class="max-w-3xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-bark">
+      <span class="flex items-center gap-2 font-serif tracking-[0.14em] uppercase text-oak">
+        <img src="assets/images/logo.png" alt="" class="w-5 h-5 object-contain" /> OAK Serinity SPA
+      </span>
+      <span data-i18n="footerNote">Quiet craft · OAK Serinity SPA Guestbook</span>
+    </div>
+  </footer>
+
+  <!-- Local test log drawer -->
+  <div id="archiveModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-espresso/45 backdrop-blur-[2px] p-0 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="archiveModalTitle">
+    <div class="w-full max-w-2xl max-h-[85vh] bg-linen rounded-t-3xl sm:rounded-2xl border border-sand shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-sand bg-paper flex items-center justify-between">
+        <div>
+          <h3 id="archiveModalTitle" class="font-serif text-2xl text-espresso" data-i18n="archiveTitle">Saved Reflections</h3>
+          <p class="text-xs text-bark" data-i18n="archiveSub">Stored in the OAK Serinity guestbook.</p>
+        </div>
+        <button type="button" id="closeArchiveBtn" class="w-9 h-9 rounded-full border border-sand flex items-center justify-center text-bark hover:text-oak hover:border-oak transition-colors" aria-label="Close">✕</button>
+      </div>
+      <div id="archiveList" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+      <div class="px-6 py-3.5 border-t border-sand bg-paper flex items-center justify-between gap-3">
+        <button type="button" id="clearArchiveBtn" class="text-xs text-clay hover:underline py-1.5" data-i18n="clearLog">Clear Local Test Log</button>
+        <button type="button" id="closeArchiveFooterBtn" class="rounded-full bg-oak text-paper px-5 py-2 text-xs font-medium hover:bg-espresso transition-colors" data-i18n="close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photo lightbox -->
+  <div id="lightbox" class="hidden fixed inset-0 z-[60] flex items-center justify-center bg-espresso/85 p-5" role="dialog" aria-modal="true" aria-label="Souvenir photograph">
+    <button type="button" id="lightboxClose" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-paper/15 text-paper hover:bg-paper/25 flex items-center justify-center" aria-label="Close">✕</button>
+    <figure class="max-w-4xl max-h-[90vh] flex flex-col items-center gap-3">
+      <img id="lightboxImg" src="" alt="Souvenir photograph" class="max-w-full max-h-[80vh] rounded-xl border-4 border-paper shadow-polaroid object-contain bg-paper" />
+      <figcaption id="lightboxCaption" class="font-serif italic text-paper text-base"></figcaption>
+    </figure>
+  </div>
+
+  <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-2 transition-all duration-300 rounded-full bg-espresso text-paper px-5 py-2.5 text-xs tracking-wide shadow-lg"></div>
+
+  <script type="module" src="js/form.js"></script>
+</body>
+</html>
