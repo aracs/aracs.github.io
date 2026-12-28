@@ -25,8 +25,14 @@
   <meta name="twitter:description" content="Private administrator workspace for guest reflections, ratings and souvenir photographs." />
   <meta name="twitter:image" content="https://aracs.github.io/Feedback/assets/images/og-image-admin.png" />
   <meta name="twitter:image:alt" content="OAK Serinity SPA — Guestbook Studio" />
-  <link rel="icon" type="image/png" href="../assets/images/favicon.png" />
-  <link rel="apple-touch-icon" href="../assets/images/favicon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Admin" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/images/icons/admin-48.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/images/icons/admin-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/images/icons/admin-180.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -317,5 +323,10 @@
   <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] opacity-0 translate-y-2 transition-all duration-300 rounded-full bg-espresso text-paper px-5 py-2.5 text-xs tracking-wide shadow-lg max-w-[92vw] text-center"></div>
 
   <script type="module" src="../js/admin.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      addEventListener('load', () => navigator.serviceWorker.register('../sw.js', { scope: '../' }).catch(() => {}));
+    }
+  </script>
 </body>
 </html>

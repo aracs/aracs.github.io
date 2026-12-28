@@ -7,13 +7,17 @@ Multi-file guest feedback experience for OAK Serinity SPA, with compressed souve
 ```text
 Feedback/
 ├── index.html                  # Guest feedback form (EN / FR)
+├── manifest.webmanifest        # PWA manifest — installs as "Guests"
+├── sw.js                       # Offline service worker (network-first)
 ├── Admin/
-│   └── index.html              # Private guestbook dashboard (account sign-in required)
+│   ├── index.html              # Private guestbook dashboard (account sign-in required)
+│   └── manifest.webmanifest    # PWA manifest — installs as "Admin"
 ├── assets/images/
 │   ├── logo.png                # Polished Copper Tree Emblem (header & footer)
 │   ├── favicon.png
 │   ├── og-image.png            # 1200×630 social share card (guest form)
-│   └── og-image-admin.png      # 1200×630 social share card (admin studio)
+│   ├── og-image-admin.png      # 1200×630 social share card (admin studio)
+│   └── icons/                  # PWA app icons & favicons (tree emblem + GUESTS / ADMIN label)
 ├── og-image.png                # Root fallback for link-preview crawlers
 ├── css/
 │   ├── tailwind.css            # Precompiled utility styles (local, no CDN)
@@ -45,6 +49,7 @@ One-time setup: run the setup SQL provided with this project, then create an aut
 - **Guest form (`index.html`):** keeps every original section — rituals, 5-level feeling scale, return intent, 5 oak-leaf detail ratings, written note, guest name/date, showcase consent, up to 3 souvenir photos with captions, keepsake receipt, JSON inspector, and local test log. If the connection is unavailable, submissions fall back to compressed local storage.
 - **Dashboard (`Admin/index.html`):** responsive workspace with Overview (6 KPIs, feeling distribution, popular rituals, detail-rating averages, 14-day activity, latest reflections), Reflections (search, rating/sort/language/date filters, showcase/photo/note chips, detail drawer, two-click delete with photo cleanup), Guest directory (grouped visit history), Souvenir gallery (lightbox with keyboard arrows and download), EN/FR toggle, JSON & CSV export, and live refresh.
 - **Status:** the connection badge shows only **Connected** or **Local**.
+- **Installable PWAs:** the guest form installs as **Guests** (linen icon with the tree emblem and `GUESTS` label); the dashboard installs as **Admin** (dark espresso icon with the same emblem and `ADMIN` label). Both have 192/512/maskable icons, Apple touch icons, and one network-first service worker so updates are never served from a stale cache.
 
 ## Running locally
 
