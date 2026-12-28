@@ -36,19 +36,20 @@ Les simulations, notes et favoris restent dans ce navigateur. Téléchargez une 
 
 Deployment for aracs.github.io/Planning
 Publish this folder as the /Planning directory on GitHub Pages. Keep the folder structure:
-  index.html, manifest.webmanifest, sw.js, og-image.png
+  index.html, manifest.webmanifest, sw.js, og-image.jpg
+  assets/fonts.css, assets/fonts/manrope.ttf, assets/fonts/alexandria.ttf
   assets/logo.png, assets/hero-bulb.webp, assets/icon-180.png, assets/icon-192.png, assets/icon-512.png
   archive/ARACS-Startup-Lab.zip is the original source archive and is not required by the site.
 
 All app paths are relative, so they resolve to https://aracs.github.io/Planning/... automatically.
-The Open Graph and Twitter Card tags use absolute URLs pointing to og-image.png (1200x630)
+The Open Graph and Twitter Card tags use absolute URLs pointing to og-image.jpg (1200x630, 153 KB)
 so the preview card appears when the link is shared in WhatsApp, Facebook, LinkedIn, X and similar apps.
+The head section stays under 30 KB so social scrapers read all sharing tags within their first-300 KB window.
 Serve sw.js as JavaScript and manifest.webmanifest as application/manifest+json.
 Open the URL once online to let the worker finish caching. Use the browser’s Install app command
 where supported, or Share and Add to Home Screen in Safari on iPhone or iPad.
 After publishing, refresh social previews with the Facebook Sharing Debugger or LinkedIn Post Inspector
 if a platform cached an older version of the link.
 
-Offline note: the catalogue data and fonts are embedded in index.html; the logo and hero illustration
-live in assets/. Open index.html together with the assets folder to explore locally. Archive viewers
-and messaging previews may disable scripts.
+Offline note: the catalogue data is embedded in index.html; the fonts, logo and hero illustration
+live in assets/ and are cached by the service worker. Archive viewers and messaging previews may disable scripts.
