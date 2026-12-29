@@ -34,16 +34,17 @@ Les simulations, notes et favoris restent dans ce navigateur. Téléchargez une 
 
 تُحفظ المحاكاة والملاحظات والأفكار محليا في المتصفح. نزّل نسخة قبل مسح البيانات أو تغيير الجهاز. يشمل النسخ والتنزيل الملاحظات، أما المشاركة ورابط واتساب فلا يشملانها. تتطلب المراسلة اتصالا بالإنترنت وتأكيد الإرسال بنفسك.
 
-Deployment for aracs.github.io/Planning
-Publish this folder as the /Planning directory on GitHub Pages. Keep the folder structure:
+Deployment for aracs.tech/Ideas
+Publish this folder as the /Ideas directory on aracs.tech. Keep the folder structure:
   index.html, manifest.webmanifest, sw.js, og-image.jpg
   assets/fonts.css, assets/fonts/manrope.ttf, assets/fonts/alexandria.ttf
   assets/logo.png, assets/hero-bulb.webp, assets/icon-180.png, assets/icon-192.png, assets/icon-512.png
   archive/ARACS-Startup-Lab.zip is the original source archive and is not required by the site.
 
-All app paths are relative, so they resolve to https://aracs.github.io/Planning/... automatically.
-The Open Graph and Twitter Card tags use absolute URLs pointing to og-image.jpg (1200x630, 153 KB)
-so the preview card appears when the link is shared in WhatsApp, Facebook, LinkedIn, X and similar apps.
+All app asset paths are relative, so they resolve to https://aracs.tech/Ideas/... automatically.
+The Open Graph and Twitter Card tags use absolute URLs pointing to https://aracs.tech/Ideas/og-image.jpg
+(1200x630, 153 KB) so the preview card appears when the link is shared in WhatsApp, Facebook, LinkedIn, X
+and similar apps. Keep the og:image URL in sync with the domain where this folder is published.
 The head section stays under 30 KB so social scrapers read all sharing tags within their first-300 KB window.
 Serve sw.js as JavaScript and manifest.webmanifest as application/manifest+json.
 Open the URL once online to let the worker finish caching. Use the browser’s Install app command
