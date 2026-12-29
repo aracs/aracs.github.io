@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#e3d8c9">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Crect width=%2248%22 height=%2248%22 rx=%2224%22 fill=%22%23211e19%22/%3E%3Ctext x=%2210%22 y=%2236%22 font-size=%2236%22 font-family=%22serif%22 font-style=%22italic%22 fill=%22%23f8f5ee%22%3EE%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="A virtual exhibition of selected paintings and drawings by Elena Moreau.">
+  <title>Elena Moreau — Painting &amp; Drawing</title>
+  <link rel="stylesheet" href="styles/gallery.css">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 28 24"><path d="M2 12h23M16 3l9 9-9 9"/></symbol>
+    <symbol id="diagonal" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 3v6H3m18 0h-6V3M3 15h6v6m6 0v-6h6"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.7"/><path d="M12 11v5.4"/><circle cx="12" cy="7.7" r="1.05" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="mouse" viewBox="0 0 18 26"><rect x="1.6" y="1.6" width="14.8" height="22.8" rx="7.4"/><path d="M9 7v4"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="menu" viewBox="0 0 30 24"><path d="M2 8h26M2 16h26"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="1.5"/><path d="M15 5V3H4v13h1"/></symbol>
+    <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
+  </svg>
+
+  <section id="entrance" aria-label="Exhibition entrance">
+    <div class="portico" aria-hidden="true">
+      <div class="joinery">
+        <div class="casing">
+          <div class="surround"></div>
+          <div class="sill"></div>
+          <div class="floor-light"></div>
+        </div>
+        <div class="leaf west">
+          <div class="walnut"></div>
+          <div class="edge"><i></i></div>
+
+        </div>
+        <div class="leaf east">
+          <div class="walnut"></div>
+          <div class="edge"><i></i></div>
+
+        </div>
+      </div>
+    </div>
+    <div class="daylight" aria-hidden="true"></div>
+    <div class="motes" aria-hidden="true"></div>
+    <div class="gate-copy">
+      <div class="gate-type">
+        <div id="artist-name"></div>
+        <div id="discipline"></div>
+      </div>
+      <button id="enter" type="button">Enter gallery <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+    <div class="monogram" aria-hidden="true"><span></span><i></i></div>
+    <button id="sound" type="button" aria-pressed="false" aria-label="Entrance sound">
+      <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>Sound off</span>
+    </button>
+    <button id="skip" type="button">Skip intro <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+  </section>
+
+  <main id="gallery" inert class="gated" aria-label="Art gallery">
+    <h1 class="sr" id="page-title"></h1>
+    <div id="stage" aria-label="Selected works" role="region">
+      <div id="camera"></div>
+    </div>
+    <header class="masthead">
+      <button class="signature" id="home" aria-label="First work"></button>
+      <nav aria-label="Portfolio">
+        <button class="navlink current" data-action="gallery" aria-current="page">Gallery</button>
+        <button class="navlink" data-action="works">Works</button>
+        <button class="navlink" data-action="about">About</button>
+        <button class="navlink" data-action="contact">Contact <svg><use href="#diagonal"/></svg></button>
+        <span class="divider"></span>
+        <button id="full" class="icon-btn" aria-label="Enter full screen" title="Full screen (F)"><svg><use href="#expand"/></svg></button>
+        <button id="menu-btn" class="icon-btn" aria-label="Menu" aria-haspopup="dialog"><svg><use href="#menu"/></svg></button>
+      </nav>
+    </header>
+    <button class="direction prev" aria-label="Previous work" data-step="-1"><svg class="reverse"><use href="#arrow"/></svg></button>
+    <button class="direction next" aria-label="Next work" data-step="1"><svg><use href="#arrow"/></svg></button>
+    <footer class="dock">
+      <div class="caption" aria-live="polite" aria-atomic="true">
+        <button id="caption-btn" title="View artwork details"><span id="work-title"></span><svg><use href="#info"/></svg></button>
+        <div id="work-meta"></div>
+      </div>
+      <nav id="thumbnails" aria-label="Choose a work"></nav>
+      <button class="progress" data-step="1" aria-label="Continue to the next work">
+        <span class="count"><span id="position"></span><span class="rail"><span></span></span><span id="total"></span></span>
+        <span class="scroll-hint"><svg><use href="#mouse"/></svg>Scroll to explore</span>
+      </button>
+    </footer>
+  </main>
+
+  <template id="wall-template">
+    <div class="wall" hidden>
+      <img class="room" alt="" draggable="false">
+      <button class="hanging">
+        <span class="frame"><span class="liner"><span class="art"><img class="picture" draggable="false" alt=""></span></span></span>
+        <span class="plaque" aria-hidden="true"><b></b><i></i><span></span><span></span></span>
+      </button>
+    </div>
+  </template>
+
+  <dialog id="mobile-menu" class="sheet" aria-label="Portfolio navigation">
+    <div class="sheet-head"><span class="signature"></span><button data-close class="round" aria-label="Close menu"><svg><use href="#close"/></svg></button></div>
+    <nav>
+      <button data-action="gallery">Gallery</button>
+      <button data-action="works">Works</button>
+      <button data-action="about">About</button>
+      <button data-action="contact">Contact <svg><use href="#diagonal"/></svg></button>
+    </nav>
+  </dialog>
+
+  <dialog id="works" class="sheet" aria-labelledby="works-title">
+    <div class="sheet-head">
+      <button class="signature" data-close aria-label="Return to gallery"></button>
+      <button data-close class="close-btn">Back to gallery <span class="round"><svg><use href="#close"/></svg></span></button>
+    </div>
+    <section class="index">
+      <div class="index-head">
+        <h2 id="works-title">Selected works</h2>
+        <div class="filters" role="group" aria-label="Filter works">
+          <button aria-pressed="true">All</button>
+          <button aria-pressed="false">Paintings</button>
+          <button aria-pressed="false">Drawings</button>
+        </div>
+      </div>
+      <div id="grid"></div>
+    </section>
+  </dialog>
+
+  <dialog id="about" class="sheet" aria-labelledby="about-title">
+    <button data-close class="round corner" aria-label="Close about"><svg><use href="#close"/></svg></button>
+    <section class="split">
+      <img id="studio" alt="">
+      <div class="prose">
+        <div class="eyebrow" id="practice"></div>
+        <h2 id="about-title"></h2>
+        <div id="statement"></div>
+        <div class="about-actions"><button data-action="works" class="ink-link">View works <svg><use href="#arrow"/></svg></button>
+        <button data-action="contact" class="ink-link">Contact <svg><use href="#diagonal"/></svg></button></div>
+      </div>
+    </section>
+  </dialog>
+
+  <dialog id="details" class="sheet" aria-labelledby="detail-title">
+    <button data-close class="round corner" aria-label="Close artwork details"><svg><use href="#close"/></svg></button>
+    <section class="split">
+      <div class="view">
+        <button id="view-picture" aria-label="Enlarge artwork"><img alt="" draggable="false"></button>
+        <button class="zoom-btn"><svg><use href="#zoom"/></svg>Zoom in</button>
+      </div>
+      <div class="prose">
+        <div aria-live="polite" aria-atomic="true">
+          <div class="eyebrow" id="detail-category"></div>
+          <h2 id="detail-title"></h2>
+          <div id="detail-meta"></div>
+          <p id="note"></p>
+        </div>
+        <button id="inquire" class="ink-link">Inquire about this work <svg><use href="#diagonal"/></svg></button>
+        <div class="detail-nav">
+          <button class="round" data-step="-1" aria-label="Previous artwork"><svg class="reverse"><use href="#arrow"/></svg></button>
+          <span id="detail-count"></span>
+          <button class="round" data-step="1" aria-label="Next artwork"><svg><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+    </section>
+  </dialog>
+
+  <dialog id="lightbox" aria-label="Artwork viewer">
+    <div id="viewport"><img alt="" draggable="false"></div>
+    <button class="round corner" data-close aria-label="Close zoom"><svg><use href="#close"/></svg></button>
+    <div id="zoom-bar">
+      <button id="smaller" class="icon-btn" aria-label="Zoom out"><svg><use href="#minus"/></svg></button>
+      <button id="reset" title="Reset zoom"></button>
+      <button id="bigger" class="icon-btn" aria-label="Zoom in"><svg><use href="#plus"/></svg></button>
+    </div>
+  </dialog>
+
+  <dialog id="contact" class="sheet" aria-labelledby="contact-title">
+    <button data-close class="round corner" aria-label="Close contact"><svg><use href="#close"/></svg></button>
+    <section class="split">
+      <div id="contact-art"><img alt=""><i></i></div>
+      <div class="prose">
+        <div class="eyebrow">Contact</div>
+        <h2 id="contact-title">Get in touch</h2>
+        <p>For availability, commissions or studio visits, write to</p>
+        <div class="email"><a></a><button class="icon-btn" id="copy-email" aria-label="Copy email address" title="Copy email"><svg><use href="#copy"/></svg></button><span role="status"></span></div>
+        <form id="letter">
+          <label>Your name<input name="sender" autocomplete="name" required maxlength="100"></label>
+          <label>Your email<input name="email" type="email" required autocomplete="email" maxlength="180"></label>
+          <label>Message<textarea required name="message" rows="3" maxlength="1400"></textarea></label>
+          <button class="ink-link" type="submit">Open email draft <svg><use href="#diagonal"/></svg></button>
+          <small>Review and send the message in your email app.</small>
+        </form>
+      </div>
+    </section>
+  </dialog>
+  <noscript>Enable JavaScript to walk through the exhibition.</noscript>
+  <script src="scripts/catalog.js"></script>
+  <script src="scripts/gallery.js"></script>
+</body>
+</html>
