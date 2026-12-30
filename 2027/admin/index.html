@@ -1,0 +1,71 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>ARACS FairDraw Admin</title>
+  <link rel="icon" href="../assets/images/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./admin.css">
+</head>
+<body>
+  <main class="shell">
+    <div class="card" id="app">
+      <div class="brand">
+        <img src="../assets/images/logo.png" alt="ARACS" class="logo">
+        <p class="eyebrow">ARACS FairDraw</p>
+        <h1>Admin Portal</h1>
+        <p class="muted">Authorized staff only. Sign in to continue.</p>
+      </div>
+
+      <form id="login-form" class="stack" autocomplete="on">
+        <label class="field">
+          <span>Email</span>
+          <input id="email" type="email" required autocomplete="username" value="admin@aracs.tech" placeholder="admin@aracs.tech">
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input id="password" type="password" required autocomplete="current-password" placeholder="Password">
+        </label>
+        <p id="error" class="error" role="alert" aria-live="polite"></p>
+        <button id="submit" type="submit" class="btn">Sign in</button>
+      </form>
+
+      <div id="panel" class="stack hidden">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Authenticated</p>
+            <h2 id="user-email"></h2>
+            <p id="user-role" class="muted"></p>
+          </div>
+          <button id="logout" type="button" class="btn btn-secondary">Log out</button>
+        </div>
+        <div class="grid">
+          <a class="action" href="../#/staff?tab=overview">
+            <strong>Open Dashboard</strong>
+            <span>Competition overview and KPIs</span>
+          </a>
+          <a class="action" href="../#/staff?tab=applications">
+            <strong>Applications</strong>
+            <span>Review and manage submissions</span>
+          </a>
+          <a class="action" href="../#/staff?tab=draw">
+            <strong>Draw Controls</strong>
+            <span>Commit and execute verified draw</span>
+          </a>
+          <a class="action" href="../#/staff?tab=settings">
+            <strong>Settings</strong>
+            <span>Competition dates and status</span>
+          </a>
+        </div>
+        <p class="note">This account is provisioned for ARACS administration: <code>admin@aracs.tech</code></p>
+      </div>
+    </div>
+    <p class="foot">© 2026 ARACS FairDraw | <a href="../">Back to site</a></p>
+  </main>
+  <script type="module" src="./admin.js"></script>
+</body>
+</html>

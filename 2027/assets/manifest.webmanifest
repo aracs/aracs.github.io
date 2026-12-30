@@ -1,0 +1,25 @@
+{
+  "name": "ARACS FairDraw | New Year Challenge 2027",
+  "short_name": "ARACS FairDraw",
+  "description": "A transparent digital competition platform that gives innovative ideas an equal chance to become reality. Developed by @aracstech",
+  "id": "https://aracs.github.io/NewYear/",
+  "start_url": "https://aracs.github.io/NewYear/",
+  "scope": "https://aracs.github.io/NewYear/",
+  "display": "standalone",
+  "background_color": "#083867",
+  "theme_color": "#083867",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "images/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "images/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
