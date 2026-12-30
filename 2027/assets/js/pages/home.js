@@ -73,7 +73,7 @@ export async function render() {
       </div>
       <div class="countdown-card">
         <div class="countdown-head">
-          <img src="${ASSETS.logo}" alt="${esc(OFFICIAL_CONTACT.companyName)}" style="height:64px;width:auto">
+          <img src="${ASSETS.logo}" alt="${esc(OFFICIAL_CONTACT.companyName)}" style="height:64px;width:auto;background:#fff;border-radius:.75rem;padding:.4rem">
           <div style="text-align:end">
             <div class="text-xs" style="color:#cbd5e1">${esc(t('common.companyName'))}</div>
             <div class="fw-bold">${esc(t('common.appName'))}</div>

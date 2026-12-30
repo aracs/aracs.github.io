@@ -16,12 +16,7 @@ export const liveDrawPage = {
       <div class="draw-layer row-between">
         <a href="#/" title="${esc(t('navigation.home'))}"><img class="brand-logo-dark" src="${ASSETS.logo}" alt="${esc(OFFICIAL_CONTACT.appName)}"></a>
         <div class="row">
-          <div class="lang-switch dark">
-            <button type="button" data-lang="ar" class="${getLocale() === 'ar' ? 'active' : ''}">العربية</button>
-            <button type="button" data-lang="en" class="${getLocale() === 'en' ? 'active' : ''}">English</button>
-          </div>
           <button type="button" class="btn btn-ghost-light btn-sm" data-fullscreen>${icon('fullscreen', 14)} <span id="fs-label">${esc(t('draw.fullscreen'))}</span></button>
-          <a class="btn btn-ghost-light btn-sm" href="#/" aria-label="${esc(t('navigation.home'))}">${icon('homeIcon', 14)}</a>
         </div>
       </div>
 

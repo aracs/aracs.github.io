@@ -160,7 +160,8 @@ function memberRow(member = {}, index = 0) {
 export const applyPage = {
   title: () => t('registration.title'),
   async render() {
-    const [comp, profile, existing] = await Promise.all([getCompetition(), getProfile(), getMyApplication((await getProfile())?.id)]);
+    const profile = await getProfile();
+    const [comp, existing] = await Promise.all([getCompetition(), getMyApplication(profile?.id)]);
     if (!profile) {
       return `<div class="container section"><div class="card text-center stack" style="align-items:center;padding:3rem">
         <h1 class="page-title">${esc(t('registration.title'))}</h1>
@@ -210,6 +211,7 @@ export const applyPage = {
     const actions = root.querySelector('#apply-actions');
     const back = root.querySelector('#apply-back');
     const next = root.querySelector('#apply-next');
+    if (!body || !back || !next) return;
 
     function paint() {
       body.innerHTML = stepMarkup(step, state);

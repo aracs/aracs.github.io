@@ -40,6 +40,7 @@ export function renderShell() {
     { href: '/live-draw', label: t('navigation.liveDraw') },
     { href: '/results', label: t('navigation.results') },
     { href: '/verify', label: t('navigation.verify') },
+    { href: '/faq', label: t('navigation.faq') },
   ];
 
   const langSwitch = `<div class="lang-switch" role="group" aria-label="${esc(t('common.switchLanguage'))}">

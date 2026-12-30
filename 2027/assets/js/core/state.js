@@ -73,13 +73,13 @@ export async function getTimeline(comp) {
   const c = comp || await getCompetition();
   const s = c?.settings || {};
   const milestones = [
-    { key: 'phaseTeaser', date: s.teaser_date },
-    { key: 'phaseLaunch', date: s.launch_date },
-    { key: 'phaseRegOpen', date: s.registration_open_at },
-    { key: 'phaseRegClose', date: s.registration_close_at },
-    { key: 'phaseReview', date: s.review_start_at },
+    { key: 'competition.phaseTeaser', date: s.teaser_date },
+    { key: 'competition.phaseLaunch', date: s.launch_date },
+    { key: 'competition.phaseRegOpen', date: s.registration_open_at },
+    { key: 'competition.phaseRegClose', date: s.registration_close_at },
+    { key: 'competition.phaseReview', date: s.review_start_at },
     { key: 'appeals.title', date: s.appeal_deadline_at },
-    { key: 'phaseDraw', date: s.draw_at },
+    { key: 'competition.phaseDraw', date: s.draw_at },
   ];
   return {
     timezone: s.timezone || 'Africa/Algiers',
