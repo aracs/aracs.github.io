@@ -13,16 +13,24 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="ARACS Facture">
-    <link rel="apple-touch-icon" href="../assets/aracs-logo.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="application-name" content="ARACS Facture Suite">
     <link rel="manifest" id="dynamic-manifest-link">
 
     <!-- Social Media Thumbnails -->
-    <meta property="og:title" content="ARACS Technologies - Smart Invoice & Schedule Generator">
-    <meta property="og:description" content="Generate modern, professional PDF invoices with custom technical schedules for ARACS Technologies.">
-    <meta property="og:image" content="../assets/aracs-logo.png">
+    <link rel="canonical" href="https://aracs.github.io/WorkSpace/apps/facture-suite.html">
+    <meta property="og:url" content="https://aracs.github.io/WorkSpace/apps/facture-suite.html">
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ARACS KIT">
+    <meta property="og:title" content="ARACS Facture Suite — Smart Invoices &amp; Schedules">
+    <meta property="og:description" content="Generate modern, professional PDF invoices with custom technical schedules for ARACS Technologies.">
+    <meta property="og:image" content="https://aracs.github.io/WorkSpace/assets/social-share.png">
+    <meta property="og:image:secure_url" content="https://aracs.github.io/WorkSpace/assets/social-share.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="ARACS Facture Suite — Smart Invoices &amp; Schedules">
 
     <!-- Tailwind CSS for styling -->
     <script src="../assets/vendor/tailwind.js"></script>
@@ -121,17 +129,18 @@
         }
     </style>
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ARACS Facture Suite — Smart Invoices & Schedules">
+<meta name="twitter:url" content="https://aracs.github.io/WorkSpace/apps/facture-suite.html">
+<meta name="twitter:title" content="ARACS Facture Suite — Smart Invoices &amp; Schedules">
 <meta name="twitter:description" content="Generate modern, professional PDF invoices with custom technical schedules.">
-<meta name="twitter:image" content="../assets/aracs-logo.png">
-<meta name="twitter:image:alt" content="ARACS Technologies logo">
+<meta name="twitter:image" content="https://aracs.github.io/WorkSpace/assets/social-share.png">
+<meta name="twitter:image:alt" content="ARACS Facture Suite — Smart Invoices &amp; Schedules">
 <style>
-header>div:first-child{display:none!important}
+body>header.no-print>div:first-child{display:none!important}
 #btn-install-pwa{display:none!important}
-header{padding-top:4px!important;padding-bottom:4px!important}
-header{min-height:52px!important}
-header button{height:36px!important;min-height:36px!important;padding:0 12px!important;border-radius:10px!important;font-size:12px!important;line-height:1!important;gap:6px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
-header button svg,header button i{width:16px!important;height:16px!important}
+body>header.no-print{padding-top:4px!important;padding-bottom:4px!important}
+body>header.no-print{min-height:52px!important}
+body>header.no-print button{height:36px!important;min-height:36px!important;padding:0 12px!important;border-radius:10px!important;font-size:12px!important;line-height:1!important;gap:6px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+body>header.no-print button svg,body>header.no-print button i{width:16px!important;height:16px!important}
 </style>
 </head>
 <body class="h-screen flex flex-col overflow-hidden">
@@ -166,6 +175,12 @@ header button svg,header button i{width:16px!important;height:16px!important}
 
         <!-- Top Right Action Controls -->
         <div class="flex items-center gap-2">
+            <!-- Audit Logs Button -->
+            <button type="button" id="aracs-cloud-app-logs-btn" class="bg-aracs-navy hover:bg-aracs-blue text-white text-xs font-semibold py-2 px-3 rounded-md transition-colors flex items-center gap-1.5 shadow-sm" title="Audit logs — track every modification">
+                <span class="aracs-cloud-app-dot"></span>
+                <span>Logs</span>
+            </button>
+
             <!-- PWA Install Button -->
             <button id="btn-install-pwa" onclick="handlePWAInstallClick()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold py-2 px-3 rounded-md transition-colors flex items-center gap-1.5 shadow hover:shadow-md" title="Install App on Phone or Laptop">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -667,7 +682,7 @@ Bank: BADR Bank Algiers Center</textarea>
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 text-aracs-teal" viewBox="0 0 20 20" fill="currentColor">
                                         <path fill-rule="evenodd" d="M12.586 4.586a2 2 0 112.828 2.828l-3 3a2 2 0 01-2.828 0 1 1 0 00-1.414 1.414 4 4 0 005.656 0l3-3a4 4 0 00-5.656-5.656l-1.5 1.5a1 1 0 101.414 1.414l1.5-1.5zm-5 5a2 2 0 012.828 0 1 1 0 101.414-1.414 4 4 0 00-5.656 0l-3 3a4 4 0 105.656 5.656l1.5-1.5a1 1 0 10-1.414-1.414l-1.5 1.5a2 2 0 11-2.828-2.828l3-3z" clip-rule="evenodd" />
                                     </svg>
-                                    aracs.github.io
+                                    www.aracs.tech
                                 </p>
                                 <p class="flex items-center gap-1 text-gray-600">
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 text-aracs-teal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1093,7 +1108,8 @@ Bank: BADR Bank Algiers Center</textarea>
 
         // Initialize dynamic Web App Manifest using the ARACS logo
         function initializePWAManifest() {
-            const logoUrl = new URL("../assets/aracs-logo.png", window.location.href).href;
+            const icon192Url = new URL("../assets/icon-192.png", window.location.href).href;
+            const icon512Url = new URL("../assets/icon-512.png", window.location.href).href;
             const pwaManifest = {
                 name: "ARACS Facture Suite",
                 short_name: "ARACS Facture",
@@ -1106,13 +1122,13 @@ Bank: BADR Bank Algiers Center</textarea>
                 theme_color: "#0F5692",
                 icons: [
                     {
-                        src: logoUrl,
+                        src: icon192Url,
                         sizes: "192x192",
                         type: "image/png",
                         purpose: "any maskable"
                     },
                     {
-                        src: logoUrl,
+                        src: icon512Url,
                         sizes: "512x512",
                         type: "image/png",
                         purpose: "any maskable"
@@ -2501,7 +2517,7 @@ Bank: BADR Bank Algiers Center</textarea>
             qrContainer.innerHTML = '';
             const rawPhone = (document.getElementById('client-phone')?.value || '').replace(/\D/g, '');
             const waPhone = rawPhone ? (rawPhone.startsWith('0') ? '213' + rawPhone.substring(1) : rawPhone) : '';
-            const qrText = waPhone.length > 5 ? ('https://wa.me/' + waPhone) : 'https://aracs.github.io';
+            const qrText = waPhone.length > 5 ? ('https://wa.me/' + waPhone) : 'https://www.aracs.tech';
             qrcode = new QRCode(qrContainer, {
                 text: qrText,
                 width: 44,
@@ -2619,5 +2635,13 @@ Bank: BADR Bank Algiers Center</textarea>
             }
         });
     </script>
+    <link rel="stylesheet" href="../assets/aracs-cloud.css">
+    <script src="../assets/vendor/cloud-sync.js"></script>
+    <script src="../assets/vendor/localforage.min.js"></script>
+    <script src="../assets/aracs-config.js"></script>
+    <script src="../assets/aracs-cloud-core.js"></script>
+    <script src="../assets/aracs-cloud.js"></script>
+    <script src="../assets/aracs-cloud-data.js"></script>
+    <script src="../assets/aracs-cloud-ui.js"></script>
 </body>
 </html>

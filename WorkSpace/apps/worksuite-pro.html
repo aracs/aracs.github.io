@@ -6,13 +6,21 @@
     <title>ARACS WorkSuite Pro - Enterprise Client & Project Operations</title>
     
     <link rel="icon" type="image/png" href="../assets/aracs-logo.png">
-    <link rel="apple-touch-icon" href="../assets/aracs-logo.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
     
     <!-- Open Graph & Social Sharing Metadata -->
-    <meta property="og:title" content="ARACS WorkSuite Pro - Enterprise Operations & Client Hub">
-    <meta property="og:description" content="Comprehensive business workspace uniting client relationship management, agile project pipelines, milestone financials, and interaction history.">
-    <meta property="og:image" content="../assets/aracs-logo.png">
+    <link rel="canonical" href="https://aracs.github.io/WorkSpace/apps/worksuite-pro.html">
+    <meta property="og:url" content="https://aracs.github.io/WorkSpace/apps/worksuite-pro.html">
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="ARACS KIT">
+    <meta property="og:title" content="ARACS WorkSuite Pro — Enterprise Operations &amp; Client Hub">
+    <meta property="og:description" content="Comprehensive business workspace uniting client relationship management, agile project pipelines, milestone financials, and interaction history.">
+    <meta property="og:image" content="https://aracs.github.io/WorkSpace/assets/social-share.png">
+    <meta property="og:image:secure_url" content="https://aracs.github.io/WorkSpace/assets/social-share.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="ARACS WorkSuite Pro — Clients &amp; Projects">
 
     <!-- Tailwind CSS -->
     <script src="../assets/vendor/tailwind.js"></script>
@@ -135,10 +143,11 @@
         }
     </style>
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://aracs.github.io/WorkSpace/apps/worksuite-pro.html">
 <meta name="twitter:title" content="ARACS WorkSuite Pro — Clients & Projects">
 <meta name="twitter:description" content="Client relationships, project pipelines, milestones and field operations in one workspace.">
-<meta name="twitter:image" content="../assets/aracs-logo.png">
-<meta name="twitter:image:alt" content="ARACS Technologies logo">
+<meta name="twitter:image" content="https://aracs.github.io/WorkSpace/assets/social-share.png">
+<meta name="twitter:image:alt" content="ARACS WorkSuite Pro — Clients & Projects">
 <style>
 nav>div>div:first-child{display:none!important}
 nav>div{justify-content:flex-end!important;padding-top:8px!important;padding-bottom:8px!important}
@@ -163,7 +172,7 @@ addEventListener('load',function(){
     <nav class="bg-primary dark:bg-[#113344] text-white shadow-xl sticky top-0 z-40 transition-colors duration-200 no-print">
         <div class="container mx-auto px-4 py-3 flex justify-between items-center">
             <div class="flex items-center gap-3">
-                <a href="https://aracs.github.io" target="_blank" class="block shrink-0 transition-transform hover:scale-105 hover:opacity-90">
+                <a href="https://www.aracs.tech" target="_blank" class="block shrink-0 transition-transform hover:scale-105 hover:opacity-90">
                     <img src="../assets/aracs-logo.png" alt="ARACS TECH logo" class="h-10 w-auto object-contain bg-white rounded-lg p-1 shadow-sm">
                 </a>
                 <div>
@@ -173,6 +182,8 @@ addEventListener('load',function(){
             </div>
             
             <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Audit Logs Button -->
+                <button type="button" id="aracs-cloud-app-logs-btn" class="p-2 sm:px-3 sm:py-2 bg-white/10 rounded-xl hover:bg-white/20 transition flex items-center justify-center text-white shadow-sm text-xs font-semibold" title="Audit logs — track every modification"><span class="aracs-cloud-app-dot"></span>Logs</button>
                 <!-- Projects Pipeline Hub Button -->
                 <button onclick="openProjectsHub()" class="p-2 sm:px-3 sm:py-2 bg-accent hover:bg-accent-hover rounded-xl transition flex items-center justify-center text-white shadow-md font-semibold gap-2 border border-transparent dark:border-gray-600" title="Project Pipeline Hub">
                     <i data-lucide="briefcase" class="w-5 h-5"></i> 
@@ -1186,7 +1197,7 @@ addEventListener('load',function(){
     </div>
 
     <footer class="w-full text-center py-8 text-gray-500 dark:text-gray-400 text-xs mt-12 border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-darkcard transition-colors duration-200 no-print">
-        <p>&copy; 2026 ARACS WorkSuite Pro | <a href="https://aracs.github.io" target="_blank" class="hover:text-primary dark:hover:text-accent font-semibold transition-colors">Aracs Tech</a> | <a href="https://neochipclub.oneapp.dev" target="_blank" class="hover:text-primary dark:hover:text-accent font-semibold transition-colors">NeoChip Club</a> - Enterprise Operations Hub</p>
+        <p>&copy; 2026 ARACS WorkSuite Pro | <a href="https://www.aracs.tech" target="_blank" class="hover:text-primary dark:hover:text-accent font-semibold transition-colors">Aracs Tech</a> | <a href="https://neochipclub.oneapp.dev" target="_blank" class="hover:text-primary dark:hover:text-accent font-semibold transition-colors">NeoChip Club</a> - Enterprise Operations Hub</p>
     </footer>
 
     <script>
@@ -1259,14 +1270,15 @@ addEventListener('load',function(){
                     display: "standalone",
                     background_color: "#121212",
                     theme_color: "#1e5a7b",
+                    scope: new URL("./", window.location.href).href,
                     icons: [
                         {
-                            src: new URL("../assets/aracs-logo.png", window.location.href).href,
+                            src: new URL("../assets/icon-192.png", window.location.href).href,
                             sizes: "192x192",
                             type: "image/png"
                         },
                         {
-                            src: new URL("../assets/aracs-logo.png", window.location.href).href,
+                            src: new URL("../assets/icon-512.png", window.location.href).href,
                             sizes: "512x512",
                             type: "image/png"
                         }
@@ -3079,10 +3091,13 @@ addEventListener('load',function(){
                     showToast("Tranche Removed");
                 } else if (type === 'clientLog') {
                     const [contactIdx, sortedLogIdx] = idxOrId.split(':').map(Number);
+                    closeDeleteModal();
                     deleteClientLog(contactIdx, sortedLogIdx);
+                    return;
                 } else if (type === 'projectLog') {
+                    closeDeleteModal();
                     deleteProjectLog(parseInt(idxOrId));
-                    showToast("Activity log removed");
+                    return;
                 }
             } 
             closeDeleteModal(); 
@@ -3663,5 +3678,12 @@ addEventListener('load',function(){
         }
         bootIcons();
     </script>
+    <link rel="stylesheet" href="../assets/aracs-cloud.css">
+    <script src="../assets/vendor/cloud-sync.js"></script>
+    <script src="../assets/aracs-config.js"></script>
+    <script src="../assets/aracs-cloud-core.js"></script>
+    <script src="../assets/aracs-cloud.js"></script>
+    <script src="../assets/aracs-cloud-data.js"></script>
+    <script src="../assets/aracs-cloud-ui.js"></script>
 </body>
 </html>

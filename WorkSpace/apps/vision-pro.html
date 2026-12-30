@@ -11,8 +11,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Vision Pro">
-    <link rel="apple-touch-icon" href="../assets/aracs-logo.png">
-    <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22ARACS%20Vision%20Pro%22%2C%22short_name%22%3A%22Vision%20Pro%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23121212%22%2C%22theme_color%22%3A%22%231e5a7b%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22../assets/aracs-logo.png%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fpng%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+    <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22ARACS%20Vision%20Pro%22%2C%22short_name%22%3A%22Vision%20Pro%22%2C%22start_url%22%3A%22https://aracs.github.io/WorkSpace/apps/vision-pro.html%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23121212%22%2C%22theme_color%22%3A%22%231e5a7b%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22https://aracs.github.io/WorkSpace/assets/icon-512.png%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fpng%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D">
     
     <link rel="icon" type="image/png" href="../assets/aracs-logo.png">
     
@@ -106,17 +106,24 @@
             background-size: 1rem 1rem;
         }
     </style>
+<link rel="canonical" href="https://aracs.github.io/WorkSpace/apps/vision-pro.html">
+<meta property="og:url" content="https://aracs.github.io/WorkSpace/apps/vision-pro.html">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="ARACS Technologies">
+<meta property="og:site_name" content="ARACS KIT">
 <meta property="og:title" content="ARACS Vision Pro — Smart Goals">
 <meta property="og:description" content="Vision boards, goals and ideas, organised and always within reach.">
-<meta property="og:image" content="../assets/aracs-logo.png">
-<meta property="og:image:alt" content="ARACS Technologies logo">
+<meta property="og:image" content="https://aracs.github.io/WorkSpace/assets/social-share.png">
+<meta property="og:image:secure_url" content="https://aracs.github.io/WorkSpace/assets/social-share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ARACS Vision Pro — Smart Goals by ARACS Technologies">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://aracs.github.io/WorkSpace/apps/vision-pro.html">
 <meta name="twitter:title" content="ARACS Vision Pro — Smart Goals">
 <meta name="twitter:description" content="Vision boards, goals and ideas, organised and always within reach.">
-<meta name="twitter:image" content="../assets/aracs-logo.png">
-<meta name="twitter:image:alt" content="ARACS Technologies logo">
+<meta name="twitter:image" content="https://aracs.github.io/WorkSpace/assets/social-share.png">
+<meta name="twitter:image:alt" content="ARACS Vision Pro — Smart Goals by ARACS Technologies">
 <style>
 nav>div>div:first-child{display:none!important}
 nav>div{justify-content:flex-end!important;padding-top:8px!important;padding-bottom:8px!important}
@@ -136,14 +143,16 @@ nav button.icon-btn{width:36px!important;min-width:36px!important;padding:0!impo
     <nav class="bg-primary dark:bg-[#113344] text-white shadow-xl sticky top-0 z-40 transition-colors duration-200 no-print">
         <div class="container mx-auto px-4 py-3 flex justify-between items-center">
             <div class="flex items-center gap-3">
-                <a href="https://aracs.github.io" target="_blank" class="block shrink-0 transition-transform hover:scale-105 hover:opacity-90">
+                <a href="https://www.aracs.tech" target="_blank" class="block shrink-0 transition-transform hover:scale-105 hover:opacity-90">
                     <img src="../assets/aracs-logo.png" alt="ARACS TECH logo" class="h-10 w-auto object-contain bg-white rounded-lg p-1 shadow-sm">
                 </a>
                 <h1 class="font-bold text-xl tracking-wide uppercase hidden sm:block">ARACS <span class="text-accent">VISION</span></h1>
             </div>
             
             <div class="flex items-center gap-2 sm:gap-4">
-                
+
+                <button type="button" id="aracs-cloud-app-logs-btn" class="p-2 px-3 bg-white/10 rounded-lg hover:bg-white/20 transition flex items-center gap-1 text-xs font-semibold text-white shadow-sm" title="Audit logs — track every modification"><span class="aracs-cloud-app-dot"></span>Logs</button>
+
                 <div class="relative group">
                     <button class="p-2 px-4 bg-white/10 rounded-xl hover:bg-white/20 transition flex items-center gap-2 font-bold shadow-sm border border-transparent dark:border-gray-600">
                         <i id="currentBoardNavIcon" data-lucide="layout-dashboard" class="w-5 h-5"></i> <span id="currentBoardNavTitle" class="hidden md:inline truncate max-w-[150px]">Main Vision Board</span> <i data-lucide="chevron-down" class="w-4 h-4 opacity-50"></i>
@@ -611,9 +620,9 @@ nav button.icon-btn{width:36px!important;min-width:36px!important;padding:0!impo
 
     <!-- Footer -->
     <footer class="w-full text-center py-8 text-gray-500 dark:text-gray-400 text-sm mt-12 border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-darkcard transition-colors duration-200 no-print">
-        <p>© 2026 ARACS Vision Pro | <a href="https://aracs.github.io" target="_blank" class="hover:text-primary dark:hover:text-accent transition-colors">Aracs Tech</a> | <a href="https://neochipclub.oneapp.dev" target="_blank" class="hover:text-primary dark:hover:text-accent transition-colors">NeoChip Club</a> - All Rights Reserved.</p>
+        <p>© 2026 ARACS Vision Pro | <a href="https://www.aracs.tech" target="_blank" class="hover:text-primary dark:hover:text-accent transition-colors">Aracs Tech</a> | <a href="https://neochipclub.oneapp.dev" target="_blank" class="hover:text-primary dark:hover:text-accent transition-colors">NeoChip Club</a> - All Rights Reserved.</p>
         <p class="mt-2 font-medium">
-            <a href="https://aracs.github.io" target="_blank" class="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-accent transition-colors">Aracs Tech</a> X <a href="https://neochipclub.oneapp.dev" target="_blank" class="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-accent transition-colors">NeoChip Club</a>
+            <a href="https://www.aracs.tech" target="_blank" class="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-accent transition-colors">Aracs Tech</a> X <a href="https://neochipclub.oneapp.dev" target="_blank" class="text-gray-600 dark:text-gray-300 hover:text-primary dark:hover:text-accent transition-colors">NeoChip Club</a>
         </p>
     </footer>
 
@@ -2092,5 +2101,12 @@ nav button.icon-btn{width:36px!important;min-width:36px!important;padding:0!impo
         initApp();
         refreshIcons();
     </script>
+    <link rel="stylesheet" href="../assets/aracs-cloud.css">
+    <script src="../assets/vendor/cloud-sync.js"></script>
+    <script src="../assets/aracs-config.js"></script>
+    <script src="../assets/aracs-cloud-core.js"></script>
+    <script src="../assets/aracs-cloud.js"></script>
+    <script src="../assets/aracs-cloud-data.js"></script>
+    <script src="../assets/aracs-cloud-ui.js"></script>
 </body>
 </html>

@@ -1,26 +1,130 @@
 # ARACS KIT
 
-Four ARACS apps in one local-first workspace: **Facture Suite**, **MoneyFlow**, **Vision Pro**, and **WorkSuite Pro**. Everything (logo, images, fonts, vendor libraries, app pages) is stored locally in this folder — no external CDN or image host is required.
+Four ARACS apps in one workspace with **live cloud sync**: **Facture Suite**, **MoneyFlow**, **Vision Pro**, and **WorkSuite Pro**. Every vendor library, font, image, logo, and the cloud-sync client is stored locally in this folder — no external CDN is required. All four apps work locally on this device and, once signed in, sync **all app data and audit logs live** across tabs and devices.
 
-Live URL: https://aracs.tech/WorkSpace/
+Live URL: https://aracs.github.io/WorkSpace/
 
-## Deploy to GitHub Pages
+## 1. Accounts & sign-in
 
-1. Push the contents of this folder to the GitHub Pages source (currently `/WorkSpace` on the root/user site).
-2. In the repository: **Settings → Pages → Build and deployment → Deploy from a branch → `main` / `/ (root)` → Save**.
-3. `.nojekyll` is included so all `assets/` and `apps/` files are served as-is.
+Three workspace accounts are provisioned and email-confirmed on the connected cloud backend:
 
-## Social sharing preview
+- `djaber@aracs.tech`
+- `hadil@aracs.tech`
+- `amani@aracs.tech`
 
-`assets/social-share.png` (1200×630) is the branded share image. `index.html` has static absolute `og:image`, `og:image:secure_url`, and `twitter:image` tags pointing to `https://aracs.tech/WorkSpace/assets/social-share.png`, and updates `og:url` / canonical to the current URL at runtime. Crawlers that do not run JavaScript still see the baked absolute image URL.
+Account passwords are **never** stored in this folder, in source files, or in audit logs.
+
+### Sign-in flow in the browser
+
+- Opening `index.html` (top window) while signed out shows the **Sign in to ARACS Workspace** dialog. You can dismiss it with **Continue locally without signing in** or click **Sign in** in the top-right bar at any time.
+- The session is stored in `localStorage` under `aracs_cloud_auth_session` and shared across the top window and all four same-origin app iframes. Signing in or out in one tab updates all open tabs and iframes (`onAuthStateChange`, `storage` events, and `BroadcastChannel`).
+- Each app header has a **Logs** button (green dot when signed in and synced) and shows the signed-in email.
+
+## 2. Live app-data sync (all 4 apps)
+
+Every change made by a signed-in user syncs automatically to all other signed-in tabs and devices — usually within a second via Realtime and cross-tab broadcast, with incremental polling (~3.5 s) and reconciliation on sign-in, leader promotion, and reconnect as safety nets.
+
+To keep many open tabs/iframe windows from racing each other:
+- **One sync leader per browser profile:** a single window (chosen via the Web Locks API, with automatic failover if that tab closes) owns cloud publishing, incremental pulls, and initial reconciliation. Realtime events and polling are handled only by the leader, which then broadcasts ordered state to every other window over `BroadcastChannel('aracs_data_bus_v1')`.
+- **Each app window only detects its own edits:** a MoneyFlow window never marks Facture dirty from storage polling, and hidden app iframes never publish stale snapshots over newer ones. Local edits are immediately broadcast (`local-edit`) to sibling windows and the leader, which debounces and publishes to the cloud.
+- **Serialized per-key applies:** snapshot reads/writes for a given key are queued per window so rapid edits and remote applies never interleave out of order.
+
+| Sync key | App | What is synced | Backing store |
+|---|---|---|---|
+| `facture:doc` | Facture Suite | All 27 header/client/label/notes/tax/currency fields, schedule toggle & config, line items, categories, item presets, schedule presets, active mode tab | `localStorage['aracs_facture_doc_v1']` + live page state |
+| `mf:main` | MoneyFlow | `transactions`, `budget`, `categoryBudgets` (theme stays per-device) | `localStorage['aracs_moneyflow_smart_v4']` + live `state` |
+| `ws:contacts` | WorkSuite Pro | Client contacts (including interaction logs and payments) | LocalForage (`contacts_v7`) |
+| `ws:projects` | WorkSuite Pro | Projects (timeline logs, payments, statuses) | LocalForage (`projects_v7`) |
+| `ws:colors` | WorkSuite Pro | Category color definitions | LocalForage (`custom_colors_v2`) |
+| `ws:activityTypes` | WorkSuite Pro | Custom activity types | LocalForage (`activity_types_v1`) |
+| `vision:boards` | Vision Pro | Boards (never overwritten by an empty remote list) | LocalForage (`boards_v1`) |
+| `vision:items` | Vision Pro | Vision items | LocalForage (`items_v1`) |
+
+How it works:
+- Snapshots are stored as rows in the cloud table `aracs_audit_logs` with `category = 'sync'` and `action = 'STATE_SNAPSHOT'`, using `storage_key = 'state:<sync key>'`. These rows **never** appear in the Logs viewer and are never stored in the audit log memory store.
+- **No new database setup is needed** — data sync reuses the existing table, Realtime publication, and authenticated INSERT/SELECT policies.
+- **Works before an app tab is opened:** the home window and `aracs-cloud-data.js` write directly to `localStorage` / IndexedDB via dedicated LocalForage instances, so background tabs receive and store updates even if you haven't opened that app's tab yet. When an app is open, its in-memory state and visible UI are refreshed live.
+- **Facture Suite is no longer session-only:** drafts persist locally (`aracs_facture_doc_v1`), restore after the page initializes (overriding default date resets), and sync live to other devices. The home dashboard's Facture card and details panel read the saved draft.
+- **Merge & loop safety:** on initial reconcile (or when a window becomes leader), remote snapshots are compared per key against explicit baselines: unpublished local edits win and are pushed to cloud, otherwise cloud state hydrates backing stores and all open app windows (even hidden iframes). Content hashes prevent remote-applied writes from re-publishing in a loop. Remote sync rows and internal storage writes are excluded from audit diff capture.
+
+## 3. Audit logs (restricted, memory-only)
+
+Audit logs record who changed what, when, in which app, with structured **before → after** values.
+
+### Access rules (strict)
+
+1. **Sign-in required:** clicking **Logs** while signed out opens the Sign-in dialog instead. Logs are never recorded or displayed for signed-out users.
+2. **Access password required on every open:** a signed-in user must also enter password `312141` each time they open **Logs**. Wrong passwords show an error, log a `LOG_ACCESS_DENIED` security event (never the password), and keep logs hidden.
+3. **Re-locks and wipes on close or sign-out:**
+   - Closing **Logs** (×, Cancel, Escape, or close button) immediately locks the viewer, empties the rendered list, clears search/filter state, and wipes the in-memory log store. Reopening always asks for the password again.
+   - **Signing out in any tab** writes an `AUTH_SIGN_OUT` record to the cloud, revokes the local session, and immediately wipes logs and closes/locks the Logs modal in **every open tab and iframe** (via `BroadcastChannel`, session `storage` events, and `onAuthStateChange`).
+   - Closing or leaving the page (`pagehide`) also clears the in-memory store.
+
+### What is captured (only while signed in)
+
+- **`localStorage` data keys** (`setItem` / `removeItem` / `clear`) with ~750 ms coalesced before/after diffs; UI preferences (`theme`, view mode, sort order, ribbon pin, etc.) are tagged category `preference`.
+- **`localforage` (IndexedDB)** writes for WorkSuite Pro and Vision Pro (`contacts_v7`, `projects_v7`, `custom_colors_v2`, `activity_types_v1`, `boards_v1`, `items_v1`) with item-level diffs.
+- **MoneyFlow:** transactions, budgets, and category budgets (theme changes tracked as preferences).
+- **Facture Suite:** invoice header/client/notes/currency/tax fields, line items, presets, categories, schedule edits, tab switches, and PDF exports (`generatePDF`), debounced so typing doesn't spam entries. Drafts also save to `localStorage` without producing duplicate localStorage-hook entries.
+- **Auth & security events:** `AUTH_SIGN_IN`, `AUTH_SIGN_OUT` (written directly to cloud before the session ends), `LOG_ACCESS_DENIED`, `LOG_DELETE`, `LOG_DELETE_DENIED`, `LOG_DELETE_PROTECTED`, and PDF/JSON exports.
+
+Privacy & redaction:
+- Passwords, tokens, secret keys, and authorization fields are redacted (`[REDACTED]`) and never written to logs. Attempted passwords are never logged.
+
+### Deleting logs (password `312141`)
+
+- In the unlocked **Logs** viewer, **Delete** (single row), **Delete selected**, and **Clear all** require entering password `312141` every time.
+- Deletion calls the server function `delete_aracs_audit_logs`, which independently checks the salted SHA-256 digest server-side before deleting. Wrong passwords delete nothing (neither locally nor in the cloud).
+- Because the database's safe-update guard rejects unconditional `DELETE` statements, **Clear all** fetches remote row IDs and deletes them in explicit ID batches via the same protected function (making at least one password-verifying call even if zero rows match). It deletes all matching rows in the cloud table — including `sync` state-snapshot rows — and open tabs immediately **reseed** current app-data snapshots (never publishing an empty `vision:boards` list) so live data sync continues uninterrupted.
+- **WorkSuite Pro client/project log entries:** deleting an interaction log or project activity log (`deleteClientLog`, `deleteProjectLog`) is guarded by password `312141` even when signed out, and works without requiring sign-in.
+
+## 4. Cloud data model (already applied)
+
+The owner has already applied the database setup on the connected cloud backend:
+
+- Table `public.aracs_audit_logs` (`id` uuid PK, `created_at`, `actor_id`, `actor_email`, `app`, `category`, `action`, `summary`, `storage_key`, `device_id`, `details` jsonb).
+- Row Level Security enabled: **only signed-in (`authenticated`) users** can `SELECT` and `INSERT` rows (with their own `actor_id` or `null`). Anonymous access is denied (`42501`), and there are **no direct `UPDATE`/`DELETE` grants**.
+- Protected server function `delete_aracs_audit_logs(p_password text, p_ids uuid[] default null)` — executable by authenticated users only, verifies the salted SHA-256 digest, and deletes the specified IDs (or all rows when `p_ids` is null, which the browser client avoids by sending explicit ID batches to comply with the database safe-update guard).
+- Table is in the realtime publication so INSERT events stream to signed-in clients.
+
+## 5. Secrets & deployment
+
+- `assets/aracs-config.js` contains **only public browser values**: project URL, publishable key (`sb_publishable_...`), legacy `anon` JWT fallback, storage key, table/function names, and the one-way salted SHA-256 digest of the log password.
+- **No secret key (`sb_secret_...`) exists anywhere in this folder** — `.env.local`, `.env.example`, setup `.sql` files, migration folder, and account-provisioning scripts were removed. Never place a secret key in browser files.
+- **Rotate the exposed secret key:** because a secret key was pasted into chat during setup, revoke/rotate it in your cloud project dashboard (**Settings → API Keys**). The browser only uses the publishable key and is unaffected by rotating the secret key.
+
+### Run locally
+
+Serve this folder over HTTP (required for module/service features and `crypto.subtle`; `file://` is not recommended):
+
+```bash
+# Example with Node or Python:
+npx serve .
+# or
+python -m http.server 8080
+```
+
+Then open the printed `http://localhost:<port>` URL.
+
+### Deploy to GitHub Pages (`https://aracs.github.io/WorkSpace/`)
+
+- **Option A (subfolder of `aracs/aracs.github.io`):** copy this folder's contents into a `WorkSpace/` folder in the `aracs.github.io` repository root (so `WorkSpace/index.html` exists) and push. Keep `.nojekyll` and `.gitignore` inside `WorkSpace/`.
+- **Option B (standalone `WorkSpace` repo):** push this folder's contents to the root of a repository named `WorkSpace` and enable **Settings → Pages → Build and deployment → Deploy from a branch → `main` / `/ (root)`**.
+- All asset, vendor, font, and iframe paths are relative, `.nojekyll` disables Jekyll filtering, and `manifest.webmanifest` uses relative `start_url`/`scope` — everything resolves under `/WorkSpace/` with no root-path collisions.
+- `og:url`, canonical URLs, `og:image`, and `twitter:image` are **static absolute URLs** pointing to `https://aracs.github.io/WorkSpace/` and `https://aracs.github.io/WorkSpace/assets/social-share.png` (1200×630 PNG, ~114 KB) so link crawlers get them without JavaScript. If you later change the public URL, update those absolute meta tags and clear social link-preview caches.
 
 ## Structure
 
-- `index.html` — launcher, home dashboard, stats, tab bar
-- `apps/*.html` — the four standalone apps
-- `assets/aracs-logo.png` — ARACS Technologies logo
-- `assets/social-share.png` — social share preview image
-- `assets/img/vision-placeholder.svg` — local fallback image for Vision Pro
-- `assets/vendor/` — Tailwind, Lucide, Quill, html2pdf, QRCode, LocalForage, Sortable
+- `index.html` — launcher, home dashboard (live synced stats including Facture draft), tab bar, top-right account/Logs bar
+- `apps/facture-suite.html`, `apps/moneyflow.html`, `apps/vision-pro.html`, `apps/worksuite-pro.html` — the four apps, each loading local vendor bundles and the cloud-sync scripts
+- `assets/aracs-config.js` — public cloud URL, publishable/anon keys, storage key, table/function names, password digest
+- `assets/aracs-cloud-core.js` — SHA-256 (WebCrypto + pure-JS fallback), secret redaction, structured diff engine, fast hashing, **in-memory-only** log store, legacy log-cache cleanup
+- `assets/aracs-cloud-data.js` — live app-data sync engine for all 4 apps (backing-store hydration, hash loop guards, Realtime/broadcast/polling, reconcile, reseed)
+- `assets/aracs-cloud.js` — cloud client & auth, session lifecycle, cross-tab logout wipe, audit log push/pull (excluding `sync` rows), protected deletion, storage hooks, Facture persistence, WorkSuite log guards
+- `assets/aracs-cloud-ui.js` + `assets/aracs-cloud.css` — sign-in modal, password gate (view & delete), memory-only Audit Logs viewer, toasts
+- `assets/vendor/cloud-sync.js` — locally vendored cloud-sync JS client v2.121.0 (UMD, exposes `window.supabase.createClient` internally)
+- `assets/vendor/localforage.min.js` — LocalForage (IndexedDB wrapper, also used by home window for cross-app sync writes)
+- `assets/aracs-logo.png`, `assets/social-share.png`, `assets/img/vision-placeholder.svg` — local images
 - `assets/fonts/`, `assets/poppins.css`, `assets/inter.css` — local web fonts
-- `manifest.webmanifest` — PWA manifest
+- `manifest.webmanifest`, `.nojekyll` — PWA manifest and GitHub Pages config
+- `MODIFICATIONS.md` — chronological change log

@@ -11,7 +11,7 @@
 <meta name="description" content="ARACS MoneyFlow — smart local-first personal cash-flow tracking in Algerian Dinar.">
 <title>ARACS MoneyFlow - Smart Personal Finance</title>
 <link rel="icon" type="image/png" href="../assets/aracs-logo.png">
-<link rel="apple-touch-icon" href="../assets/aracs-logo.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
 <script src="../assets/vendor/lucide.min.js"></script>
 <link href="../assets/inter.css" rel="stylesheet">
 <style>
@@ -403,17 +403,24 @@ img{display:block;max-width:100%}
   .metrics{grid-template-columns:1fr}
 }
 </style>
+<link rel="canonical" href="https://aracs.github.io/WorkSpace/apps/moneyflow.html">
+<meta property="og:url" content="https://aracs.github.io/WorkSpace/apps/moneyflow.html">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="ARACS Technologies">
+<meta property="og:site_name" content="ARACS KIT">
 <meta property="og:title" content="ARACS MoneyFlow — Smart Personal Finance">
 <meta property="og:description" content="Track income, spending and budgets in one clear cash-flow picture, in Algerian Dinar.">
-<meta property="og:image" content="../assets/aracs-logo.png">
-<meta property="og:image:alt" content="ARACS Technologies logo">
+<meta property="og:image" content="https://aracs.github.io/WorkSpace/assets/social-share.png">
+<meta property="og:image:secure_url" content="https://aracs.github.io/WorkSpace/assets/social-share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ARACS MoneyFlow — Smart Personal Finance by ARACS Technologies">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://aracs.github.io/WorkSpace/apps/moneyflow.html">
 <meta name="twitter:title" content="ARACS MoneyFlow — Smart Personal Finance">
 <meta name="twitter:description" content="Track income, spending and budgets in one clear cash-flow picture, in Algerian Dinar.">
-<meta name="twitter:image" content="../assets/aracs-logo.png">
-<meta name="twitter:image:alt" content="ARACS Technologies logo">
+<meta name="twitter:image" content="https://aracs.github.io/WorkSpace/assets/social-share.png">
+<meta name="twitter:image:alt" content="ARACS MoneyFlow — Smart Personal Finance by ARACS Technologies">
 <style>
 .topbar .brand{display:none!important}
 .setting-row:has([onclick="installApp()"]){display:none!important}
@@ -430,7 +437,7 @@ footer.footer-branded{display:none!important}
 <header class="topbar">
   <div class="topbar-inner">
     <div class="brand">
-      <a href="https://aracs.github.io" target="_blank" class="brand-link" title="Visit ARACS Tech">
+      <a href="https://www.aracs.tech" target="_blank" class="brand-link" title="Visit ARACS Tech">
         <img class="brand-logo" src="../assets/aracs-logo.png" alt="ARACS Technologies">
         <div>
           <div class="brand-name">ARACS <span>MoneyFlow</span></div>
@@ -439,6 +446,7 @@ footer.footer-branded{display:none!important}
       </a>
     </div>
     <div class="top-actions">
+      <button type="button" id="aracs-cloud-app-logs-btn" title="Audit logs — track every modification"><span class="aracs-cloud-app-dot" style="margin-right:6px"></span>Logs</button>
       <button class="icon-btn" onclick="goTab('dashboard')" title="Dashboard"><i data-lucide="layout-dashboard"></i></button>
       <button class="icon-btn" onclick="openReport()" title="Financial Report"><i data-lucide="printer"></i></button>
       <button class="icon-btn" onclick="toggleTheme()" title="Toggle Theme"><i data-lucide="moon" id="themeIcon"></i></button>
@@ -827,7 +835,7 @@ footer.footer-branded{display:none!important}
       <div class="setting-head"><div class="panel-title">About ARACS MoneyFlow</div><div class="panel-sub">Collaborative smart utility</div></div>
       <div class="setting-body">
         <div style="display:flex;align-items:center;gap:14px;padding:15px 0">
-          <a href="https://aracs.github.io" target="_blank">
+          <a href="https://www.aracs.tech" target="_blank">
             <img src="../assets/aracs-logo.png" alt="ARACS" style="width:48px;height:48px;object-fit:contain;background:#fff;border-radius:13px;padding:5px;box-shadow:0 3px 10px rgba(0,0,0,.1)">
           </a>
           <div>
@@ -843,9 +851,9 @@ footer.footer-branded{display:none!important}
 </section>
 
 <footer class="footer-branded">
-  <p>© 2026 ARACS MoneyFlow | <a href="https://aracs.github.io" target="_blank">Aracs Tech</a> | <a href="https://neochipclub.oneapp.dev" target="_blank">NeoChip Club</a> - All Rights Reserved.</p>
+  <p>© 2026 ARACS MoneyFlow | <a href="https://www.aracs.tech" target="_blank">Aracs Tech</a> | <a href="https://neochipclub.oneapp.dev" target="_blank">NeoChip Club</a> - All Rights Reserved.</p>
   <p class="footer-collab">
-    <a href="https://aracs.github.io" target="_blank">Aracs Tech</a> × <a href="https://neochipclub.oneapp.dev" target="_blank">NeoChip Club</a>
+    <a href="https://www.aracs.tech" target="_blank">Aracs Tech</a> × <a href="https://neochipclub.oneapp.dev" target="_blank">NeoChip Club</a>
   </p>
 </footer>
 </div>
@@ -1467,9 +1475,10 @@ function initPWA(){
     const manifest={
       name:'ARACS MoneyFlow',short_name:'MoneyFlow',description:'Smart local-first Algerian Dinar money tracker',
       start_url:location.href,display:'standalone',theme_color:'#1e5a7b',background_color:'#121212',
+      scope:new URL('./',location.href).href,
       icons:[
-        {src:new URL('../assets/aracs-logo.png',location.href).href,sizes:'192x192',type:'image/png'},
-        {src:new URL('../assets/aracs-logo.png',location.href).href,sizes:'512x512',type:'image/png'}
+        {src:new URL('../assets/icon-192.png',location.href).href,sizes:'192x192',type:'image/png'},
+        {src:new URL('../assets/icon-512.png',location.href).href,sizes:'512x512',type:'image/png'}
       ]
     };
     const b=new Blob([JSON.stringify(manifest)],{type:'application/manifest+json'}),l=document.createElement('link');
@@ -1509,5 +1518,13 @@ initPWA();
 refresh();
 lucide.createIcons();
 </script>
+<link rel="stylesheet" href="../assets/aracs-cloud.css">
+<script src="../assets/vendor/cloud-sync.js"></script>
+<script src="../assets/vendor/localforage.min.js"></script>
+<script src="../assets/aracs-config.js"></script>
+<script src="../assets/aracs-cloud-core.js"></script>
+<script src="../assets/aracs-cloud.js"></script>
+<script src="../assets/aracs-cloud-data.js"></script>
+<script src="../assets/aracs-cloud-ui.js"></script>
 </body>
 </html>

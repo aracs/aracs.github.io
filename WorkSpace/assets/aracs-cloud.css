@@ -1,0 +1,120 @@
+/* ARACS Cloud UI — scoped styles (never rely on app header/nav selectors) */
+#aracs-cloud-bar{display:flex;align-items:center;gap:6px;margin-left:8px;flex:0 0 auto;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#aracs-cloud-bar .aracs-cloud-who{font-size:11px;color:#bfe6e2;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 4px}
+#aracs-cloud-bar .aracs-cloud-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#f0ad4e;margin-right:4px;vertical-align:middle}
+#aracs-cloud-bar .aracs-cloud-dot.ok{background:#2fb5a9}
+.aracs-cloud-bar-btn{border:1px solid rgba(255,255,255,.18);border-radius:9px;padding:6px 10px;background:rgba(255,255,255,.1);color:#e8f1f7;font-size:12px;font-weight:700;line-height:1.2;cursor:pointer;white-space:nowrap;transition:background .15s}
+.aracs-cloud-bar-btn:hover{background:rgba(255,255,255,.2)}
+@media (max-width:1100px){#aracs-cloud-bar .aracs-cloud-who{display:none}}
+@media (max-width:680px){#aracs-cloud-bar{margin-left:0;gap:4px}.aracs-cloud-bar-btn{padding:6px 8px;font-size:11px}#aracs-cloud-bar .aracs-cloud-bar-hide-sm{display:none}}
+
+.aracs-cloud-app-who{font-size:11px;font-weight:600;opacity:.85;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
+.aracs-cloud-app-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#f0ad4e;margin-right:5px;vertical-align:middle}
+.aracs-cloud-app-dot.ok{background:#34d399}
+
+#aracs-cloud-root, #aracs-cloud-root *{box-sizing:border-box}
+#aracs-cloud-root{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#0f2436;font-size:13px;line-height:1.45}
+#aracs-cloud-root button{font-family:inherit}
+.aracs-cloud-overlay{position:fixed!important;inset:0!important;background:rgba(8,24,38,.58)!important;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:none!important;align-items:center!important;justify-content:center!important;padding:18px!important;z-index:2147483500!important;margin:0!important}
+.aracs-cloud-overlay.aracs-cloud-open{display:flex!important}
+#aracs-cloud-auth-modal{z-index:2147483600!important}
+#aracs-cloud-pw-modal{z-index:2147483640!important}
+#aracs-cloud-logs-modal{z-index:2147483550!important}
+
+.aracs-cloud-card{background:#fff;border-radius:16px;box-shadow:0 24px 70px rgba(3,17,29,.35);border:1px solid #dbe6f0;width:100%;max-width:440px;overflow:hidden;display:flex;flex-direction:column;max-height:92vh;color:#0f2436}
+.aracs-cloud-card-lg{max-width:1180px;height:88vh;max-height:92vh}
+.aracs-cloud-card-pw{max-width:430px;border:2px solid #2fb5a9}
+.aracs-cloud-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 20px;background:#144059;color:#fff;border-bottom:2px solid #2fb5a9;flex-shrink:0}
+.aracs-cloud-head-title{margin:0;font-size:16px;font-weight:800;letter-spacing:.01em;color:#fff;display:flex;align-items:center;gap:8px}
+.aracs-cloud-head-sub{margin:2px 0 0;font-size:11px;color:#bfe6e2;font-weight:500}
+.aracs-cloud-x{border:0;background:rgba(255,255,255,.12);color:#fff;width:30px;height:30px;border-radius:8px;font-size:18px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.aracs-cloud-x:hover{background:rgba(255,255,255,.24)}
+
+.aracs-cloud-body{padding:18px 20px;overflow:auto;flex:1 1 auto}
+.aracs-cloud-label{display:block;font-size:11px;font-weight:700;color:#33536d;margin:0 0 5px;text-transform:uppercase;letter-spacing:.05em}
+.aracs-cloud-input, .aracs-cloud-select{width:100%;padding:9px 11px;border:1px solid #cbd9e5;border-radius:9px;font-size:13px;color:#0f2436;background:#fff;outline:none;margin:0}
+.aracs-cloud-input:focus, .aracs-cloud-select:focus{border-color:#2fb5a9;box-shadow:0 0 0 3px rgba(47,181,169,.16)}
+.aracs-cloud-field{margin-bottom:12px}
+.aracs-cloud-err{background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;border-radius:9px;padding:8px 11px;font-size:12px;margin:10px 0;display:none}
+.aracs-cloud-err.aracs-cloud-show{display:block}
+.aracs-cloud-note{font-size:12px;color:#5b7285;background:#f3f8fb;border:1px solid #e1ecf4;border-radius:9px;padding:9px 11px;margin:10px 0}
+
+.aracs-cloud-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:12px 20px;border-top:1px solid #e5edf4;background:#f8fbfd;flex-shrink:0;flex-wrap:wrap}
+.aracs-cloud-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 14px;border-radius:9px;border:1px solid transparent;font-size:12px;font-weight:700;cursor:pointer;background:#eef4f8;color:#144059;transition:background .15s,opacity .15s;text-decoration:none;white-space:nowrap;line-height:1.2}
+.aracs-cloud-btn:hover{background:#e0ecf4}
+.aracs-cloud-btn-primary{background:#0f5692;color:#fff}
+.aracs-cloud-btn-primary:hover{background:#0b4270}
+.aracs-cloud-btn-teal{background:#2fb5a9;color:#083867}
+.aracs-cloud-btn-teal:hover{background:#26a196}
+.aracs-cloud-btn-danger{background:#dc2626;color:#fff}
+.aracs-cloud-btn-danger:hover{background:#b91c1c}
+.aracs-cloud-btn-outline-danger{background:#fff;border-color:#fca5a5;color:#b91c1c}
+.aracs-cloud-btn-outline-danger:hover{background:#fef2f2}
+.aracs-cloud-btn-sm{height:28px;padding:0 9px;font-size:11px;border-radius:7px}
+.aracs-cloud-btn[disabled]{opacity:.45;cursor:not-allowed;pointer-events:none}
+
+.aracs-cloud-link-btn{background:none;border:0;color:#0f5692;font-size:12px;font-weight:600;cursor:pointer;padding:4px 0;text-decoration:underline}
+.aracs-cloud-link-btn:hover{color:#2fb5a9}
+
+.aracs-cloud-statusbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px 20px;background:#f4f8fb;border-bottom:1px solid #e1ebf3;font-size:12px;color:#33536d;flex-shrink:0}
+.aracs-cloud-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;background:#e6eef5;color:#144059}
+.aracs-cloud-pill-ok{background:#dcfce7;color:#166534}
+.aracs-cloud-pill-warn{background:#fef3c7;color:#92400e}
+.aracs-cloud-pill-err{background:#fee2e2;color:#991b1b}
+.aracs-cloud-pill-info{background:#e0f2fe;color:#075985}
+
+.aracs-cloud-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 20px;border-bottom:1px solid #e5edf4;background:#fff;flex-shrink:0}
+.aracs-cloud-toolbar .aracs-cloud-input{width:220px;height:34px;padding:6px 10px;font-size:12px}
+.aracs-cloud-toolbar .aracs-cloud-select{width:auto;min-width:140px;height:34px;padding:4px 8px;font-size:12px}
+.aracs-cloud-spacer{flex:1 1 auto}
+.aracs-cloud-bulk{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 20px;background:#eef7f6;border-bottom:1px solid #d3ece9;font-size:12px;font-weight:600;color:#0f524d;flex-shrink:0}
+
+.aracs-cloud-list{flex:1 1 auto;overflow:auto;padding:8px 14px;background:#f8fbfd}
+.aracs-cloud-empty{text-align:center;color:#6b8296;padding:46px 16px;font-size:13px}
+.aracs-cloud-row{background:#fff;border:1px solid #e2ebf3;border-radius:10px;margin-bottom:7px;overflow:hidden;transition:border-color .15s}
+.aracs-cloud-row:hover{border-color:#b8d4e6}
+.aracs-cloud-row-sel{border-color:#2fb5a9;background:#f6fdfc}
+.aracs-cloud-row-head{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;cursor:pointer}
+.aracs-cloud-check{width:16px;height:16px;margin:3px 0 0;flex-shrink:0;accent-color:#0f5692;cursor:pointer}
+.aracs-cloud-row-main{flex:1 1 auto;min-width:0}
+.aracs-cloud-row-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:4px}
+.aracs-cloud-badge{display:inline-block;padding:2px 7px;border-radius:6px;font-size:10px;font-weight:800;letter-spacing:.03em;line-height:1.4}
+.aracs-cloud-b-insert{background:#dcfce7;color:#166534}
+.aracs-cloud-b-update{background:#dbeafe;color:#1e40af}
+.aracs-cloud-b-delete{background:#fee2e2;color:#991b1b}
+.aracs-cloud-b-export{background:#f3e8ff;color:#6b21a8}
+.aracs-cloud-b-auth{background:#ccfbf1;color:#115e59}
+.aracs-cloud-b-sec{background:#fef3c7;color:#92400e}
+.aracs-cloud-b-app{background:#eef4f8;color:#33536d}
+.aracs-cloud-actor{font-weight:700;color:#144059;font-size:12px}
+.aracs-cloud-time{color:#6b8296;font-size:11px;white-space:nowrap}
+.aracs-cloud-summary{color:#1d3649;font-size:12.5px;word-break:break-word}
+.aracs-cloud-row-side{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.aracs-cloud-sync-flag{font-size:10px;color:#6b8296;white-space:nowrap}
+.aracs-cloud-sync-flag.ok{color:#15803d}
+
+.aracs-cloud-details{border-top:1px solid #e6eef5;background:#f8fafc;padding:12px 14px}
+.aracs-cloud-meta{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 14px;margin-bottom:12px;font-size:11px;color:#425d75}
+.aracs-cloud-meta b{color:#144059;font-weight:700}
+.aracs-cloud-change{border:1px solid #e2ebf3;border-radius:8px;margin-bottom:7px;overflow:hidden;background:#fff}
+.aracs-cloud-change-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;background:#f1f6fa;border-bottom:1px solid #e6eef5;font-size:11px;font-weight:700;color:#144059;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all}
+.aracs-cloud-ba{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.aracs-cloud-ba-col{padding:7px 10px;min-width:0}
+.aracs-cloud-ba-col + .aracs-cloud-ba-col{border-left:1px solid #e6eef5}
+.aracs-cloud-ba-tag{display:block;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.aracs-cloud-ba-before .aracs-cloud-ba-tag{color:#b91c1c}
+.aracs-cloud-ba-after .aracs-cloud-ba-tag{color:#15803d}
+.aracs-cloud-val{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;white-space:pre-wrap;word-break:break-word;color:#1d3649;max-height:200px;overflow:auto;background:#f8fafc;border-radius:5px;padding:5px 7px}
+.aracs-cloud-ba-before .aracs-cloud-val{background:#fff5f5}
+.aracs-cloud-ba-after .aracs-cloud-val{background:#f2fdf5}
+@media (max-width:680px){.aracs-cloud-ba{grid-template-columns:1fr}.aracs-cloud-ba-col + .aracs-cloud-ba-col{border-left:0;border-top:1px solid #e6eef5}.aracs-cloud-toolbar .aracs-cloud-input{width:100%}}
+
+.aracs-cloud-more{display:block;margin:10px auto;padding:7px 18px;border:1px solid #cbd9e5;border-radius:8px;background:#fff;color:#0f5692;font-weight:700;font-size:12px;cursor:pointer}
+.aracs-cloud-foot{padding:8px 20px;border-top:1px solid #e5edf4;background:#f8fbfd;font-size:11px;color:#5b7285;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+#aracs-cloud-toasts{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:2147483647;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.aracs-cloud-toast{pointer-events:auto;background:#144059;color:#fff;padding:10px 16px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:12.5px;font-weight:600;max-width:min(92vw,560px);text-align:center;border-bottom:3px solid #2fb5a9}
+.aracs-cloud-toast-err{background:#7f1d1d;border-bottom-color:#fca5a5}
+.aracs-cloud-toast-ok{background:#14532d;border-bottom-color:#4ade80}
+
+@media print{#aracs-cloud-root{display:none!important}}

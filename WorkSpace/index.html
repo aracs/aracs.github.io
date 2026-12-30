@@ -7,23 +7,25 @@
 <title>ARACS KIT</title>
 <meta name="description" content="Four ARACS apps in one workspace: invoices, cash-flow, vision boards and client operations. Work smarter, not harder.">
 <meta name="application-name" content="ARACS KIT">
-<link rel="icon" type="image/png" sizes="512x512" href="assets/aracs-logo.png">
-<link rel="shortcut icon" type="image/png" href="assets/aracs-logo.png">
-<link rel="apple-touch-icon" href="assets/aracs-logo.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
+<link rel="shortcut icon" type="image/png" href="assets/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="canonical" href="https://aracs.github.io/WorkSpace/">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ARACS KIT">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="msapplication-TileColor" content="#144059">
-<meta name="msapplication-TileImage" content="assets/aracs-logo.png">
-<meta property="og:url" content="https://aracs.tech/WorkSpace/">
+<meta name="msapplication-TileImage" content="assets/icon-512.png">
+<meta property="og:url" content="https://aracs.github.io/WorkSpace/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ARACS KIT">
 <meta property="og:title" content="ARACS KIT — Invoices, Cash-Flow, Vision &amp; Clients">
 <meta property="og:description" content="Four ARACS apps in one workspace: invoices, cash-flow, vision boards and client operations. Work smarter, not harder.">
-<meta property="og:image" content="https://aracs.tech/WorkSpace/assets/social-share.png">
-<meta property="og:image:secure_url" content="https://aracs.tech/WorkSpace/assets/social-share.png">
+<meta property="og:image" content="https://aracs.github.io/WorkSpace/assets/social-share.png">
+<meta property="og:image:secure_url" content="https://aracs.github.io/WorkSpace/assets/social-share.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -31,23 +33,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ARACS KIT — Invoices, Cash-Flow, Vision &amp; Clients">
 <meta name="twitter:description" content="Four ARACS apps in one workspace: invoices, cash-flow, vision boards and client operations. Work smarter, not harder.">
-<meta name="twitter:image" content="https://aracs.tech/WorkSpace/assets/social-share.png">
+<meta name="twitter:image" content="https://aracs.github.io/WorkSpace/assets/social-share.png">
 <meta name="twitter:image:alt" content="ARACS KIT — Four apps in one workspace by ARACS Technologies">
-<!-- Resolve share-image URLs to absolute for the current host/subpath (no forced redirects) -->
-<script>
-(function () {
-  try {
-    var img = new URL('assets/social-share.png', location.href).href;
-    document.querySelectorAll('meta[property="og:image"], meta[property="og:image:secure_url"], meta[name="twitter:image"]')
-      .forEach(function (m) { m.setAttribute('content', img); });
-    var u = document.querySelector('meta[property="og:url"]');
-    if (u) u.setAttribute('content', location.href.split('#')[0]);
-    var c = document.querySelector('link[rel="canonical"]');
-    if (!c) { c = document.createElement('link'); c.setAttribute('rel', 'canonical'); document.head.appendChild(c); }
-    c.setAttribute('href', location.href.split('#')[0]);
-  } catch (e) {}
-})();
-</script>
+<!-- Open Graph and Twitter tags above are static absolute URLs for https://aracs.github.io/WorkSpace/ (crawlers do not execute JS). -->
 <style>
   *{box-sizing:border-box}
   html,body{margin:0;height:100%;overflow:hidden;background:#0b1620;color:#e8f1f7;
@@ -152,11 +140,13 @@
     #bar{gap:8px;padding:0 8px}
     #tabs button{padding:8px 10px;font-size:12px}
   }
+  #tabs{min-width:0}
 </style>
+<link rel="stylesheet" href="assets/aracs-cloud.css">
 </head>
 <body>
   <header id="bar">
-    <a class="brand" href="https://aracs.github.io" target="_blank" rel="noopener" title="ARACS Technologies">
+    <a class="brand" href="https://www.aracs.tech" target="_blank" rel="noopener" title="ARACS Technologies">
       <img src="assets/aracs-logo.png" alt="ARACS Technologies">
       <span>ARACS <b>KIT</b></span>
     </a>
@@ -170,6 +160,11 @@
       <button data-i="2">Vision Pro</button>
       <button data-i="3">WorkSuite Pro</button>
     </nav>
+    <div id="aracs-cloud-bar" role="group" aria-label="Cloud sync account and audit logs">
+      <span class="aracs-cloud-who" id="aracs-cloud-who" title="Not signed in">Not signed in</span>
+      <button type="button" class="aracs-cloud-bar-btn" id="aracs-cloud-open-logs" title="View detailed audit logs (all modifications, who made them, before/after)">Logs</button>
+      <button type="button" class="aracs-cloud-bar-btn" id="aracs-cloud-bar-auth">Sign in</button>
+    </div>
   </header>
 
   <main id="stage"></main>
@@ -184,7 +179,7 @@
       <div id="apps"></div>
       <button id="moreBtn" type="button"><span id="moreLbl">See more details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       <section id="details"></section>
-      <p class="note">Start with any app below or a tab above &mdash; everything stays on this device.</p>
+      <p class="note">Sign in to sync live across devices &mdash; or start with any app below to work on this device.</p>
     </div>
   </main>
 
@@ -193,7 +188,7 @@
     <span>&middot;</span>
     <strong>ARACS KIT</strong>
     <span class="sp"></span>
-    <a href="https://aracs.github.io" target="_blank" rel="noopener">aracs.github.io</a>
+    <a href="https://www.aracs.tech" target="_blank" rel="noopener">www.aracs.tech</a>
     <span>&middot;</span>
     <a href="https://neochipclub.oneapp.dev" target="_blank" rel="noopener">NeoChip Club</a>
   </footer>
@@ -252,7 +247,7 @@
   }
 
   const APPS = [
-    { n: 'Facture Suite', d: 'Quotes, invoices and PDFs - session only', i: 0 },
+    { n: 'Facture Suite', d: 'Quotes, invoices and PDFs - synced', i: 0 },
     { n: 'MoneyFlow', d: 'Income, spending and budgets', i: 1 },
     { n: 'Vision Pro', d: 'Vision boards, goals and ideas', i: 2 },
     { n: 'WorkSuite Pro', d: 'Clients, projects and operations', i: 3 }
@@ -316,7 +311,7 @@
       settle(idb('AracsVisionPro', 'vision_db_v1', 'boards_v1'), 2500),
       settle(idb('AracsVisionPro', 'vision_db_v1', 'items_v1'), 2500)
     ]);
-    DATA = { tx: tx, contacts: asArr(r[0]), projects: asArr(r[1]), boards: asArr(r[2]), items: asArr(r[3]) };
+    DATA = { tx: tx, contacts: asArr(r[0]), projects: asArr(r[1]), boards: asArr(r[2]), items: asArr(r[3]), facture: ls('aracs_facture_doc_v1') };
     paintTiles();
     if (detailsOpen) paintDetails();
   }
@@ -389,7 +384,7 @@
   }
 
   function paintDetails() {
-    const d = DATA || { tx: [], contacts: [], projects: [], boards: [], items: [] };
+    const d = DATA || { tx: [], contacts: [], projects: [], boards: [], items: [], facture: null };
     const now = new Date(), mk = [];
     for (let i = 5; i >= 0; i--) {
       const x = new Date(now.getFullYear(), now.getMonth() - i, 1);
@@ -432,12 +427,25 @@
         (byBoard[0] && byBoard[0].value ? ' "' + byBoard[0].label + '" is the fullest with ' + byBoard[0].value + ' items.' : '')
       : 'No boards yet. Create one in Vision Pro and it appears here.';
 
+    const f = d.facture || {}, ff = f.fields || {}, fItems = asArr(f.items);
+    const fCur = ff['currency'] || 'DZD';
+    const fSub = sumBy(fItems, it => (+it.qty || 0) * (+it.price || 0));
+    const fTot = fSub * (1 + (Number(ff['tax-rate']) || 0) / 100);
+    const fRows = fItems.slice(0, 6).map(it => ({ label: String(it.desc || 'Line item').slice(0, 40), value: Math.round((+it.qty || 0) * (+it.price || 0)) }));
+    const fMax = Math.max(1, ...fRows.map(r => r.value));
+    const fChart = fRows.length
+      ? '<div class="chart">' + fRows.map(r => '<div class="hb" data-tip="' + esc(r.label) + ': ' + fmt(r.value) + ' ' + esc(fCur) + '"><span>' + esc(r.label) + '</span><div class="track"><div class="fill" style="width:' + Math.round(r.value / fMax * 100) + '%"></div></div><b>' + fmt(r.value) + '</b></div>').join('') + '</div>'
+      : '<div class="empty">Draft saves automatically as you type.</div>';
+    const fSum = (ff['inv-number'] || ff['client-name'] || fItems.length)
+      ? ('Draft ' + esc(ff['inv-number'] || '(no number)') + ' for ' + esc(ff['client-name'] || 'no client') + ': ' + fItems.length + ' line item' + (fItems.length === 1 ? '' : 's') + ', total ' + fmt(fTot) + ' ' + esc(fCur) + ' incl. tax. Saved locally and synced across signed-in devices.')
+      : 'No invoice draft yet. Open Facture Suite to create one — your draft saves automatically and syncs across devices.';
+
     document.getElementById('details').innerHTML =
       '<h2>Details</h2><p class="dsub">Live from your own data. Hover any bar, slice or row for exact numbers.</p><div class="panels">' +
       panel('MoneyFlow', 'Cash-flow', mfSum, d.tx.length ? barChart(series) + legend([['#2fb5a9', 'Income'], ['#e8a13a', 'Spending']]) : '') +
       panel('WorkSuite Pro', 'Clients &amp; projects', wsSum, parts.length ? donutChart(parts) + legend(parts.map(p => [p.color, p.label])) : '') +
       panel('Vision Pro', 'Boards &amp; items', vSum, byBoard.length ? hbars(byBoard) : '') +
-      panel('Facture Suite', 'Invoices', 'Facture keeps invoices in the session only, so there is no saved history to chart yet. Export a PDF before closing and nothing from your current work is lost.', '<div class="empty">No stored invoice data.</div>') +
+      panel('Facture Suite', 'Current invoice', fSum, fChart) +
       '</div>';
   }
 
@@ -483,7 +491,20 @@
     if (e.altKey && (e.key === '0' || e.code === 'Numpad0')) showHome();
   });
   showHome();
+  let syncFillTimer = null;
+  window.addEventListener('aracs-state-synced', () => {
+    if (home.style.display === 'none') return;
+    if (syncFillTimer) clearTimeout(syncFillTimer);
+    syncFillTimer = setTimeout(() => fill(), 120);
+  });
   document.getElementById('yr').textContent = new Date().getFullYear();
 </script>
+<script src="assets/vendor/cloud-sync.js"></script>
+<script src="assets/vendor/localforage.min.js"></script>
+<script src="assets/aracs-config.js"></script>
+<script src="assets/aracs-cloud-core.js"></script>
+<script src="assets/aracs-cloud.js"></script>
+<script src="assets/aracs-cloud-data.js"></script>
+<script src="assets/aracs-cloud-ui.js"></script>
 </body>
 </html>
