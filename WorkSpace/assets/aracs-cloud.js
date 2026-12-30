@@ -1,7 +1,8 @@
 /*
  * ARACS Cloud — Auth, cloud sync for audit logs, modification capture hooks,
  * and password gate logic. App data sync lives in aracs-cloud-data.js.
- * Audit logs are held in memory only while signed in and are wiped on sign-out.
+ * Audit logs are NEVER deleted automatically (not on close, sign-out, or unload).
+ * They are only removed by an explicit password-verified user deletion.
  */
 (function () {
   'use strict';
@@ -134,10 +135,11 @@
     NS.state.user = null;
     NS.state.logsUnlocked = false;
     NS.state.logsViewerOpen = false;
-    try { store.clearAll(); } catch (e) {}
+    // NEVER clear the log store on sign-out: logs are kept in memory and in the cloud.
+    // Only lock/close the viewer UI so rows are hidden until signed in + password unlock.
     teardownRealtime();
     if (NS.dataSync) { try { NS.dataSync.onUserSignedOut(); } catch (e) {} }
-    if (NS.ui && NS.ui.purgeLogsUI) { try { NS.ui.purgeLogsUI({ purgeStore: true }); } catch (e) {} }
+    if (NS.ui && NS.ui.purgeLogsUI) { try { NS.ui.purgeLogsUI({ closePassword: true }); } catch (e) {} }
     setCloud('local', 'Sign in to sync across devices');
     notifyLocalUIOnly();
   }
@@ -168,7 +170,10 @@
           }
           var prevId = NS.state.user ? NS.state.user.id : null;
           applySessionToState(sess);
-          if (prevId && prevId !== sess.user.id) store.clearAll();
+          if (prevId && prevId !== sess.user.id) {
+            // Lock viewer on account switch without deleting any logs.
+            if (NS.ui && NS.ui.purgeLogsUI) { try { NS.ui.purgeLogsUI({ closePassword: true }); } catch (e) {} }
+          }
           ensureRealtime();
           syncNow(false);
           if (NS.dataSync) NS.dataSync.onUserSignedIn();
@@ -183,7 +188,7 @@
     };
   }
 
-  window.addEventListener('pagehide', function () { try { store.clearAll(); } catch (e) {} });
+  // No pagehide/unload purge: logs are never deleted automatically.
 
   function toRemoteRow(e) {
     return {
@@ -288,7 +293,7 @@
       details: { userId: prevUser.id }
     })) : Promise.resolve();
 
-    // Lock logs and purge memory immediately — do not wait on network.
+    // Lock the logs viewer UI immediately without deleting logs — do not wait on network.
     handleSignedOutCleanup();
     if (bc) { try { bc.postMessage({ type: 'logout', tab: TAB_ID }); } catch (e) {} }
 
@@ -362,6 +367,28 @@
     } catch (e) { return true; }
   }
 
+  // Fetches all non-sync audit rows from the cloud in pages so history beyond
+  // 600/1000 rows is never lost on reload/re-login. Sets complete=false if capped.
+  function fetchAllRemoteLogs(client) {
+    var pageSize = 1000, maxPages = 25, all = [], complete = true;
+    function next(page) {
+      return client.from(TABLE).select('*').neq('category', 'sync')
+        .order('created_at', { ascending: false })
+        .range(page * pageSize, (page + 1) * pageSize - 1)
+        .then(function (res) {
+          if (res.error) return { error: res.error };
+          var rows = res.data || [];
+          for (var i = 0; i < rows.length; i++) if (rows[i] && rows[i].category !== 'sync') all.push(rows[i]);
+          if (rows.length === pageSize) {
+            if (page + 1 < maxPages) return next(page + 1);
+            complete = false;
+          }
+          return { rows: all, complete: complete };
+        });
+    }
+    return next(0);
+  }
+
   function syncNow(manual) {
     if (syncInFlight) return syncInFlight;
     var client = initClient();
@@ -402,48 +429,48 @@
 
         return pushChunk(0).then(function (pushedOk) {
           if (!pushedOk && NS.state.cloud.state === 'no-table') return { ok: false, reason: 'no-table' };
-          return client.from(TABLE).select('*').neq('category', 'sync')
-            .order('created_at', { ascending: false }).limit(600).then(function (res) {
-              if (res.error) {
-                if (isMissingCloudObj(res.error)) {
-                  setCloud('no-table', 'Cloud sync service is not available on the server.');
-                  return { ok: false, reason: 'no-table' };
-                }
-                setCloud('error', 'Cloud read error — will retry.');
-                return { ok: false, reason: 'pull-error' };
+          return fetchAllRemoteLogs(client).then(function (out) {
+            if (out.error) {
+              if (isMissingCloudObj(out.error)) {
+                setCloud('no-table', 'Cloud sync service is not available on the server.');
+                return { ok: false, reason: 'no-table' };
               }
-              var remote = res.data || [];
-              return Promise.all([store.getTombstoneSet(), store.getAll()]).then(function (pair) {
-                var tomb = pair[0], localList = pair[1], localMap = {}, remoteIds = {};
-                localList.forEach(function (e) { localMap[e.id] = e; });
-                var toPut = [];
-                remote.forEach(function (row) {
-                  if (row.category === 'sync') return;
-                  remoteIds[row.id] = true;
-                  if (tomb[row.id]) return;
-                  var loc = localMap[row.id];
-                  if (!loc || !loc.synced) {
-                    var copy = {};
-                    Object.keys(row).forEach(function (k) { copy[k] = row[k]; });
-                    copy.synced = true;
-                    toPut.push(copy);
-                  }
-                });
-                var staleIds = [];
-                if (remote.length < 600) {
-                  localList.forEach(function (e) { if (e.synced && !remoteIds[e.id] && e.category !== 'sync') staleIds.push(e.id); });
+              setCloud('error', 'Cloud read error — will retry.');
+              return { ok: false, reason: 'pull-error' };
+            }
+            var remote = out.rows, complete = out.complete;
+            return Promise.all([store.getTombstoneSet(), store.getAll()]).then(function (pair) {
+              var tomb = pair[0], localList = pair[1], localMap = {}, remoteIds = {};
+              localList.forEach(function (e) { localMap[e.id] = e; });
+              var toPut = [];
+              remote.forEach(function (row) {
+                if (row.category === 'sync') return;
+                remoteIds[row.id] = true;
+                if (tomb[row.id]) return;
+                var loc = localMap[row.id];
+                // Never overwrite an unpushed local entry with a remote row.
+                if (!loc || loc.synced) {
+                  var copy = {};
+                  Object.keys(row).forEach(function (k) { copy[k] = row[k]; });
+                  copy.synced = true;
+                  toPut.push(copy);
                 }
-                return store.putAll(toPut).then(function () {
-                  return staleIds.length ? store.deleteIds(staleIds, false) : null;
-                }).then(function () {
-                  NS.state.cloud.lastSync = new Date().toISOString();
-                  setCloud('synced', 'Synced with cloud (' + remote.length + ' log entries)');
-                  notifyUI('sync');
-                  if (bc && manual) { try { bc.postMessage({ type: 'logs-changed', tab: TAB_ID }); } catch (e) {} }
-                  return { ok: true, count: remote.length };
-                });
+              });
+              var staleIds = [];
+              if (complete) {
+                localList.forEach(function (e) { if (e.synced && !remoteIds[e.id] && e.category !== 'sync') staleIds.push(e.id); });
+              }
+              return store.putAll(toPut).then(function () {
+                return staleIds.length ? store.deleteIds(staleIds, false) : null;
+              }).then(function () {
+                NS.state.cloud.lastSync = new Date().toISOString();
+                setCloud('synced', 'Synced with cloud (' + remote.length + ' log entries)');
+                notifyUI('sync');
+                if (bc && manual) { try { bc.postMessage({ type: 'logs-changed', tab: TAB_ID }); } catch (e) {} }
+                return { ok: true, count: remote.length };
               });
             });
+          });
         });
       });
     }).catch(function () {
@@ -599,9 +626,8 @@
             details: { deletedCount: summaryCount, scope: idsOrNull === null ? 'all' : 'selected' }
           }).then(function () {
             try {
-              if (NS.ui && NS.ui._view) { NS.ui._view.cat = 'all'; NS.ui._view.search = ''; }
-              var fc = document.getElementById('aracs-cloud-filter-cat'); if (fc) fc.value = 'all';
-              var si = document.getElementById('aracs-cloud-search'); if (si) si.value = '';
+              if (NS.ui && NS.ui.resetFilters) NS.ui.resetFilters({ category: 'all', silent: true });
+              else if (NS.ui && NS.ui._view) { NS.ui._view.cat = 'all'; NS.ui._view.search = ''; }
             } catch (e) {}
             if (NS.ui) { NS.ui.clearSelection(); NS.ui.refreshLogs(); }
             notifyUI('logs-deleted');
@@ -1066,7 +1092,9 @@
           return;
         }
         if (!nowId && prevId) { handleSignedOutCleanup(); return; }
-        if (prevId && prevId !== nowId) store.clearAll();
+        if (prevId && prevId !== nowId) {
+          if (NS.ui && NS.ui.purgeLogsUI) { try { NS.ui.purgeLogsUI({ closePassword: true }); } catch (e) {} }
+        }
         if (prevId !== nowId) notifyAllAuth();
         if ((event === 'SIGNED_IN' || prevId !== nowId) && nowId) {
           ensureRealtime();
@@ -1087,7 +1115,9 @@
         }
         var prevId = NS.state.user ? NS.state.user.id : null;
         applySessionToState(sess);
-        if (prevId && prevId !== sess.user.id) store.clearAll();
+        if (prevId && prevId !== sess.user.id) {
+          if (NS.ui && NS.ui.purgeLogsUI) { try { NS.ui.purgeLogsUI({ closePassword: true }); } catch (e) {} }
+        }
         ensureRealtime();
         if (NS.ui && NS.ui.refreshStatus) NS.ui.refreshStatus();
         if (NS.dataSync) NS.dataSync.onUserSignedIn();

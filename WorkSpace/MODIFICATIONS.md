@@ -6,8 +6,60 @@ Chronological record of the cloud-sync and audit-logging work on this workspace,
 - No secret keys, session tokens, or account passwords are written here.
 - Passwords live only in the cloud auth provider (and the one-way salted SHA-256 digest in config for the log password).
 - Round 2 superseded Round 1's on-disk log storage and SQL setup guidance.
+- Round 3 supersedes Round 2's automatic log wiping on close, sign-out, account switch, and `pagehide` (and its 600-row pull cap): logs are now never deleted automatically, and the Logs viewer gained advanced filtering and viewer tools. Round 2/1 sections below are kept as historical notes.
 
 ---
+
+## Round 3 — 2026-12-30: Non-destructive audit logs, advanced log filtering, UI & deployment polish
+
+### Goals
+1. **Never delete logs automatically:** no wiping on closing Logs, signing out, switching accounts, cross-tab logout, `pagehide`, reload, or initial boot. Logs are removed **only** by explicit password-`312141` verified deletion (single row, selected rows, or Clear all), or by syncing those explicit deletions across tabs/devices.
+2. **Preserve access gates:** viewing Logs still requires an active signed-in session + password `312141` on **every** open; wrong passwords show an error, log `LOG_ACCESS_DENIED` / `LOG_DELETE_DENIED` (never the password itself), and delete/unlock nothing. Log deletion still verifies server-side via `delete_aracs_audit_logs` and locally before touching `core.store`. WorkSuite `deleteClientLog` / `deleteProjectLog` guards still work while signed out (`312141` required, works without sign-in).
+3. **Add advanced log filtering and related viewer tools** (filters, sorting, presets, stats, export, density, paging, bulk selection) without breaking live sync of all 4 apps.
+
+### Storage & lifecycle model (changed from Round 2)
+- Logs remain in **in-memory `core.store` + cloud sync** — no `localStorage` or IndexedDB log persistence is reintroduced. Legacy cache cleanup in `aracs-cloud-core.js` is unchanged (only removes obsolete legacy keys/DB).
+- `store.clearAll()` now exists in exactly **one** runtime call site: `performAuditLogDeletion` when `idsOrNull === null` (Clear all, after `deleteRemoteIdsBatched` has verified `312141` server-side). Deletions by selection call `store.deleteIds(ids, true)` (also only after server-side password verification).
+- Locking/closing the viewer (`lockLogsViewer`, replacing `lockAndPurgeLogs`):
+  - Resets `view.open`, `view.unlocked`, `view.unlockUserId`, `view.loaded`, `view.filtered`, `view.selected`, `view.expanded`, `NS.state.logsViewerOpen`, `NS.state.logsUnlocked`.
+  - Stops `viewSyncTimer`, clears `#aracs-cloud-list`, `#aracs-cloud-foot`, `#aracs-cloud-stats` DOM, hides bulk bar and the Logs overlay, and closes the password modal **only** if it is a `purpose === 'view'` prompt (never disrupts a WorkSuite or delete prompt).
+  - **Never calls `store.clearAll()`** and ignores legacy `purgeStore` flags. `purgeLogsUI`, `closeLogs`, `NS.ui.lockLogs`, `onExternalChange`, `storage` session-removal handler, and the `viewSyncTimer` auth check all route through `lockLogsViewer`.
+- Filter fields (`view.search`, `app`, `cat`, `action`, `actor`, `timeRange`, `dateFrom`, `dateTo`, `field`, `changeType`, `syncState`, `device`, `sortBy`, plus view prefs `pageSize`, `limit`, `compact`, `advOpen`, `showStats`) **survive close/reopen and re-lock** so reopening after sign-in + `312141` restores the exact view. `view.cat` defaults to `'data'`; after Clear all `performAuditLogDeletion` calls `NS.ui.resetFilters({ category: 'all', silent: true })` so its own `LOG_DELETE` record is visible.
+- `handleSignedOutCleanup()` in `aracs-cloud.js` clears `NS.state.session` / `NS.state.user` and calls `NS.ui.purgeLogsUI({ closePassword: true })` — **no `store.clearAll()`**. BroadcastChannel `auth` / `logout`, `storage` events, and `onAuthStateChange` no longer wipe the store on user switch either; the `pagehide` store wipe was removed. `boot()` no longer calls `store.clearAll()`.
+- `doSignOutFlow()` locks the viewer UI, signs out, and toasts `"Signed out of ARACS Workspace. Logs were kept (not deleted)."`.
+- Full cloud log pull (`fetchAllRemoteLogs(client)` in `syncNow`): pages `.neq('category', 'sync')` ordered by `created_at` desc in 1,000-row `.range()` pages (up to 25 pages = 25,000 rows). Sets `complete = false` if capped and only prunes `staleIds` (remote-deleted rows) locally when `complete === true` and the row wasn't tombstoned locally for an explicit local deletion. Pull merge skips unpushed local entries (`if (!loc || loc.synced)`). Status message shows `"Synced with cloud (N log entries)"`.
+
+### Advanced filtering & viewer features (`assets/aracs-cloud-ui.js` + `assets/aracs-cloud.css`)
+- **Category chips bar (`#aracs-cloud-catbar`):** `data`, `auth`, `security`, `preference`, `all` with live count badges (`[data-cat-n]`) computed from non-category filters, two-way synced with `#aracs-cloud-filter-cat` and the top Reset filters link (`#aracs-cloud-reset-filters-top`).
+- **Main toolbar:** `#aracs-cloud-search` (summary, actor, app, action, category, storage key, stringified details), `#aracs-cloud-filter-app`, `#aracs-cloud-filter-action` (dynamic options), `#aracs-cloud-filter-actor` (dynamic options), `#aracs-cloud-filter-time` (`all`, `15m`, `1h`, `24h`, `7d`, `30d`, `custom`), `#aracs-cloud-toggle-adv` (with `#aracs-cloud-filter-count` active-filter badge), `#aracs-cloud-toggle-stats`, `#aracs-cloud-sort` (`newest`, `oldest`, `user`, `app`), `Export JSON`, `Export CSV`, `Delete selected`, `Clear all`, `Sync now`.
+- **Advanced panel (`#aracs-cloud-adv`):**
+  - `#aracs-cloud-filter-cat`, `#aracs-cloud-date-from` / `#aracs-cloud-date-to` (`datetime-local`, auto-switch `timeRange` to `'custom'`), `#aracs-cloud-field` (field / target / storage key), `#aracs-cloud-changetype` (`added` / `modified` / `removed` via diff change types with action fallbacks), `#aracs-cloud-syncstate` (`synced` / `pending`), `#aracs-cloud-device` (from `device_id` values, labels current device `"This device (...)"`).
+  - **Saved views (presets):** `#aracs-cloud-preset-select`, `#aracs-cloud-preset-name`, Save / Delete buttons. Stored in `localStorage` key `aracs_cloud_log_filter_presets_v1` through `NS.nativeLS` (skipped by audit hooks — settings only, never log content, never creates audit rows).
+  - **View options:** `#aracs-cloud-compact` (toggles `.aracs-cloud-compact-list` density on `#aracs-cloud-list`), `#aracs-cloud-pagesize` (50 / 150 / 300 / 500, sets `view.pageSize` & `view.limit`) + Load-more button (`view.limit += view.pageSize`), `#aracs-cloud-reset-filters`.
+- **Stats / insights panel (`#aracs-cloud-stats`):** rendered only when `view.showStats && isViewUnlocked()`. Cards for matching entries, Added/Modified/Removed field-change totals, distinct users & actions, and time span; bar groups By app / By user / By action (top 6 each).
+- **Exports:** `exportJson()` and `exportCsv()` export `view.filtered` (all matching filtered rows in current sort order, not just `view.limit`). CSV uses `'\ufeff'` BOM, quotes every cell, and escapes leading `=`, `+`, `@` with `'` against formula injection; `changes` column summarizes `field: before -> after` per change. Both omit `synced` from JSON rows and record `EXPORT` audit logs (which never include passwords or secrets).
+- **Selection & pagination:** row checkboxes, **Select all shown** (`#aracs-cloud-select-page`), **Select all matching** (`#aracs-cloud-select-matching` — selects all `view.filtered` across pages), **Clear selection** (`#aracs-cloud-clear-sel`).
+- **Focus & state preservation:** dynamic option lists (`refreshFilterOptionLists` / `rebuildSelect` with `ensureOption`) are rebuilt only inside `loadAndRenderLogs`, never inside `applyFilter`, so typing in search/field inputs never loses focus or reorders a focused `<select>`. Category counts update without rebuilding selects (`updateCatChips`).
+- **Status bar & prompt copy:** shows `Logs: <b>Kept — never auto-deleted</b>`; unlock dialog explains closing or signing out only locks the viewer and logs stay saved. No "Supabase" or SQL text/attributes anywhere in user-facing UI; password inputs cleared from DOM immediately on submit and passwords never logged.
+
+### Other UI & deployment changes (this session)
+- **Sign-in modal email input:** placeholder attribute removed (`type="email"` with label only). Facture Suite invoice header CSS fixed so the logo sits top-left facing `FACTURE` / invoice details on the right.
+- **Public URLs:** site links and user-facing content use `www.aracs.tech` instead of `aracs.github.io`, except static deployment OG/Twitter/canonical/share URLs which intentionally target `https://aracs.github.io/WorkSpace/`.
+- **GitHub Pages readiness:** static absolute `og:url`, canonical, `og:image`, `twitter:image` pointing to `https://aracs.github.io/WorkSpace/`, square icons, relative `manifest.webmanifest` `start_url`/`scope`, `.nojekyll` present.
+
+### Verification (all against isolated environments — zero impact on live cloud data)
+1. **Syntax & static checks:** `node --check` passed on `aracs-cloud-core.js`, `aracs-cloud.js`, `aracs-cloud-ui.js`, `aracs-cloud-data.js`. Grep confirmed `store.clearAll()` is called only inside password-verified Clear-all (`aracs-cloud.js` line 609, `idsOrNull === null`), zero secret keys on disk, and no user-facing Supabase/SQL strings.
+2. **Isolated browser E2E (67/67 checks passed, 0 uncaught exceptions):** ran Chrome headless via CDP with `Fetch` interception routing all cloud API calls to an in-memory fake Auth + PostgREST + RPC backend and WebSockets stubbed, so live cloud data and real concurrent user audit logs were never touched. Verified:
+   - Wrong view password, wrong delete password (single + Clear all), wrong RPC password, and cancelled prompts all delete/unlock nothing; correct `312141` unlocks, deletes selected rows, and Clear-alls.
+   - Close Logs and reopen → logs intact, filters restored; sign-out with Logs open → viewer locks & DOM cleared, store and cloud rows untouched; cross-tab logout and account switch → viewer locks without wiping logs; reload while signed out then sign in as a **different** account + `312141` → all cloud logs intact and visible.
+   - Pagination beyond 1,000 rows (1,150 cloud-only rows all pulled), cross-device cloud row pickup via Sync now, live BroadcastChannel cross-tab log sync.
+   - Every filter (chips & counts, app, dynamic action, actor, time presets, custom from/to dates, field/storage key, change kind added/modified/removed, sync status, device, text search), all 4 sort orders, combined filters + active badge, reset buttons, saved view presets save/apply/delete without creating log entries, stats panel accuracy, compact rows, page size + Load more, Select all matching, JSON & CSV exports matching filters (CSV BOM + headers verified on downloaded files).
+   - WorkSuite guards while signed out: wrong password shows `Incorrect password. Log was NOT deleted.` and leaves `currentEditingProjectLogs` untouched; `312141` removes exactly the targeted entry.
+   - Zero uncaught JS exceptions on main and secondary tabs.
+3. **Live app-data sync & layout geometry checks (7/7 passed, 0 uncaught exceptions):** a real MoneyFlow transaction pushed into `state.transactions` in one tab published a `state:mf:main` snapshot to cloud and appeared live in a second open MoneyFlow tab's in-memory `state.transactions`. DOM geometry checks confirmed no button/grid overlaps and no horizontal overflow on desktop (1,422 px viewport, advanced + stats open, expanded before/after details) or mobile (390 px viewport, filters collapsed and expanded), with card bounds inside viewport.
+
+---
+
 
 ## Round 2 — 2026-12-29: Full live data sync, restricted memory-only logs, cleanup
 

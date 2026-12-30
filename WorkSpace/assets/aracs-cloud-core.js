@@ -1,8 +1,8 @@
 /*
  * ARACS Cloud — Core utilities: SHA-256, secret redaction, structured diff engine,
  * fast change hashing, and an in-memory-only audit log store.
- * Audit logs are NEVER persisted on local disk (memory + cloud while signed in),
- * so signing out or closing the browser leaves zero readable logs behind.
+ * Audit logs are NEVER persisted on local disk (memory + cloud while signed in).
+ * Logs are not auto-deleted; they are removed only by an explicit user action.
  */
 (function () {
   'use strict';
@@ -393,7 +393,8 @@
   }
 
   // --- In-memory-only audit log store ---
-  // No IndexedDB, no localStorage. Cleared on logout and on page unload/close.
+  // No IndexedDB, no localStorage. Kept in memory for the current page session;
+  // logs are only removed when the user explicitly deletes them.
   var mem = new Map(), tombs = new Set();
   var store = {
     mode: function () { return 'memory'; },

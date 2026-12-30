@@ -47,18 +47,45 @@ How it works:
 - **Facture Suite is no longer session-only:** drafts persist locally (`aracs_facture_doc_v1`), restore after the page initializes (overriding default date resets), and sync live to other devices. The home dashboard's Facture card and details panel read the saved draft.
 - **Merge & loop safety:** on initial reconcile (or when a window becomes leader), remote snapshots are compared per key against explicit baselines: unpublished local edits win and are pushed to cloud, otherwise cloud state hydrates backing stores and all open app windows (even hidden iframes). Content hashes prevent remote-applied writes from re-publishing in a loop. Remote sync rows and internal storage writes are excluded from audit diff capture.
 
-## 3. Audit logs (restricted, memory-only)
+## 3. Audit logs (restricted, never auto-deleted)
 
 Audit logs record who changed what, when, in which app, with structured **before → after** values.
 
+**Logs are never deleted automatically.** Logs live in session memory (`core.store` — never written to `localStorage` or IndexedDB log caches) and are **persisted in the cloud** for signed-in users. Closing **Logs**, signing out, switching accounts, closing a tab, reloading, or leaving the page (`pagehide`) **only lock and hide the Logs viewer UI** — they never clear the log store. The only way logs are removed is an explicit **password-`312141` verified deletion** (single, selected, or Clear all), plus propagation of those explicit deletions to other tabs/devices.
+
 ### Access rules (strict)
 
-1. **Sign-in required:** clicking **Logs** while signed out opens the Sign-in dialog instead. Logs are never recorded or displayed for signed-out users.
+1. **Sign-in required:** clicking **Logs** while signed out opens the Sign-in dialog instead. Logs are never recorded or displayed for signed-out users (except password-guarded WorkSuite log deletion actions, which do not expose the Logs viewer).
 2. **Access password required on every open:** a signed-in user must also enter password `312141` each time they open **Logs**. Wrong passwords show an error, log a `LOG_ACCESS_DENIED` security event (never the password), and keep logs hidden.
-3. **Re-locks and wipes on close or sign-out:**
-   - Closing **Logs** (×, Cancel, Escape, or close button) immediately locks the viewer, empties the rendered list, clears search/filter state, and wipes the in-memory log store. Reopening always asks for the password again.
-   - **Signing out in any tab** writes an `AUTH_SIGN_OUT` record to the cloud, revokes the local session, and immediately wipes logs and closes/locks the Logs modal in **every open tab and iframe** (via `BroadcastChannel`, session `storage` events, and `onAuthStateChange`).
-   - Closing or leaving the page (`pagehide`) also clears the in-memory store.
+3. **Re-locks without deleting on close, sign-out, or reload:**
+   - Closing **Logs** (×, Escape, or close button) immediately locks the viewer, clears `view.open` / `view.unlocked` / `view.unlockUserId` and selection, empties the rendered list/footer DOM, and stops the viewer's live-sync timer. **Log filters are kept** so reopening restores them after password unlock. Reopening always requires sign-in + password `312141` again.
+   - **Signing out in any tab** writes an `AUTH_SIGN_OUT` record to the cloud, revokes the local session, and immediately **locks and closes the Logs viewer UI** (without deleting any logs) in **every open tab and iframe** (via `BroadcastChannel`, session `storage` events, and `onAuthStateChange`). Account switches behave the same way: viewer locks, logs stay intact.
+   - Full page reloads and page unloads do **not** wipe cloud history. On unlock and on **Sync now** / periodic pulls, `syncNow` pages through **all** non-`sync` audit rows in the cloud (1,000 rows per page, up to 25 pages / 25,000 rows) so history beyond 600 or 1,000 rows is never truncated, and never overwrites unpushed local entries (`!loc || loc.synced`).
+
+### Advanced filtering, sorting & viewer tools
+
+All filters combine (AND) and update instantly as you type or change a control, with an **active-filter count badge** on the **Filters** button, a **Reset filters** shortcut, and a **Reset all filters** button (also shown in the empty-results state).
+
+- **Category chips with live counts:** **Data**, **Sign-ins** (`auth`), **Security**, **Preferences**, **All types**. Counts reflect all non-category filters, and the chips stay in sync with the Category dropdown.
+- **Main toolbar filters:**
+  - Full-text **Search** (matches summary, user email, app, action, category, storage key, and change details).
+  - **App** (`Workspace`, `Facture Suite`, `MoneyFlow`, `Vision Pro`, `WorkSuite Pro`, plus any other app values found in loaded logs).
+  - **Action** and **User** dropdowns dynamically populated from loaded logs (preserving any selected filter value even if no current row matches it).
+  - **Time range:** All time, Last 15 min, Last hour, Last 24 hours, Last 7 days, Last 30 days, or **Custom dates…** (opens the advanced panel and focuses the From field).
+  - **Sort order:** Newest first, Oldest first, By user A–Z, or By app A–Z (ties broken newest-first).
+- **Advanced Filters panel (collapsible):**
+  - **Category / log type** dropdown (`data`, `all`, `security`, `auth`, `preference`).
+  - **From / To date & time** (`datetime-local`) — setting either switches time range to Custom; leaving Custom clears both.
+  - **Field / storage key** filter (matches `storage_key`, `details.target`, or individual changed field names).
+  - **Change kind:** Any, Added only, Modified only, Removed only (based on diff entry types, with action fallbacks).
+  - **Sync status:** Any, Synced to cloud only, Pending sync only.
+  - **Device** dropdown listing device IDs seen in logs (labels your own device as "This device").
+- **Saved filter views (presets):** save the current combination of all 13 filter/sort fields under a name, reapply it later, or delete it. Presets store **filter settings only** (never log content) in `localStorage` key `aracs_cloud_log_filter_presets_v1` via `NS.nativeLS`, which is excluded from audit hooks — saving/applying presets creates no log entries.
+- **Stats / insights panel (toggleable):** live for the current filtered set — summary cards (matching entries, Added / Modified / Removed field-level change totals, distinct user and action counts, time span) and bar breakdowns **By app**, **By user**, and **By action**.
+- **Export JSON** and **Export CSV** download the **currently filtered and sorted** entries (not just the visible page). CSV includes a UTF-8 BOM (`\ufeff`) so Excel opens it cleanly, quotes all cells, and prefixes formula-triggering leading characters (`=`, `+`, `@`) with `'` to prevent spreadsheet formula injection. Each export records an `EXPORT` audit entry (without exporting `synced` flags or secrets).
+- **Paging, density & bulk selection:**
+  - **Page size** selector (50 / 150 / 300 / 500, default 150) + **Load more** button; **Compact rows** density toggle.
+  - Row checkboxes plus **Select all shown**, **Select all matching** (selects the entire filtered set across pages), and **Clear selection**. Every deletion still requires password `312141`.
 
 ### What is captured (only while signed in)
 
@@ -118,10 +145,10 @@ Then open the printed `http://localhost:<port>` URL.
 - `index.html` — launcher, home dashboard (live synced stats including Facture draft), tab bar, top-right account/Logs bar
 - `apps/facture-suite.html`, `apps/moneyflow.html`, `apps/vision-pro.html`, `apps/worksuite-pro.html` — the four apps, each loading local vendor bundles and the cloud-sync scripts
 - `assets/aracs-config.js` — public cloud URL, publishable/anon keys, storage key, table/function names, password digest
-- `assets/aracs-cloud-core.js` — SHA-256 (WebCrypto + pure-JS fallback), secret redaction, structured diff engine, fast hashing, **in-memory-only** log store, legacy log-cache cleanup
+- `assets/aracs-cloud-core.js` — SHA-256 (WebCrypto + pure-JS fallback), secret redaction, structured diff engine, fast hashing, session-memory log store (`core.store`, never auto-cleared), legacy log-cache cleanup
 - `assets/aracs-cloud-data.js` — live app-data sync engine for all 4 apps (backing-store hydration, hash loop guards, Realtime/broadcast/polling, reconcile, reseed)
-- `assets/aracs-cloud.js` — cloud client & auth, session lifecycle, cross-tab logout wipe, audit log push/pull (excluding `sync` rows), protected deletion, storage hooks, Facture persistence, WorkSuite log guards
-- `assets/aracs-cloud-ui.js` + `assets/aracs-cloud.css` — sign-in modal, password gate (view & delete), memory-only Audit Logs viewer, toasts
+- `assets/aracs-cloud.js` — cloud client & auth, session lifecycle (non-destructive viewer lock on sign-out/account switch), paginated cloud audit pull & push (excluding `sync` rows), password-`312141`-only protected deletion, storage hooks, Facture persistence, WorkSuite log guards
+- `assets/aracs-cloud-ui.js` + `assets/aracs-cloud.css` — sign-in modal, password gate (view & delete), non-destructive Audit Logs viewer (category chips, search, multi-filters, custom dates, saved filter views, stats/insights, sorting, JSON/CSV export, compact density, page size, bulk selection), toasts
 - `assets/vendor/cloud-sync.js` — locally vendored cloud-sync JS client v2.121.0 (UMD, exposes `window.supabase.createClient` internally)
 - `assets/vendor/localforage.min.js` — LocalForage (IndexedDB wrapper, also used by home window for cross-app sync writes)
 - `assets/aracs-logo.png`, `assets/social-share.png`, `assets/img/vision-placeholder.svg` — local images
