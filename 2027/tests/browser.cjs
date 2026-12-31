@@ -7,15 +7,17 @@ const assert = require('node:assert/strict'),
 const uuid = (n) => '00000000-0000-4000-8000-00000000000' + n;
 (async () => {
   const db = new PGlite();
-  const migration =
-    'supabase/migrations/' +
-    fs.readdirSync('supabase/migrations').find((n) => n.endsWith('fairdraw.sql'));
+  const migrations = fs
+    .readdirSync('supabase/migrations')
+    .filter((n) => n.endsWith('.sql'))
+    .sort();
   await db.exec(`create role anon;create role authenticated;create role service_role;
  create schema auth;create table auth.users(id uuid primary key,email text,email_confirmed_at timestamptz);
  create function auth.uid() returns uuid language sql as $$select current_setting('test.uid')::uuid$$;
  insert into auth.users select ('00000000-0000-4000-8000-00000000000'||i)::uuid,'test'||i||'@example.invalid',now() from generate_series(1,2)i;`);
-  await db.exec(fs.readFileSync(migration, 'utf8'));
-  await db.exec(`insert into fairdraw.staff values('${uuid(1)}','organizer');
+  for (const migration of migrations)
+    await db.exec(fs.readFileSync('supabase/migrations/' + migration, 'utf8'));
+  await db.exec(`insert into fairdraw.first_organizer(email) values ('test1@example.invalid');
  update fairdraw.contest set opens=now()-interval '1 hour',closes=now()+interval '1 day';`);
   const b = await chromium.launch({
     executablePath: process.env.CHROME || '/usr/bin/chromium',
@@ -26,13 +28,21 @@ const uuid = (n) => '00000000-0000-4000-8000-00000000000' + n;
     page.setDefaultTimeout(5000);
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
-    let id = 2;
+    let staffLink;
+    let id = 2,
+      confirmationUrl;
     await page.route('**/*', async (route) => {
       const req = route.request(),
         url = new URL(req.url());
       if (url.origin === 'http://localhost:3000') return route.continue();
       let json;
-      if (url.pathname === '/auth/v1/token') {
+      if (url.pathname === '/auth/v1/otp') {
+        staffLink = req.postDataJSON();
+        json = {};
+      } else if (url.pathname === '/auth/v1/signup') {
+        confirmationUrl = url.searchParams.get('redirect_to');
+        json = { id: uuid(id), email: 'test@example.invalid', identities: [] };
+      } else if (url.pathname === '/auth/v1/token') {
         json = {
           access_token: 'test',
           refresh_token: 'test',
@@ -57,8 +67,17 @@ const uuid = (n) => '00000000-0000-4000-8000-00000000000' + n;
       await fill('password', 'local-only');
       await page.click('#auth button');
     };
-    await page.goto('http://localhost:3000/');
+    await page.goto('http://localhost:3000/index.html?utm_source=test#overview');
     await page.getByText('Open now').waitFor();
+    await page.click('#account');
+    await page.click('#mode');
+    await fill('email', 'test@example.invalid');
+    await fill('password', 'local-only');
+    await fill('confirm', 'local-only');
+    await page.click('#auth button');
+    await page.getByText('Verify your email', { exact: true }).waitFor();
+    assert.equal(confirmationUrl, 'http://localhost:3000/');
+    await page.keyboard.press('Escape');
     await page.click('#enter');
     await login();
     await fill('name', 'Test Participant');
@@ -81,7 +100,26 @@ const uuid = (n) => '00000000-0000-4000-8000-00000000000' + n;
     id = 1;
     await page.reload();
     await page.click('main .primary');
+    await fill('email', 'test1@example.invalid');
+    await page.click('#staff-email');
+    await page.getByText('Check your email', { exact: true }).waitFor();
+    assert.equal(staffLink.create_user, false);
+    await page.keyboard.press('Escape');
+    await page.click('main .primary');
     await login();
+    await page.locator('#dates').waitFor();
+    await fill('opens', '2020-01-01T09:05');
+    await fill('closes', '2098-12-31T21:30');
+    const datesSaved = page.waitForResponse(
+      (r) => r.url().endsWith('/rpc/fairdraw_action') && r.request().postDataJSON()?.op === 'dates',
+    );
+    await page.click('#dates button');
+    const times = await (await datesSaved).json();
+    assert.equal(Date.parse(times.opens), Date.parse('2020-01-01T08:05:00Z'));
+    assert.equal(Date.parse(times.closes), Date.parse('2098-12-31T20:30:00Z'));
+    await page.waitForFunction(
+      () => document.querySelector('[name=closes]')?.defaultValue === '2098-12-31T21:30',
+    );
     await page.click('.entry');
     await page.selectOption('[name=status]', 'eligible');
     await page.click('#review .primary');
@@ -98,7 +136,7 @@ const uuid = (n) => '00000000-0000-4000-8000-00000000000' + n;
     assert.equal(await page.innerText('#numbers'), number);
     assert.deepEqual(errors, []);
     console.log(
-      'Passed: entry, participant access, staff login, review, list publication, lock, public lookup.',
+      'Passed: signup redirect, entry, participant access, staff login, Algiers schedule, review, list publication, lock, public lookup.',
     );
   } finally {
     await b.close();

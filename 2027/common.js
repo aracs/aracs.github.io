@@ -120,6 +120,7 @@ function login(done, staff = false, signup = false) {
   popup(
     title,
     `
+    ${staff ? '' : `<p>${t('FairDraw and SAYL share sign-in. If you already have a SAYL account, use that email and password.', 'يستخدم FairDraw وSAYL حساباً مشتركاً. إذا كان لديك حساب في SAYL فاستخدم بريده الإلكتروني وكلمة مروره.')}</p>`}
     <form id="auth">
       <label>${t('Email address', 'البريد الإلكتروني')}<input type="email" name="email" dir="ltr" required autocomplete="email"></label>
       <label>${t('Password', 'كلمة المرور')}<input type="password" name="password" dir="ltr" required autocomplete="${signup ? 'new' : 'current'}-password" ${signup ? 'minlength="8"' : ''}></label>
@@ -127,9 +128,38 @@ function login(done, staff = false, signup = false) {
       <p class="error" role="alert"></p>
       <button class="btn primary">${signup ? create : sign} ${icon('arrow-right')}</button>
     </form>
-    ${staff ? '' : `<button class="link" id="mode">${signup ? t('Already registered? Sign in', 'لديك حساب؟ سجّل الدخول') : t('New here? Create an account', 'مشارك جديد؟ أنشئ حساباً')}</button>`}`,
+    ${staff ? `<button type="button" class="link" id="staff-email">${t('Email me a sign-in link', 'أرسل لي رابط تسجيل الدخول')}</button>` : `<button class="link" id="mode">${signup ? t('Already registered? Sign in', 'لديك حساب؟ سجّل الدخول') : t('New here? Create an account', 'مشارك جديد؟ أنشئ حساباً')}</button>`}`,
   );
   if (!staff) $('#mode').onclick = () => login(done, staff, !signup);
+  if (staff)
+    $('#staff-email').onclick = async (event) => {
+      const email = $('#auth').elements.email;
+      if (!email.reportValidity()) return;
+      const button = event.currentTarget;
+      const error = $('#auth .error');
+      button.disabled = true;
+      try {
+        const result = await db.auth.signInWithOtp({
+          email: email.value.trim(),
+          options: { shouldCreateUser: false, emailRedirectTo: new URL('./', location.href).href },
+        });
+        if (result.error) throw result.error;
+        popup(
+          t('Check your email', 'تحقق من بريدك'),
+          `<p>${t(
+            'Open the link in this browser, then return to the staff portal and refresh. Only authorized accounts can access entries.',
+            'افتح الرابط في هذا المتصفح، ثم عد إلى بوابة الفريق وحدّث الصفحة. لا يطّلع على المشاركات إلا المخوّلون.',
+          )}</p>`,
+        );
+      } catch {
+        error.textContent = t(
+          'Could not send the link. Check your email address or try again later.',
+          'تعذّر إرسال الرابط. تحقّق من عنوان البريد أو حاول لاحقاً.',
+        );
+      } finally {
+        button.disabled = false;
+      }
+    };
   $('#auth').onsubmit = async (e) => {
     e.preventDefault();
     const form = e.target,
@@ -146,7 +176,8 @@ function login(done, staff = false, signup = false) {
         ? await db.auth.signUp({
             email,
             password,
-            options: { emailRedirectTo: location.href.split('#')[0] },
+            // One return URL for both / and /index.html, including when visitors arrive via social links.
+            options: { emailRedirectTo: new URL('./', location.href).href },
           })
         : await db.auth.signInWithPassword({ email, password });
       if (res.error) throw res.error;

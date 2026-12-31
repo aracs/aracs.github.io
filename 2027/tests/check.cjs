@@ -7,16 +7,20 @@ require('../assets/bls.js');
 const verify = new Function(fs.readFileSync('verify.js', 'utf8') + ';return verifyProof')();
 async function main() {
   const db = new PGlite();
-  const migration =
-    'supabase/migrations/' +
-    fs.readdirSync('supabase/migrations').find((n) => n.endsWith('fairdraw.sql'));
+  const migrations = fs
+    .readdirSync('supabase/migrations')
+    .filter((n) => n.endsWith('.sql'))
+    .sort();
   const id = (n) => '00000000-0000-4000-8000-00000000000' + n;
   await db.exec(`create role anon; create role authenticated; create role service_role;
  create schema auth;create table auth.users(id uuid primary key,email text,email_confirmed_at timestamptz);
  create function auth.uid() returns uuid language sql as $$select current_setting('test.uid')::uuid$$;
  insert into auth.users select ('00000000-0000-4000-8000-00000000000'||i)::uuid,'test'||i||'@example.invalid',now() from generate_series(1,4)i;`);
-  await db.exec(fs.readFileSync(migration, 'utf8'));
-  await db.exec(`insert into fairdraw.staff values('${id(1)}','organizer'),('${id(4)}','reviewer')`);
+  for (const migration of migrations)
+    await db.exec(fs.readFileSync('supabase/migrations/' + migration, 'utf8'));
+  await db.exec(
+    `insert into fairdraw.staff values('${id(4)}','reviewer'); insert into fairdraw.first_organizer(email) values ('test1@example.invalid');update auth.users set email_confirmed_at=null where id='${id(1)}'`,
+  );
   async function as(n) {
     await db.exec(`set role authenticated;set test.uid='${id(n)}'`);
   }
@@ -38,10 +42,18 @@ async function main() {
   assert.equal((await info()).ids, null);
   await assert.rejects(act('entries'));
   await assert.rejects(db.exec('select * from fairdraw.entries'));
+  await assert.rejects(db.exec('select * from fairdraw.first_organizer'));
+  await as(1);
+  await assert.rejects(act('staff'));
+  await db.exec(`reset role; update auth.users set email_confirmed_at=now() where id='${id(1)}'`);
   await as(2);
+  assert.equal(await act('staff', { email: 'test1@example.invalid' }), null);
+  await assert.rejects(db.exec('select * from fairdraw.first_organizer'));
   await assert.rejects(act('submit', form));
   await assert.rejects(act('entries'));
   await as(1);
+  assert.equal(await act('staff'), 'organizer');
+  assert.equal(await act('staff'), 'organizer');
   await act('dates', { opens: '2020-01-01', closes: '2099-01-01' });
   await as(2);
   const first = await act('submit', form);
@@ -68,7 +80,7 @@ async function main() {
   await db.exec(
     `reset role;update fairdraw.contest set round=${b.round},draw_at=to_timestamp(1722803364),locked_at=to_timestamp(1722800000);set role service_role`,
   );
-  const proof = (await finish()).rows[0].proof;
+  const proof = await require('./rehearsal.cjs')(db, id(1), b);
   await assert.rejects(finish());
   assert.equal(proof.list_hash, locked.list_hash);
   assert.equal(proof.randomness, b.randomness);
@@ -76,6 +88,15 @@ async function main() {
   await assert.rejects(verify({ ...proof, signature: 'f'.repeat(96) }));
   await assert.rejects(verify({ ...proof, winner: 'changed' }));
   await assert.rejects(verify({ ...proof, ids: proof.ids.slice().reverse() }));
+  await db.exec('reset role');
+  assert.equal(
+    (await db.query("select count(*)::int as n from fairdraw.audit where action='organizer_claimed'"))
+      .rows[0].n,
+    1,
+  );
+  await db.exec("delete from fairdraw.staff where role='organizer'");
+  await as(1);
+  assert.equal(await act('staff'), null);
   await db.close();
   console.log(
     'Passed: roles, privacy, duplicates, review, publication, locking, beacon signature, proof, tampering and repeat draw.',
