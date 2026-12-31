@@ -1,0 +1,6 @@
+project_id = "aracs-fairdraw"
+
+[functions.fairdraw-draw]
+entrypoint = "./functions/fairdraw-draw/index.js"
+# The handler validates the user's token with Auth, then checks the organizer role.
+verify_jwt = false
