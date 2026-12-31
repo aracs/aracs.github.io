@@ -591,7 +591,7 @@ function exportCsv() {
   const cols = [
     'reference', 'submittedAt', 'guestName', 'visitDate', 'language', 'overallRating',
     'overallLabel', 'returnIntent', 'rituals', 'serviceRatings', 'averageDetailScore',
-    'note', 'allowShowcase', 'photos', 'source',
+    'note', 'allowShowcase', 'allowPhotoShowcase', 'photos', 'source',
   ];
   const cell = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
   const rows = [cols.join(',')];

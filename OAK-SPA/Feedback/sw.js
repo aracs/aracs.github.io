@@ -1,5 +1,5 @@
-/* OAK Serinity SPA — offline-capable service worker (network-first, no stale UI) */
-const CACHE = 'oak-serinity-pwa-v1';
+﻿/* OAK Serinity SPA â€” offline-capable service worker (network-first, no stale UI) */
+const CACHE = 'oak-serinity-pwa-v3';
 const SHELL = [
   './',
   './index.html',

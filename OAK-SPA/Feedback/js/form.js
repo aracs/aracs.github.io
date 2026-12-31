@@ -4,7 +4,7 @@ import {
   RITUAL_MEDIA, MAX_PHOTOS, MAX_UPLOAD_BYTES, LOCAL_STORAGE_KEY,
 } from './config.js';
 import { getOverallIconSvg, getOakLeafSvg, renderLeafRowHtml } from './icons.js';
-import { compressImageSource, createSamplePhoto } from './photos.js';
+import { compressImageSource } from './photos.js';
 import { submitFeedback } from './client.js';
 import {
   escapeHtml, getTodayISO, formatDisplayDate, generateReference,
@@ -18,7 +18,6 @@ const state = {
   returnIntent: null,
   serviceRatings: {},
   souvenirPhotos: [],
-  sampleCursor: 0,
   lastSubmittedEntry: null,
   submitting: false,
 };
@@ -35,21 +34,21 @@ const dom = {
   overallScale: document.getElementById('overallScale'),
   overallSelectedText: document.getElementById('overallSelectedText'),
   returnOptions: document.getElementById('returnOptions'),
+  facilityRatingsContainer: document.getElementById('facilityRatingsContainer'),
   serviceRatingsContainer: document.getElementById('serviceRatingsContainer'),
   guestNote: document.getElementById('guestNote'),
   noteCharCount: document.getElementById('noteCharCount'),
   guestName: document.getElementById('guestName'),
   visitDate: document.getElementById('visitDate'),
   allowShowcase: document.getElementById('allowShowcase'),
+  allowPhotoShowcase: document.getElementById('allowPhotoShowcase'),
   photoDropzone: document.getElementById('photoDropzone'),
   photoInput: document.getElementById('photoInput'),
-  generateSamplePhotoBtn: document.getElementById('generateSamplePhotoBtn'),
   photoErrorMsg: document.getElementById('photoErrorMsg'),
   photoGalleryWrapper: document.getElementById('photoGalleryWrapper'),
   photoGalleryGrid: document.getElementById('photoGalleryGrid'),
   photoCountBadge: document.getElementById('photoCountBadge'),
   addMorePhotoBtn: document.getElementById('addMorePhotoBtn'),
-  addAnotherSampleBtn: document.getElementById('addAnotherSampleBtn'),
   submitFeedbackBtn: document.getElementById('submitFeedbackBtn'),
   submitBtnText: document.getElementById('submitBtnText'),
   receiptSection: document.getElementById('receiptSection'),
@@ -180,45 +179,57 @@ function renderReturnOptions() {
   });
 }
 
-function renderServiceRatings() {
-  const services = t('services');
+function renderRatingRows(items, container, variant) {
   const overallOpts = t('overallOptions');
-  dom.serviceRatingsContainer.innerHTML = '';
+  container.innerHTML = '';
 
-  services.forEach((service) => {
-    const currentVal = state.serviceRatings[service.id] || 0;
+  items.forEach((item, index) => {
+    const currentVal = state.serviceRatings[item.id] || 0;
+    const isCard = variant === 'card';
     const row = document.createElement('div');
-    row.className = 'py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4';
+    row.className = isCard ? 'facility-card' : 'service-rating-row';
+    if (currentVal) row.classList.add('is-rated');
 
-    const info = document.createElement('div');
-    info.className = 'space-y-0.5';
-    info.innerHTML = `
-      <p class="text-sm font-medium text-espresso">${service.title}</p>
-      <p class="text-xs text-bark font-light">${service.desc}</p>`;
+    const top = document.createElement('div');
+    top.className = isCard ? 'facility-card-head' : 'service-row-info';
+
+    if (isCard) {
+      const numeral = String(index + 1).padStart(2, '0');
+      top.innerHTML = `
+        <div class="facility-card-index" aria-hidden="true">${numeral}</div>
+        <div class="facility-card-copy">
+          <p class="facility-card-title">${escapeHtml(item.title)}</p>
+          <p class="facility-card-desc">${escapeHtml(item.desc)}</p>
+        </div>`;
+    } else {
+      top.innerHTML = `
+        <p class="service-row-title">${escapeHtml(item.title)}</p>
+        <p class="service-row-desc">${escapeHtml(item.desc)}</p>`;
+    }
 
     const controlsWrap = document.createElement('div');
-    controlsWrap.className = 'flex items-center justify-between sm:justify-end gap-3 shrink-0';
+    controlsWrap.className = isCard ? 'facility-card-rate' : 'service-row-rate';
 
     const statusTag = document.createElement('span');
-    statusTag.className = 'text-xs font-serif italic text-sage min-w-[64px] sm:text-right';
-    statusTag.textContent = currentVal ? (overallOpts.find((o) => o.value === currentVal) || {}).label || '' : '';
+    statusTag.className = isCard ? 'facility-rate-status' : 'service-rate-status';
+    statusTag.textContent = currentVal ? (overallOpts.find((o) => o.value === currentVal) || {}).label || '' : (isCard ? '\u2014' : '');
 
     const controls = document.createElement('div');
-    controls.className = 'flex items-center gap-1.5 shrink-0';
+    controls.className = isCard ? 'leaf-scale leaf-scale--card' : 'leaf-scale leaf-scale--row';
     controls.setAttribute('role', 'radiogroup');
-    controls.setAttribute('aria-label', service.title);
+    controls.setAttribute('aria-label', item.title);
 
     const buttons = [];
     const applyPreview = (previewVal) => {
       const effective = previewVal || currentVal;
       const previewOpt = overallOpts.find((o) => o.value === effective);
-      statusTag.textContent = previewOpt ? previewOpt.label : '';
+      statusTag.textContent = previewOpt ? previewOpt.label : (isCard ? '\u2014' : '');
+      statusTag.classList.toggle('is-active', !!effective);
       buttons.forEach((b, idx) => {
         const isFilled = idx + 1 <= effective;
         b.innerHTML = getOakLeafSvg(isFilled, 'w-5 h-5');
-        b.className = isFilled
-          ? 'w-10 h-10 sm:w-9 sm:h-9 rounded-full border border-oak/25 bg-sage-soft/75 text-oak transition-all duration-200 flex items-center justify-center hover:scale-105 focus:outline-none focus:ring-1 focus:ring-oak'
-          : 'w-10 h-10 sm:w-9 sm:h-9 rounded-full border border-sand/90 bg-linen/70 text-bark/75 hover:border-oak/60 hover:text-oak transition-all duration-200 flex items-center justify-center hover:scale-105 focus:outline-none focus:ring-1 focus:ring-oak';
+        b.classList.toggle('is-filled', isFilled);
+        b.classList.toggle('is-idle', !isFilled);
       });
     };
 
@@ -226,30 +237,39 @@ function renderServiceRatings() {
       const optMeta = overallOpts.find((o) => o.value === score);
       const leafBtn = document.createElement('button');
       leafBtn.type = 'button';
+      leafBtn.className = 'leaf-rate-btn is-idle';
       leafBtn.setAttribute('role', 'radio');
       leafBtn.setAttribute('aria-checked', String(score === currentVal));
-      leafBtn.setAttribute('aria-label', `${service.title}: ${optMeta ? optMeta.label : score}`);
+      leafBtn.setAttribute('aria-label', `${item.title}: ${optMeta ? optMeta.label : score}`);
       leafBtn.setAttribute('title', optMeta ? optMeta.label : '');
       leafBtn.addEventListener('mouseenter', () => applyPreview(score));
       leafBtn.addEventListener('focus', () => applyPreview(score));
       leafBtn.addEventListener('click', () => {
-        if (state.serviceRatings[service.id] === score) delete state.serviceRatings[service.id];
-        else state.serviceRatings[service.id] = score;
-        renderServiceRatings();
+        if (state.serviceRatings[item.id] === score) delete state.serviceRatings[item.id];
+        else state.serviceRatings[item.id] = score;
+        renderRatingRows(items, container, variant);
       });
       buttons.push(leafBtn);
       controls.appendChild(leafBtn);
     }
     controls.addEventListener('mouseleave', () => applyPreview(0));
-    controls.addEventListener('focusout', () => applyPreview(0));
+    controls.addEventListener('focusout', (e) => { if (!controls.contains(e.relatedTarget)) applyPreview(0); });
     applyPreview(0);
 
-    controlsWrap.appendChild(statusTag);
     controlsWrap.appendChild(controls);
-    row.appendChild(info);
+    controlsWrap.appendChild(statusTag);
+    row.appendChild(top);
     row.appendChild(controlsWrap);
-    dom.serviceRatingsContainer.appendChild(row);
+    container.appendChild(row);
   });
+}
+
+function renderFacilityRatings() {
+  renderRatingRows(t('facilities'), dom.facilityRatingsContainer, 'card');
+}
+
+function renderServiceRatings() {
+  renderRatingRows(t('services'), dom.serviceRatingsContainer, 'row');
 }
 
 /* -------------------- Souvenir photos & compression --------------------- */
@@ -292,23 +312,6 @@ async function processImageFiles(fileList) {
   }
 }
 
-async function addSampleSouvenirPrint() {
-  clearPhotoError();
-  if (state.souvenirPhotos.length >= MAX_PHOTOS) {
-    showPhotoError(t('errorPhotoLimit'));
-    return;
-  }
-  try {
-    const photo = await createSamplePhoto(state.sampleCursor, state.lang);
-    state.sampleCursor += 1;
-    addSouvenirPhoto(photo);
-    showToast(t('sampleToast'));
-  } catch (err) {
-    console.warn('Sample photo failed:', err);
-    showPhotoError(t('errorPhotoType'));
-  }
-}
-
 function addSouvenirPhoto(photo) {
   if (state.souvenirPhotos.length >= MAX_PHOTOS) return;
   state.souvenirPhotos.push(photo);
@@ -343,7 +346,6 @@ function renderPhotoGallery() {
 
   const atLimit = count >= MAX_PHOTOS;
   dom.addMorePhotoBtn.classList.toggle('hidden', atLimit);
-  dom.addAnotherSampleBtn.classList.toggle('hidden', atLimit);
 
   const dateLabel = formatDisplayDate(dom.visitDate.value, state.lang);
   dom.photoGalleryGrid.innerHTML = '';
@@ -408,7 +410,7 @@ async function handleSubmit(event) {
     return;
   }
 
-  const servicesList = t('services');
+  const servicesList = [...t('facilities'), ...t('services')];
   const ratedScores = Object.values(state.serviceRatings);
   const averageDetailScore = ratedScores.length
     ? Number((ratedScores.reduce((a, b) => a + b, 0) / ratedScores.length).toFixed(1))
@@ -435,6 +437,7 @@ async function handleSubmit(event) {
     averageDetailScore,
     note: dom.guestNote.value.trim(),
     allowShowcase: dom.allowShowcase.checked,
+    allowPhotoShowcase: dom.allowPhotoShowcase.checked,
   };
 
   setSubmitting(true);
@@ -571,11 +574,13 @@ function resetFormForNewTest() {
   dom.guestName.value = '';
   dom.visitDate.value = getTodayISO();
   dom.allowShowcase.checked = false;
+  dom.allowPhotoShowcase.checked = false;
   hideFormError();
 
   renderRitualChips();
   renderOverallScale();
   renderReturnOptions();
+  renderFacilityRatings();
   renderServiceRatings();
 
   dom.receiptSection.classList.add('hidden');
@@ -660,6 +665,7 @@ function applyLanguage(lang) {
   renderRitualChips();
   renderOverallScale();
   renderReturnOptions();
+  renderFacilityRatings();
   renderServiceRatings();
   renderPhotoGallery();
 
@@ -690,10 +696,7 @@ function bindEvents() {
   });
   dom.visitDate.addEventListener('change', renderPhotoGallery);
 
-  dom.photoDropzone.addEventListener('click', (e) => {
-    if (e.target.closest('#generateSamplePhotoBtn')) return;
-    dom.photoInput.click();
-  });
+  dom.photoDropzone.addEventListener('click', () => dom.photoInput.click());
   dom.photoDropzone.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
@@ -724,12 +727,7 @@ function bindEvents() {
     }
   });
 
-  dom.generateSamplePhotoBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    addSampleSouvenirPrint();
-  });
   dom.addMorePhotoBtn.addEventListener('click', () => dom.photoInput.click());
-  dom.addAnotherSampleBtn.addEventListener('click', addSampleSouvenirPrint);
 
   dom.form.addEventListener('submit', handleSubmit);
   dom.newEntryBtn.addEventListener('click', resetFormForNewTest);

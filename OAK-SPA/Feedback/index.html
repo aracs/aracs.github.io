@@ -62,7 +62,7 @@
 
         <button type="button" id="openArchiveBtn" class="inline-flex items-center gap-1.5 rounded-full border border-sand bg-paper px-3 py-1.5 text-xs text-oak hover:border-oak transition-colors min-h-[34px]">
           <span class="w-1.5 h-1.5 rounded-full bg-sage"></span>
-          <span data-i18n="archiveBtn">Test Log</span>
+          <span data-i18n="archiveBtn">Saved Reflections</span>
           <span id="archiveCount" class="text-bark font-medium">(0)</span>
         </button>
       </div>
@@ -72,49 +72,60 @@
   <main id="top" class="flex-1 w-full max-w-3xl mx-auto px-5 sm:px-8 py-10 sm:py-16">
 
     <!-- Editorial intro -->
-    <section id="introSection" class="mb-12 sm:mb-16 border-b border-sand pb-10">
-      <div class="flex items-center gap-3 text-[11px] uppercase tracking-[0.22em] text-bark mb-4">
-        <span data-i18n="eyebrow">Guestbook &amp; Impressions</span>
-        <span class="h-px w-8 bg-sand"></span>
-        <span data-i18n="testBadge">Preview Edition</span>
-      </div>
-      <h1 class="font-serif text-4xl sm:text-5xl font-normal text-espresso tracking-tight leading-[1.12] mb-4" data-i18n="heroTitle">
-        How did stillness feel today?
-      </h1>
-      <p class="text-sm sm:text-base text-bark leading-relaxed max-w-xl font-light" data-i18n="heroSubtitle">
-        Thank you for spending time within OAK Serinity SPA. Share a quiet reflection on your treatments, the atmosphere, and—if you wish—leave a souvenir photograph from your visit.
-      </p>
-
-      <div class="mt-8 grid grid-cols-1 sm:grid-cols-12 gap-3.5 sm:gap-4">
-        <figure class="sm:col-span-8 group overflow-hidden rounded-2xl border border-sand bg-paper p-2 shadow-paper">
-          <div class="aspect-[16/10] w-full overflow-hidden rounded-xl bg-stone">
-            <img
-              src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=85"
-              onerror="this.onerror=null;this.src='https://placehold.co/960x600/EAE4DA/2D2722?text=OAK+Serinity+Sanctuary';"
-              alt="OAK Serinity SPA calm stone sanctuary"
-              class="w-full h-full object-cover sepia-[.06] contrast-[.98] transition-transform duration-700 group-hover:scale-[1.02]"
-            />
+    <section id="introSection" class="space-y-8">
+      <div class="hero-shell">
+        <div class="hero-copy">
+          <div class="flex items-center gap-3 text-[11px] uppercase tracking-[0.22em] text-bark mb-5">
+            <span class="hero-eyebrow-line" aria-hidden="true"></span>
+            <span data-i18n="eyebrow">YOUR WELLNESS EXPERIENCE</span>
           </div>
-          <figcaption class="flex items-center justify-between px-2 pt-2.5 pb-1 text-[11px] tracking-[0.14em] uppercase text-bark">
-            <span data-i18n="heroImg1Caption">Warm Stone &amp; Cedar Suite</span>
-            <span class="font-serif italic normal-case tracking-normal text-xs text-oak/80">I</span>
-          </figcaption>
-        </figure>
-
-        <figure class="sm:col-span-4 group overflow-hidden rounded-2xl border border-sand bg-paper p-2 shadow-paper flex flex-col">
-          <div class="aspect-[16/10] sm:aspect-auto sm:flex-1 w-full overflow-hidden rounded-xl bg-stone">
-            <img
-              src="https://images.unsplash.com/photo-1601823984263-b87b59798b70?auto=format&fit=crop&w=900&q=85"
-              onerror="this.onerror=null;this.src='https://placehold.co/600x600/E7ECE6/2D2722?text=Herbal+Infusion+Lounge';"
-              alt="Ceramic herbal tea infusion at OAK Serinity SPA"
-              class="w-full h-full object-cover sepia-[.08] contrast-[.98] transition-transform duration-700 group-hover:scale-[1.02]"
-            />
+          <h1 class="font-serif text-4xl sm:text-5xl font-normal text-espresso tracking-tight leading-[1.08] mb-5" data-i18n="heroTitle">
+            Every detail matters to us.
+          </h1>
+          <p class="text-sm sm:text-[15px] text-bark leading-[1.85] max-w-xl font-light" data-i18n="heroSubtitle">
+            Thank you for choosing Serenity Oak Spa. We invite you to share your impressions of your visit. Your feedback is invaluable in helping us refine our services and create an exceptional wellness experience, tailored to your expectations.
+          </p>
+          <div class="hero-signature" aria-hidden="true">
+            <span class="hero-signature-rule"></span>
+            <span class="hero-signature-mark">Serenity Oak Spa</span>
           </div>
-          <figcaption class="flex items-center justify-between px-2 pt-2.5 pb-1 text-[11px] tracking-[0.14em] uppercase text-bark">
-            <span data-i18n="heroImg2Caption">Botanical Lounge</span>
-            <span class="font-serif italic normal-case tracking-normal text-xs text-oak/80">II</span>
-          </figcaption>
-        </figure>
+        </div>
+
+        <div class="hero-mosaic" aria-label="Serenity Oak Spa atmosphere">
+          <figure class="hero-frame hero-frame--primary group">
+            <div class="hero-media">
+              <img
+                src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1400&q=85"
+                onerror="this.onerror=null;this.src='https://placehold.co/1200x900/EAE4DA/2D2722?text=The+Art+of+Massage';"
+                alt="OAK Serinity SPA - The art of massage"
+                class="hero-img"
+                loading="eager"
+              />
+              <div class="hero-media-sheen" aria-hidden="true"></div>
+            </div>
+            <figcaption class="hero-caption">
+              <span class="hero-caption-index">I</span>
+              <span class="hero-caption-text" data-i18n="heroImg1Caption">THE ART OF MASSAGE</span>
+            </figcaption>
+          </figure>
+
+          <figure class="hero-frame hero-frame--secondary group">
+            <div class="hero-media">
+              <img
+                src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=900&q=85"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x1000/E7ECE6/2D2722?text=A+Moment+of+Pure+Serenity';"
+                alt="A serene spa wellness moment at OAK Serinity SPA"
+                class="hero-img"
+                loading="lazy"
+              />
+              <div class="hero-media-sheen" aria-hidden="true"></div>
+            </div>
+            <figcaption class="hero-caption">
+              <span class="hero-caption-index">II</span>
+              <span class="hero-caption-text" data-i18n="heroImg2Caption">A MOMENT OF PURE SERENITY</span>
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -163,19 +174,47 @@
         </div>
       </section>
 
-      <!-- 02 Detail ratings -->
-      <section aria-labelledby="sec2-heading" class="space-y-6">
+      <!-- 02 Spa elements & service impressions -->
+      <section aria-labelledby="sec2-heading" class="space-y-10">
         <div class="flex items-baseline justify-between border-b border-sand/70 pb-3">
           <h2 id="sec2-heading" class="font-serif text-2xl sm:text-3xl text-espresso font-normal">
             <span class="italic text-bark mr-2.5 text-xl">02</span>
-            <span data-i18n="sec2Title">Impressions by Detail</span>
+            <span data-i18n="sec2Title">Spa Elements &amp; Service Impressions</span>
           </h2>
-          <span class="text-[11px] uppercase tracking-[0.18em] text-bark" data-i18n="scaleLegend">Tap leaves to rate</span>
+          <span class="text-[11px] uppercase tracking-[0.18em] text-bark scale-legend-desktop" data-i18n="scaleLegend">Tap leaves to rate</span>
         </div>
-        <p class="text-xs sm:text-sm text-bark font-light" data-i18n="sec2Hint">
-          Tap the oak leaves to rate each aspect you experienced. You may skip any line that did not apply.
-        </p>
-        <div id="serviceRatingsContainer" class="divide-y divide-sand/70 rounded-2xl border border-sand bg-paper px-5 sm:px-7 shadow-paper"></div>
+
+        <div class="space-y-5">
+          <div class="flex items-start justify-between gap-4 flex-wrap">
+            <div class="max-w-md">
+              <p class="text-[10px] uppercase tracking-[0.2em] text-clay mb-1.5">The Ritual Spaces</p>
+              <h3 class="font-serif text-xl sm:text-2xl text-espresso font-normal" data-i18n="facilitiesTitle">Spa Facilities &amp; Experiences</h3>
+              <p class="text-xs sm:text-sm text-bark mt-2 leading-relaxed" data-i18n="facilitiesHint">Tap the oak leaves to rate each facility you visited. Skip any you did not use.</p>
+            </div>
+            <div class="rating-legend" aria-hidden="true">
+              <span class="rating-legend-leaf"></span>
+              <span class="text-[10px] uppercase tracking-[0.16em] text-bark" data-i18n="scaleLegend">Tap leaves to rate</span>
+            </div>
+          </div>
+          <div id="facilityRatingsContainer" class="facility-grid"></div>
+        </div>
+
+        <div class="ritual-divider" aria-hidden="true">
+          <span class="ritual-divider-line"></span>
+          <span class="ritual-divider-gem"></span>
+          <span class="ritual-divider-line"></span>
+        </div>
+
+        <div class="space-y-5">
+          <div class="max-w-md">
+            <p class="text-[10px] uppercase tracking-[0.2em] text-clay mb-1.5">The Human Touch</p>
+            <h3 class="font-serif text-xl sm:text-2xl text-espresso font-normal" data-i18n="servicesTitle">Service &amp; Atmosphere</h3>
+            <p class="text-xs sm:text-sm text-bark mt-2 leading-relaxed" data-i18n="sec2Hint">
+              Tap the oak leaves to rate each aspect you experienced. You may skip any line that did not apply.
+            </p>
+          </div>
+          <div id="serviceRatingsContainer" class="service-rating-list"></div>
+        </div>
       </section>
 
       <!-- 03 Written note & guest details -->
@@ -231,13 +270,13 @@
         <div class="flex items-baseline justify-between border-b border-sand/70 pb-3">
           <h2 id="sec4-heading" class="font-serif text-2xl sm:text-3xl text-espresso font-normal">
             <span class="italic text-bark mr-2.5 text-xl">04</span>
-            <span data-i18n="sec4Title">Souvenir Photographs</span>
+            <span data-i18n="sec4Title">Precious Moments</span>
           </h2>
           <span class="text-[11px] uppercase tracking-[0.18em] text-bark" data-i18n="optionalTest">Optional · Up to 3 Photos</span>
         </div>
 
         <p class="text-xs sm:text-sm text-bark font-light leading-relaxed" data-i18n="sec4Hint">
-          Captured a calm corner, your herbal tea, or a quiet post-spa glow? Attach up to 3 photographs to frame them as keepsake prints on your submission card. Photos are compressed and securely uploaded to the OAK guestbook.
+          Every wellness interlude deserves a keepsake. Share up to three photographs that capture the cherished moments of your experience at Serenity Oak Spa.
         </p>
 
         <div id="photoDropzone" tabindex="0" role="button" aria-label="Upload souvenir photographs"
@@ -254,13 +293,13 @@
           <p class="text-sm font-medium text-espresso mb-1" data-i18n="dropTitle">Tap to choose photos, or drop them here</p>
           <p class="text-xs text-bark mb-5" data-i18n="dropHint">Up to 3 images · JPG, PNG or WEBP · Compressed before upload</p>
 
-          <div class="flex flex-wrap items-center justify-center gap-2.5">
-            <span class="inline-flex items-center rounded-full bg-oak text-paper px-4 py-2 text-xs font-medium tracking-wide group-hover:bg-espresso transition-colors" data-i18n="choosePhotoBtn">Select Photographs</span>
-            <button type="button" id="generateSamplePhotoBtn"
-              class="inline-flex items-center rounded-full border border-sand bg-linen px-4 py-2 text-xs font-medium text-oak hover:border-oak transition-colors"
-              data-i18n="samplePhotoBtn">Add Test Souvenir Print</button>
-          </div>
+          <span class="inline-flex items-center rounded-full bg-oak text-paper px-5 py-2.5 text-xs font-medium tracking-wide group-hover:bg-espresso transition-colors" data-i18n="choosePhotoBtn">Add My Souvenirs</span>
         </div>
+
+        <label class="flex items-start gap-3.5 cursor-pointer rounded-xl border border-sand/80 bg-paper/70 p-4 hover:border-oak transition-colors">
+          <input type="checkbox" id="allowPhotoShowcase" class="mt-0.5 h-4 w-4 rounded border-sand text-oak accent-oak focus:ring-oak cursor-pointer" />
+          <span class="text-xs sm:text-sm text-bark leading-relaxed" data-i18n="photoConsentTitle">I authorize the sharing of my photos in the Spa Guestbook.</span>
+        </label>
 
         <p id="photoErrorMsg" class="hidden text-xs text-clay"></p>
 
@@ -275,7 +314,6 @@
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <button type="button" id="addMorePhotoBtn" class="rounded-full border border-sand bg-paper px-3.5 py-2 text-xs font-medium text-oak hover:border-oak transition-colors min-h-[36px]" data-i18n="addAnotherPhoto">+ Add Photo</button>
-              <button type="button" id="addAnotherSampleBtn" class="rounded-full border border-sand bg-linen px-3.5 py-2 text-xs font-medium text-bark hover:text-oak hover:border-oak transition-colors min-h-[36px]" data-i18n="addSampleShort">+ Test Print</button>
             </div>
           </div>
           <div id="photoGalleryGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
@@ -329,7 +367,7 @@
 
       <div class="flex flex-wrap items-center justify-center gap-3 pt-2 no-print">
         <button type="button" id="newEntryBtn" class="rounded-full bg-oak hover:bg-espresso text-paper px-7 py-3 text-sm font-medium transition-colors min-h-[46px]" data-i18n="submitAnother">Leave Another Reflection</button>
-        <button type="button" id="receiptOpenArchiveBtn" class="rounded-full border border-sand bg-paper hover:border-oak text-oak px-6 py-3 text-sm font-medium transition-colors min-h-[46px]" data-i18n="viewAllTests">View Test Log</button>
+        <button type="button" id="receiptOpenArchiveBtn" class="rounded-full border border-sand bg-paper hover:border-oak text-oak px-6 py-3 text-sm font-medium transition-colors min-h-[46px]" data-i18n="viewAllTests">View Guestbook</button>
       </div>
     </section>
 
