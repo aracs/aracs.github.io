@@ -35,6 +35,8 @@ const states = {
   duplicate: t('Duplicate', 'مشاركة مكررة'),
 };
 const labels = {
+  email: t('Email address', 'البريد الإلكتروني'),
+  phone: t('Mobile number', 'رقم الهاتف المحمول'),
   name: t('Full name', 'الاسم الكامل'),
   city: t('Wilaya or location', 'الولاية أو مكان الإقامة'),
   instagram: t('Instagram username', 'اسم المستخدم على إنستغرام'),
@@ -112,102 +114,37 @@ async function signOut() {
   location.reload();
 }
 const action = (op, payload = {}) => rpc('action', { op, payload });
-function login(done, staff = false, signup = false) {
+function projectLogin(done, title = t('Staff sign in', 'دخول الفريق')) {
   if (!db) return popup(t('Sign in', 'تسجيل الدخول'), `<p>${offline}</p>`);
-  const sign = t('Sign in', 'تسجيل الدخول'),
-    create = t('Create account', 'إنشاء حساب');
-  const title = staff ? t('Staff sign in', 'دخول الفريق') : signup ? create : sign;
   popup(
     title,
     `
-    ${staff ? '' : `<p>${t('FairDraw and SAYL share sign-in. If you already have a SAYL account, use that email and password.', 'يستخدم FairDraw وSAYL حساباً مشتركاً. إذا كان لديك حساب في SAYL فاستخدم بريده الإلكتروني وكلمة مروره.')}</p>`}
     <form id="auth">
-      <label>${t('Email address', 'البريد الإلكتروني')}<input type="email" name="email" dir="ltr" required autocomplete="email"></label>
-      <label>${t('Password', 'كلمة المرور')}<input type="password" name="password" dir="ltr" required autocomplete="${signup ? 'new' : 'current'}-password" ${signup ? 'minlength="8"' : ''}></label>
-      ${signup ? `<small>${t('Use at least 8 characters.', 'استخدم ثمانية أحرف على الأقل.')}</small><label>${t('Confirm password', 'تأكيد كلمة المرور')}<input type="password" name="confirm" dir="ltr" required autocomplete="new-password"></label>` : ''}
+      <label>${labels.email}<input type="email" name="email" dir="ltr" required autocomplete="username"></label>
+      <label>${t('Password', 'كلمة المرور')}<input type="password" name="password" required dir="ltr" autocomplete="current-password"></label>
       <p class="error" role="alert"></p>
-      <button class="btn primary">${signup ? create : sign} ${icon('arrow-right')}</button>
-    </form>
-    ${staff ? `<button type="button" class="link" id="staff-email">${t('Email me a sign-in link', 'أرسل لي رابط تسجيل الدخول')}</button>` : `<button class="link" id="mode">${signup ? t('Already registered? Sign in', 'لديك حساب؟ سجّل الدخول') : t('New here? Create an account', 'مشارك جديد؟ أنشئ حساباً')}</button>`}`,
+      <button class="btn primary">${t('Sign in', 'تسجيل الدخول')} ${icon('arrow-right')}</button>
+    </form>`,
   );
-  if (!staff) $('#mode').onclick = () => login(done, staff, !signup);
-  if (staff)
-    $('#staff-email').onclick = async (event) => {
-      const email = $('#auth').elements.email;
-      if (!email.reportValidity()) return;
-      const button = event.currentTarget;
-      const error = $('#auth .error');
-      button.disabled = true;
-      try {
-        const result = await db.auth.signInWithOtp({
-          email: email.value.trim(),
-          options: { shouldCreateUser: false, emailRedirectTo: new URL('./', location.href).href },
-        });
-        if (result.error) throw result.error;
-        popup(
-          t('Check your email', 'تحقق من بريدك'),
-          `<p>${t(
-            'Open the link in this browser, then return to the staff portal and refresh. Only authorized accounts can access entries.',
-            'افتح الرابط في هذا المتصفح، ثم عد إلى بوابة الفريق وحدّث الصفحة. لا يطّلع على المشاركات إلا المخوّلون.',
-          )}</p>`,
-        );
-      } catch {
-        error.textContent = t(
-          'Could not send the link. Check your email address or try again later.',
-          'تعذّر إرسال الرابط. تحقّق من عنوان البريد أو حاول لاحقاً.',
-        );
-      } finally {
-        button.disabled = false;
-      }
-    };
   $('#auth').onsubmit = async (e) => {
     e.preventDefault();
     const form = e.target,
-      button = form.querySelector('button'),
-      error = form.querySelector('.error');
-    const { email, password, confirm } = Object.fromEntries(new FormData(form));
-    if (signup && password !== confirm) {
-      error.textContent = t('Passwords do not match.', 'كلمتا المرور غير متطابقتين.');
-      return;
-    }
+      button = form.querySelector('button');
     button.disabled = true;
     try {
-      const res = signup
-        ? await db.auth.signUp({
-            email,
-            password,
-            // One return URL for both / and /index.html, including when visitors arrive via social links.
-            options: { emailRedirectTo: new URL('./', location.href).href },
-          })
-        : await db.auth.signInWithPassword({ email, password });
-      if (res.error) throw res.error;
-      if (!res.data.session) {
-        popup(
-          t('Verify your email', 'تحقق من بريدك'),
-          `<p>${t('Use the confirmation link in your inbox, then return here to sign in. If you already have an account, sign in with your existing password.', 'افتح رابط التأكيد في بريدك ثم عُد لتسجيل الدخول. إذا كان لديك حساب، استخدم كلمة المرور الحالية.')}</p><button class="btn primary" id="back-login">${sign}</button>`,
-        );
-        $('#back-login').onclick = () => login(done, staff);
-        return;
-      }
-      user = res.data.user;
+      const { data, error } = await db.auth.signInWithPassword(Object.fromEntries(new FormData(form)));
+      if (error || !data.session) throw error;
+      user = data.user;
       panel.close();
       done();
     } catch (err) {
-      error.textContent =
-        err.status === 429
+      form.querySelector('.error').textContent =
+        err?.status === 429
           ? t(
               'Too many attempts. Please wait before trying again.',
               'محاولات كثيرة. انتظر قبل إعادة المحاولة.',
             )
-          : signup
-            ? t(
-                'Could not register. Check the email and password or try again later.',
-                'تعذر التسجيل. تحقق من البيانات أو حاول لاحقاً.',
-              )
-            : t(
-                'Check your email, password and email confirmation.',
-                'تحقق من البريد وكلمة المرور وتأكيد الحساب.',
-              );
+          : t('Check your email and password.', 'تحقق من البريد وكلمة المرور.');
     } finally {
       button.disabled = false;
     }
