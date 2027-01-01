@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoChip | Recruitment Protocol</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="https://ia600705.us.archive.org/9/items/neo-chip-new/NeoChip_new%281%29.png" type="image/png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- html2canvas for PNG Export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        n_dark: '#050510',
+                        n_cyan: '#00c3ff',
+                        n_purple: '#9f00ff',
+                        n_red: '#ff0055'
+                    },
+                    fontFamily: {
+                        orbitron: ['Orbitron', 'sans-serif'],
+                        rajdhani: ['Rajdhani', 'sans-serif'],
+                        mono: ['"Share Tech Mono"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050510;
+            color: #e0e0e0;
+            font-family: 'Rajdhani', sans-serif;
+            overflow-x: hidden;
+            cursor: crosshair;
+        }
+
+        .glass-panel {
+            background: rgba(10, 15, 30, 0.6);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(0, 195, 255, 0.2);
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+        }
+
+        /* --- Scanline Animation --- */
+        .scanline {
+            width: 100%;
+            height: 100px;
+            z-index: 5;
+            background: linear-gradient(0deg, rgba(0, 195, 255, 0) 0%, rgba(0, 195, 255, 0.1) 50%, rgba(0, 195, 255, 0) 100%);
+            position: fixed;
+            top: -100px;
+            left: 0;
+            pointer-events: none;
+            animation: scan 4s linear infinite;
+        }
+        @keyframes scan {
+            0% { top: -100px; }
+            100% { top: 100vh; }
+        }
+
+        /* --- Glitch Headline --- */
+        .glitch-recruit {
+            position: relative;
+            animation: text-pulse 2s infinite;
+        }
+        @keyframes text-pulse {
+            0%, 100% { text-shadow: 0 0 10px rgba(0, 195, 255, 0.5); }
+            50% { text-shadow: 0 0 20px rgba(0, 195, 255, 0.8), 0 0 30px rgba(159, 0, 255, 0.4); }
+        }
+
+        /* --- Perspective Path Cards --- */
+        .path-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            perspective: 1000px;
+        }
+        .path-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: #00c3ff;
+            box-shadow: 0 15px 40px rgba(0, 195, 255, 0.2);
+        }
+
+        /* --- Cyber Button --- */
+        .cyber-btn {
+            position: relative;
+            padding: 15px 30px;
+            font-family: 'Share Tech Mono', monospace;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #00c3ff;
+            background: transparent;
+            border: 1px solid #00c3ff;
+            clip-path: polygon(15% 0, 100% 0, 100% 70%, 85% 100%, 0 100%, 0 30%);
+            transition: 0.3s;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .cyber-btn:hover {
+            background: #00c3ff;
+            color: #050510;
+            box-shadow: 0 0 20px #00c3ff;
+        }
+        .cyber-btn-red {
+            color: #ff0055;
+            border-color: #ff0055;
+        }
+        .cyber-btn-red:hover {
+            background: #ff0055;
+            color: #fff;
+            box-shadow: 0 0 20px #ff0055;
+        }
+
+        /* --- Background Animation --- */
+        #bg-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+        }
+
+        .typewriter-line::after {
+            content: '_';
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        .qr-container {
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(0, 0, 0, 0.5);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+        }
+
+        /* --- Optimized A4 Export Styling --- */
+        #export-container {
+            position: fixed;
+            left: -9999px; /* Far off-screen */
+            top: 0;
+            width: 800px;
+            height: 1131px; /* Precise A4 Ratio */
+            background-color: #050510;
+            color: #e0e0e0;
+            z-index: -9999;
+            display: block; /* Important for capture */
+        }
+
+        .print-canvas {
+            width: 100%;
+            height: 100%;
+            padding: 70px 60px; /* Refined uniform margins to prevent overflow */
+            display: flex;
+            flex-direction: column;
+            background-image: radial-gradient(circle at top right, rgba(0, 195, 255, 0.1) 0%, transparent 40%);
+            border: 1px solid rgba(0, 195, 255, 0.1); /* Subtle printable edge */
+            box-sizing: border-box;
+        }
+
+        #export-btn {
+            background: rgba(0, 195, 255, 0.1);
+            border: 1px solid #00c3ff;
+            color: #00c3ff;
+            box-shadow: 0 0 15px rgba(0, 195, 255, 0.2);
+        }
+        #export-btn:hover {
+            background: #00c3ff;
+            color: #050510;
+        }
+
+    </style>
+</head>
+<body class="no-select">
+
+    <!-- Global Audio -->
+    <audio id="audio-hover" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3" preload="auto"></audio>
+
+    <!-- Visual Effects -->
+    <div class="scanline"></div>
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Export Action Button -->
+    <button id="export-btn" class="fixed top-6 right-6 z-[60] px-6 py-3 font-mono text-sm transition-all uppercase tracking-widest flex items-center gap-2 rounded-sm">
+        <i class="fas fa-print"></i> Export Flyer (.PNG)
+    </button>
+
+    <!-- Main Container -->
+    <div class="min-h-screen flex flex-col items-center justify-center py-12 px-6 lg:px-24">
+        
+        <!-- Branding Header -->
+        <header class="mb-12 text-center">
+            <img src="https://ia600705.us.archive.org/9/items/neo-chip-new/NeoChip_new%281%29.png" alt="NeoChip" class="w-20 mx-auto mb-4 drop-shadow-[0_0_15px_rgba(0,195,255,0.5)]">
+            <p class="font-mono text-n_cyan tracking-[0.3em] uppercase text-xs">Recruitment Protocol v4.0</p>
+        </header>
+
+        <!-- Main Flyer Body -->
+        <div class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- Persuasion Side -->
+            <div class="lg:col-span-7 space-y-8">
+                <h1 class="font-orbitron font-black text-5xl md:text-7xl leading-tight glitch-recruit">
+                    EVOLVE THE <span class="text-n_cyan">FUTURE</span>.
+                </h1>
+                
+                <div class="glass-panel p-6 border-l-4 border-l-n_cyan space-y-4">
+                    <h3 class="font-orbitron text-xl text-white tracking-wider">DIRECTIVE: JOIN NEOCHIP</h3>
+                    <p class="text-lg text-gray-300 leading-relaxed">
+                        Legacy systems are failing. The area needed a catalyst, and <span class="text-n_purple font-bold">Alpha Electronics</span> provided the foundation—but <span class="text-n_cyan font-bold">NeoChip</span> is the execution. We are a convergence of the most creative minds, building the technology that others are still dreaming about.
+                    </p>
+                    <p class="font-mono text-sm text-n_cyan typewriter-line" id="type-line">INITIALIZING TALENT ACQUISITION...</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="flex items-center gap-3 bg-white/5 p-3 rounded border border-white/10">
+                        <i class="fas fa-microchip text-n_cyan"></i>
+                        <span class="font-mono text-xs uppercase">Hardware Access</span>
+                    </div>
+                    <div class="flex items-center gap-3 bg-white/5 p-3 rounded border border-white/10">
+                        <i class="fas fa-users text-n_purple"></i>
+                        <span class="font-mono text-xs uppercase">Elite Networking</span>
+                    </div>
+                    <div class="flex items-center gap-3 bg-white/5 p-3 rounded border border-white/10">
+                        <i class="fas fa-trophy text-yellow-500"></i>
+                        <span class="font-mono text-xs uppercase">Top Tier Projects</span>
+                    </div>
+                    <div class="flex items-center gap-3 bg-white/5 p-3 rounded border border-white/10">
+                        <i class="fas fa-brain text-n_blue"></i>
+                        <span class="font-mono text-xs uppercase">Mentorship Logic</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Side -->
+            <div class="lg:col-span-5 space-y-6">
+                <!-- Path 1: Community -->
+                <div class="path-card glass-panel p-8 relative overflow-hidden group">
+                    <div class="absolute -right-8 -top-8 w-24 h-24 bg-n_cyan/10 rounded-full blur-2xl group-hover:bg-n_cyan/20 transition-all"></div>
+                    <h2 class="font-orbitron text-2xl text-white mb-2 flex items-center gap-3">
+                        <i class="fas fa-network-wired text-n_cyan"></i> The Community
+                    </h2>
+                    <p class="text-gray-400 text-sm mb-6">
+                        Join our digital ecosystem. Stay updated on innovations and synch with other creative minds. 
+                    </p>
+                    <a href="https://neochipform.oneapp.dev" class="cyber-btn w-full" onmouseenter="playHover()">
+                        <span>Join the Network</span>
+                    </a>
+                </div>
+
+                <!-- Path 2: Core Team -->
+                <div class="path-card glass-panel p-8 border-n_purple/30 relative overflow-hidden group">
+                    <div class="absolute -right-8 -top-8 w-24 h-24 bg-n_purple/10 rounded-full blur-2xl group-hover:bg-n_purple/20 transition-all"></div>
+                    <h2 class="font-orbitron text-2xl text-white mb-2 flex items-center gap-3">
+                        <i class="fas fa-shield-halved text-n_purple"></i> Core Operative
+                    </h2>
+                    <p class="text-gray-400 text-sm mb-6">
+                        Specialized divisions (Robotics, AI, Computer Vision). You must pass the System Selection Test to prove your capacity.
+                    </p>
+                    <a href="https://neochipform.oneapp.dev" class="cyber-btn cyber-btn-red w-full" onmouseenter="playHover()">
+                        <span>Initiate Selection Test</span>
+                    </a>
+                </div>
+
+                <!-- QR CODE SECTION -->
+                <div class="glass-panel p-6 flex items-center gap-6 border-dashed border-white/20">
+                    <div class="qr-container p-2 shrink-0">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=https://neochipform.oneapp.dev&color=ffffff&bgcolor=050510" alt="Apply QR" class="w-20 h-20">
+                    </div>
+                    <div class="space-y-1">
+                        <h4 class="font-orbitron text-white text-sm font-bold uppercase tracking-widest">Scan to Sync</h4>
+                        <p class="text-xs text-gray-500 font-mono leading-tight">Sync directly with the database via visual uplink sensor.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-16 text-center space-y-4">
+            <div class="flex justify-center gap-6 text-gray-500">
+                <a href="https://neochipcontactc.oneapp.dev" class="hover:text-n_cyan transition-colors font-mono text-sm">CONTACT_UPLINK</a>
+                <span class="text-gray-800">|</span>
+                <a href="https://neochipclub.oneapp.dev" class="hover:text-n_cyan transition-colors font-mono text-sm">WEBSITE_ROOT</a>
+            </div>
+            <p class="font-mono text-[10px] text-gray-600">
+                NeoChip is an independent Youth Subroutine of Alpha Electronics.
+            </p>
+        </footer>
+
+    </div>
+
+    <!-- REFINED STATIC TEMPLATE FOR PRINT EXPORT (Organized A4 Layout) -->
+    <div id="export-container">
+        <div class="print-canvas">
+            <!-- Header -->
+            <div class="flex justify-between items-start mb-10">
+                <img src="https://ia600705.us.archive.org/9/items/neo-chip-new/NeoChip_new%281%29.png" class="w-24" alt="Logo">
+                <div class="text-right font-mono text-n_cyan border-r-4 border-n_cyan pr-5 py-1">
+                    <p class="text-xs opacity-70">UPLINK: SECURE_STABLE</p>
+                    <p class="text-lg font-bold uppercase tracking-tighter">Directive_4.0</p>
+                </div>
+            </div>
+
+            <!-- Hero Headline -->
+            <div class="mb-10">
+                <h1 class="font-orbitron font-black text-6xl mb-3 leading-[0.95] tracking-tighter uppercase" style="color: #ffffff;">
+                    EVOLVE THE<br><span style="color: #00c3ff;">FUTURE.</span>
+                </h1>
+                <p class="font-mono text-lg text-n_purple font-bold tracking-widest mt-3">> JOIN THE INDEPENDENT YOUTH CORE</p>
+            </div>
+
+            <!-- Content Area -->
+            <div class="flex-grow space-y-10">
+                <div class="border-l-4 border-n_cyan pl-6 py-2">
+                    <h2 class="font-orbitron text-xl mb-3 text-white uppercase tracking-widest">System architecture</h2>
+                    <p class="text-lg font-rajdhani leading-relaxed text-gray-300">
+                        NeoChip is the convergence of elite creative minds. Established as an autonomous sector within the legendary <span class="font-bold text-n_purple">Alpha Electronics</span>, we represent 100% innovative youth energy. We build the architecture of tomorrow today.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-10">
+                    <div class="space-y-4">
+                        <h3 class="font-orbitron text-lg text-n_cyan uppercase tracking-widest">Active Sectors</h3>
+                        <ul class="font-mono text-base space-y-2 text-gray-400">
+                            <li>[+] ROBOTICS & AUTOMATION</li>
+                            <li>[+] AI & MACHINE LEARNING</li>
+                            <li>[+] COMPUTER VISION & SOFTWARE</li>
+                            <li>[+] IoT & SMART SOLUTIONS</li>
+                        </ul>
+                    </div>
+                    <div class="space-y-4">
+                        <h3 class="font-orbitron text-lg text-n_purple uppercase tracking-widest">Selection Criteria</h3>
+                        <p class="text-base text-gray-400 font-rajdhani leading-relaxed">
+                            Our database is open for all creative minds. To join specialized divisions, operatives must initiate the elite selection test to verify technical logic.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Optimized Footer (Respecting Margins) -->
+            <div class="mt-auto pt-8 border-t border-white/20 flex items-center justify-between">
+                <div class="flex items-center gap-6">
+                    <div class="bg-white p-2.5 rounded shadow-[0_0_20px_rgba(255,255,255,0.2)]">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https://neochipform.oneapp.dev&color=050510&bgcolor=ffffff" class="w-24 h-24" alt="QR">
+                    </div>
+                    <div class="space-y-3">
+                        <div>
+                            <p class="font-mono text-[10px] text-gray-500 uppercase tracking-widest mb-1">Apply Uplink:</p>
+                            <p class="font-orbitron text-lg text-n_cyan leading-none">neochipform.oneapp.dev</p>
+                        </div>
+                        <div>
+                            <p class="font-mono text-[10px] text-gray-500 uppercase tracking-widest mb-1">Web Terminal:</p>
+                            <p class="font-orbitron text-lg text-n_purple leading-none">neochipclub.oneapp.dev</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <p class="font-orbitron text-base text-white mb-1">SOUK AHRAS DIVISION</p>
+                    <p class="font-mono text-[10px] text-gray-500 leading-none">GHALOUSI HALL NODE // EST. 2023</p>
+                    <div class="flex justify-end gap-1 mt-3">
+                        <div class="w-1.5 h-1.5 bg-n_cyan"></div>
+                        <div class="w-1.5 h-1.5 bg-n_purple"></div>
+                        <div class="w-1.5 h-1.5 bg-white"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        const audioHover = document.getElementById('audio-hover');
+        const exportBtn = document.getElementById('export-btn');
+        let particles = [];
+        let width, height;
+
+        function playHover() {
+            if (audioHover) {
+                audioHover.currentTime = 0;
+                audioHover.play().catch(e => {});
+            }
+        }
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            initParticles();
+        }
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 1;
+                this.vy = (Math.random() - 0.5) * 1;
+                this.size = Math.random() * 2;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
+            }
+            draw() {
+                ctx.fillStyle = 'rgba(0, 195, 255, 0.3)';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const count = window.innerWidth < 768 ? 30 : 60;
+            for (let i = 0; i < count; i++) particles.push(new Particle());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            particles.forEach((p, i) => {
+                p.update();
+                p.draw();
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = p.x - particles[j].x;
+                    const dy = p.y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 150) {
+                        ctx.strokeStyle = `rgba(0, 195, 255, ${1 - dist / 150})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            });
+            requestAnimationFrame(animate);
+        }
+
+        // --- Optimized Export Logic ---
+        exportBtn.addEventListener('click', async () => {
+            playHover();
+            const originalBtnText = exportBtn.innerHTML;
+            exportBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> PREPARING...';
+            exportBtn.disabled = true;
+
+            const exportEl = document.getElementById('export-container');
+            
+            // Move it into the viewport but keep it completely hidden behind the background canvas
+            exportEl.style.left = '0';
+            exportEl.style.top = '0';
+            exportEl.style.zIndex = '-9999';
+
+            try {
+                // Pre-load all images for capture
+                const images = exportEl.getElementsByTagName('img');
+                await Promise.all(Array.from(images).map(img => {
+                    if (img.complete) return Promise.resolve();
+                    return new Promise(resolve => { img.onload = resolve; img.onerror = resolve; });
+                }));
+
+                // Short delay to ensure browser layout engine settles
+                await new Promise(r => setTimeout(r, 500));
+
+                const canvasPrint = await html2canvas(exportEl, {
+                    backgroundColor: '#050510',
+                    scale: 3, // High res for pro printing
+                    useCORS: true,
+                    allowTaint: true,
+                    logging: false,
+                    width: 800,
+                    height: 1131,
+                    windowWidth: 800,
+                    windowHeight: 1131,
+                    x: 0,
+                    y: 0,
+                    scrollX: 0,
+                    scrollY: 0
+                });
+
+                const link = document.createElement('a');
+                link.download = 'NeoChip_Official_Flyer.png';
+                link.href = canvasPrint.toDataURL('image/png');
+                link.click();
+            } catch (err) {
+                console.error("Export failed:", err);
+                alert("OS Error: Failed to compile visual buffer. Try again.");
+            } finally {
+                // Reset to off-screen
+                exportEl.style.left = '-9999px';
+                exportBtn.innerHTML = originalBtnText;
+                exportBtn.disabled = false;
+            }
+        });
+
+        window.addEventListener('resize', resize);
+        resize();
+        animate();
+
+        // Typewriter effect
+        const textToType = "INITIALIZING TALENT ACQUISITION PROTOCOL...";
+        const typeEl = document.getElementById('type-line');
+        let charIndex = 0;
+        function typeText() {
+            if (charIndex < textToType.length) {
+                typeEl.textContent = textToType.slice(0, charIndex + 1);
+                charIndex++;
+                setTimeout(typeText, 40);
+            }
+        }
+        setTimeout(typeText, 1500);
+
+    </script>
+</body>
+</html>

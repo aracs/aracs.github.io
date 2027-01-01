@@ -1,0 +1,2757 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoChip | Smart Club OS</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="https://ia600705.us.archive.org/9/items/neo-chip-new/NeoChip_new%281%29.png" type="image/png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- GL Matrix for 3D Math -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gl-matrix/3.4.2/gl-matrix-min.js"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        n_dark: '#050510',
+                        n_cyan: '#00c3ff',
+                        n_purple: '#9f00ff',
+                        n_blue: '#00ffff',
+                        n_text: '#e0e0e0',
+                    },
+                    fontFamily: {
+                        orbitron: ['Orbitron', 'sans-serif'],
+                        rajdhani: ['Rajdhani', 'sans-serif'],
+                        mono: ['"Share Tech Mono"', 'monospace'],
+                    },
+                    backgroundImage: {
+                        'glass-gradient': 'linear-gradient(135deg, rgba(10, 15, 30, 0.4) 0%, rgba(5, 5, 16, 0.8) 100%)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* --- Global & Scrollbar --- */
+        body {
+            background-color: #050510;
+            color: #e0e0e0;
+            cursor: none; /* Hide default cursor */
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Prevent text selection where not needed */
+        .no-select { user-select: none; -webkit-user-select: none; }
+
+        ::-webkit-scrollbar { width: 6px; }
+        @media (min-width: 768px) { ::-webkit-scrollbar { width: 8px; } }
+        ::-webkit-scrollbar-track { background: #050510; }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #9f00ff, #00c3ff);
+            border-radius: 4px;
+        }
+
+        /* --- Custom Cursor --- */
+        #cur{position:fixed;top:0;left:0;width:28px;height:28px;pointer-events:none;opacity:0;transition:opacity .3s;z-index:20003;
+            filter:drop-shadow(0 0 4px #00c3ff) drop-shadow(0 0 10px rgba(0,195,255,.8))}
+        #cur.v{opacity:1}
+        #cur path{fill:#00c3ff;stroke:#eaffff;stroke-width:1;stroke-linejoin:round;transition:fill .2s}
+        #cur .in{fill:#050510;stroke:none;opacity:.55}
+        #cur.hovering path:first-child{fill:#c58bff}
+        @media (hover:hover) and (pointer:fine){ *{cursor:none !important} }
+
+        #cursor-light {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0, 195, 255, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+            position: fixed;
+            top: 0; left: 0;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            mix-blend-mode: screen;
+            transition: width 0.3s, height 0.3s, background 0.3s;
+        }
+
+        /* Hide custom cursor on touch devices to prevent sticking */
+        @media (hover: none) and (pointer: coarse) {
+            #cur, #cursor-light { display: none !important; }
+            body { cursor: auto; }
+        }
+
+        /* --- Glassmorphism Utilities --- */
+        .glass-pane {
+            background: rgba(10, 15, 30, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        /* --- Buttons & Inputs --- */
+        .cyber-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 24px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #050510;
+            background: #00c3ff;
+            border: none;
+            clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
+            transition: all 0.3s ease;
+            z-index: 1;
+        }
+        @media (min-width: 768px) {
+            .cyber-btn { padding: 12px 30px; font-size: 1rem; }
+        }
+        .cyber-btn::after {
+            content: '';
+            position: absolute;
+            inset: 2px;
+            background: #050510;
+            clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
+            z-index: -1;
+            transition: all 0.3s ease;
+        }
+        .cyber-btn:hover::after { background: transparent; }
+        .cyber-btn:hover { transform: translateY(-2px); box-shadow: 0 0 20px rgba(0, 195, 255, 0.4); }
+        .cyber-btn span { position: relative; z-index: 2; color: #00c3ff; transition: color 0.3s ease; font-weight: bold; }
+        .cyber-btn:hover span { color: #050510; }
+        
+        .cyber-btn-alt { background: #9f00ff; }
+        .cyber-btn-alt span { color: #9f00ff; }
+        .cyber-btn-alt:hover { box-shadow: 0 0 20px rgba(159, 0, 255, 0.4); }
+
+        .sci-fi-btn {
+            position: relative;
+            background: rgba(0, 195, 255, 0.1);
+            border: 1px solid #00c3ff;
+            color: #00c3ff;
+            padding: 10px 24px;
+            text-transform: uppercase;
+            font-family: 'Share Tech Mono', monospace;
+            font-weight: bold;
+            letter-spacing: 2px;
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+            transition: all 0.3s ease;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .sci-fi-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: #00c3ff;
+            transition: all 0.4s ease;
+            z-index: -1;
+        }
+        .sci-fi-btn:hover::before { left: 0; }
+        .sci-fi-btn:hover { color: #050510; box-shadow: 0 0 15px #00c3ff; }
+
+        .sci-fi-input {
+            background: rgba(10, 15, 30, 0.6);
+            border: 1px solid rgba(0, 195, 255, 0.3);
+            color: #00c3ff;
+            padding: 12px;
+            font-family: 'Share Tech Mono', monospace;
+            width: 100%;
+            outline: none;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .sci-fi-input:focus {
+            border-color: #00c3ff;
+            box-shadow: 0 0 10px rgba(0, 195, 255, 0.2);
+        }
+
+        /* --- Animations & Effects --- */
+        .glitch-text {
+            position: relative;
+        }
+        .glitch-text::before, .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            opacity: 0.8;
+        }
+        .glitch-text::before {
+            left: 2px; text-shadow: -2px 0 #9f00ff;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+        .glitch-text::after {
+            left: -2px; text-shadow: -2px 0 #00c3ff;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim2 5s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim {
+            0% { clip: rect(21px, 9999px, 96px, 0); }
+            5% { clip: rect(66px, 9999px, 81px, 0); }
+            10% { clip: rect(82px, 9999px, 93px, 0); }
+            15% { clip: rect(2px, 9999px, 7px, 0); }
+            20% { clip: rect(11px, 9999px, 2px, 0); }
+            100% { clip: rect(11px, 9999px, 2px, 0); }
+        }
+        @keyframes glitch-anim2 {
+            0% { clip: rect(64px, 9999px, 60px, 0); }
+            5% { clip: rect(11px, 9999px, 49px, 0); }
+            10% { clip: rect(74px, 9999px, 35px, 0); }
+            15% { clip: rect(83px, 9999px, 79px, 0); }
+            20% { clip: rect(51px, 9999px, 5px, 0); }
+            100% { clip: rect(51px, 9999px, 5px, 0); }
+        }
+
+        /* Responsive Orbital Rings */
+        .orbital-ring {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .ring-1 { width: 220px; height: 220px; border: 1px dashed rgba(0, 195, 255, 0.5); animation: spin 20s linear infinite; }
+        .ring-2 { width: 260px; height: 260px; border: 1px solid rgba(159, 0, 255, 0.3); animation: spin-reverse 25s linear infinite; }
+        .ring-3 { width: 300px; height: 300px; border: 2px dotted rgba(0, 255, 255, 0.2); animation: spin 30s linear infinite; }
+
+        @media (min-width: 768px) {
+            .ring-1 { width: 300px; height: 300px; }
+            .ring-2 { width: 350px; height: 350px; }
+            .ring-3 { width: 400px; height: 400px; }
+        }
+
+        @keyframes spin { 100% { transform: translate(-50%, -50%) rotate(360deg); } }
+        @keyframes spin-reverse { 100% { transform: translate(-50%, -50%) rotate(-360deg); } }
+
+        /* --- Division Cards --- */
+        .division-card {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        .division-card .tech-overlay {
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.1) 2px, rgba(0,0,0,0.1) 4px);
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+        .division-card::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s ease;
+            opacity: 0;
+        }
+        .division-card:hover {
+            transform: translateY(-10px);
+        }
+        .division-card:hover .tech-overlay { opacity: 1; }
+        .division-card:hover::after {
+            animation: light-sweep 1s ease forwards;
+        }
+        @keyframes light-sweep {
+            0% { transform: rotate(45deg) translateX(-100%); opacity: 1; }
+            100% { transform: rotate(45deg) translateX(100%); opacity: 0; }
+        }
+
+        /* --- 3D Tilt Card --- */
+        .tilt-card {
+            transform-style: preserve-3d;
+            transform: perspective(1000px);
+        }
+        .tilt-content { transform: translateZ(30px); }
+
+        /* --- Header Logo Spin --- */
+        .logo-spin {
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .logo-spin:hover {
+            transform: rotate(-360deg);
+        }
+
+        /* --- Logo Reveal Effect --- */
+        .logo-reveal-container {
+            position: relative;
+        }
+        .logo-reveal-layer {
+            --reveal-x: 50%;
+            --reveal-y: 50%;
+            -webkit-mask-image: radial-gradient(circle 80px at var(--reveal-x) var(--reveal-y), black 40%, transparent 100%);
+            mask-image: radial-gradient(circle 80px at var(--reveal-x) var(--reveal-y), black 40%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .logo-reveal-container:hover .logo-reveal-layer {
+            opacity: 1;
+        }
+
+        /* --- Social Hover --- */
+        .social-card {
+            position: relative;
+            overflow: hidden;
+        }
+        .social-card .hover-bg {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 150px; height: 150px;
+            border-radius: 50%;
+            transition: transform 0.4s ease;
+            z-index: 0;
+            filter: blur(20px);
+            opacity: 0.5;
+        }
+        .social-card:hover .hover-bg { transform: translate(-50%, -50%) scale(2); }
+        .social-card > * { position: relative; z-index: 1; }
+
+        /* --- Typewriter --- */
+        .typewriter-cursor {
+            display: inline-block;
+            width: 10px; height: 1.2em;
+            background-color: #00c3ff;
+            animation: blink 1s step-end infinite;
+            vertical-align: bottom;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* --- Bootloader Reactor --- */
+        .reactor { position: relative; width: 150px; height: 150px; margin: 0 auto; }
+        .reactor-ring {
+            position: absolute; inset: 0;
+            border-radius: 50%;
+            border: 4px solid transparent;
+        }
+        .reactor-ring:nth-child(1) { border-top-color: #00c3ff; animation: reactor-spin 2s linear infinite; }
+        .reactor-ring:nth-child(2) { border-bottom-color: #9f00ff; border-style: dashed; animation: reactor-spin-reverse 3s linear infinite; inset: 10px; }
+        .reactor-ring:nth-child(3) { border-left-color: #00ffff; animation: reactor-spin 1.5s linear infinite; inset: 20px; }
+
+        @keyframes reactor-spin { 100% { transform: rotate(360deg); } }
+        @keyframes reactor-spin-reverse { 100% { transform: rotate(-360deg); } }
+
+        /* --- Mobile 3D Carousel Overrides --- */
+        @media (max-width: 1023px) {
+            .is-mobile-carousel {
+                display: block !important;
+                position: relative !important;
+                width: 100%;
+                perspective: 1200px;
+                overflow: visible; 
+                padding: 20px 0;
+            }
+            #divisions-grid.is-mobile-carousel { height: 380px; }
+            #benefits-grid.is-mobile-carousel { height: 160px; }
+
+            .is-mobile-carousel > .carousel-item {
+                position: absolute !important;
+                top: 50% !important; 
+                left: 0; right: 0;
+                transform: translateY(-50%);
+                margin: 0 auto !important;
+                width: 80% !important;
+                transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.5s ease !important;
+                opacity: 0;
+                pointer-events: none;
+                z-index: 0;
+            }
+            .is-mobile-carousel > .carousel-item.active {
+                transform: translateY(-50%) translateX(0) translateZ(0) scale(1) !important;
+                opacity: 1 !important;
+                z-index: 10 !important;
+                pointer-events: auto !important;
+                box-shadow: 0 10px 40px rgba(0,195,255,0.2) !important;
+            }
+            .is-mobile-carousel > .carousel-item.prev {
+                transform: translateY(-50%) translateX(-65%) translateZ(-150px) scale(0.85) !important;
+                opacity: 0.5 !important;
+                z-index: 5 !important;
+                pointer-events: auto !important;
+                cursor: pointer;
+            }
+            .is-mobile-carousel > .carousel-item.next {
+                transform: translateY(-50%) translateX(65%) translateZ(-150px) scale(0.85) !important;
+                opacity: 0.5 !important;
+                z-index: 5 !important;
+                pointer-events: auto !important;
+                cursor: pointer;
+            }
+            .carousel-btn {
+                position: absolute;
+                top: 50%; transform: translateY(-50%);
+                width: 40px; height: 40px;
+                background: rgba(0, 195, 255, 0.1);
+                border: 1px solid #00c3ff;
+                color: #00c3ff;
+                border-radius: 50%;
+                display: flex; align-items: center; justify-content: center;
+                z-index: 20;
+                backdrop-filter: blur(4px);
+                cursor: pointer;
+                transition: all 0.3s;
+            }
+            .carousel-btn:active { background: #00c3ff; color: #050510; }
+            .carousel-btn.prev-btn { left: 0; }
+            .carousel-btn.next-btn { right: 0; }
+        }
+
+        /* --- 3D Neural Skill Matrix Overlays --- */
+        #infinite-grid-menu-canvas {
+            cursor: grab;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            position: absolute;
+            top: 0; left: 0;
+            outline: none;
+            z-index: 1;
+        }
+        #infinite-grid-menu-canvas:active {
+            cursor: grabbing;
+        }
+
+        .face-description {
+            user-select: none;
+            position: absolute;
+            max-width: 15ch;
+            top: 50%;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.5rem;
+            right: 1%;
+            color: #e0e0e0;
+            text-align: right;
+            z-index: 10;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .face-description.active {
+            opacity: 1;
+            transform: translate(-10%, -50%);
+            pointer-events: auto;
+            transition: 0.5s cubic-bezier(0.25,0.1,0.25,1.0);
+        }
+
+        .face-description.inactive {
+            pointer-events: none;
+            transform: translate(-60%, -50%);
+            opacity: 0;
+            transition: 0.1s ease;
+        }
+
+        .action-button {
+            position: absolute;
+            left: 50%;
+            z-index: 10;
+            width: 60px;
+            height: 60px;
+            display: grid;
+            place-items: center;
+            background: #00ffff;
+            border: 5px solid #000;
+            border-radius: 50%;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .action-button:hover {
+            background: #9f00ff;
+            border-color: #fff;
+        }
+
+        .action-button.active {
+            bottom: 3.8em;
+            transform: translateX(-50%) scale(1);
+            opacity: 1;
+            pointer-events: auto;
+            transition: 0.5s cubic-bezier(0.25,0.1,0.25,1.0);
+        }
+
+        .action-button.inactive {
+            bottom: -80px;
+            transform: translateX(-50%) scale(0);
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.1s ease;
+        }
+
+        .action-button-icon {
+            user-select: none;
+            position: relative;
+            color: #060010;
+            top: 2px;
+            font-size: 26px;
+            margin: 0;
+            padding: 0;
+            font-weight: bold;
+        }
+
+        /* Mobile Adjustments for 3D Matrix */
+        @media (max-width: 1024px) {
+            .face-description {
+                font-size: 1.2rem;
+                right: 50%;
+                top: 25%;
+                max-width: 90%;
+                text-align: center;
+            }
+            .face-description.active { transform: translate(50%, -50%); }
+            .face-description.inactive { transform: translate(50%, -80%); }
+        }
+
+        /* --- FAQ Accordion Animations --- */
+        .faq-item {
+            transition: border-color 0.3s ease, background-color 0.3s ease;
+        }
+        .faq-item.active {
+            border-color: rgba(0, 195, 255, 0.4);
+            background-color: rgba(10, 15, 30, 0.6);
+        }
+        .faq-header {
+            user-select: none;
+        }
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, padding 0.3s ease;
+            opacity: 0;
+        }
+        .faq-item.active .faq-content {
+            max-height: 250px;
+            opacity: 1;
+        }
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+            color: #00c3ff;
+        }
+        /* --- History timeline pulse --- */
+        .timeline-pulse { top: 0; animation: timeline-pulse 6s ease-in-out infinite; }
+        @keyframes timeline-pulse {
+            0% { top: 0; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: calc(100% - 0.75rem); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="bg-n_dark text-n_text font-rajdhani overflow-x-hidden no-select">
+
+    <!-- Audio Elements -->
+    <audio id="audio-boot" src="https://ia903106.us.archive.org/35/items/neochip/Neochip%20-%20ALPHA_zero%20intro.MP3" preload="auto"></audio>
+    <audio id="audio-hover" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3" preload="auto"></audio>
+    <audio id="audio-theme" src="https://ia903106.us.archive.org/35/items/neochip/NeoChip%20-%20Where%20creative%20minds%20converge.MP3" preload="auto"></audio>
+
+    <!-- Canvas Background -->
+    <canvas id="matrix-canvas" class="fixed inset-0 z-0"></canvas>
+
+    <!-- Custom Cursor -->
+    <svg id="cur" viewBox="0 0 28 28"><path d="M2 2 2 22 7.5 17.2 11.6 26 15.4 24.2 11.4 15.6 18.8 15.6Z"/><path class="in" d="M4.5 6.6 4.5 17.6 7.8 14.8 12.6 14.8Z"/></svg>
+    <div id="cursor-light"></div>
+
+    <!-- Bootloader Overlay -->
+    <div id="bootloader" class="fixed inset-0 z-[10001] bg-n_dark flex flex-col items-center justify-center transition-opacity duration-1000">
+        <div id="boot-init-view" class="text-center w-full max-w-md px-6">
+            <div class="reactor mb-8">
+                <div class="reactor-ring"></div>
+                <div class="reactor-ring"></div>
+                <div class="reactor-ring"></div>
+            </div>
+            <h1 class="font-orbitron text-2xl text-n_cyan mb-2 tracking-widest animate-pulse">NEOCHIP SMART CLUB</h1>
+            <p class="font-mono text-sm text-gray-400 mb-8">Click below to enter the interactive platform</p>
+            <button id="btn-boot" class="sci-fi-btn w-full text-lg py-4">ENTER PLATFORM</button>
+        </div>
+        
+        <div id="boot-terminal-view" class="hidden w-full max-w-2xl px-6 h-96 font-mono text-sm text-n_cyan flex flex-col justify-end overflow-hidden pb-4">
+            <div id="boot-logs" class="space-y-1"></div>
+        </div>
+    </div>
+
+    <!-- Main Content Wrapper (Blurred initially) -->
+    <div id="app-wrapper" class="relative z-10 w-full min-h-screen blur-xl opacity-0 transition-all duration-1000 flex flex-col">
+
+        <!-- Header / Taskbar -->
+        <header class="fixed top-0 left-0 w-full z-50 glass-pane border-t-0 border-l-0 border-r-0 rounded-none py-4 px-6 md:px-12 flex justify-between items-center transition-transform duration-300" id="main-header">
+            <div class="flex items-center gap-2 md:gap-3">
+                <img src="https://ia600705.us.archive.org/9/items/neo-chip-new/NeoChip_new%281%29.png" alt="NeoChip Logo" class="w-8 h-8 md:w-10 md:h-10 cursor-pointer theme-trigger logo-spin" data-hover-sound>
+                <span class="font-orbitron font-bold text-xl md:text-2xl tracking-wider text-white cursor-pointer theme-trigger" data-hover-sound>NeoChip</span>
+            </div>
+            
+            <nav class="hidden md:flex gap-6 font-mono text-sm tracking-wide">
+                <a href="#home" class="hover:text-n_cyan transition-colors active-link" data-hover-sound>Home</a>
+                <a href="#about" class="hover:text-n_cyan transition-colors" data-hover-sound>About</a>
+                <a href="#divisions" class="hover:text-n_cyan transition-colors" data-hover-sound>Labs</a>
+                <a href="#impact" class="hover:text-n_cyan transition-colors" data-hover-sound>Achievements</a>
+                <a href="#join" class="hover:text-n_cyan transition-colors" data-hover-sound>Join Us</a>
+                <a href="#faq" class="hover:text-n_cyan transition-colors" data-hover-sound>FAQ</a>
+                <a href="#events" class="hover:text-n_cyan transition-colors" data-hover-sound>Events</a>
+                <a href="#contact" class="hover:text-n_cyan transition-colors" data-hover-sound>Contact</a>
+            </nav>
+
+            <button class="md:hidden text-n_cyan text-2xl p-2" id="mobile-menu-btn" data-hover-sound>
+                <i class="fas fa-bars"></i>
+            </button>
+        </header>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="fixed inset-0 z-40 bg-n_dark/95 backdrop-blur-md flex flex-col items-center justify-center gap-6 font-orbitron text-2xl transform translate-x-full transition-transform duration-300 md:hidden">
+            <a href="#home" class="hover:text-n_cyan mobile-link w-full text-center py-2">Home</a>
+            <a href="#about" class="hover:text-n_cyan mobile-link w-full text-center py-2">About</a>
+            <a href="#divisions" class="hover:text-n_cyan mobile-link w-full text-center py-2">Labs</a>
+            <a href="#impact" class="hover:text-n_cyan mobile-link w-full text-center py-2">Achievements</a>
+            <a href="#join" class="hover:text-n_cyan mobile-link w-full text-center py-2">Join Us</a>
+            <a href="#faq" class="hover:text-n_cyan mobile-link w-full text-center py-2">FAQ</a>
+            <a href="#events" class="hover:text-n_cyan mobile-link w-full text-center py-2">Events</a>
+            <a href="#contact" class="hover:text-n_cyan mobile-link w-full text-center py-2">Contact</a>
+        </div>
+
+        <!-- HUD Overlay (Desktop) -->
+        <div class="hidden lg:block fixed top-24 left-6 z-40 font-mono text-xs text-n_cyan/70 space-y-1 pointer-events-none">
+            <div>LOCATION: <span>Souk Ahras, Algeria</span></div>
+            <div class="flex items-center gap-2">STATUS: <span class="w-2 h-2 rounded-full bg-n_cyan animate-pulse"></span> ACTIVE</div>
+            <div>COMMUNITY: <span>Open for Membership</span></div>
+        </div>
+
+        <!-- Main Scrolling Content -->
+        <main class="flex-grow pt-20 md:pt-24 pb-12 overflow-x-hidden">
+
+            <!-- Section 1: Hero -->
+            <section id="home" class="min-h-[85vh] flex items-center relative px-6 md:px-12 lg:px-24 py-12 md:py-0">
+                <div class="flex flex-col-reverse lg:grid lg:grid-cols-2 gap-8 md:gap-12 items-center w-full">
+                    
+                    <div class="space-y-6 z-10 w-full text-center lg:text-left mt-8 lg:mt-0">
+                        <div class="inline-block border border-n_cyan/50 text-n_cyan font-mono text-xs py-1 px-3 bg-n_cyan/10 rounded-sm">
+                            <i class="fas fa-check-circle mr-2"></i>Official Youth & Science Club
+                        </div>
+                        
+                        <div>
+                            <h1 class="font-orbitron font-black text-5xl sm:text-6xl md:text-8xl text-white glitch-text tracking-tighter cursor-pointer theme-trigger" data-text="NeoChip">NeoChip</h1>
+                            <h2 class="font-orbitron font-bold text-2xl sm:text-3xl md:text-5xl mt-2 bg-clip-text text-transparent bg-gradient-to-r from-n_cyan to-n_purple cursor-pointer theme-trigger">Smart Club</h2>
+                        </div>
+                        
+                        <div class="font-mono text-base sm:text-lg md:text-xl min-h-[2rem] text-n_text/80 cursor-pointer theme-trigger w-full">
+                            <span id="typewriter-text"></span><span class="typewriter-cursor"></span>
+                        </div>
+                        
+                        <div class="flex flex-col sm:flex-row gap-4 pt-4 justify-center lg:justify-start">
+                            <a href="#divisions" class="cyber-btn w-full sm:w-auto" data-hover-sound><span>Explore Our Labs</span></a>
+                            <a href="#join" class="cyber-btn cyber-btn-alt w-full sm:w-auto" data-hover-sound><span>Join Our Club</span></a>
+                        </div>
+                    </div>
+
+                    <div class="relative flex justify-center items-center h-[300px] sm:h-[400px] lg:h-[500px] z-10 w-full">
+                        <div class="orbital-ring ring-1"></div>
+                        <div class="orbital-ring ring-2"></div>
+                        <div class="orbital-ring ring-3"></div>
+                        <div class="relative z-10 w-32 h-32 sm:w-48 sm:h-48 lg:w-64 lg:h-64 animate-[bounce_4s_ease-in-out_infinite] logo-reveal-container cursor-pointer theme-trigger" data-hover-sound>
+                            <img src="https://ia600705.us.archive.org/9/items/neo-chip-new/NeoChip_new%281%29.png" alt="NeoChip Core" class="absolute inset-0 w-full h-full object-contain drop-shadow-[0_0_30px_rgba(0,195,255,0.5)] pointer-events-none">
+                            <img src="https://ia903106.us.archive.org/35/items/neochip/1.png" alt="NeoChip Legacy Core" class="absolute inset-0 w-full h-full object-contain drop-shadow-[0_0_30px_rgba(159,0,255,0.5)] logo-reveal-layer pointer-events-none">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: About -->
+            <section id="about" class="py-16 md:py-24 px-6 md:px-12 lg:px-24 relative">
+                <div class="text-center mb-12 md:mb-16">
+                    <h2 class="font-orbitron text-3xl md:text-4xl text-white mb-2"><span class="text-n_purple">01.</span> Our History & Heritage</h2>
+                    <div class="w-16 md:w-24 h-1 bg-gradient-to-r from-n_purple to-transparent mx-auto"></div>
+                </div>
+
+                <!-- History: legacy timeline -->
+                <div class="max-w-5xl mx-auto">
+
+                    <!-- Legacy stats -->
+                    <div class="grid grid-cols-3 gap-3 md:gap-6 mb-12 md:mb-16">
+                        <div class="glass-pane p-3 md:p-5 text-center border-b-2 border-b-n_cyan">
+                            <div class="font-orbitron font-black text-2xl md:text-4xl text-white">1991</div>
+                            <div class="font-mono text-[10px] md:text-xs text-n_cyan uppercase tracking-widest mt-1">Where It Began</div>
+                        </div>
+                        <div class="glass-pane p-3 md:p-5 text-center border-b-2 border-b-n_purple">
+                            <div class="font-orbitron font-black text-2xl md:text-4xl text-white">30+</div>
+                            <div class="font-mono text-[10px] md:text-xs text-n_purple uppercase tracking-widest mt-1">Years of Legacy</div>
+                        </div>
+                        <div class="glass-pane p-3 md:p-5 text-center border-b-2 border-b-n_blue">
+                            <div class="font-orbitron font-black text-2xl md:text-4xl text-white">Dozens</div>
+                            <div class="font-mono text-[10px] md:text-xs text-n_blue uppercase tracking-widest mt-1">National Awards</div>
+                        </div>
+                    </div>
+
+                    <!-- Vertical timeline -->
+                    <div class="relative">
+                        <!-- Center line -->
+                        <div class="absolute left-5 md:left-1/2 top-0 bottom-0 w-0.5 -translate-x-1/2 bg-gradient-to-b from-gray-500 via-n_cyan to-n_purple opacity-60"></div>
+                        <div class="timeline-pulse absolute left-5 md:left-1/2 w-3 h-3 -translate-x-1/2 rounded-full bg-n_cyan shadow-[0_0_15px_#00c3ff,0_0_30px_#00c3ff] z-10"></div>
+
+                        <!-- Chapter 1 -->
+                        <div class="relative flex flex-col md:flex-row items-start md:items-center mb-12 md:mb-16 pl-14 md:pl-0">
+                            <div class="absolute left-5 md:left-1/2 top-6 md:top-1/2 -translate-x-1/2 md:-translate-y-1/2 w-10 h-10 rounded-full bg-n_dark border-2 border-gray-400 flex items-center justify-center text-gray-300 z-20"><i class="fas fa-microchip"></i></div>
+                            <div class="md:w-[calc(50%-3rem)] md:mr-auto glass-pane p-6 md:p-8 relative overflow-hidden group hover:-translate-y-1 transition-transform duration-300 border-l-4 border-l-gray-500/70">
+                                <div class="absolute -right-2 -top-4 text-7xl md:text-8xl font-black font-orbitron text-white/5 group-hover:text-white/10 transition-colors select-none">1991</div>
+                                <span class="font-mono text-xs uppercase tracking-widest text-gray-400 relative z-10">Chapter 01 · The Origin</span>
+                                <h3 class="font-orbitron text-xl md:text-2xl text-white mt-2 mb-1 relative z-10">It All Started in 1991</h3>
+                                <p class="font-mono text-xs text-n_cyan/70 uppercase tracking-widest mb-4 relative z-10">Alpha Electronics</p>
+                                <p class="font-mono text-sm text-gray-400 leading-relaxed relative z-10">Our story began in 1991 under the name <strong class="text-white">ALPHA ELECTRONICS</strong>, an independent scientific and electronics club built on passion, curiosity, and hands-on experimentation.</p>
+                            </div>
+                        </div>
+
+                        <!-- Chapter 2 -->
+                        <div class="relative flex flex-col md:flex-row items-start md:items-center mb-12 md:mb-16 pl-14 md:pl-0">
+                            <div class="absolute left-5 md:left-1/2 top-6 md:top-1/2 -translate-x-1/2 md:-translate-y-1/2 w-10 h-10 rounded-full bg-n_dark border-2 border-n_cyan flex items-center justify-center text-n_cyan z-20"><i class="fas fa-trophy"></i></div>
+                            <div class="md:w-[calc(50%-3rem)] md:ml-auto glass-pane p-6 md:p-8 relative overflow-hidden group hover:-translate-y-1 transition-transform duration-300 border-l-4 border-l-n_cyan/70">
+                                <div class="absolute -right-2 -top-4 text-7xl md:text-8xl font-black font-orbitron text-n_cyan/5 group-hover:text-n_cyan/15 transition-colors select-none">30+</div>
+                                <span class="font-mono text-xs uppercase tracking-widest text-n_cyan relative z-10">Chapter 02 · The Legacy</span>
+                                <h3 class="font-orbitron text-xl md:text-2xl text-white mt-2 mb-1 relative z-10">Three Decades of Excellence</h3>
+                                <p class="font-mono text-xs text-n_cyan/70 uppercase tracking-widest mb-4 relative z-10">Trained · Competed · Won</p>
+                                <p class="font-mono text-sm text-gray-300 leading-relaxed relative z-10">For over three decades, it trained generations of young innovators and earned dozens of awards and first-place trophies at national scientific exhibitions across Algeria, laying a solid foundation of knowledge, discipline, and creative engineering.</p>
+                            </div>
+                        </div>
+
+                        <!-- Chapter 3 -->
+                        <div class="relative flex flex-col md:flex-row items-start md:items-center pl-14 md:pl-0">
+                            <div class="absolute left-5 md:left-1/2 top-6 md:top-1/2 -translate-x-1/2 md:-translate-y-1/2 w-10 h-10 rounded-full bg-n_dark border-2 border-n_purple flex items-center justify-center text-n_purple z-20 shadow-[0_0_20px_rgba(159,0,255,0.6)]"><i class="fas fa-rocket"></i></div>
+                            <div class="md:w-[calc(50%-3rem)] md:mr-auto glass-pane p-6 md:p-8 relative overflow-hidden group hover:-translate-y-1 transition-transform duration-300 border-l-4 border-l-n_purple shadow-[0_0_30px_rgba(159,0,255,0.15)]">
+                                <div class="absolute -right-2 -top-4 text-7xl md:text-8xl font-black font-orbitron text-n_purple/10 group-hover:text-n_purple/20 transition-colors select-none">NOW</div>
+                                <span class="font-mono text-xs uppercase tracking-widest text-n_purple relative z-10">Chapter 03 · The New Era</span>
+                                <h3 class="font-orbitron text-xl md:text-2xl text-white mt-2 mb-1 relative z-10">Now: A New Era</h3>
+                                <p class="font-mono text-xs text-n_cyan/70 uppercase tracking-widest mb-4 relative z-10">NeoChip</p>
+                                <p class="font-mono text-sm text-gray-300 leading-relaxed relative z-10">The same spirit, a new generation. <strong class="text-white">NeoChip</strong> carries the Alpha Electronics legacy into the 21st century, equipped with more advanced tools and modern technologies, blending our heritage of hands-on engineering with today's innovation to prepare young minds for the future.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Evolution strip -->
+                    <div class="mt-14 md:mt-20 glass-pane p-5 md:p-8">
+                        <div class="text-center font-mono text-xs md:text-sm text-n_text/50 uppercase tracking-widest mb-6">&lt; The Same Spirit, Evolved &gt;</div>
+                        <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-5 md:gap-8 items-center">
+                            <div>
+                                <div class="font-orbitron text-sm md:text-base text-gray-400 mb-3 text-center md:text-left">Alpha Electronics</div>
+                                <div class="flex flex-wrap gap-2 justify-center md:justify-start">
+                                    <span class="px-2 py-1 border border-gray-500/50 bg-white/5 text-gray-300 font-mono text-xs">Circuit Building</span>
+                                    <span class="px-2 py-1 border border-gray-500/50 bg-white/5 text-gray-300 font-mono text-xs">Soldering</span>
+                                    <span class="px-2 py-1 border border-gray-500/50 bg-white/5 text-gray-300 font-mono text-xs">Analog Electronics</span>
+                                    <span class="px-2 py-1 border border-gray-500/50 bg-white/5 text-gray-300 font-mono text-xs">Exhibitions</span>
+                                </div>
+                            </div>
+                            <div class="flex justify-center text-n_cyan text-2xl"><i class="fas fa-arrow-right hidden md:block"></i><i class="fas fa-arrow-down md:hidden"></i></div>
+                            <div>
+                                <div class="font-orbitron text-sm md:text-base text-n_cyan mb-3 text-center md:text-left">NeoChip</div>
+                                <div class="flex flex-wrap gap-2 justify-center md:justify-start">
+                                    <span class="px-2 py-1 border border-n_cyan/50 bg-n_cyan/10 text-n_cyan font-mono text-xs">Artificial Intelligence</span>
+                                    <span class="px-2 py-1 border border-n_cyan/50 bg-n_cyan/10 text-n_cyan font-mono text-xs">Robotics</span>
+                                    <span class="px-2 py-1 border border-n_purple/50 bg-n_purple/10 text-n_purple font-mono text-xs">IoT</span>
+                                    <span class="px-2 py-1 border border-n_purple/50 bg-n_purple/10 text-n_purple font-mono text-xs">Cloud</span>
+                                    <span class="px-2 py-1 border border-n_purple/50 bg-n_purple/10 text-n_purple font-mono text-xs">Digital Creativity</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mission & Vision -->
+                <div class="max-w-5xl mx-auto mt-16 md:mt-24">
+                    <div class="text-center mb-8 md:mb-10">
+                        <h3 class="font-mono text-n_text/50 uppercase tracking-widest text-sm md:text-base">&lt; Where We Are Heading &gt;</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+                        <!-- Mission -->
+                        <div class="glass-pane relative overflow-hidden group flex flex-col h-full hover:-translate-y-1 transition-transform duration-300">
+                            <div class="h-1 w-full bg-gradient-to-r from-n_cyan to-transparent"></div>
+                            <div class="p-6 md:p-10 flex flex-col flex-grow">
+                                <div class="flex items-center justify-between mb-6">
+                                    <div class="w-14 h-14 rounded-xl bg-n_cyan/10 border border-n_cyan/50 flex items-center justify-center text-n_cyan text-2xl shadow-[0_0_20px_rgba(0,195,255,0.25)]">
+                                        <i class="fas fa-crosshairs"></i>
+                                    </div>
+                                    <span class="font-orbitron font-black text-5xl text-n_cyan/15 group-hover:text-n_cyan/30 transition-colors select-none">01</span>
+                                </div>
+                                <h3 class="font-orbitron text-2xl md:text-3xl text-white mb-3">Our Mission</h3>
+                                <p class="text-base md:text-lg text-gray-300 leading-relaxed flex-grow">To bring together passionate young creators and provide them with the mentorship, tools, and collaborative environment needed to transform theoretical knowledge into practical, high-quality projects that serve our community and beyond.</p>
+                                <div class="mt-6 pt-4 border-t border-white/10 font-mono text-xs text-n_cyan uppercase tracking-widest">Learn · Build · Share</div>
+                            </div>
+                        </div>
+
+                        <!-- Vision -->
+                        <div class="glass-pane relative overflow-hidden group flex flex-col h-full hover:-translate-y-1 transition-transform duration-300">
+                            <div class="h-1 w-full bg-gradient-to-r from-n_purple to-transparent"></div>
+                            <div class="p-6 md:p-10 flex flex-col flex-grow">
+                                <div class="flex items-center justify-between mb-6">
+                                    <div class="w-14 h-14 rounded-xl bg-n_purple/10 border border-n_purple/50 flex items-center justify-center text-n_purple text-2xl shadow-[0_0_20px_rgba(159,0,255,0.25)]">
+                                        <i class="fas fa-eye"></i>
+                                    </div>
+                                    <span class="font-orbitron font-black text-5xl text-n_purple/15 group-hover:text-n_purple/30 transition-colors select-none">02</span>
+                                </div>
+                                <h3 class="font-orbitron text-2xl md:text-3xl text-white mb-3">Our Vision</h3>
+                                <p class="text-base md:text-lg text-gray-300 leading-relaxed flex-grow">To become a recognized reference hub for youth-led innovation in Algeria and internationally, inspiring the next generation of engineers, scientists, designers, and innovators to excel in modern technology.</p>
+                                <div class="mt-6 pt-4 border-t border-white/10 font-mono text-xs text-n_purple uppercase tracking-widest">Inspire · Lead · Innovate</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Core Variables (Scroll Stack) -->
+                <div id="core-variables-stack" class="mt-24 relative w-full max-w-4xl mx-auto pb-32 md:pb-48">
+                    <h3 class="font-mono text-center text-n_text/50 mb-12 uppercase tracking-widest text-sm md:text-base">&lt; Our Core Values &gt;</h3>
+                    
+                    <div class="scroll-stack-inner relative">
+                        <!-- Card 1 -->
+                        <div class="scroll-stack-card relative w-full h-[300px] md:h-[400px] mb-8 p-8 md:p-12 rounded-[40px] glass-pane border-t-4 border-t-n_cyan/50 flex flex-col items-center justify-center transform origin-top will-change-transform z-[1] shadow-[0_0_30px_rgba(0,0,0,0.8)]">
+                            <i class="fas fa-brain text-6xl md:text-8xl text-n_cyan mb-6 drop-shadow-[0_0_15px_rgba(0,195,255,0.5)]"></i>
+                            <h4 class="font-orbitron text-2xl md:text-4xl text-white font-bold">Creativity</h4>
+                            <p class="font-mono text-n_cyan mt-4 max-w-md text-center text-sm md:text-base opacity-80">Encouraging original thinking, curiosity, and novel approaches to challenges.</p>
+                        </div>
+                        
+                        <!-- Card 2 -->
+                        <div class="scroll-stack-card relative w-full h-[300px] md:h-[400px] mb-8 p-8 md:p-12 rounded-[40px] glass-pane border-t-4 border-t-n_purple/50 flex flex-col items-center justify-center transform origin-top will-change-transform z-[2] shadow-[0_0_30px_rgba(0,0,0,0.8)]">
+                            <i class="fas fa-network-wired text-6xl md:text-8xl text-n_purple mb-6 drop-shadow-[0_0_15px_rgba(159,0,255,0.5)]"></i>
+                            <h4 class="font-orbitron text-2xl md:text-4xl text-white font-bold">Collaboration</h4>
+                            <p class="font-mono text-n_purple mt-4 max-w-md text-center text-sm md:text-base opacity-80">Working together as a cohesive team to share knowledge and build greater results.</p>
+                        </div>
+                        
+                        <!-- Card 3 -->
+                        <div class="scroll-stack-card relative w-full h-[300px] md:h-[400px] mb-8 p-8 md:p-12 rounded-[40px] glass-pane border-t-4 border-t-n_blue/50 flex flex-col items-center justify-center transform origin-top will-change-transform z-[3] shadow-[0_0_30px_rgba(0,255,255,0.5)]">
+                            <i class="fas fa-puzzle-piece text-6xl md:text-8xl text-n_blue mb-6 drop-shadow-[0_0_15px_rgba(0,255,255,0.5)]"></i>
+                            <h4 class="font-orbitron text-2xl md:text-4xl text-white font-bold">Problem-Solving</h4>
+                            <p class="font-mono text-n_blue mt-4 max-w-md text-center text-sm md:text-base opacity-80">Applying scientific reasoning and practical engineering to address real-world needs.</p>
+                        </div>
+                        
+                        <!-- Card 4 -->
+                        <div class="scroll-stack-card relative w-full h-[300px] md:h-[400px] mb-[60vh] p-8 md:p-12 rounded-[40px] glass-pane border-t-4 border-t-green-400/50 flex flex-col items-center justify-center transform origin-top will-change-transform z-[4] shadow-[0_0_30px_rgba(0,0,0,0.8)]">
+                            <i class="fas fa-rocket text-6xl md:text-8xl text-green-400 mb-6 drop-shadow-[0_0_15px_rgba(74,222,128,0.5)]"></i>
+                            <h4 class="font-orbitron text-2xl md:text-4xl text-white font-bold">Future-Driven</h4>
+                            <p class="font-mono text-green-400 mt-4 max-w-md text-center text-sm md:text-base opacity-80">Developing forward-thinking skills and technologies that prepare youth for tomorrow.</p>
+                        </div>
+
+                        <!-- End Marker -->
+                        <div class="scroll-stack-end w-full h-px"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Divisions (Consolidated into 3 Labs) -->
+            <section id="divisions" class="pt-24 pb-16 md:pt-40 md:pb-24 px-6 md:px-12 lg:px-24 bg-n_dark/50 relative">
+                <div class="text-center mb-12 md:mb-16">
+                    <h2 class="font-orbitron text-3xl md:text-4xl text-white mb-2"><span class="text-n_cyan">02.</span> Our Specialized Labs</h2>
+                    <div class="w-16 md:w-24 h-1 bg-gradient-to-r from-n_cyan to-transparent mx-auto"></div>
+                    <p class="font-mono text-xs md:text-sm text-gray-400 mt-3 uppercase tracking-wider">Explore our three branches bringing together technology, engineering, and creative hobbies</p>
+                </div>
+
+                <div id="divisions-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+                    <!-- Division Card 1: Tech & AI Lab -->
+                    <div class="division-card glass-pane cursor-pointer hover:shadow-[0_10px_30px_rgba(0,195,255,0.25)]" onclick="openModal('tech')" data-hover-sound>
+                        <div class="h-36 md:h-44 bg-[#0a0f1a] flex items-center justify-center relative overflow-hidden">
+                            <i class="fas fa-brain text-4xl md:text-5xl text-n_cyan relative z-10"></i>
+                            <div class="absolute inset-0 bg-radial-gradient from-n_cyan/20 to-transparent"></div>
+                        </div>
+                        <div class="p-5 md:p-6 relative z-10 bg-glass-gradient border-t border-n_cyan/30">
+                            <h3 class="font-orbitron text-lg md:text-xl text-n_cyan mb-1 md:mb-2">Tech & AI Lab</h3>
+                            <p class="font-mono text-xs md:text-sm text-gray-400">Software Development, Machine Learning, Cybersecurity & Cloud Technologies</p>
+                        </div>
+                        <div class="tech-overlay"></div>
+                    </div>
+
+                    <!-- Division Card 2: Robotics & Hardware Lab -->
+                    <div class="division-card glass-pane cursor-pointer hover:shadow-[0_10px_30px_rgba(0,255,255,0.25)]" onclick="openModal('robotics')" data-hover-sound>
+                        <div class="h-36 md:h-44 bg-[#0a0f1a] flex items-center justify-center relative overflow-hidden">
+                            <i class="fas fa-robot text-4xl md:text-5xl text-n_blue relative z-10"></i>
+                            <div class="absolute inset-0 bg-radial-gradient from-n_blue/20 to-transparent"></div>
+                        </div>
+                        <div class="p-5 md:p-6 relative z-10 bg-glass-gradient border-t border-n_blue/30">
+                            <h3 class="font-orbitron text-lg md:text-xl text-n_blue mb-1 md:mb-2">Robotics & Hardware Lab</h3>
+                            <p class="font-mono text-xs md:text-sm text-gray-400">Autonomous Robots, Microcontroller Circuits, IoT & Clean Energy</p>
+                        </div>
+                        <div class="tech-overlay"></div>
+                    </div>
+
+                    <!-- Division Card 3: Creativity & Discovery Lab -->
+                    <div class="division-card glass-pane cursor-pointer hover:shadow-[0_10px_30px_rgba(159,0,255,0.25)]" onclick="openModal('creativity')" data-hover-sound>
+                        <div class="h-36 md:h-44 bg-[#0a0f1a] flex items-center justify-center relative overflow-hidden">
+                            <i class="fas fa-meteor text-4xl md:text-5xl text-n_purple relative z-10"></i>
+                            <div class="absolute inset-0 bg-radial-gradient from-n_purple/20 to-transparent"></div>
+                        </div>
+                        <div class="p-5 md:p-6 relative z-10 bg-glass-gradient border-t border-n_purple/30">
+                            <h3 class="font-orbitron text-lg md:text-xl text-n_purple mb-1 md:mb-2">Creativity & Discovery Lab</h3>
+                            <p class="font-mono text-xs md:text-sm text-gray-400">Astronomy, Creative Writing, DIY Electronics, 3D Design & Maker Hobbies</p>
+                        </div>
+                        <div class="tech-overlay"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4: Impact -->
+            <section id="impact" class="py-16 md:py-24 px-6 md:px-12 lg:px-24 relative">
+                <div class="text-center mb-12 md:mb-16">
+                    <h2 class="font-orbitron text-3xl md:text-4xl text-white mb-2"><span class="text-n_blue">03.</span> Our Track Record & Impact</h2>
+                    <div class="w-16 md:w-24 h-1 bg-gradient-to-r from-n_blue to-transparent mx-auto mb-4"></div>
+                    <p class="font-mono text-xs md:text-sm text-n_blue/80 bg-n_blue/10 inline-block px-3 py-1.5 border border-n_blue/30 rounded-sm">
+                        Verified NeoChip Milestones Since Inception (October 2023)
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-8 mb-12" id="counter-section">
+                    <div class="glass-pane p-6 md:p-8 text-center border-b-4 border-b-n_cyan">
+                        <div class="text-4xl md:text-5xl font-black font-orbitron text-white mb-2"><span class="counter" data-target="33">0</span></div>
+                        <div class="font-mono text-n_cyan uppercase tracking-widest text-xs md:text-sm">Certificates Awarded</div>
+                    </div>
+                    <div class="glass-pane p-6 md:p-8 text-center border-b-4 border-b-n_purple">
+                        <div class="text-4xl md:text-5xl font-black font-orbitron text-white mb-2"><span class="counter" data-target="9">0</span></div>
+                        <div class="font-mono text-n_purple uppercase tracking-widest text-xs md:text-sm">Competition Awards Won</div>
+                    </div>
+                    <div class="glass-pane p-6 md:p-8 text-center border-b-4 border-b-n_blue">
+                        <div class="text-4xl md:text-5xl font-black font-orbitron text-white mb-2">+<span class="counter" data-target="23">0</span></div>
+                        <div class="font-mono text-n_blue uppercase tracking-widest text-xs md:text-sm">Projects Completed</div>
+                    </div>
+                </div>
+
+                <div class="glass-pane p-6 md:p-12 relative overflow-hidden">
+                    <div class="absolute -right-20 -top-20 w-48 md:w-64 h-48 md:h-64 bg-n_cyan/10 rounded-full blur-3xl"></div>
+                    <h3 class="font-orbitron text-xl md:text-2xl text-white mb-4 flex items-center gap-3">
+                        <i class="fas fa-award text-n_cyan"></i> Recognized Youth Achievements
+                    </h3>
+                    <p class="text-base md:text-lg text-gray-300 leading-relaxed font-rajdhani">
+                        The figures recorded above represent the direct performance of NeoChip's members, measured separately from the historical achievements of our parent club, Alpha Electronics. Since our official launch in October 2023, our club has distinguished itself at national competitions, student hackathons, and regional innovation fairs. Through dedicated teamwork and official support from the DJS, we continue to empower members to turn ambitious concepts into functional, award-winning projects.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Section 5: Join -->
+            <section id="join" class="py-16 md:py-24 px-6 md:px-12 lg:px-24 bg-n_dark/80 relative border-t border-white/5">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                    
+                    <!-- Application Info & External Form -->
+                    <div class="glass-pane p-6 md:p-8 relative">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-n_purple to-n_cyan"></div>
+                        <h2 class="font-orbitron text-2xl md:text-3xl text-white mb-2">Join Our Club</h2>
+                        <p class="font-mono text-xs md:text-sm text-gray-300 mb-6">Whether you are a beginner eager to learn or already possess skills in technology, science, or design, we warmly welcome you to become a member.</p>
+
+                        <div class="mb-6">
+                            <h3 class="font-orbitron text-base md:text-lg text-n_cyan mb-3"><i class="fas fa-layer-group mr-2"></i>Fields of Exploration</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2 py-1 border border-n_cyan/40 bg-n_cyan/10 text-n_cyan font-mono text-xs transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:bg-n_cyan hover:text-n_dark hover:shadow-[0_0_10px_#00c3ff]" data-hover-sound>Robotics</span>
+                                <span class="px-2 py-1 border border-n_cyan/40 bg-n_cyan/10 text-n_cyan font-mono text-xs transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:bg-n_cyan hover:text-n_dark hover:shadow-[0_0_10px_#00c3ff]" data-hover-sound>AI & ML</span>
+                                <span class="px-2 py-1 border border-n_cyan/40 bg-n_cyan/10 text-n_cyan font-mono text-xs transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:bg-n_cyan hover:text-n_dark hover:shadow-[0_0_10px_#00c3ff]" data-hover-sound>Astronomy</span>
+                                <span class="px-2 py-1 border border-n_cyan/40 bg-n_cyan/10 text-n_cyan font-mono text-xs transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:bg-n_cyan hover:text-n_dark hover:shadow-[0_0_10px_#00c3ff]" data-hover-sound>Creative Writing</span>
+                                <span class="px-2 py-1 border border-n_cyan/40 bg-n_cyan/10 text-n_cyan font-mono text-xs transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:bg-n_cyan hover:text-n_dark hover:shadow-[0_0_10px_#00c3ff]" data-hover-sound>Electronics</span>
+                                <span class="px-2 py-1 border border-n_cyan/40 bg-n_cyan/10 text-n_cyan font-mono text-xs transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:bg-n_cyan hover:text-n_dark hover:shadow-[0_0_10px_#00c3ff]" data-hover-sound>Creative Hobbies</span>
+                                <span class="px-2 py-1 border border-n_cyan/40 bg-n_cyan/10 text-n_cyan font-mono text-xs transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:bg-n_cyan hover:text-n_dark hover:shadow-[0_0_10px_#00c3ff]" data-hover-sound>IoT & Smart Devices</span>
+                                <span class="px-2 py-1 border border-n_cyan/40 bg-n_cyan/10 text-n_cyan font-mono text-xs transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:bg-n_cyan hover:text-n_dark hover:shadow-[0_0_10px_#00c3ff]" data-hover-sound>Clean Energy</span>
+                                <span class="px-2 py-1 border border-n_cyan/40 bg-n_cyan/10 text-n_cyan font-mono text-xs transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:bg-n_cyan hover:text-n_dark hover:shadow-[0_0_10px_#00c3ff]" data-hover-sound>Aerospace</span>
+                                <span class="px-2 py-1 border border-n_cyan/40 bg-n_cyan/10 text-n_cyan font-mono text-xs transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:bg-n_cyan hover:text-n_dark hover:shadow-[0_0_10px_#00c3ff]" data-hover-sound>AgTech</span>
+                                <span class="px-2 py-1 border border-n_cyan/40 bg-n_cyan/10 text-n_cyan font-mono text-xs transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:bg-n_cyan hover:text-n_dark hover:shadow-[0_0_10px_#00c3ff]" data-hover-sound>Cybersecurity</span>
+                                <span class="px-2 py-1 border border-n_cyan/40 bg-n_cyan/10 text-n_cyan font-mono text-xs transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:bg-n_cyan hover:text-n_dark hover:shadow-[0_0_10px_#00c3ff]" data-hover-sound>Arts & Media</span>
+                                <span class="px-2 py-1 border border-n_cyan/40 bg-n_cyan/10 text-n_cyan font-mono text-xs transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:bg-n_cyan hover:text-n_dark hover:shadow-[0_0_10px_#00c3ff]" data-hover-sound>Journalism</span>
+                                <span class="px-2 py-1 border border-n_cyan/40 bg-n_cyan/10 text-n_cyan font-mono text-xs transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:bg-n_cyan hover:text-n_dark hover:shadow-[0_0_10px_#00c3ff]" data-hover-sound>FinTech</span>
+                                <span class="px-2 py-1 text-gray-400 font-mono text-xs italic">and more upcoming areas...</span>
+                            </div>
+                        </div>
+
+                        <div class="mb-8">
+                            <h3 class="font-orbitron text-base md:text-lg text-n_purple mb-3"><i class="fas fa-tools mr-2"></i>Skills We Develop & Share</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2 py-1 border border-n_purple/40 bg-n_purple/10 text-n_purple font-mono text-xs transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:bg-n_purple hover:text-n_dark hover:shadow-[0_0_10px_#9f00ff]" data-hover-sound>Creative Writing</span>
+                                <span class="px-2 py-1 border border-n_purple/40 bg-n_purple/10 text-n_purple font-mono text-xs transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:bg-n_purple hover:text-n_dark hover:shadow-[0_0_10px_#9f00ff]" data-hover-sound>Stargazing</span>
+                                <span class="px-2 py-1 border border-n_purple/40 bg-n_purple/10 text-n_purple font-mono text-xs transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:bg-n_purple hover:text-n_dark hover:shadow-[0_0_10px_#9f00ff]" data-hover-sound>Circuit Crafting</span>
+                                <span class="px-2 py-1 border border-n_purple/40 bg-n_purple/10 text-n_purple font-mono text-xs transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:bg-n_purple hover:text-n_dark hover:shadow-[0_0_10px_#9f00ff]" data-hover-sound>Programming</span>
+                                <span class="px-2 py-1 border border-n_purple/40 bg-n_purple/10 text-n_purple font-mono text-xs transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:bg-n_purple hover:text-n_dark hover:shadow-[0_0_10px_#9f00ff]" data-hover-sound>Hardware</span>
+                                <span class="px-2 py-1 border border-n_purple/40 bg-n_purple/10 text-n_purple font-mono text-xs transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:bg-n_purple hover:text-n_dark hover:shadow-[0_0_10px_#9f00ff]" data-hover-sound>3D Modeling</span>
+                                <span class="px-2 py-1 border border-n_purple/40 bg-n_purple/10 text-n_purple font-mono text-xs transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:bg-n_purple hover:text-n_dark hover:shadow-[0_0_10px_#9f00ff]" data-hover-sound>Design</span>
+                                <span class="px-2 py-1 border border-n_purple/40 bg-n_purple/10 text-n_purple font-mono text-xs transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:bg-n_purple hover:text-n_dark hover:shadow-[0_0_10px_#9f00ff]" data-hover-sound>Audio/Video Editing</span>
+                                <span class="px-2 py-1 border border-n_purple/40 bg-n_purple/10 text-n_purple font-mono text-xs transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:bg-n_purple hover:text-n_dark hover:shadow-[0_0_10px_#9f00ff]" data-hover-sound>Fine Arts</span>
+                                <span class="px-2 py-1 border border-n_purple/40 bg-n_purple/10 text-n_purple font-mono text-xs transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:bg-n_purple hover:text-n_dark hover:shadow-[0_0_10px_#9f00ff]" data-hover-sound>Communication</span>
+                                <span class="px-2 py-1 border border-n_purple/40 bg-n_purple/10 text-n_purple font-mono text-xs transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:bg-n_purple hover:text-n_dark hover:shadow-[0_0_10px_#9f00ff]" data-hover-sound>Scientific Research</span>
+                                <span class="px-2 py-1 border border-n_purple/40 bg-n_purple/10 text-n_purple font-mono text-xs transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:bg-n_purple hover:text-n_dark hover:shadow-[0_0_10px_#9f00ff]" data-hover-sound>Project Management</span>
+                                <span class="px-2 py-1 border border-n_purple/40 bg-n_purple/10 text-n_purple font-mono text-xs transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:bg-n_purple hover:text-n_dark hover:shadow-[0_0_10px_#9f00ff]" data-hover-sound>Journalism</span>
+                                <span class="px-2 py-1 border border-n_purple/40 bg-n_purple/10 text-n_purple font-mono text-xs transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:bg-n_purple hover:text-n_dark hover:shadow-[0_0_10px_#9f00ff]" data-hover-sound>Voice Over</span>
+                                <span class="px-2 py-1 text-gray-400 font-mono text-xs italic">and more skills...</span>
+                            </div>
+                        </div>
+
+                        <a href="https://neochipform.oneapp.dev" target="_blank" class="cyber-btn w-full flex justify-center items-center" data-hover-sound>
+                            <span>Fill Out Membership Application</span>
+                        </a>
+                    </div>
+
+                    <!-- Benefits -->
+                    <div>
+                        <h3 class="font-orbitron text-xl md:text-2xl text-white mb-6 md:mb-8"><i class="fas fa-check-double text-n_cyan mr-2"></i>Membership Benefits</h3>
+                        <div id="benefits-grid" class="space-y-4">
+                            <!-- Card 1 -->
+                            <div class="glass-pane p-4 flex items-center gap-4 group relative overflow-hidden transition-all hover:bg-white/5 cursor-default">
+                                <div class="w-10 h-10 md:w-12 md:h-12 rounded bg-n_cyan/20 border border-n_cyan flex items-center justify-center text-n_cyan shrink-0">
+                                    <i class="fas fa-users text-lg md:text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-orbitron text-white text-base md:text-lg group-hover:text-n_cyan transition-colors">Supportive Community</h4>
+                                    <p class="font-mono text-[10px] md:text-xs text-gray-400">Connect and collaborate with fellow young developers, designers, and engineers.</p>
+                                </div>
+                                <div class="absolute inset-0 bg-gradient-to-br from-transparent via-n_cyan/10 to-transparent -translate-x-full group-hover:animate-[light-sweep_1s_ease_forwards]"></div>
+                            </div>
+                            <!-- Card 2 -->
+                            <div class="glass-pane p-4 flex items-center gap-4 group relative overflow-hidden transition-all hover:bg-white/5 cursor-default">
+                                <div class="w-10 h-10 md:w-12 md:h-12 rounded bg-n_purple/20 border border-n_purple flex items-center justify-center text-n_purple shrink-0">
+                                    <i class="fas fa-tools text-lg md:text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-orbitron text-white text-base md:text-lg group-hover:text-n_purple transition-colors">Equipment & Tools</h4>
+                                    <p class="font-mono text-[10px] md:text-xs text-gray-400">Access to microcontrollers, electronic test kits, software tools, and workshops.</p>
+                                </div>
+                                <div class="absolute inset-0 bg-gradient-to-br from-transparent via-n_purple/10 to-transparent -translate-x-full group-hover:animate-[light-sweep_1s_ease_forwards]"></div>
+                            </div>
+                            <!-- Card 3 -->
+                            <div class="glass-pane p-4 flex items-center gap-4 group relative overflow-hidden transition-all hover:bg-white/5 cursor-default">
+                                <div class="w-10 h-10 md:w-12 md:h-12 rounded bg-n_blue/20 border border-n_blue flex items-center justify-center text-n_blue shrink-0">
+                                    <i class="fas fa-trophy text-lg md:text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-orbitron text-white text-base md:text-lg group-hover:text-n_blue transition-colors">Competition Guidance</h4>
+                                    <p class="font-mono text-[10px] md:text-xs text-gray-400">Mentorship and preparation for regional, national, and global hackathons and robotics contests.</p>
+                                </div>
+                                <div class="absolute inset-0 bg-gradient-to-br from-transparent via-n_blue/10 to-transparent -translate-x-full group-hover:animate-[light-sweep_1s_ease_forwards]"></div>
+                            </div>
+                            <!-- Card 4 -->
+                            <div class="glass-pane p-4 flex items-center gap-4 group relative overflow-hidden transition-all hover:bg-white/5 cursor-default">
+                                <div class="w-10 h-10 md:w-12 md:h-12 rounded bg-green-400/20 border border-green-400 flex items-center justify-center text-green-400 shrink-0">
+                                    <i class="fas fa-folder-open text-lg md:text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-orbitron text-white text-base md:text-lg group-hover:text-green-400 transition-colors">Portfolio & Experience</h4>
+                                    <p class="font-mono text-[10px] md:text-xs text-gray-400">Build practical, functional projects that strengthen your resume and university applications.</p>
+                                </div>
+                                <div class="absolute inset-0 bg-gradient-to-br from-transparent via-green-400/10 to-transparent -translate-x-full group-hover:animate-[light-sweep_1s_ease_forwards]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3D Neural Skill Matrix Canvas Integration -->
+                <div class="w-full mt-24 relative z-10 flex flex-col items-center">
+                    <div class="text-center mb-8">
+                        <h2 class="font-orbitron text-3xl md:text-4xl text-white mb-2">Interactive Skills Sphere</h2>
+                        <div class="w-16 md:w-24 h-1 bg-gradient-to-r from-n_purple to-transparent mx-auto"></div>
+                        <p class="font-mono text-gray-400 text-xs md:text-sm mt-4 tracking-widest uppercase">Click and drag the sphere to explore key disciplines taught and practiced in our club.</p>
+                    </div>
+
+                    <div class="relative w-full h-[500px] md:h-[600px] rounded-2xl overflow-hidden glass-pane border border-n_cyan/30 shadow-[0_0_40px_rgba(0,195,255,0.1)]">
+                        <canvas id="infinite-grid-menu-canvas"></canvas>
+
+                        <!-- Dynamic HTML Overlays controlled by JS -->
+                        <p id="skill-face-desc" class="face-description inactive">Description</p>
+                        <a href="https://neochipform.oneapp.dev" target="_blank" id="skill-action-btn" class="action-button inactive">
+                            <p class="action-button-icon">&#x2197;</p>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Frequently Asked Questions (FAQ) -->
+            <section id="faq" class="py-16 md:py-24 px-6 md:px-12 lg:px-24 relative bg-n_dark/40">
+                <div class="text-center mb-12 md:mb-16">
+                    <h2 class="font-orbitron text-3xl md:text-4xl text-white mb-2"><span class="text-n_cyan">04.</span> Frequently Asked Questions</h2>
+                    <div class="w-16 md:w-24 h-1 bg-gradient-to-r from-n_cyan to-transparent mx-auto mb-4"></div>
+                    <p class="font-mono text-xs md:text-sm text-gray-400 max-w-xl mx-auto">
+                        Everything you need to know about joining NeoChip, participating in workshops, and growing with our community.
+                    </p>
+                </div>
+
+                <div class="max-w-3xl mx-auto space-y-4" id="faq-container">
+                    <!-- FAQ Item 1 -->
+                    <div class="faq-item glass-pane border border-white/10 rounded-xl overflow-hidden cursor-pointer" data-hover-sound>
+                        <div class="faq-header p-5 md:p-6 flex justify-between items-center gap-4">
+                            <h3 class="font-orbitron text-base md:text-lg text-white font-semibold flex items-center gap-3">
+                                <i class="fas fa-question-circle text-n_cyan text-lg"></i>
+                                Do I need prior coding or engineering knowledge to join?
+                            </h3>
+                            <i class="fas fa-chevron-down faq-icon text-gray-400 text-sm"></i>
+                        </div>
+                        <div class="faq-content px-5 md:px-6 pb-5 md:pb-6 text-sm md:text-base text-gray-300 font-rajdhani border-t border-white/5 pt-4">
+                            <p>No prior experience is necessary! NeoChip is built on collaborative learning and mentorship. We guide beginners step-by-step from foundational concepts all the way to advanced robotics, software development, or creative exploration.</p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 2 -->
+                    <div class="faq-item glass-pane border border-white/10 rounded-xl overflow-hidden cursor-pointer" data-hover-sound>
+                        <div class="faq-header p-5 md:p-6 flex justify-between items-center gap-4">
+                            <h3 class="font-orbitron text-base md:text-lg text-white font-semibold flex items-center gap-3">
+                                <i class="fas fa-user-graduate text-n_purple text-lg"></i>
+                                Who can join NeoChip, and what is the age range?
+                            </h3>
+                            <i class="fas fa-chevron-down faq-icon text-gray-400 text-sm"></i>
+                        </div>
+                        <div class="faq-content px-5 md:px-6 pb-5 md:pb-6 text-sm md:text-base text-gray-300 font-rajdhani border-t border-white/5 pt-4">
+                            <p>NeoChip is open to all ambitious youth—including middle school, high school, university students, and independent young hobbyists passionate about science, engineering, coding, astronomy, or digital arts.</p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 3 -->
+                    <div class="faq-item glass-pane border border-white/10 rounded-xl overflow-hidden cursor-pointer" data-hover-sound>
+                        <div class="faq-header p-5 md:p-6 flex justify-between items-center gap-4">
+                            <h3 class="font-orbitron text-base md:text-lg text-white font-semibold flex items-center gap-3">
+                                <i class="fas fa-map-marker-alt text-n_blue text-lg"></i>
+                                Where and when are club meetings and workshops held?
+                            </h3>
+                            <i class="fas fa-chevron-down faq-icon text-gray-400 text-sm"></i>
+                        </div>
+                        <div class="faq-content px-5 md:px-6 pb-5 md:pb-6 text-sm md:text-base text-gray-300 font-rajdhani border-t border-white/5 pt-4">
+                            <p>Our official hands-on workshops and team sessions are held weekly at the Multi-Purpose Youth Center (Complexe Polyvalent de Ghalousi) in Souk Ahras, in partnership with the Direction de la Jeunesse et des Sports (DJS). We also coordinate online sessions and digital collaboration channels throughout the week.</p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 4 -->
+                    <div class="faq-item glass-pane border border-white/10 rounded-xl overflow-hidden cursor-pointer" data-hover-sound>
+                        <div class="faq-header p-5 md:p-6 flex justify-between items-center gap-4">
+                            <h3 class="font-orbitron text-base md:text-lg text-white font-semibold flex items-center gap-3">
+                                <i class="fas fa-pen-nib text-pink-400 text-lg"></i>
+                                Can I join if my main interest is creative writing, astronomy, or arts?
+                            </h3>
+                            <i class="fas fa-chevron-down faq-icon text-gray-400 text-sm"></i>
+                        </div>
+                        <div class="faq-content px-5 md:px-6 pb-5 md:pb-6 text-sm md:text-base text-gray-300 font-rajdhani border-t border-white/5 pt-4">
+                            <p>Yes, absolutely! Our <strong>Creativity & Discovery Lab</strong> is specially dedicated to astronomy observation, creative writing, DIY electronics, storytelling, and digital media. We believe high-impact engineering requires imagination and artistic vision.</p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 5 -->
+                    <div class="faq-item glass-pane border border-white/10 rounded-xl overflow-hidden cursor-pointer" data-hover-sound>
+                        <div class="faq-header p-5 md:p-6 flex justify-between items-center gap-4">
+                            <h3 class="font-orbitron text-base md:text-lg text-white font-semibold flex items-center gap-3">
+                                <i class="fas fa-award text-yellow-400 text-lg"></i>
+                                What is the connection between Alpha Electronics (1991) and NeoChip?
+                            </h3>
+                            <i class="fas fa-chevron-down faq-icon text-gray-400 text-sm"></i>
+                        </div>
+                        <div class="faq-content px-5 md:px-6 pb-5 md:pb-6 text-sm md:text-base text-gray-300 font-rajdhani border-t border-white/5 pt-4">
+                            <p>Alpha Electronics was founded in 1991 by Faouzi Louhaidia as an independent electronics club that earned tens of national awards across Algeria. In 2023, Djaber Louhaidia partnered with the DJS to establish NeoChip, continuing this 30-year engineering legacy for the modern generation of AI, robotics, and scientific creativity.</p>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Item 6 -->
+                    <div class="faq-item glass-pane border border-white/10 rounded-xl overflow-hidden cursor-pointer" data-hover-sound>
+                        <div class="faq-header p-5 md:p-6 flex justify-between items-center gap-4">
+                            <h3 class="font-orbitron text-base md:text-lg text-white font-semibold flex items-center gap-3">
+                                <i class="fas fa-file-signature text-green-400 text-lg"></i>
+                                Is there any fee or cost to apply for membership?
+                            </h3>
+                            <i class="fas fa-chevron-down faq-icon text-gray-400 text-sm"></i>
+                        </div>
+                        <div class="faq-content px-5 md:px-6 pb-5 md:pb-6 text-sm md:text-base text-gray-300 font-rajdhani border-t border-white/5 pt-4">
+                            <p>Applying to NeoChip via our online application is completely free. Operating under institutional patronage with the DJS ensures accessible youth technology education, shared equipment, and opportunities for everyone.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-10">
+                    <p class="font-mono text-xs md:text-sm text-gray-400 mb-4">Have another question not covered here?</p>
+                    <a href="https://wa.me/213674009476" target="_blank" class="cyber-btn" data-hover-sound>
+                        <span>Ask Us on WhatsApp</span>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Section 6: Events -->
+            <section id="events" class="py-16 md:py-24 px-6 md:px-12 lg:px-24 relative border-t border-white/5">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 md:mb-12 border-b border-white/10 pb-4">
+                    <div>
+                        <h2 class="font-orbitron text-3xl md:text-4xl text-white mb-2"><span class="text-green-400">05.</span> Club Activities & Events</h2>
+                        <p class="font-mono text-sm text-gray-400">Upcoming workshops, competition dates, and club meetups.</p>
+                    </div>
+                    <button class="sci-fi-btn text-xs md:text-sm py-2 px-4 mt-4 md:mt-0 border-n_dark bg-n_dark text-gray-500 hover:text-n_cyan hover:border-n_cyan w-full md:w-auto" onclick="openAdminModal()">
+                        <i class="fas fa-user-shield mr-2"></i>Admin Login
+                    </button>
+                </div>
+
+                <!-- Dynamic Grid container -->
+                <div id="events-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Loading state -->
+                    <div class="col-span-full flex justify-center items-center py-12">
+                        <i class="fas fa-circle-notch fa-spin text-n_cyan text-4xl"></i>
+                        <span class="ml-4 font-mono text-n_cyan">Checking scheduled events...</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 7: Contact -->
+            <section id="contact" class="py-16 md:py-24 px-6 md:px-12 lg:px-24 relative">
+                <div class="text-center mb-12 md:mb-16">
+                    <h2 class="font-orbitron text-3xl md:text-4xl text-white mb-2"><span class="text-n_cyan">06.</span> Contact & Social Channels</h2>
+                    <div class="w-16 md:w-24 h-1 bg-gradient-to-r from-n_cyan to-transparent mx-auto"></div>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+                    <a href="https://www.instagram.com/neochipclub/" target="_blank" class="social-card glass-pane p-4 md:p-8 flex flex-col items-center justify-center text-center group" data-hover-sound>
+                        <div class="hover-bg bg-gradient-to-r from-[#833ab4] via-[#fd1d1d] to-[#fcb045]"></div>
+                        <i class="fab fa-instagram text-3xl md:text-4xl text-white mb-2 md:mb-4 group-hover:scale-110 transition-transform"></i>
+                        <span class="font-orbitron font-bold text-sm md:text-base text-white tracking-wider">Instagram</span>
+                    </a>
+                    
+                    <a href="https://wa.me/213674009476" target="_blank" class="social-card glass-pane p-4 md:p-8 flex flex-col items-center justify-center text-center group" data-hover-sound>
+                        <div class="hover-bg bg-[#25D366]"></div>
+                        <i class="fab fa-whatsapp text-3xl md:text-4xl text-white mb-2 md:mb-4 group-hover:scale-110 transition-transform"></i>
+                        <span class="font-orbitron font-bold text-sm md:text-base text-white tracking-wider">WhatsApp</span>
+                    </a>
+
+                    <a href="https://t.me/djxber" target="_blank" class="social-card glass-pane p-4 md:p-8 flex flex-col items-center justify-center text-center group" data-hover-sound>
+                        <div class="hover-bg bg-[#0088cc]"></div>
+                        <i class="fab fa-telegram-plane text-3xl md:text-4xl text-white mb-2 md:mb-4 group-hover:scale-110 transition-transform"></i>
+                        <span class="font-orbitron font-bold text-sm md:text-base text-white tracking-wider">Telegram</span>
+                    </a>
+
+                    <a href="mailto:neochipclub@gmail.com" class="social-card glass-pane p-4 md:p-8 flex flex-col items-center justify-center text-center group" data-hover-sound>
+                        <div class="hover-bg bg-gray-500"></div>
+                        <i class="fas fa-envelope text-3xl md:text-4xl text-white mb-2 md:mb-4 group-hover:scale-110 transition-transform"></i>
+                        <span class="font-orbitron font-bold text-sm md:text-base text-white tracking-wider">Email</span>
+                    </a>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-[#020205] border-t border-white/5 py-8 text-center relative z-20 px-6">
+            <div class="font-mono text-xs md:text-sm text-gray-500 space-y-2">
+                <p>
+                    © 2026 NeoChip Smart Club OS | 
+                    <a href="https://aracs.netlify.app" target="_blank" rel="noopener noreferrer" class="hover:text-n_cyan transition-colors underline decoration-n_cyan/40 underline-offset-4">Aracs Tech</a> | 
+                    <a href="https://neochipclub.oneapp.dev" target="_blank" rel="noopener noreferrer" class="hover:text-n_purple transition-colors underline decoration-n_purple/40 underline-offset-4">NeoChip Club</a> - All Rights Reserved.
+                </p>
+                <p class="tracking-widest uppercase text-xs md:text-sm text-gray-400 pt-1">
+                    <a href="https://aracs.netlify.app" target="_blank" rel="noopener noreferrer" class="hover:text-n_cyan transition-colors font-bold">Aracs Tech</a>
+                    <span class="text-n_cyan mx-2">X</span>
+                    <a href="https://neochipclub.oneapp.dev" target="_blank" rel="noopener noreferrer" class="hover:text-n_purple transition-colors font-bold">NeoChip Club</a>
+                </p>
+            </div>
+            <div class="flex justify-center gap-2 mt-4">
+                <div class="w-1.5 h-1.5 rounded-full bg-n_cyan animate-ping"></div>
+                <div class="w-1.5 h-1.5 rounded-full bg-n_purple animate-ping" style="animation-delay: 0.2s"></div>
+                <div class="w-1.5 h-1.5 rounded-full bg-n_blue animate-ping" style="animation-delay: 0.4s"></div>
+            </div>
+        </footer>
+
+        <!-- Bottom Right Icons -->
+        <div class="fixed bottom-4 right-4 md:bottom-6 md:right-6 flex flex-col gap-3 md:gap-4 z-50">
+            <button id="btn-top" class="w-10 h-10 md:w-12 md:h-12 rounded-full glass-pane flex items-center justify-center text-white hover:text-n_cyan transition-colors opacity-0 pointer-events-none transform translate-y-4">
+                <i class="fas fa-chevron-up text-sm md:text-base"></i>
+            </button>
+            <a href="https://wa.me/213674009476" target="_blank" class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center text-xl md:text-2xl shadow-[0_0_15px_rgba(37,211,102,0.5)] hover:scale-110 transition-transform" data-hover-sound>
+                <i class="fab fa-whatsapp"></i>
+            </a>
+            <button id="btn-chatbot" class="w-12 h-12 md:w-14 md:h-14 rounded-full bg-n_cyan text-n_dark flex items-center justify-center text-lg md:text-xl font-bold shadow-[0_0_15px_rgba(0,195,255,0.5)] hover:scale-110 transition-transform" data-hover-sound>
+                <i class="fas fa-comment-alt"></i>
+            </button>
+        </div>
+
+        <!-- Bottom Left Icons -->
+        <div class="fixed bottom-4 left-4 md:bottom-6 md:left-6 flex flex-col gap-3 md:gap-4 z-50">
+            <button id="btn-sound" class="w-10 h-10 rounded-full glass-pane flex items-center justify-center text-white hover:text-n_cyan transition-colors">
+                <i class="fas fa-volume-up text-sm md:text-base"></i>
+            </button>
+            <div class="relative group">
+                <button class="w-10 h-10 rounded-full glass-pane flex items-center justify-center text-white hover:text-n_cyan transition-colors">
+                    <i class="fas fa-palette text-sm md:text-base"></i>
+                </button>
+                <!-- Color Settings Panel -->
+                <div class="absolute bottom-full left-0 mb-2 glass-pane p-2 rounded-lg hidden group-hover:flex flex-col gap-2 min-w-[120px]">
+                    <div class="font-mono text-xs text-gray-400 mb-1 text-center">Theme Color</div>
+                    <button class="color-preset w-full py-1 text-xs font-mono bg-n_cyan/20 text-n_cyan border border-n_cyan hover:bg-n_cyan hover:text-n_dark" data-color="#00c3ff">Neo Cyan</button>
+                    <button class="color-preset w-full py-1 text-xs font-mono bg-green-500/20 text-green-500 border border-green-500 hover:bg-green-500 hover:text-n_dark" data-color="#00ff00">Matrix Green</button>
+                    <button class="color-preset w-full py-1 text-xs font-mono bg-yellow-400/20 text-yellow-400 border border-yellow-400 hover:bg-yellow-400 hover:text-n_dark" data-color="#facc15">Cyber Yellow</button>
+                    <button class="color-preset w-full py-1 text-xs font-mono bg-red-500/20 text-red-500 border border-red-500 hover:bg-red-500 hover:text-n_dark" data-color="#ef4444">Crimson Red</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chatbot Window -->
+        <div id="chat-window" class="fixed bottom-20 md:bottom-24 right-4 md:right-6 w-[calc(100vw-2rem)] sm:w-80 h-[350px] md:h-[400px] glass-pane flex flex-col hidden z-50 border border-n_cyan shadow-[0_0_30px_rgba(0,195,255,0.2)] transform translate-y-4 opacity-0 transition-all duration-300 max-w-sm">
+            <div class="bg-n_cyan/20 p-3 border-b border-n_cyan flex justify-between items-center">
+                <span class="font-mono text-xs md:text-sm text-n_cyan font-bold"><i class="fas fa-robot mr-2"></i>NeoChip Assistant</span>
+                <button id="close-chat" class="text-n_cyan hover:text-white"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="chat-messages" class="flex-grow p-4 overflow-y-auto font-mono text-xs md:text-sm space-y-3 flex flex-col">
+                <div class="text-gray-400">Welcome! Ask me anything about our club, our history, our labs, or how to join.</div>
+            </div>
+            <div class="p-2 border-t border-n_cyan/30 flex bg-[#0a0f1a]">
+                <span class="text-n_cyan p-2">&gt;</span>
+                <input type="text" id="chat-input" class="bg-transparent border-none outline-none text-n_cyan font-mono w-full text-xs md:text-sm" placeholder="Ask a question..." autocomplete="off">
+            </div>
+        </div>
+
+    </div> <!-- End App Wrapper -->
+
+    <!-- Global Modals Container -->
+    <div id="modal-container" class="fixed inset-0 z-[100] hidden items-center justify-center px-4">
+        <!-- Backdrop -->
+        <div id="modal-backdrop" class="absolute inset-0 bg-n_dark/80 backdrop-blur-sm cursor-pointer"></div>
+        
+        <!-- Content Area -->
+        <div id="modal-content" class="relative z-10 w-full max-w-2xl glass-pane border border-n_cyan/50 transform scale-95 opacity-0 transition-all duration-300 max-h-[85vh] overflow-y-auto">
+            <!-- Injected via JS -->
+        </div>
+    </div>
+
+    <!-- Firebase Imports & Scripts -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc, serverTimestamp, query, orderBy } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Global State & Config
+        const CONFIG = {
+            matrixColor: '#00c3ff',
+            isMuted: false,
+            soundEnabled: false, // Activated after boot
+            typewriterText: "> Where Creative Minds Converge_",
+            matrixChars: "NeoChip-Innovation-Legacy-0101-<>{}[]-+=*",
+            adminUser: "NeoDev_Djaber",
+            adminPass: "devforever"
+        };
+
+        const DOM = {
+            wrapper: document.getElementById('app-wrapper'),
+            bootloader: document.getElementById('bootloader'),
+            btnBoot: document.getElementById('btn-boot'),
+            bootInitView: document.getElementById('boot-init-view'),
+            bootTerminalView: document.getElementById('boot-terminal-view'),
+            bootLogs: document.getElementById('boot-logs'),
+            cursorDot: document.getElementById('cur'),
+            cursorLight: document.getElementById('cursor-light'),
+            canvas: document.getElementById('matrix-canvas'),
+            audioBoot: document.getElementById('audio-boot'),
+            audioHover: document.getElementById('audio-hover'),
+            audioTheme: document.getElementById('audio-theme'),
+            btnSound: document.getElementById('btn-sound'),
+            hudX: document.getElementById('hud-x'),
+            hudY: document.getElementById('hud-y'),
+            hudMem: document.getElementById('hud-mem'),
+            typewriter: document.getElementById('typewriter-text'),
+            header: document.getElementById('main-header'),
+            btnTop: document.getElementById('btn-top'),
+            chatbot: document.getElementById('chat-window'),
+            btnChatbot: document.getElementById('btn-chatbot'),
+            chatInput: document.getElementById('chat-input'),
+            chatMessages: document.getElementById('chat-messages'),
+            closeChat: document.getElementById('close-chat'),
+            modalContainer: document.getElementById('modal-container'),
+            modalBackdrop: document.getElementById('modal-backdrop'),
+            modalContent: document.getElementById('modal-content'),
+            eventsGrid: document.getElementById('events-grid'),
+            faqContainer: document.getElementById('faq-container')
+        };
+
+        // --- Firebase Setup ---
+        let db, auth, currentUserId, appId;
+        const initFirebase = async () => {
+            try {
+                appId = typeof __app_id !== 'undefined' ? __app_id : 'neochip-default-id';
+                const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {
+                    apiKey: "mock-key", projectId: "mock-project"
+                };
+
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                
+                onAuthStateChanged(auth, (user) => {
+                    if (user) {
+                        currentUserId = user.uid;
+                        console.log("[SYS] Auth successful. User:", currentUserId);
+                        fetchEvents();
+                    }
+                });
+            } catch (error) {
+                console.warn("[SYS_ERR] Firebase initialization failed. Operating in offline mode.", error);
+                DOM.eventsGrid.innerHTML = '<div class="col-span-full text-center text-red-500 font-mono">Error connecting to database.</div>';
+            }
+        };
+
+        // --- Core Functions ---
+        const playHoverSound = () => {
+            if (CONFIG.soundEnabled && !CONFIG.isMuted) {
+                DOM.audioHover.currentTime = 0;
+                DOM.audioHover.play().catch(e => {});
+            }
+        };
+
+        const typeWriter = (text, element, speed = 50) => {
+            element.innerHTML = '';
+            let i = 0;
+            const type = () => {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            };
+            type();
+        };
+
+        const updateHUD = (e) => {
+            if (window.innerWidth >= 1024 && DOM.hudX && DOM.hudY) {
+                DOM.hudX.textContent = String(e.clientX).padStart(3, '0');
+                DOM.hudY.textContent = String(e.clientY).padStart(3, '0');
+            }
+        };
+
+        // --- Boot Sequence ---
+        const startBootSequence = () => {
+            CONFIG.soundEnabled = true;
+            try {
+                if(!CONFIG.isMuted) {
+                    const playPromise = DOM.audioBoot.play();
+                    if (playPromise && playPromise.catch) {
+                        playPromise.catch(e => console.warn("Audio play blocked by browser:", e));
+                    }
+                }
+            } catch (err) {
+                console.warn("Audio execution error:", err);
+            }
+            
+            DOM.bootInitView.classList.add('hidden');
+            DOM.bootTerminalView.classList.remove('hidden');
+
+            const logs = [
+                "Loading NeoChip Club platform...",
+                "Retrieving club archives (Alpha Electronics, founded 1991)... [OK]",
+                "Connecting to DJS youth partnership network (Souk Ahras)... [OK]",
+                "Initializing specialized labs (Tech & AI, Robotics, Creativity)... [OK]",
+                "Loading member achievements and database... [OK]",
+                "Welcome to NeoChip Smart Club.",
+                "Starting interactive view..."
+            ];
+
+            let delay = 0;
+            logs.forEach((log, index) => {
+                setTimeout(() => {
+                    const div = document.createElement('div');
+                    div.textContent = log;
+                    DOM.bootLogs.appendChild(div);
+                    if (index === logs.length - 1) {
+                        setTimeout(revealMainApp, 1000);
+                    }
+                }, delay);
+                delay += Math.random() * 400 + 200;
+            });
+        };
+
+        const revealMainApp = () => {
+            DOM.bootloader.classList.add('opacity-0', 'pointer-events-none');
+            document.body.classList.remove('overflow-hidden');
+            setTimeout(() => {
+                DOM.wrapper.classList.remove('hidden', 'blur-xl', 'opacity-0');
+                DOM.wrapper.classList.add('opacity-100');
+                typeWriter(CONFIG.typewriterText, DOM.typewriter);
+                initFirebase();
+            }, 1000);
+        };
+
+        // --- Canvas Data Network Effect ---
+        const initCanvas = () => {
+            const ctx = DOM.canvas.getContext('2d');
+            let width, height, particles;
+            let mouse = { x: null, y: null, radius: 150 };
+
+            window.addEventListener('mousemove', (e) => {
+                mouse.x = e.clientX;
+                mouse.y = e.clientY;
+            });
+            window.addEventListener('mouseout', () => {
+                mouse.x = null;
+                mouse.y = null;
+            });
+
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * width;
+                    this.y = Math.random() * height;
+                    this.vx = (Math.random() - 0.5) * 1.5;
+                    this.vy = (Math.random() - 0.5) * 1.5;
+                    this.size = Math.random() * 2 + 0.5;
+                }
+                update() {
+                    if (this.x > width || this.x < 0) this.vx = -this.vx;
+                    if (this.y > height || this.y < 0) this.vy = -this.vy;
+                    this.x += this.vx;
+                    this.y += this.vy;
+
+                    if (mouse.x != null) {
+                        let dx = mouse.x - this.x;
+                        let dy = mouse.y - this.y;
+                        let distance = Math.sqrt(dx * dx + dy * dy);
+                        if (distance < mouse.radius) {
+                            const forceDirectionX = dx / distance;
+                            const forceDirectionY = dy / distance;
+                            const force = (mouse.radius - distance) / mouse.radius;
+                            this.x -= forceDirectionX * force * 2;
+                            this.y -= forceDirectionY * force * 2;
+                        }
+                    }
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fillStyle = CONFIG.matrixColor;
+                    ctx.fill();
+                }
+            }
+
+            const resize = () => {
+                width = DOM.canvas.width = window.innerWidth;
+                height = DOM.canvas.height = window.innerHeight;
+                particles = [];
+                let count = window.innerWidth < 768 ? 40 : 100;
+                for (let i = 0; i < count; i++) {
+                    particles.push(new Particle());
+                }
+            };
+
+            const draw = () => {
+                ctx.clearRect(0, 0, width, height);
+                
+                for (let i = 0; i < particles.length; i++) {
+                    particles[i].update();
+                    particles[i].draw();
+                    
+                    for (let j = i; j < particles.length; j++) {
+                        let dx = particles[i].x - particles[j].x;
+                        let dy = particles[i].y - particles[j].y;
+                        let distance = Math.sqrt(dx * dx + dy * dy);
+                        
+                        if (distance < 120) {
+                            ctx.beginPath();
+                            ctx.strokeStyle = CONFIG.matrixColor;
+                            ctx.globalAlpha = 1 - (distance / 120);
+                            ctx.lineWidth = 1;
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.stroke();
+                            ctx.globalAlpha = 1.0;
+                        }
+                    }
+                }
+                requestAnimationFrame(draw);
+            };
+
+            window.addEventListener('resize', resize);
+            resize();
+            draw();
+        };
+
+        const setupInteractions = () => {
+            // Cursor
+            document.addEventListener('mousemove', (e) => {
+                DOM.cursorDot.classList.add('v');
+                DOM.cursorDot.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+                DOM.cursorLight.style.left = e.clientX + 'px';
+                DOM.cursorLight.style.top = e.clientY + 'px';
+                DOM.cursorDot.classList.toggle('hovering',
+                    !!e.target.closest('a, button, input, .cursor-pointer, .division-card, .faq-item, .social-card'));
+                updateHUD(e);
+            });
+
+            // Hover states for cursor
+            document.querySelectorAll('a, button, .cursor-pointer').forEach(el => {
+                el.addEventListener('mouseenter', () => DOM.cursorDot.classList.add('hovering'));
+                el.addEventListener('mouseleave', () => DOM.cursorDot.classList.remove('hovering'));
+            });
+
+            // Hover Sounds
+            document.querySelectorAll('[data-hover-sound]').forEach(el => {
+                el.addEventListener('mouseenter', playHoverSound);
+            });
+
+            // Logo Reveal Effect
+            document.querySelectorAll('.logo-reveal-container').forEach(container => {
+                const layer = container.querySelector('.logo-reveal-layer');
+                const updateReveal = (clientX, clientY) => {
+                    const rect = container.getBoundingClientRect();
+                    const x = clientX - rect.left;
+                    const y = clientY - rect.top;
+                    layer.style.setProperty('--reveal-x', `${x}px`);
+                    layer.style.setProperty('--reveal-y', `${y}px`);
+                };
+                container.addEventListener('mousemove', (e) => updateReveal(e.clientX, e.clientY));
+                container.addEventListener('touchmove', (e) => {
+                    if(e.touches.length > 0) {
+                        updateReveal(e.touches[0].clientX, e.touches[0].clientY);
+                    }
+                });
+            });
+
+            // Theme Song Trigger
+            document.querySelectorAll('.theme-trigger').forEach(el => {
+                el.addEventListener('click', () => {
+                    try {
+                        if (!CONFIG.isMuted) {
+                            DOM.audioTheme.currentTime = 0;
+                            const playPromise = DOM.audioTheme.play();
+                            if (playPromise && playPromise.catch) {
+                                playPromise.catch(e => console.warn("Theme play blocked:", e));
+                            }
+                        }
+                    } catch (err) {
+                        console.warn("Theme audio error:", err);
+                    }
+                });
+            });
+
+            // HUD Memory Fluctuation
+            setInterval(() => {
+                if(window.innerWidth >= 1024 && DOM.hudMem) {
+                    DOM.hudMem.textContent = Math.floor(Math.random() * 20) + 30;
+                }
+            }, 2000);
+
+            // Boot Button
+            DOM.btnBoot.addEventListener('click', startBootSequence);
+
+            // Sound Toggle
+            DOM.btnSound.addEventListener('click', () => {
+                CONFIG.isMuted = !CONFIG.isMuted;
+                DOM.btnSound.innerHTML = CONFIG.isMuted ? '<i class="fas fa-volume-mute text-red-500 text-sm md:text-base"></i>' : '<i class="fas fa-volume-up text-sm md:text-base"></i>';
+            });
+
+            // Matrix Color Settings
+            document.querySelectorAll('.color-preset').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    CONFIG.matrixColor = e.target.dataset.color;
+                    document.documentElement.style.setProperty('--current-matrix', CONFIG.matrixColor);
+                });
+            });
+
+            // Scroll Events
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    DOM.header.classList.add('shadow-lg', 'bg-n_dark/90');
+                } else {
+                    DOM.header.classList.remove('shadow-lg', 'bg-n_dark/90');
+                }
+
+                if (window.scrollY > 300) {
+                    DOM.btnTop.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+                    DOM.btnTop.classList.add('opacity-100', 'translate-y-0');
+                } else {
+                    DOM.btnTop.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+                    DOM.btnTop.classList.remove('opacity-100', 'translate-y-0');
+                }
+            });
+
+            DOM.btnTop.addEventListener('click', () => window.scrollTo({top: 0, behavior: 'smooth'}));
+
+            // Mobile Menu
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('translate-x-full');
+            });
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('translate-x-full'));
+            });
+
+            // 3D Tilt Effect
+            document.querySelectorAll('.tilt-card').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const rotateX = ((y - centerY) / centerY) * -15;
+                    const rotateY = ((x - centerX) / centerX) * 15;
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.05, 1.05, 1.05)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+                });
+            });
+
+            // Counters Observer
+            const counters = document.querySelectorAll('.counter');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const target = +entry.target.getAttribute('data-target');
+                        let count = 0;
+                        const updateCount = () => {
+                            const inc = target / 50;
+                            if (count < target) {
+                                count += inc;
+                                entry.target.innerText = Math.ceil(count);
+                                setTimeout(updateCount, 40);
+                            } else {
+                                entry.target.innerText = target;
+                            }
+                        };
+                        updateCount();
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+            counters.forEach(counter => observer.observe(counter));
+
+            // FAQ Accordion Setup
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    playHoverSound();
+                    const isActive = item.classList.contains('active');
+                    // Close all other accordion items for clean accordion effect
+                    faqItems.forEach(otherItem => {
+                        otherItem.classList.remove('active');
+                    });
+                    if (!isActive) {
+                        item.classList.add('active');
+                    }
+                });
+            });
+        };
+
+        // --- 3 Specialized Labs Configuration ---
+        const divisionData = {
+            tech: {
+                title: "Tech & AI Lab",
+                color: "text-n_cyan",
+                icon: "fa-brain",
+                desc: "The software and intelligence center of NeoChip. This lab brings together Software Engineering, Artificial Intelligence, Machine Learning, Cybersecurity, Cloud Infrastructure, and Financial Technology. Members learn and collaborate on building full-stack web and mobile applications, training practical AI models, and implementing modern security practices.",
+                fields: ["AI & Machine Learning", "Software Engineering", "Cybersecurity", "FinTech", "Programming & Algorithms", "Cloud Architecture"]
+            },
+            robotics: {
+                title: "Robotics & Hardware Lab",
+                color: "text-n_blue",
+                icon: "fa-robot",
+                desc: "Where physical construction meets electronic programming. Members design electronic circuits, program microcontrollers (such as Arduino, ESP32, STM32, and Raspberry Pi), assemble autonomous robots, and develop smart IoT solutions for environmental, green energy, and agricultural automation.",
+                fields: ["Autonomous Robotics", "Hardware & Circuits", "IoT & Smart Systems", "Sustainable Energy", "Aerospace Prototyping", "AgTech Automation"]
+            },
+            creativity: {
+                title: "Creativity & Discovery Lab",
+                color: "text-n_purple",
+                icon: "fa-meteor",
+                desc: "Where scientific curiosity and artistic imagination flourish together. This lab welcomes members interested in Astronomy and night-sky observation, Creative Writing and journalism, hands-on DIY creative electronics, 3D modeling, user interface design, media production, and maker hobbies. Here, ideas are brought to life through storytelling, visual arts, and inventive crafting.",
+                fields: ["Astronomy & Space Lore", "Creative Writing & Literature", "Creative Electronics & Tinkering", "Fine Arts & Design", "3D Modeling & Motion", "Media & Audio/Video", "Journalism & Storytelling", "Creative Maker Hobbies"]
+            }
+        };
+
+        // Aliases to ensure backward-compatibility
+        divisionData.labs = divisionData.robotics;
+        divisionData.dev = divisionData.tech;
+        divisionData.energy = divisionData.robotics;
+        divisionData.vision = divisionData.creativity;
+
+        window.openModal = (type) => {
+            playHoverSound();
+            let html = '';
+            
+            if (divisionData[type]) {
+                const data = divisionData[type];
+                const fieldsHtml = data.fields ? `
+                    <div class="mt-5 border-t border-white/10 pt-4">
+                        <div class="font-mono text-xs text-gray-400 uppercase tracking-widest mb-3">&gt; Specialization Areas:</div>
+                        <div class="flex flex-wrap gap-2">
+                            ${data.fields.map(f => `<span class="px-2.5 py-1 rounded bg-white/5 border border-white/10 font-mono text-xs text-gray-300">${f}</span>`).join('')}
+                        </div>
+                    </div>
+                ` : '';
+
+                html = `
+                    <div class="p-6 md:p-8 relative">
+                        <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-500 hover:text-white"><i class="fas fa-times text-xl"></i></button>
+                        <div class="flex items-center gap-4 mb-4 md:mb-6">
+                            <i class="fas ${data.icon} text-3xl md:text-4xl ${data.color}"></i>
+                            <h2 class="font-orbitron text-2xl md:text-3xl ${data.color}">${data.title}</h2>
+                        </div>
+                        <p class="font-rajdhani text-base md:text-lg text-gray-300 leading-relaxed">${data.desc}</p>
+                        ${fieldsHtml}
+                        <div class="mt-6 md:mt-8 border-t border-white/10 pt-4 flex justify-end">
+                            <a href="#join" onclick="closeModal()" class="sci-fi-btn text-xs md:text-sm">Apply for this Lab</a>
+                        </div>
+                    </div>
+                `;
+            }
+
+            DOM.modalContent.innerHTML = html;
+            DOM.modalContainer.classList.remove('hidden');
+            DOM.modalContainer.classList.add('flex');
+            setTimeout(() => {
+                DOM.modalContent.classList.remove('scale-95', 'opacity-0');
+                DOM.modalContent.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        };
+
+        window.closeModal = () => {
+            DOM.modalContent.classList.remove('scale-100', 'opacity-100');
+            DOM.modalContent.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                DOM.modalContainer.classList.add('hidden');
+                DOM.modalContainer.classList.remove('flex');
+            }, 300);
+        };
+
+        DOM.modalBackdrop.addEventListener('click', closeModal);
+
+        // 1. Fetch Events (Real-time)
+        const fetchEvents = () => {
+            if(!currentUserId) return;
+            const eventsRef = collection(db, 'artifacts', appId, 'public', 'data', 'events');
+            
+            onSnapshot(eventsRef, (snapshot) => {
+                DOM.eventsGrid.innerHTML = '';
+                if(snapshot.empty) {
+                    DOM.eventsGrid.innerHTML = '<div class="col-span-full text-center text-gray-500 font-mono py-12">No events currently scheduled.</div>';
+                    return;
+                }
+
+                let eventsList = [];
+                snapshot.forEach(doc => {
+                    eventsList.push({ id: doc.id, ...doc.data() });
+                });
+                eventsList.sort((a,b) => new Date(a.date) - new Date(b.date));
+
+                eventsList.forEach(event => {
+                    const eventDate = new Date(event.date).getTime();
+                    
+                    const cardHTML = `
+                        <div class="glass-pane overflow-hidden group relative flex flex-col h-full">
+                            <div class="h-40 md:h-48 bg-n_dark relative overflow-hidden">
+                                ${event.imageUrl ? `<img src="${event.imageUrl}" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity" alt="Event">` : `<div class="w-full h-full flex items-center justify-center text-n_cyan/30 text-4xl"><i class="fas fa-calendar-alt"></i></div>`}
+                                <div class="absolute top-4 left-4 bg-n_cyan text-n_dark font-mono text-xs px-2 py-1 uppercase font-bold">${event.type || 'General'}</div>
+                            </div>
+                            <div class="p-4 md:p-6 flex-grow flex flex-col">
+                                <h3 class="font-orbitron text-lg md:text-xl text-white mb-2 group-hover:text-n_cyan transition-colors">${event.title}</h3>
+                                <p class="font-mono text-xs text-n_purple mb-4"><i class="far fa-clock mr-1"></i>${new Date(event.date).toLocaleString()}</p>
+                                <div class="mt-auto pt-4 border-t border-white/10">
+                                    <div class="font-mono text-xs text-gray-400 mb-1">T-MINUS:</div>
+                                    <div class="grid grid-cols-4 gap-2 text-center text-n_cyan" id="countdown-${event.id}">
+                                        <div class="bg-n_cyan/10 p-1 rounded"><span class="d block font-bold text-sm md:text-base">00</span><span class="text-[10px]">D</span></div>
+                                        <div class="bg-n_cyan/10 p-1 rounded"><span class="h block font-bold text-sm md:text-base">00</span><span class="text-[10px]">H</span></div>
+                                        <div class="bg-n_cyan/10 p-1 rounded"><span class="m block font-bold text-sm md:text-base">00</span><span class="text-[10px]">M</span></div>
+                                        <div class="bg-n_cyan/10 p-1 rounded"><span class="s block font-bold text-sm md:text-base">00</span><span class="text-[10px]">S</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    DOM.eventsGrid.insertAdjacentHTML('beforeend', cardHTML);
+
+                    const cntElem = document.getElementById(`countdown-${event.id}`);
+                    if(cntElem) {
+                        setInterval(() => {
+                            const now = new Date().getTime();
+                            const distance = eventDate - now;
+                            if (distance < 0) {
+                                cntElem.innerHTML = '<div class="col-span-4 text-green-400 text-xs md:text-sm">EVENT IN PROGRESS / COMPLETED</div>';
+                                return;
+                            }
+                            const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+                            const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                            const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                            const s = Math.floor((distance % (1000 * 60)) / 1000);
+                            
+                            cntElem.querySelector('.d').innerText = String(d).padStart(2,'0');
+                            cntElem.querySelector('.h').innerText = String(h).padStart(2,'0');
+                            cntElem.querySelector('.m').innerText = String(m).padStart(2,'0');
+                            cntElem.querySelector('.s').innerText = String(s).padStart(2,'0');
+                        }, 1000);
+                    }
+                });
+            }, (error) => {
+                console.error("Events fetch error", error);
+                DOM.eventsGrid.innerHTML = '<div class="col-span-full text-center text-red-500 font-mono">Failed to sync events.</div>';
+            });
+        };
+
+        // Admin Login & Manager
+        window.openAdminModal = () => {
+            const html = `
+                <div class="p-6 md:p-8 relative">
+                    <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-500 hover:text-white"><i class="fas fa-times text-xl"></i></button>
+                    <h2 class="font-orbitron text-xl md:text-2xl text-white mb-6 border-b border-white/10 pb-2"><i class="fas fa-lock text-gray-500 mr-2"></i>Admin Authentication</h2>
+                    <div id="admin-login-area">
+                        <input type="text" id="admin-user" placeholder="Admin Username" class="sci-fi-input mb-4" autocomplete="off">
+                        <input type="password" id="admin-pass" placeholder="Password" class="sci-fi-input mb-4">
+                        <button onclick="verifyAdmin()" class="sci-fi-btn w-full">Log In</button>
+                        <div id="admin-err" class="text-red-500 font-mono text-xs md:text-sm mt-2 hidden">Invalid username or password.</div>
+                    </div>
+                    <div id="admin-panel" class="hidden">
+                        <h3 class="font-mono text-n_cyan mb-4">&gt; Publish New Event</h3>
+                        <input type="text" id="ev-title" placeholder="Event Title" class="sci-fi-input mb-2">
+                        <input type="text" id="ev-type" placeholder="Category (Workshop, Hackathon, Meeting...)" class="sci-fi-input mb-2">
+                        <input type="datetime-local" id="ev-date" class="sci-fi-input mb-2">
+                        <input type="text" id="ev-img" placeholder="Cover Image URL (Optional)" class="sci-fi-input mb-4">
+                        <button onclick="submitEvent()" class="sci-fi-btn w-full bg-n_cyan/10 text-n_cyan">Publish Event</button>
+                        <div id="admin-msg" class="font-mono text-xs md:text-sm mt-2"></div>
+                    </div>
+                </div>
+            `;
+            DOM.modalContent.innerHTML = html;
+            DOM.modalContainer.classList.remove('hidden');
+            DOM.modalContainer.classList.add('flex');
+            setTimeout(() => {
+                DOM.modalContent.classList.remove('scale-95', 'opacity-0');
+                DOM.modalContent.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        };
+
+        window.verifyAdmin = () => {
+            const u = document.getElementById('admin-user').value;
+            const p = document.getElementById('admin-pass').value;
+            if(u === CONFIG.adminUser && p === CONFIG.adminPass) {
+                document.getElementById('admin-login-area').classList.add('hidden');
+                document.getElementById('admin-panel').classList.remove('hidden');
+            } else {
+                document.getElementById('admin-err').classList.remove('hidden');
+            }
+        };
+
+        window.submitEvent = async () => {
+            if(!currentUserId) return;
+            const title = document.getElementById('ev-title').value;
+            const type = document.getElementById('ev-type').value;
+            const date = document.getElementById('ev-date').value;
+            const img = document.getElementById('ev-img').value;
+            const msg = document.getElementById('admin-msg');
+
+            if(!title || !date) {
+                msg.textContent = "Title and Date are required.";
+                msg.className = "text-red-500 font-mono text-xs md:text-sm mt-2";
+                return;
+            }
+
+            msg.textContent = "Injecting...";
+            msg.className = "text-n_cyan font-mono text-xs md:text-sm mt-2";
+
+            try {
+                const eventsRef = collection(db, 'artifacts', appId, 'public', 'data', 'events');
+                await addDoc(eventsRef, { title, type, date, imageUrl: img, timestamp: serverTimestamp() });
+                msg.textContent = "Event injected successfully.";
+                msg.classList.add('text-green-400');
+                document.getElementById('ev-title').value = '';
+                document.getElementById('ev-type').value = '';
+                document.getElementById('ev-date').value = '';
+            } catch (error) {
+                console.error(error);
+                msg.textContent = "Injection failed.";
+                msg.className = "text-red-500 font-mono text-xs md:text-sm mt-2";
+            }
+        };
+
+        // --- Chatbot Logic ---
+        const initChatbot = () => {
+            DOM.btnChatbot.addEventListener('click', () => {
+                DOM.chatbot.classList.remove('hidden');
+                setTimeout(() => {
+                    DOM.chatbot.classList.remove('translate-y-4', 'opacity-0');
+                    DOM.chatInput.focus();
+                }, 10);
+            });
+
+            DOM.closeChat.addEventListener('click', () => {
+                DOM.chatbot.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => DOM.chatbot.classList.add('hidden'), 300);
+            });
+
+            const addMsg = (text, sender) => {
+                const div = document.createElement('div');
+                div.className = sender === 'user' ? 'text-white text-right' : 'text-n_cyan';
+                div.innerHTML = sender === 'user' ? text : `> ${text}`;
+                DOM.chatMessages.appendChild(div);
+                DOM.chatMessages.scrollTop = DOM.chatMessages.scrollHeight;
+            };
+
+            const processCommand = (cmd) => {
+                const lower = cmd.toLowerCase();
+                let reply = "I am happy to assist you! Feel free to ask about our history, our labs, how to join, our FAQ, or who founded the club.";
+                
+                if(lower.includes('help')) {
+                    reply = "You can ask about: 'faq', 'history', 'alpha electronics', 'labs', 'djs', 'join', or 'founder'.";
+                } else if(lower.includes('faq') || lower.includes('question') || lower.includes('cost') || lower.includes('fee') || lower.includes('age')) {
+                    reply = "You can check our dedicated FAQ section! Common answers: 1) No prior experience needed, 2) Open to youth of all school & university ages, 3) Free to apply, 4) Weekly workshops at Ghalousi Youth Center.";
+                } else if(lower.includes('alpha') || lower.includes('history') || lower.includes('origin') || lower.includes('1991') || lower.includes('father')) {
+                    reply = "Alpha Electronics was established in 1991 by Faouzi Louhaidia (the father) as an independent scientific and electronics club, winning tens of trophies across Algeria. Today, Djaber Louhaidia carries this legacy forward through NeoChip in partnership with the DJS (Direction de la Jeunesse et des Sports).";
+                } else if(lower.includes('djs')) {
+                    reply = "NeoChip operates in close partnership with the Direction de la Jeunesse et des Sports (DJS) at the Multi-Purpose Youth Center in Ghalousi, Souk Ahras, providing youth with a welcoming space and modern tools.";
+                } else if(lower.includes('division') || lower.includes('lab') || lower.includes('project') || lower.includes('field')) {
+                    reply = "NeoChip is organized into three specialized labs: 1) Tech & AI Lab (Software, AI, Cybersecurity), 2) Robotics & Hardware Lab (Robotics, IoT, Embedded Circuits), and 3) Creativity & Discovery Lab (Astronomy, Creative Writing, DIY Electronics, and Maker Hobbies).";
+                } else if(lower.includes('join') || lower.includes('apply') || lower.includes('register') || lower.includes('membership')) {
+                    reply = "You can join NeoChip by clicking 'Fill Out Membership Application' in our Join section, or by reaching out to us directly through WhatsApp or Instagram.";
+                } else if(lower.includes('founder') || lower.includes('president') || lower.includes('leader') || lower.includes('djaber')) {
+                    reply = "NeoChip was founded and is led by Djaber Louhaidia, continuing the family legacy of his father Faouzi Louhaidia who founded Alpha Electronics in 1991.";
+                } else if(lower.includes('hello') || lower.includes('hi') || lower.includes('salam') || lower.includes('bonjour')) {
+                    reply = "Hello and welcome to NeoChip Club! How can I help you today?";
+                } else if(lower.includes('clear')) {
+                    DOM.chatMessages.innerHTML = '';
+                    reply = "Conversation cleared.";
+                }
+
+                setTimeout(() => addMsg(reply, 'bot'), 400);
+            };
+
+            DOM.chatInput.addEventListener('keypress', (e) => {
+                if(e.key === 'Enter' && DOM.chatInput.value.trim() !== '') {
+                    const text = DOM.chatInput.value;
+                    addMsg(text, 'user');
+                    DOM.chatInput.value = '';
+                    processCommand(text);
+                }
+            });
+        };
+
+        // --- Mobile 3D Carousels ---
+        const setupCarousels = () => {
+            const initCarousel = (containerId) => {
+                const container = document.getElementById(containerId);
+                if (!container) return;
+
+                const items = Array.from(container.children).filter(child => !child.classList.contains('carousel-btn'));
+                items.forEach(item => item.classList.add('carousel-item'));
+
+                const prevBtn = document.createElement('button');
+                prevBtn.className = 'carousel-btn prev-btn hidden';
+                prevBtn.innerHTML = '<i class="fas fa-chevron-left"></i>';
+                const nextBtn = document.createElement('button');
+                nextBtn.className = 'carousel-btn next-btn hidden';
+                nextBtn.innerHTML = '<i class="fas fa-chevron-right"></i>';
+
+                container.appendChild(prevBtn);
+                container.appendChild(nextBtn);
+
+                let currentIndex = 0;
+                let startX = 0;
+                let currentX = 0;
+                let isDragging = false;
+
+                const updateCarousel = () => {
+                    if (window.innerWidth >= 1024) {
+                        container.classList.remove('is-mobile-carousel');
+                        prevBtn.classList.add('hidden');
+                        nextBtn.classList.add('hidden');
+                        items.forEach(item => {
+                            item.classList.remove('active', 'prev', 'next');
+                            item.style.transform = '';
+                            item.style.transition = '';
+                        });
+                        return;
+                    }
+
+                    container.classList.add('is-mobile-carousel');
+                    prevBtn.classList.remove('hidden');
+                    nextBtn.classList.remove('hidden');
+
+                    items.forEach((item, index) => {
+                        item.classList.remove('active', 'prev', 'next');
+                        item.style.transform = ''; 
+                        item.style.transition = ''; 
+
+                        if (index === currentIndex) {
+                            item.classList.add('active');
+                        } else if (index === (currentIndex - 1 + items.length) % items.length) {
+                            item.classList.add('prev');
+                        } else if (index === (currentIndex + 1) % items.length) {
+                            item.classList.add('next');
+                        }
+                    });
+                };
+
+                const goNext = () => { currentIndex = (currentIndex + 1) % items.length; updateCarousel(); playHoverSound(); };
+                const goPrev = () => { currentIndex = (currentIndex - 1 + items.length) % items.length; updateCarousel(); playHoverSound(); };
+
+                prevBtn.addEventListener('click', (e) => { e.stopPropagation(); goPrev(); });
+                nextBtn.addEventListener('click', (e) => { e.stopPropagation(); goNext(); });
+
+                items.forEach(item => {
+                    item.addEventListener('click', (e) => {
+                        if(window.innerWidth >= 1024) return;
+                        if(item.classList.contains('prev')) {
+                            e.preventDefault(); e.stopPropagation(); goPrev();
+                        } else if(item.classList.contains('next')) {
+                            e.preventDefault(); e.stopPropagation(); goNext();
+                        }
+                    }, true); 
+                });
+
+                container.addEventListener('touchstart', e => {
+                    if(window.innerWidth >= 1024) return;
+                    startX = e.touches[0].clientX;
+                    isDragging = true;
+                }, {passive: true});
+
+                container.addEventListener('touchmove', e => {
+                    if (!isDragging || window.innerWidth >= 1024) return;
+                    currentX = e.touches[0].clientX;
+                    const diff = currentX - startX;
+                    const activeItem = items[currentIndex];
+                    if(activeItem) {
+                        activeItem.style.transition = 'none';
+                        activeItem.style.transform = `translateY(-50%) translateX(${diff * 0.8}px) translateZ(0) scale(1)`;
+                    }
+                }, {passive: true});
+
+                container.addEventListener('touchend', e => {
+                    if (!isDragging || window.innerWidth >= 1024) return;
+                    isDragging = false;
+                    const diff = currentX - startX;
+                    if (Math.abs(diff) > 50) {
+                        if (diff > 0) goPrev();
+                        else goNext();
+                    } else {
+                        updateCarousel();
+                    }
+                });
+
+                window.addEventListener('resize', updateCarousel);
+                updateCarousel();
+            };
+
+            initCarousel('divisions-grid');
+            initCarousel('benefits-grid');
+        };
+
+        // ==========================================
+        // 3D INFINITE GRID MENU (WEBGL PORT)
+        // ==========================================
+        const { mat4, quat, vec2, vec3 } = glMatrix;
+
+        const discVertShaderSource = `#version 300 es
+        uniform mat4 uWorldMatrix;
+        uniform mat4 uViewMatrix;
+        uniform mat4 uProjectionMatrix;
+        uniform vec3 uCameraPosition;
+        uniform vec4 uRotationAxisVelocity;
+
+        in vec3 aModelPosition;
+        in vec3 aModelNormal;
+        in vec2 aModelUvs;
+        in mat4 aInstanceMatrix;
+
+        out vec2 vUvs;
+        out float vAlpha;
+        flat out int vInstanceId;
+
+        void main() {
+            vec4 worldPosition = uWorldMatrix * aInstanceMatrix * vec4(aModelPosition, 1.);
+            vec3 centerPos = (uWorldMatrix * aInstanceMatrix * vec4(0., 0., 0., 1.)).xyz;
+            float radius = length(centerPos.xyz);
+
+            if (gl_VertexID > 0) {
+                vec3 rotationAxis = uRotationAxisVelocity.xyz;
+                float rotationVelocity = min(.15, uRotationAxisVelocity.w * 15.);
+                vec3 stretchDir = normalize(cross(centerPos, rotationAxis));
+                vec3 relativeVertexPos = normalize(worldPosition.xyz - centerPos);
+                float strength = dot(stretchDir, relativeVertexPos);
+                float invAbsStrength = min(0., abs(strength) - 1.);
+                strength = rotationVelocity * sign(strength) * abs(invAbsStrength * invAbsStrength * invAbsStrength + 1.);
+                worldPosition.xyz += stretchDir * strength;
+            }
+
+            worldPosition.xyz = radius * normalize(worldPosition.xyz);
+            gl_Position = uProjectionMatrix * uViewMatrix * worldPosition;
+
+            vAlpha = smoothstep(0.5, 1., normalize(worldPosition.xyz).z) * .9 + .1;
+            vUvs = aModelUvs;
+            vInstanceId = gl_InstanceID;
+        }`;
+
+        const discFragShaderSource = `#version 300 es
+        precision highp float;
+
+        uniform sampler2D uTex;
+        uniform int uItemCount;
+        uniform int uAtlasSize;
+
+        out vec4 outColor;
+        in vec2 vUvs;
+        in float vAlpha;
+        flat in int vInstanceId;
+
+        void main() {
+            int itemIndex = vInstanceId % uItemCount;
+            int cellsPerRow = uAtlasSize;
+            int cellX = itemIndex % cellsPerRow;
+            int cellY = itemIndex / cellsPerRow;
+            vec2 cellSize = vec2(1.0) / vec2(float(cellsPerRow));
+            vec2 cellOffset = vec2(float(cellX), float(cellY)) * cellSize;
+
+            ivec2 texSize = textureSize(uTex, 0);
+            float imageAspect = float(texSize.x) / float(texSize.y);
+            float containerAspect = 1.0;
+            
+            float scale = max(imageAspect / containerAspect, containerAspect / imageAspect);
+            vec2 st = vec2(vUvs.x, 1.0 - vUvs.y);
+            st = (st - 0.5) * scale + 0.5;
+            st = clamp(st, 0.0, 1.0);
+            st = st * cellSize + cellOffset;
+            
+            outColor = texture(uTex, st);
+            outColor.a *= vAlpha;
+        }`;
+
+        class Face { constructor(a, b, c) { this.a = a; this.b = b; this.c = c; } }
+        class Vertex { constructor(x, y, z) { this.position = vec3.fromValues(x, y, z); this.normal = vec3.create(); this.uv = vec2.create(); } }
+
+        class Geometry {
+            constructor() { this.vertices = []; this.faces = []; }
+            addVertex(...args) {
+                for (let i = 0; i < args.length; i += 3) this.vertices.push(new Vertex(args[i], args[i + 1], args[i + 2]));
+                return this;
+            }
+            addFace(...args) {
+                for (let i = 0; i < args.length; i += 3) this.faces.push(new Face(args[i], args[i + 1], args[i + 2]));
+                return this;
+            }
+            get lastVertex() { return this.vertices[this.vertices.length - 1]; }
+            subdivide(divisions = 1) {
+                const midPointCache = {}; let f = this.faces;
+                for (let div = 0; div < divisions; ++div) {
+                    const newFaces = new Array(f.length * 4);
+                    f.forEach((face, ndx) => {
+                        const mAB = this.getMidPoint(face.a, face.b, midPointCache);
+                        const mBC = this.getMidPoint(face.b, face.c, midPointCache);
+                        const mCA = this.getMidPoint(face.c, face.a, midPointCache);
+                        const i = ndx * 4;
+                        newFaces[i + 0] = new Face(face.a, mAB, mCA);
+                        newFaces[i + 1] = new Face(face.b, mBC, mAB);
+                        newFaces[i + 2] = new Face(face.c, mCA, mBC);
+                        newFaces[i + 3] = new Face(mAB, mBC, mCA);
+                    });
+                    f = newFaces;
+                }
+                this.faces = f; return this;
+            }
+            spherize(radius = 1) {
+                this.vertices.forEach(vertex => { vec3.normalize(vertex.normal, vertex.position); vec3.scale(vertex.position, vertex.normal, radius); });
+                return this;
+            }
+            get data() { return { vertices: this.vertexData, indices: this.indexData, normals: this.normalData, uvs: this.uvData }; }
+            get vertexData() { return new Float32Array(this.vertices.flatMap(v => Array.from(v.position))); }
+            get normalData() { return new Float32Array(this.vertices.flatMap(v => Array.from(v.normal))); }
+            get uvData() { return new Float32Array(this.vertices.flatMap(v => Array.from(v.uv))); }
+            get indexData() { return new Uint16Array(this.faces.flatMap(f => [f.a, f.b, f.c])); }
+            getMidPoint(ndxA, ndxB, cache) {
+                const cacheKey = ndxA < ndxB ? `k_${ndxA}_${ndxB}` : `k_${ndxA}_${ndxA}`;
+                if (Object.prototype.hasOwnProperty.call(cache, cacheKey)) return cache[cacheKey];
+                const a = this.vertices[ndxA].position, b = this.vertices[ndxB].position, ndx = this.vertices.length;
+                cache[cacheKey] = ndx;
+                this.addVertex((a[0] + b[0]) * 0.5, (a[1] + b[1]) * 0.5, (a[2] + b[2]) * 0.5);
+                return ndx;
+            }
+        }
+
+        class IcosahedronGeometry extends Geometry {
+            constructor() {
+                super(); const t = Math.sqrt(5) * 0.5 + 0.5;
+                this.addVertex(
+                    -1, t, 0,  1, t, 0,  -1, -t, 0,  1, -t, 0,
+                    0, -1, t,  0, 1, t,   0, -1, -t, 0, 1, -t,
+                    t, 0, -1,  t, 0, 1,  -t, 0, -1, -t, 0, 1
+                ).addFace(
+                    0, 11, 5,  0, 5, 1,   0, 1, 7,   0, 7, 10,  0, 10, 11,
+                    1, 5, 9,   5, 11, 4,  11, 10, 2, 10, 7, 6,  7, 1, 8,
+                    3, 9, 4,   3, 4, 2,   3, 2, 6,   3, 6, 8,   3, 8, 9,
+                    4, 9, 5,   2, 4, 11,  6, 2, 10,  8, 6, 7,   9, 8, 1
+                );
+            }
+        }
+
+        class DiscGeometry extends Geometry {
+            constructor(steps = 4, radius = 1) {
+                super(); steps = Math.max(4, steps); const alpha = (2 * Math.PI) / steps;
+                this.addVertex(0, 0, 0); this.lastVertex.uv[0] = 0.5; this.lastVertex.uv[1] = 0.5;
+                for (let i = 0; i < steps; ++i) {
+                    const x = Math.cos(alpha * i), y = Math.sin(alpha * i);
+                    this.addVertex(radius * x, radius * y, 0);
+                    this.lastVertex.uv[0] = x * 0.5 + 0.5; this.lastVertex.uv[1] = y * 0.5 + 0.5;
+                    if (i > 0) this.addFace(0, i, i + 1);
+                }
+                this.addFace(0, steps, 1);
+            }
+        }
+
+        function createShader(gl, type, source) {
+            const shader = gl.createShader(type); gl.shaderSource(shader, source); gl.compileShader(shader);
+            if (gl.getShaderParameter(shader, gl.COMPILE_STATUS)) return shader;
+            console.error(gl.getShaderInfoLog(shader)); gl.deleteShader(shader); return null;
+        }
+
+        function createProgram(gl, shaderSources, varyings, attribLocations) {
+            const program = gl.createProgram();
+            [gl.VERTEX_SHADER, gl.FRAGMENT_SHADER].forEach((type, ndx) => {
+                const shader = createShader(gl, type, shaderSources[ndx]);
+                if (shader) gl.attachShader(program, shader);
+            });
+            if (attribLocations) for (const attrib in attribLocations) gl.bindAttribLocation(program, attribLocations[attrib], attrib);
+            gl.linkProgram(program);
+            if (gl.getProgramParameter(program, gl.LINK_STATUS)) return program;
+            console.error(gl.getProgramInfoLog(program)); gl.deleteProgram(program); return null;
+        }
+
+        function makeVertexArray(gl, pairs, indices) {
+            const va = gl.createVertexArray(); gl.bindVertexArray(va);
+            for (const [buffer, loc, numElem] of pairs) {
+                if (loc === -1) continue;
+                gl.bindBuffer(gl.ARRAY_BUFFER, buffer); gl.enableVertexAttribArray(loc);
+                gl.vertexAttribPointer(loc, numElem, gl.FLOAT, false, 0, 0);
+            }
+            if (indices) {
+                const indexBuffer = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, indexBuffer);
+                gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(indices), gl.STATIC_DRAW);
+            }
+            gl.bindVertexArray(null); return va;
+        }
+
+        function resizeCanvasToDisplaySize(canvas) {
+            const dpr = Math.min(2, window.devicePixelRatio || 1);
+            const w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr);
+            if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; return true; }
+            return false;
+        }
+
+        class ArcballControl {
+            constructor(canvas, updateCallback) {
+                this.canvas = canvas; this.updateCallback = updateCallback || (() => null);
+                this.pointerPos = vec2.create(); this.previousPointerPos = vec2.create();
+                this._rotationVelocity = 0; this._combinedQuat = quat.create();
+                this.isPointerDown = false; this.orientation = quat.create();
+                this.pointerRotation = quat.create(); this.rotationVelocity = 0;
+                this.rotationAxis = vec3.fromValues(1, 0, 0); this.snapDirection = vec3.fromValues(0, 0, -1);
+                this.EPSILON = 0.1; this.IDENTITY_QUAT = quat.create();
+
+                const down = e => { vec2.set(this.pointerPos, e.clientX, e.clientY); vec2.copy(this.previousPointerPos, this.pointerPos); this.isPointerDown = true; };
+                const up = () => { this.isPointerDown = false; };
+                const move = e => { if (this.isPointerDown) vec2.set(this.pointerPos, e.clientX, e.clientY); };
+
+                canvas.addEventListener('pointerdown', down);
+                window.addEventListener('pointerup', up);
+                window.addEventListener('pointermove', move);
+                canvas.style.touchAction = 'none';
+            }
+
+            update(deltaTime, targetFrameDuration) {
+                const timeScale = deltaTime / targetFrameDuration + 0.00001;
+                let angleFactor = timeScale, snapRotation = quat.create();
+
+                if (this.isPointerDown) {
+                    const INTENSITY = 0.3 * timeScale, ANGLE_AMPLIFICATION = 5 / timeScale;
+                    const midPointerPos = vec2.sub(vec2.create(), this.pointerPos, this.previousPointerPos);
+                    vec2.scale(midPointerPos, midPointerPos, INTENSITY);
+
+                    if (vec2.sqrLen(midPointerPos) > this.EPSILON) {
+                        vec2.add(midPointerPos, this.previousPointerPos, midPointerPos);
+                        const p = this.project(midPointerPos), q = this.project(this.previousPointerPos);
+                        const a = vec3.normalize(vec3.create(), p), b = vec3.normalize(vec3.create(), q);
+                        vec2.copy(this.previousPointerPos, midPointerPos);
+                        angleFactor *= ANGLE_AMPLIFICATION;
+                        this.quatFromVectors(a, b, this.pointerRotation, angleFactor);
+                    } else quat.slerp(this.pointerRotation, this.pointerRotation, this.IDENTITY_QUAT, INTENSITY);
+                } else {
+                    quat.slerp(this.pointerRotation, this.pointerRotation, this.IDENTITY_QUAT, 0.1 * timeScale);
+                    if (this.snapTargetDirection) {
+                        const a = this.snapTargetDirection, b = this.snapDirection;
+                        const distFactor = Math.max(0.1, 1 - vec3.squaredDistance(a, b) * 10);
+                        this.quatFromVectors(a, b, snapRotation, angleFactor * 0.2 * distFactor);
+                    }
+                }
+
+                const combinedQuat = quat.multiply(quat.create(), snapRotation, this.pointerRotation);
+                this.orientation = quat.normalize(this.orientation, quat.multiply(quat.create(), combinedQuat, this.orientation));
+                quat.normalize(this._combinedQuat, quat.slerp(this._combinedQuat, this._combinedQuat, combinedQuat, 0.8 * timeScale));
+
+                const rad = Math.acos(this._combinedQuat[3]) * 2.0, s = Math.sin(rad / 2.0);
+                if (s > 0.000001) {
+                    this.rotationAxis[0] = this._combinedQuat[0] / s;
+                    this.rotationAxis[1] = this._combinedQuat[1] / s;
+                    this.rotationAxis[2] = this._combinedQuat[2] / s;
+                }
+                this._rotationVelocity += ((s > 0.000001 ? rad / (2 * Math.PI) : 0) - this._rotationVelocity) * 0.5 * timeScale;
+                this.rotationVelocity = this._rotationVelocity / timeScale;
+                this.updateCallback(deltaTime);
+            }
+
+            quatFromVectors(a, b, out, angleFactor = 1) {
+                const axis = vec3.normalize(vec3.create(), vec3.cross(vec3.create(), a, b));
+                const angle = Math.acos(Math.max(-1, Math.min(1, vec3.dot(a, b)))) * angleFactor;
+                quat.setAxisAngle(out, axis, angle);
+            }
+
+            project(pos) {
+                const r = 2, w = this.canvas.clientWidth, h = this.canvas.clientHeight, s = Math.max(w, h) - 1;
+                const x = (2 * pos[0] - w - 1) / s, y = (2 * pos[1] - h - 1) / s;
+                const xySq = x * x + y * y, rSq = r * r;
+                return vec3.fromValues(-x, y, xySq <= rSq / 2.0 ? Math.sqrt(rSq - xySq) : rSq / Math.sqrt(xySq));
+            }
+        }
+
+        class InfiniteGridMenu {
+            constructor(canvas, items, onActiveItemChange, onMovementChange, scale = 1.0) {
+                this.canvas = canvas; this.items = items;
+                this.onActiveItemChange = onActiveItemChange; this.onMovementChange = onMovementChange;
+                this.scaleFactor = scale; this.SPHERE_RADIUS = 2; this.TARGET_FRAME_DURATION = 1000 / 60;
+                this.camera = {
+                    matrix: mat4.create(), near: 0.1, far: 40, fov: Math.PI / 4, aspect: 1,
+                    position: vec3.fromValues(0, 0, 3 * scale), up: vec3.fromValues(0, 1, 0),
+                    matrices: { view: mat4.create(), projection: mat4.create(), inversProjection: mat4.create() }
+                };
+                this._time = 0; this._frames = 0; this.movementActive = false;
+                this.init();
+            }
+
+            init() {
+                this.gl = this.canvas.getContext('webgl2', { antialias: true, alpha: true });
+                const gl = this.gl;
+                this.discProgram = createProgram(gl, [discVertShaderSource, discFragShaderSource], null, {
+                    aModelPosition: 0, aModelNormal: 1, aModelUvs: 2, aInstanceMatrix: 3
+                });
+
+                this.discLocs = {
+                    aModelPosition: 0, aModelUvs: 2, aInstanceMatrix: 3,
+                    uWorldMatrix: gl.getUniformLocation(this.discProgram, 'uWorldMatrix'),
+                    uViewMatrix: gl.getUniformLocation(this.discProgram, 'uViewMatrix'),
+                    uProjectionMatrix: gl.getUniformLocation(this.discProgram, 'uProjectionMatrix'),
+                    uCameraPosition: gl.getUniformLocation(this.discProgram, 'uCameraPosition'),
+                    uRotationAxisVelocity: gl.getUniformLocation(this.discProgram, 'uRotationAxisVelocity'),
+                    uTex: gl.getUniformLocation(this.discProgram, 'uTex'),
+                    uItemCount: gl.getUniformLocation(this.discProgram, 'uItemCount'),
+                    uAtlasSize: gl.getUniformLocation(this.discProgram, 'uAtlasSize')
+                };
+
+                const discGeo = new DiscGeometry(56, 1).data;
+                const buf = (data) => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); return b; };
+                this.discVAO = makeVertexArray(gl, [
+                    [buf(discGeo.vertices), this.discLocs.aModelPosition, 3],
+                    [buf(discGeo.uvs), this.discLocs.aModelUvs, 2]
+                ], discGeo.indices);
+                this.indexLen = discGeo.indices.length;
+
+                this.icoGeo = new IcosahedronGeometry().subdivide(1).spherize(this.SPHERE_RADIUS);
+                this.instancePositions = this.icoGeo.vertices.map(v => v.position);
+                this.DISC_INSTANCE_COUNT = this.icoGeo.vertices.length;
+
+                this.discInstances = { matricesArray: new Float32Array(this.DISC_INSTANCE_COUNT * 16), matrices: [], buffer: gl.createBuffer() };
+                for (let i = 0; i < this.DISC_INSTANCE_COUNT; ++i) {
+                    const arr = new Float32Array(this.discInstances.matricesArray.buffer, i * 16 * 4, 16);
+                    arr.set(mat4.create()); this.discInstances.matrices.push(arr);
+                }
+                gl.bindVertexArray(this.discVAO); gl.bindBuffer(gl.ARRAY_BUFFER, this.discInstances.buffer);
+                gl.bufferData(gl.ARRAY_BUFFER, this.discInstances.matricesArray.byteLength, gl.DYNAMIC_DRAW);
+                for (let j = 0; j < 4; ++j) {
+                    const loc = this.discLocs.aInstanceMatrix + j;
+                    gl.enableVertexAttribArray(loc);
+                    gl.vertexAttribPointer(loc, 4, gl.FLOAT, false, 64, j * 16);
+                    gl.vertexAttribDivisor(loc, 1);
+                }
+
+                this.worldMatrix = mat4.create();
+                this.initTexture();
+                this.control = new ArcballControl(this.canvas, dt => this.onControlUpdate(dt));
+                this.updateCameraMatrix(); this.resize();
+            }
+
+            initTexture() {
+                const gl = this.gl;
+                this.tex = gl.createTexture();
+                gl.bindTexture(gl.TEXTURE_2D, this.tex);
+                gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+                gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+                gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+                gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+
+                const itemCount = Math.max(1, this.items.length);
+                this.atlasSize = Math.ceil(Math.sqrt(itemCount));
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                const cellSize = 512;
+                canvas.width = this.atlasSize * cellSize; canvas.height = this.atlasSize * cellSize;
+
+                Promise.all(this.items.map(item => new Promise(res => {
+                    const img = new Image();
+                    img.crossOrigin = 'anonymous'; img.onload = () => res(img); img.src = item.image;
+                }))).then(images => {
+                    images.forEach((img, i) => {
+                        ctx.drawImage(img, (i % this.atlasSize) * cellSize, Math.floor(i / this.atlasSize) * cellSize, cellSize, cellSize);
+                    });
+                    gl.bindTexture(gl.TEXTURE_2D, this.tex);
+                    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, canvas);
+                    gl.generateMipmap(gl.TEXTURE_2D);
+                });
+            }
+
+            resize() {
+                const gl = this.gl;
+                if (resizeCanvasToDisplaySize(gl.canvas)) gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
+                this.camera.aspect = gl.canvas.clientWidth / gl.canvas.clientHeight;
+                const h = this.SPHERE_RADIUS * 0.35, d = this.camera.position[2];
+                this.camera.fov = 2 * Math.atan(this.camera.aspect > 1 ? h / d : h / this.camera.aspect / d);
+                mat4.perspective(this.camera.matrices.projection, this.camera.fov, this.camera.aspect, this.camera.near, this.camera.far);
+            }
+
+            run(time = 0) {
+                const dt = Math.min(32, time - this._time);
+                this._time = time; this._frames += dt / this.TARGET_FRAME_DURATION;
+                
+                this.control.update(dt, this.TARGET_FRAME_DURATION);
+                const positions = this.instancePositions.map(p => vec3.transformQuat(vec3.create(), p, this.control.orientation));
+                positions.forEach((p, ndx) => {
+                    const s = ((Math.abs(p[2]) / this.SPHERE_RADIUS) * 0.6 + 0.4) * 0.25;
+                    const m = mat4.create();
+                    mat4.multiply(m, m, mat4.fromTranslation(mat4.create(), vec3.negate(vec3.create(), p)));
+                    mat4.multiply(m, m, mat4.targetTo(mat4.create(), [0, 0, 0], p, [0, 1, 0]));
+                    mat4.multiply(m, m, mat4.fromScaling(mat4.create(), [s, s, s]));
+                    mat4.multiply(m, m, mat4.fromTranslation(mat4.create(), [0, 0, -this.SPHERE_RADIUS]));
+                    mat4.copy(this.discInstances.matrices[ndx], m);
+                });
+
+                const gl = this.gl;
+                gl.bindBuffer(gl.ARRAY_BUFFER, this.discInstances.buffer);
+                gl.bufferSubData(gl.ARRAY_BUFFER, 0, this.discInstances.matricesArray);
+                gl.bindBuffer(gl.ARRAY_BUFFER, null);
+
+                gl.useProgram(this.discProgram);
+                gl.enable(gl.CULL_FACE); gl.enable(gl.DEPTH_TEST);
+                gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+                gl.uniformMatrix4fv(this.discLocs.uWorldMatrix, false, this.worldMatrix);
+                gl.uniformMatrix4fv(this.discLocs.uViewMatrix, false, this.camera.matrices.view);
+                gl.uniformMatrix4fv(this.discLocs.uProjectionMatrix, false, this.camera.matrices.projection);
+                gl.uniform3f(this.discLocs.uCameraPosition, this.camera.position[0], this.camera.position[1], this.camera.position[2]);
+                gl.uniform4f(this.discLocs.uRotationAxisVelocity, this.control.rotationAxis[0], this.control.rotationAxis[1], this.control.rotationAxis[2], this.control.rotationVelocity * 1.1);
+                gl.uniform1i(this.discLocs.uItemCount, this.items.length);
+                gl.uniform1i(this.discLocs.uAtlasSize, this.atlasSize);
+                
+                gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.tex);
+                gl.uniform1i(this.discLocs.uTex, 0);
+
+                gl.bindVertexArray(this.discVAO);
+                gl.drawElementsInstanced(gl.TRIANGLES, this.indexLen, gl.UNSIGNED_SHORT, 0, this.DISC_INSTANCE_COUNT);
+
+                requestAnimationFrame(t => this.run(t));
+            }
+
+            updateCameraMatrix() {
+                mat4.targetTo(this.camera.matrix, this.camera.position, [0, 0, 0], this.camera.up);
+                mat4.invert(this.camera.matrices.view, this.camera.matrix);
+            }
+
+            onControlUpdate(dt) {
+                const ts = dt / this.TARGET_FRAME_DURATION + 0.0001;
+                let isMoving = this.control.isPointerDown || Math.abs(this.control.rotationVelocity) > 0.01;
+                if (isMoving !== this.movementActive) { this.movementActive = isMoving; this.onMovementChange(isMoving); }
+
+                let targetZ = 3 * this.scaleFactor, damping = 5 / ts;
+                if (!this.control.isPointerDown) {
+                    const nt = vec3.transformQuat(vec3.create(), this.control.snapDirection, quat.conjugate(quat.create(), this.control.orientation));
+                    let maxD = -1, nearest = 0;
+                    this.instancePositions.forEach((p, i) => { const d = vec3.dot(nt, p); if (d > maxD) { maxD = d; nearest = i; } });
+                    this.onActiveItemChange(nearest % Math.max(1, this.items.length));
+                    this.control.snapTargetDirection = vec3.normalize(vec3.create(), vec3.transformQuat(vec3.create(), this.instancePositions[nearest], this.control.orientation));
+                } else {
+                    targetZ += this.control.rotationVelocity * 80 + 2.5; damping = 7 / ts;
+                }
+                this.camera.position[2] += (targetZ - this.camera.position[2]) / damping;
+                this.updateCameraMatrix();
+            }
+        }
+
+        // --- Data Generation for Skills Sphere ---
+        const skillsList = [
+            "Robotics", "AI & ML", "Astronomy", "Writing", "Electronics", "Creative Hobbies", 
+            "IoT & Smart", "Aerospace", "Energy", "Security", "Arts & Media", "Journalism", 
+            "FinTech", "Programming", "Hardware", "3D Modeling", "Design", "A/V Editing", 
+            "Circuit Crafting", "Stargazing", "Storytelling", "Research", "Management", "Fine Arts", "Voice Over"
+        ];
+
+        const generateSkillDataURI = (text) => {
+            const c = document.createElement('canvas');
+            c.width = 512; c.height = 512;
+            const x = c.getContext('2d');
+            
+            x.fillStyle = 'rgba(10, 15, 30, 0.95)';
+            x.fillRect(0, 0, 512, 512);
+
+            x.strokeStyle = '#00c3ff';
+            x.lineWidth = 15;
+            x.beginPath(); x.arc(256, 256, 230, 0, Math.PI * 2); x.stroke();
+            
+            x.strokeStyle = 'rgba(159, 0, 255, 0.6)';
+            x.lineWidth = 4; x.setLineDash([15, 25]);
+            x.beginPath(); x.arc(256, 256, 200, 0, Math.PI * 2); x.stroke();
+            
+            x.fillStyle = '#ffffff';
+            x.shadowColor = '#00c3ff'; x.shadowBlur = 20;
+            x.textAlign = 'center'; x.textBaseline = 'middle';
+            let fs = 65; if(text.length > 10) fs = 45; if(text.length > 15) fs = 35;
+            x.font = `900 ${fs}px "Orbitron", sans-serif`;
+            x.fillText(text.toUpperCase(), 256, 256);
+            return c.toDataURL('image/png');
+        };
+
+        const sphereItems = skillsList.map(s => ({
+            image: generateSkillDataURI(s),
+            title: s,
+            description: `Key field and practical skill developed in NeoChip Club. We invite you to explore and participate.`
+        }));
+
+        const initSkillMatrix = () => {
+            const canvasEl = document.getElementById('infinite-grid-menu-canvas');
+            if(!canvasEl) return;
+
+            const descEl = document.getElementById('skill-face-desc');
+            const btnEl = document.getElementById('skill-action-btn');
+
+            const onActiveItemChange = (index) => {
+                if (sphereItems[index]) {
+                    descEl.textContent = "> " + sphereItems[index].description;
+                }
+            };
+
+            const onMovementChange = (isMoving) => {
+                if (isMoving) {
+                    descEl.classList.remove('active'); descEl.classList.add('inactive');
+                    btnEl.classList.remove('active'); btnEl.classList.add('inactive');
+                } else {
+                    descEl.classList.remove('inactive'); descEl.classList.add('active');
+                    btnEl.classList.remove('inactive'); btnEl.classList.add('active');
+                }
+            };
+
+            const menu = new InfiniteGridMenu(canvasEl, sphereItems, onActiveItemChange, onMovementChange, 1.0);
+            menu.run();
+
+            window.addEventListener('resize', () => menu.resize());
+        };
+
+        // --- Core Variables Scroll Stack Animation ---
+        const setupScrollStack = () => {
+            const stackContainer = document.getElementById('core-variables-stack');
+            if (!stackContainer) return;
+            
+            const cards = Array.from(stackContainer.querySelectorAll('.scroll-stack-card'));
+            const endElement = stackContainer.querySelector('.scroll-stack-end');
+            if (!cards.length || !endElement) return;
+
+            const itemScale = 0.03;
+            const itemStackDistance = 30;
+            const baseScale = 0.85;
+            const blurAmount = 4;
+            
+            let initialCardYs = [];
+            let endY = 0;
+            let isUpdating = false;
+
+            const getAbsoluteY = (el) => {
+                const rect = el.getBoundingClientRect();
+                return rect.top + window.scrollY;
+            };
+
+            const calculateLayout = () => {
+                cards.forEach(c => {
+                    c.style.transform = 'none';
+                    c.style.filter = 'none';
+                });
+                
+                initialCardYs = cards.map(c => getAbsoluteY(c));
+                endY = getAbsoluteY(endElement);
+                updateTransforms();
+            };
+
+            const updateTransforms = () => {
+                if (isUpdating) return;
+                isUpdating = true;
+
+                const scrollTop = window.scrollY;
+                const containerHeight = window.innerHeight;
+                const stackPositionPx = containerHeight * 0.20;
+                const scaleEndPositionPx = containerHeight * 0.10;
+
+                cards.forEach((card, i) => {
+                    const cardTop = initialCardYs[i];
+                    const triggerStart = cardTop - stackPositionPx - itemStackDistance * i;
+                    const triggerEnd = cardTop - scaleEndPositionPx;
+                    const pinStart = triggerStart;
+                    const pinEnd = endY - containerHeight / 2;
+
+                    let scaleProgress = 0;
+                    if (scrollTop > triggerStart) {
+                        if (scrollTop < triggerEnd) {
+                            scaleProgress = (scrollTop - triggerStart) / (triggerEnd - triggerStart);
+                        } else {
+                            scaleProgress = 1;
+                        }
+                    }
+
+                    const targetScale = baseScale + (i * itemScale);
+                    const scale = 1 - scaleProgress * (1 - targetScale);
+
+                    let blur = 0;
+                    let topCardIndex = 0;
+                    for (let j = 0; j < cards.length; j++) {
+                        const jTriggerStart = initialCardYs[j] - stackPositionPx - itemStackDistance * j;
+                        if (scrollTop >= jTriggerStart) {
+                            topCardIndex = j;
+                        }
+                    }
+
+                    if (i < topCardIndex) {
+                        const depthInStack = topCardIndex - i;
+                        blur = Math.max(0, depthInStack * blurAmount);
+                    }
+
+                    let translateY = 0;
+                    const isPinned = scrollTop >= pinStart && scrollTop <= pinEnd;
+                    
+                    if (isPinned) {
+                        translateY = scrollTop - cardTop + stackPositionPx + itemStackDistance * i;
+                    } else if (scrollTop > pinEnd) {
+                        translateY = pinEnd - cardTop + stackPositionPx + itemStackDistance * i;
+                    }
+
+                    card.style.transform = `translate3d(0px, ${translateY}px, 0px) scale(${scale})`;
+                    card.style.filter = blur > 0 ? `blur(${blur}px)` : 'none';
+                });
+
+                isUpdating = false;
+            };
+
+            window.addEventListener('resize', calculateLayout);
+            window.addEventListener('scroll', () => requestAnimationFrame(updateTransforms), { passive: true });
+            
+            setTimeout(calculateLayout, 500);
+        };
+
+        // --- Master Initialization ---
+        initCanvas();
+        setupInteractions();
+        initChatbot();
+        setupCarousels();
+        initSkillMatrix();
+        setupScrollStack();
+
+    </script>
+</body>
+</html>

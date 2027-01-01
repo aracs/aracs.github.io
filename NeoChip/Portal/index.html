@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NeoChip | System Portal</title>
+<link rel="icon" href="https://ia600705.us.archive.org/9/items/neo-chip-new/NeoChip_new%281%29.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050510;--cyan:#00c3ff;--purple:#9f00ff;--aqua:#00ffff;--text:#e0e0e0;--pad:clamp(12px,3vmin,32px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;-webkit-tap-highlight-color:transparent}
+body{cursor:none;user-select:none;-webkit-user-select:none}
+a{color:inherit;text-decoration:none}
+canvas#net{position:fixed;inset:0;width:100%;height:100%}
+
+/* cursor */
+#cur{position:fixed;top:0;left:0;pointer-events:none;opacity:0;transition:opacity .3s;z-index:20003;width:28px;height:28px;filter:drop-shadow(0 0 4px #00c3ff) drop-shadow(0 0 10px rgba(0,195,255,.8))}
+#cur.v{opacity:1}
+#cur path{fill:#00c3ff;stroke:#eaffff;stroke-width:1;stroke-linejoin:round;transition:fill .2s}
+#cur .in{fill:#050510;stroke:none;opacity:.55}
+#cur.h path:first-child{fill:#c58bff}
+#glow{position:fixed;top:-500px;left:-500px;width:380px;height:380px;border-radius:50%;pointer-events:none;z-index:20000;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(0,195,255,.14),transparent 70%);mix-blend-mode:screen}
+@media (hover:none),(pointer:coarse){body{cursor:auto}#cur,#glow{display:none}}
+/* boot */
+#boot{position:fixed;inset:0;z-index:10001;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:var(--pad);transition:opacity .9s}
+#boot.off{opacity:0;pointer-events:none}
+.boot-box{width:100%;max-width:420px;text-align:center}
+.reactor{position:relative;width:min(130px,22dvh);aspect-ratio:1;margin:0 auto 4dvh}
+.reactor i{position:absolute;inset:0;border-radius:50%;border:3px solid transparent}
+.reactor i:nth-child(1){border-top-color:var(--cyan);animation:rot 2s linear infinite}
+.reactor i:nth-child(2){inset:10px;border-bottom-color:var(--purple);border-style:dashed;animation:rot 3s linear infinite reverse}
+.reactor i:nth-child(3){inset:20px;border-left-color:var(--aqua);animation:rot 1.5s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.boot-box h1{font:700 clamp(1.1rem,4vmin,1.6rem)/1.2 'Orbitron',sans-serif;letter-spacing:.2em;color:var(--cyan);animation:pulse 2s ease-in-out infinite}
+.boot-box p{font:.85rem 'Share Tech Mono',monospace;color:#7a7f8c;margin:1.2dvh 0 3dvh}
+@keyframes pulse{50%{opacity:.5}}
+#logs{display:none;text-align:left;font:.85rem/1.7 'Share Tech Mono',monospace;color:var(--cyan)}
+
+/* buttons */
+.btn{position:relative;display:flex;align-items:center;justify-content:center;gap:.6em;font:700 clamp(.8rem,1.9vmin,1rem)/1 'Share Tech Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--c,var(--cyan));background:var(--c,var(--cyan));padding:clamp(12px,2.4vmin,18px) 20px;border:0;cursor:inherit;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);transition:transform .25s,filter .25s;z-index:1;isolation:isolate}
+.btn::before{content:'';position:absolute;inset:2px;background:var(--bg);clip-path:inherit;z-index:-1;transition:background .25s}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px);filter:drop-shadow(0 0 10px var(--c,var(--cyan)));color:var(--bg);outline:none}
+.btn:hover::before,.btn:focus-visible::before{background:transparent}
+.btn svg{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.b2{--c:var(--purple)}.b3{--c:var(--aqua)}
+.start{width:100%;background:rgba(0,195,255,.1)}
+
+/* layout: always exactly one screen */
+#app{position:fixed;inset:0;z-index:2;display:grid;place-items:center;padding:calc(var(--pad) + env(safe-area-inset-top)) calc(var(--pad) + env(safe-area-inset-right)) calc(var(--pad) + env(safe-area-inset-bottom) + 44px) calc(var(--pad) + env(safe-area-inset-left));opacity:0;transform:scale(.98);filter:blur(12px);transition:opacity 1s,filter 1s,transform 1s}
+#app.on{opacity:1;filter:none;transform:none}
+main{width:100%;max-width:1040px;height:100%;max-height:760px;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:clamp(10px,2.5dvh,28px);align-items:center;justify-items:center;text-align:center}
+.stage{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;min-height:0}
+.logo{position:relative;height:min(100%,56vw);aspect-ratio:1;max-height:100%;max-width:min(100%,360px);display:grid;place-items:center;cursor:pointer;animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-3%)}}
+.ring{position:absolute;top:50%;left:50%;border-radius:50%;pointer-events:none;translate:-50% -50%}
+.r1{width:128%;aspect-ratio:1;border:1px dashed rgba(0,195,255,.5);animation:spin 20s linear infinite}
+.r2{width:152%;aspect-ratio:1;border:1px solid rgba(159,0,255,.3);animation:spin 26s linear infinite reverse}
+.r3{width:176%;aspect-ratio:1;border:2px dotted rgba(0,255,255,.18);animation:spin 32s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.logo img{position:absolute;inset:8%;width:84%;height:84%;object-fit:contain;pointer-events:none}
+.logo .a{filter:drop-shadow(0 0 24px rgba(0,195,255,.55))}
+.logo .b{filter:drop-shadow(0 0 24px rgba(159,0,255,.55));--x:50%;--y:50%;opacity:0;transition:opacity .3s;-webkit-mask-image:radial-gradient(circle 70px at var(--x) var(--y),#000 40%,transparent 100%);mask-image:radial-gradient(circle 70px at var(--x) var(--y),#000 40%,transparent 100%)}
+.logo:hover .b{opacity:1}
+.info{display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.8dvh,16px);width:100%}
+.tag{font:.72rem 'Share Tech Mono',monospace;color:var(--cyan);border:1px solid rgba(0,195,255,.5);background:rgba(0,195,255,.1);padding:3px 10px}
+.tag b{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--cyan);margin-right:8px;animation:pulse 1.4s infinite}
+h1.t{font:900 clamp(2.2rem,8.5vmin,4.6rem)/1 'Orbitron',sans-serif;color:#fff;letter-spacing:-.03em;cursor:pointer;position:relative}
+h1.t::before,h1.t::after{content:attr(data-t);position:absolute;inset:0;opacity:.8;pointer-events:none}
+h1.t::before{left:2px;text-shadow:-2px 0 var(--purple);animation:g1 5s infinite linear alternate-reverse}
+h1.t::after{left:-2px;text-shadow:-2px 0 var(--cyan);animation:g2 5s infinite linear alternate-reverse}
+@keyframes g1{0%{clip-path:inset(20% 0 60% 0)}5%{clip-path:inset(60% 0 20% 0)}10%{clip-path:inset(80% 0 5% 0)}15%,100%{clip-path:inset(0 0 100% 0)}}
+@keyframes g2{0%{clip-path:inset(60% 0 25% 0)}5%{clip-path:inset(10% 0 70% 0)}10%{clip-path:inset(70% 0 15% 0)}15%,100%{clip-path:inset(0 0 100% 0)}}
+h2{font:700 clamp(1.1rem,3.6vmin,1.9rem)/1.1 'Orbitron',sans-serif;background:linear-gradient(90deg,var(--cyan),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent;cursor:pointer}
+.tw{font:clamp(.85rem,2vmin,1.1rem)/1.3 'Share Tech Mono',monospace;color:rgba(224,224,224,.8);min-height:1.4em;cursor:pointer}
+.tw i{display:inline-block;width:9px;height:1.1em;background:var(--cyan);vertical-align:text-bottom;margin-left:2px;animation:blink 1s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+.links{display:grid;grid-template-columns:1fr;gap:clamp(8px,1.6dvh,14px);width:100%;max-width:420px}
+@media (min-width:820px) and (min-height:520px){
+  main{grid-template-rows:none;grid-template-columns:1fr 1fr;gap:4vw;justify-items:stretch;text-align:left}
+  .info{align-items:flex-start}
+  .logo{max-width:min(100%,420px)}
+}
+@media (min-width:820px) and (max-height:519px){.links{grid-template-columns:repeat(3,1fr);max-width:none}.btn{padding-inline:10px;letter-spacing:.08em}}
+footer{position:fixed;bottom:calc(6px + env(safe-area-inset-bottom));left:0;right:0;padding:0 10px;text-align:center;font:clamp(.58rem,1.6vmin,.72rem)/1.5 'Share Tech Mono',monospace;color:#6b7080;z-index:3}
+footer a{color:#9aa3b5;transition:color .2s;cursor:inherit}
+footer a:hover,footer a:focus-visible{color:var(--cyan);outline:none}
+footer .x{margin-top:2px;color:var(--cyan)}
+#mute{position:fixed;top:calc(10px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));z-index:5;width:40px;height:40px;display:grid;place-items:center;background:rgba(0,195,255,.08);border:1px solid rgba(0,195,255,.5);color:var(--cyan);cursor:inherit;opacity:0;pointer-events:none;transition:opacity .6s}
+#mute.on{opacity:1;pointer-events:auto}
+#mute svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#mute .x{display:none}#mute.m .s{display:none}#mute.m .x{display:block}
+@media (max-height:620px) and (max-width:819px){.tag{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<audio id="aBoot" src="https://ia903106.us.archive.org/35/items/neochip/Neochip%20-%20ALPHA_zero%20intro.MP3" preload="auto"></audio>
+<audio id="aHover" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3" preload="auto"></audio>
+<audio id="aTheme" src="https://ia903106.us.archive.org/35/items/neochip/NeoChip%20-%20Where%20creative%20minds%20converge.MP3" preload="auto"></audio>
+
+<canvas id="net"></canvas>
+<div id="glow"></div>
+<svg id="cur" viewBox="0 0 28 28"><path d="M2 2 2 22 7.5 17.2 11.6 26 15.4 24.2 11.4 15.6 18.8 15.6Z"/><path class="in" d="M4.5 6.6 4.5 17.6 7.8 14.8 12.6 14.8Z"/></svg>
+
+<div id="boot">
+  <div class="boot-box" id="bootInit">
+    <div class="reactor"><i></i><i></i><i></i></div>
+    <h1>SYSTEM STANDBY</h1>
+    <p>Awaiting initialization command...</p>
+    <button class="btn start" id="go">Boot system</button>
+  </div>
+  <div class="boot-box" id="logs"></div>
+</div>
+
+<button id="mute" aria-label="Toggle sound">
+  <svg class="s" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg>
+  <svg class="x" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zM22 9l-6 6M16 9l6 6"/></svg>
+</button>
+
+<div id="app">
+  <main>
+    <div class="stage">
+      <div class="logo" data-snd>
+        <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
+        <img class="a" src="https://ia600705.us.archive.org/9/items/neo-chip-new/NeoChip_new%281%29.png" alt="NeoChip">
+        <img class="b" src="https://ia903106.us.archive.org/35/items/neochip/1.png" alt="">
+      </div>
+    </div>
+    <div class="info">
+      <div class="tag"><b></b>Uplink established</div>
+      <div>
+        <h1 class="t" data-t="NeoChip">NeoChip</h1>
+        <h2>Smart Club</h2>
+      </div>
+      <div class="tw"><span id="tw"></span><i></i></div>
+      <nav class="links">
+        <a class="btn" href="https://neochipclub.oneapp.dev" data-snd>
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>NeoChip Website</a>
+        <a class="btn b2" href="https://neochipform.oneapp.dev" data-snd>
+          <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M19 8v6M16 11h6"/></svg>Join NeoChip</a>
+        <a class="btn b3" href="https://neochipcontactc.oneapp.dev" data-snd>
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact NeoChip</a>
+      </nav>
+    </div>
+  </main>
+</div>
+
+<footer>
+  <p>© 2026 NeoChip System Portal | <a href="https://www.aracs.tech" target="_blank" rel="noopener">Aracs Tech</a> | <a href="https://neochipclub.oneapp.dev">NeoChip Club</a> - All Rights Reserved.</p>
+  <p class="x"><a href="https://www.aracs.tech" target="_blank" rel="noopener">Aracs Tech</a> X <a href="https://neochipclub.oneapp.dev">NeoChip Club</a></p>
+</footer>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const S={muted:false,snd:false};
+const aBoot=$('aBoot'),aHover=$('aHover'),aTheme=$('aTheme');
+const play=(a,reset)=>{if(S.muted)return;try{if(reset)a.currentTime=0;const p=a.play();p&&p.catch&&p.catch(()=>{})}catch(e){}};
+
+/* typewriter */
+const TEXT='> Where Creative Minds Converge_';
+let typing=0;
+function type(){const el=$('tw');el.textContent='';let i=0;clearTimeout(typing);(function n(){if(i<TEXT.length){el.textContent+=TEXT[i++];typing=setTimeout(n,50)}})()}
+
+/* boot */
+$('go').addEventListener('click',()=>{
+  S.snd=true;play(aBoot);
+  $('bootInit').style.display='none';
+  const L=$('logs');L.style.display='block';
+  const lines=['[NEOCHIP_PORTAL] Initializing core links...','Loading orbital rings... [OK]','Mounting data network... [OK]','Authenticating user footprint... [ACCESS GRANTED]','Opening central directory...'];
+  let t=0;
+  lines.forEach((l,i)=>{setTimeout(()=>{const d=document.createElement('div');d.textContent=l;L.appendChild(d);if(i===lines.length-1)setTimeout(reveal,900)},t);t+=Math.random()*300+150});
+});
+function reveal(){
+  $('boot').classList.add('off');
+  setTimeout(()=>{$('app').classList.add('on');$('mute').classList.add('on');type()},700);
+}
+
+/* mute */
+$('mute').addEventListener('click',()=>{
+  S.muted=!S.muted;$('mute').classList.toggle('m',S.muted);
+  if(S.muted)[aBoot,aTheme,aHover].forEach(a=>a.pause());
+});
+
+/* theme song + hover sound */
+document.querySelectorAll('.logo,h1.t,h2,.tw').forEach(el=>el.addEventListener('click',()=>play(aTheme,true)));
+document.querySelectorAll('[data-snd]').forEach(el=>el.addEventListener('mouseenter',()=>{if(S.snd)play(aHover,true)}));
+
+/* cursor */
+const cur=$('cur'),glow=$('glow');
+let seen=false;
+const HOT='a,button,.logo,h1.t,h2,.tw';
+addEventListener('pointermove',e=>{
+  if(e.pointerType==='touch')return;
+  const tx=e.clientX,ty=e.clientY;
+  if(!seen){seen=true;cur.classList.add('v')}
+  cur.style.transform=`translate(${tx}px,${ty}px)`;
+  glow.style.left=tx+'px';glow.style.top=ty+'px';
+  const h=!!(e.target.closest&&e.target.closest(HOT));
+  cur.classList.toggle('h',h);
+});
+document.addEventListener('pointerleave',()=>{cur.classList.remove('v');seen=false});
+
+/* logo reveal */
+const logo=document.querySelector('.logo'),layer=logo.querySelector('.b');
+const rev=(x,y)=>{const r=logo.getBoundingClientRect();layer.style.setProperty('--x',(x-r.left)+'px');layer.style.setProperty('--y',(y-r.top)+'px')};
+logo.addEventListener('pointermove',e=>rev(e.clientX,e.clientY));
+logo.addEventListener('touchstart',e=>{layer.style.opacity=1;rev(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+logo.addEventListener('touchmove',e=>rev(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+logo.addEventListener('touchend',()=>layer.style.opacity='');
+
+/* network canvas */
+const cv=$('net'),ctx=cv.getContext('2d');
+let W,H,P=[],m={x:null,y:null};
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+addEventListener('pointermove',e=>{m.x=e.clientX;m.y=e.clientY});
+addEventListener('pointerleave',()=>m.x=null);
+function size(){
+  const d=Math.min(devicePixelRatio||1,2);
+  W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
+  const n=W<768?40:Math.min(110,Math.floor(W*H/14000));
+  P=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*1.2,vy:(Math.random()-.5)*1.2,s:Math.random()*2+.5}));
+}
+function frame(){
+  ctx.clearRect(0,0,W,H);ctx.fillStyle=ctx.strokeStyle='#00c3ff';
+  for(let i=0;i<P.length;i++){
+    const p=P[i];
+    if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+    p.x+=p.vx;p.y+=p.vy;
+    if(m.x!=null){const dx=m.x-p.x,dy=m.y-p.y,d=Math.hypot(dx,dy);if(d<150&&d>0){const f=(150-d)/150*2;p.x-=dx/d*f;p.y-=dy/d*f}}
+    ctx.globalAlpha=1;ctx.beginPath();ctx.arc(p.x,p.y,p.s,0,6.283);ctx.fill();
+    for(let j=i+1;j<P.length;j++){
+      const q=P[j],d=Math.hypot(p.x-q.x,p.y-q.y);
+      if(d<120){ctx.globalAlpha=(1-d/120)*.7;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}
+    }
+  }
+  ctx.globalAlpha=1;
+  if(!reduce)requestAnimationFrame(frame);
+}
+addEventListener('resize',size);size();frame();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NeoChip Smart Club | Connect With Us</title>
+<link rel="icon" href="https://ia600705.us.archive.org/9/items/neo-chip-new/NeoChip_new%281%29.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050510;--cyan:#00c3ff;--purple:#9f00ff;--aqua:#00ffff;--text:#e0e0e0;--muted:#97a0b5;--pad:clamp(16px,4vw,40px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:500 1.1rem/1.6 'Rajdhani',sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+@media (hover:hover) and (pointer:fine){body,a{cursor:none}}
+a{color:inherit;text-decoration:none}
+svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+canvas#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.7}
+.aura{position:fixed;z-index:0;border-radius:50%;filter:blur(110px);opacity:.28;pointer-events:none;animation:drift 14s ease-in-out infinite alternate}
+.a1{width:420px;height:420px;background:var(--cyan);top:-120px;left:-120px}
+.a2{width:480px;height:480px;background:var(--purple);bottom:-160px;right:-160px;animation-direction:alternate-reverse}
+@keyframes drift{to{transform:translate(40px,50px) scale(1.12)}}
+
+/* cursor */
+#cur{position:fixed;top:0;left:0;width:28px;height:28px;pointer-events:none;opacity:0;transition:opacity .3s;z-index:20003;filter:drop-shadow(0 0 4px #00c3ff) drop-shadow(0 0 10px rgba(0,195,255,.8))}
+#cur.v{opacity:1}
+#cur path{fill:#00c3ff;stroke:#eaffff;stroke-width:1;stroke-linejoin:round;transition:fill .2s}
+#cur .in{fill:#050510;stroke:none;opacity:.55}
+#cur.h path:first-child{fill:#c58bff}
+#glow{position:fixed;top:-500px;left:-500px;width:380px;height:380px;border-radius:50%;pointer-events:none;z-index:20000;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(0,195,255,.12),transparent 70%);mix-blend-mode:screen}
+@media (hover:none),(pointer:coarse){#cur,#glow{display:none}}
+
+.wrap{position:relative;z-index:2;width:100%;max-width:none;margin:0;padding:calc(var(--pad) + env(safe-area-inset-top)) var(--pad) 28px}
+
+/* hero */
+.hero{text-align:center;padding:clamp(8px,4vh,40px) 0 clamp(28px,6vh,56px)}
+.logo{position:relative;display:inline-block;width:clamp(96px,16vw,140px);aspect-ratio:1;animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}
+.logo::before,.logo::after{content:'';position:absolute;top:50%;left:50%;border-radius:50%;translate:-50% -50%;pointer-events:none}
+.logo::before{width:140%;aspect-ratio:1;border:1px dashed rgba(0,195,255,.5);animation:spin 20s linear infinite}
+.logo::after{width:168%;aspect-ratio:1;border:1px solid rgba(159,0,255,.3);animation:spin 28s linear infinite reverse}
+@keyframes spin{to{rotate:360deg}}
+.logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.logo .a{filter:drop-shadow(0 0 22px rgba(0,195,255,.55))}
+.logo .b{filter:drop-shadow(0 0 22px rgba(159,0,255,.6));opacity:0;transition:opacity .3s;--x:50%;--y:50%;-webkit-mask-image:radial-gradient(circle 46px at var(--x) var(--y),#000 40%,transparent 100%);mask-image:radial-gradient(circle 46px at var(--x) var(--y),#000 40%,transparent 100%)}
+.logo:hover .b{opacity:1}
+.tag{display:inline-block;margin-top:clamp(18px,5vw,34px);font:.74rem 'Share Tech Mono',monospace;letter-spacing:.14em;color:var(--cyan);border:1px solid rgba(0,195,255,.45);background:rgba(0,195,255,.08);padding:3px 12px}
+.tag b{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--cyan);margin-right:8px;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+h1{margin-top:12px;font:900 clamp(2.4rem,9vw,5rem)/1 'Orbitron',sans-serif;letter-spacing:-.02em;color:#fff;position:relative;display:inline-block}
+h1::before,h1::after{content:attr(data-t);position:absolute;inset:0;pointer-events:none;opacity:.85}
+h1::before{left:2px;text-shadow:-2px 0 var(--purple);animation:g1 5s infinite linear alternate-reverse}
+h1::after{left:-2px;text-shadow:-2px 0 var(--cyan);animation:g2 5s infinite linear alternate-reverse}
+@keyframes g1{0%{clip-path:inset(20% 0 60% 0)}5%{clip-path:inset(60% 0 20% 0)}10%{clip-path:inset(80% 0 5% 0)}15%,100%{clip-path:inset(0 0 100% 0)}}
+@keyframes g2{0%{clip-path:inset(60% 0 25% 0)}5%{clip-path:inset(10% 0 70% 0)}10%{clip-path:inset(70% 0 15% 0)}15%,100%{clip-path:inset(0 0 100% 0)}}
+.sub{font:700 clamp(1.1rem,3.4vw,1.8rem)/1.2 'Orbitron',sans-serif;margin-top:6px;background:linear-gradient(90deg,var(--cyan),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tw{margin-top:12px;font:clamp(.85rem,2.2vw,1.05rem)/1.3 'Share Tech Mono',monospace;color:rgba(224,224,224,.8);min-height:1.4em}
+.tw i{display:inline-block;width:9px;height:1.1em;background:var(--cyan);vertical-align:text-bottom;margin-left:2px;animation:cb 1s step-end infinite}
+@keyframes cb{50%{opacity:0}}
+
+/* section heads */
+.sec{display:flex;align-items:center;gap:16px;margin:clamp(34px,6vw,60px) 0 22px;font:700 clamp(.8rem,2.2vw,1rem)/1 'Orbitron',sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--cyan)}
+.sec::before,.sec::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(0,195,255,.5))}
+.sec::after{background:linear-gradient(270deg,transparent,rgba(0,195,255,.5))}
+.sec small{font:.75rem 'Share Tech Mono',monospace;color:var(--purple);letter-spacing:.1em}
+
+/* cards: chamfered cyber panels */
+.card{--c:var(--cyan);--ch:16px;position:relative;isolation:isolate;padding:clamp(20px,3vw,30px);background:var(--c);clip-path:polygon(var(--ch) 0,100% 0,100% calc(100% - var(--ch)),calc(100% - var(--ch)) 100%,0 100%,0 var(--ch));transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .35s}
+.card::before{content:'';position:absolute;inset:1px;z-index:-2;clip-path:inherit;background:rgba(10,14,32,.86);transition:background .3s}
+.card::after{content:'';position:absolute;inset:1px;z-index:-1;clip-path:inherit;opacity:0;transition:opacity .35s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--c) 28%,transparent),transparent 70%)}
+.card:hover{transform:translateY(-4px);filter:drop-shadow(0 0 14px color-mix(in srgb,var(--c) 55%,transparent))}
+.card:hover::after{opacity:1}
+.card.dim{background:rgba(0,195,255,.28)}
+h2.ct{display:flex;align-items:center;gap:12px;margin-bottom:12px;font:700 clamp(1.1rem,2.6vw,1.4rem)/1.2 'Orbitron',sans-serif;color:var(--cyan)}
+h2.ct .i{font-size:1.3em}
+.card p{color:var(--muted)}
+.card p b{color:#fff;font-weight:600}
+.grid{display:grid;gap:18px}
+.g-intro{grid-template-columns:3fr 2fr}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;font:.78rem 'Share Tech Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);border:1px solid rgba(0,195,255,.4);background:rgba(0,195,255,.07);clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);transition:all .25s}
+.chip:hover{background:var(--cyan);color:var(--bg)}
+.chip em{font-style:normal;color:var(--purple);transition:color .25s}.chip:hover em{color:var(--bg)}
+
+/* socials */
+.g-soc{grid-template-columns:repeat(5,1fr)}
+.soc{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:clamp(22px,3vw,32px) 12px}
+.soc .ico{display:grid;place-items:center;width:62px;height:62px;font-size:1.9rem;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 55%,transparent);background:color-mix(in srgb,var(--c) 10%,transparent);border-radius:50%;transition:transform .35s,background .3s,color .3s,box-shadow .3s}
+.soc:hover .ico{transform:scale(1.12) rotate(-6deg);background:var(--c);color:var(--bg);box-shadow:0 0 24px var(--c)}
+.soc strong{font:700 .95rem/1 'Orbitron',sans-serif;color:#fff;letter-spacing:.06em}
+.soc span{font:.72rem 'Share Tech Mono',monospace;color:var(--muted);letter-spacing:.08em;display:flex;align-items:center;gap:6px}
+.soc span .i{transition:transform .25s}.soc:hover span .i{transform:translate(3px,-3px);color:var(--c)}
+
+/* why */
+.g-why{grid-template-columns:repeat(2,1fr)}
+.why{display:flex;gap:16px;align-items:flex-start}
+.why .ico{display:grid;place-items:center;width:46px;height:46px;font-size:1.4rem;color:var(--cyan);background:rgba(0,195,255,.1);border:1px solid rgba(0,195,255,.35);clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);flex:none}
+.why h3{font:700 1.02rem/1.3 'Orbitron',sans-serif;color:#fff;margin-bottom:4px}
+.why p{font-size:1.02rem;line-height:1.5}
+.why.wide{grid-column:1/-1;justify-content:center;text-align:center;--c:var(--purple)}
+.why.wide .ico{color:var(--purple);background:rgba(159,0,255,.12);border-color:rgba(159,0,255,.5)}
+.why.wide h3{color:var(--purple)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+footer{position:relative;z-index:2;text-align:center;padding:30px 12px calc(18px + env(safe-area-inset-bottom));font:.72rem/1.7 'Share Tech Mono',monospace;color:#6b7080}
+footer a{color:#9aa3b5;transition:color .2s}
+footer a:hover{color:var(--cyan)}
+footer .x{color:var(--cyan);margin-top:2px}
+
+@media (min-width:1000px){
+  :root{--pad:clamp(32px,4vw,72px)}
+  .hero{display:grid;grid-template-columns:auto 1fr;grid-template-areas:'lg tg' 'lg h' 'lg sb' 'lg tw';justify-content:start;align-content:center;column-gap:clamp(40px,5vw,90px);text-align:left;padding:8px 0 40px}
+  .logo{grid-area:lg;align-self:center;width:clamp(150px,13vw,210px);margin-left:clamp(20px,3vw,50px)}
+  .hero>div:nth-child(2){grid-area:tg;align-self:end}
+  .hero h1{grid-area:h;justify-self:start;font-size:clamp(3.4rem,6.5vw,6.5rem)}
+  .hero .sub{grid-area:sb}.hero .tw{grid-area:tw;align-self:start}
+  .g-intro{grid-template-columns:3fr 2fr}
+  .g-why{grid-template-columns:repeat(5,1fr)}
+  .why.wide{grid-column:auto}
+  .why{flex-direction:column}
+  .why.wide{text-align:left;justify-content:flex-start}
+}
+@media (max-width:1000px){.g-soc{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:860px){.g-intro,.g-why{grid-template-columns:1fr}}
+@media (max-width:600px){
+  .g-soc{grid-template-columns:repeat(2,1fr);gap:12px}
+  .soc.web{grid-column:1/-1;flex-direction:row;justify-content:center;gap:16px}
+  .soc.web .ico{width:52px;height:52px;font-size:1.5rem}
+  .sec{letter-spacing:.18em;gap:10px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M9.5 9.5h5v5h-5zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+<symbol id="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></symbol>
+<symbol id="wa" viewBox="0 0 24 24"><path d="M3 21l1.6-4.8A9 9 0 1 1 8 19.5L3 21z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2.2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2.2z"/></symbol>
+<symbol id="tg" viewBox="0 0 24 24"><path d="M21.5 3.5 2.8 10.7c-.8.3-.8 1.4 0 1.7l4.7 1.5 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.4 4.7 3.5c.6.4 1.4.1 1.6-.6l3.2-15.4c.2-.9-.7-1.6-1.5-1.5zM7.5 13.9l11-6.6-8.4 7.8-.4 3.6z"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+<symbol id="arr" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+<symbol id="bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5"/></symbol>
+<symbol id="puzzle" viewBox="0 0 24 24"><path d="M4 8h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4H4z"/></symbol>
+<symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14a6.5 6.5 0 0 1 3.5 6"/></symbol>
+<symbol id="rocket" viewBox="0 0 24 24"><path d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2M12 15l-3-3a22 22 0 0 1 2-4 12 12 0 0 1 10-5c0 3-1 8-5 12a22 22 0 0 1-4 2zM9 12H4s.5-3 2-4c1.2-.8 4 0 4 0M12 15v5s3-.5 4-2c.8-1.2 0-4 0-4"/><circle cx="15.5" cy="8.5" r="1"/></symbol>
+</defs>
+</svg>
+
+<canvas id="net"></canvas><div class="aura a1"></div><div class="aura a2"></div>
+<div id="glow"></div>
+<svg id="cur" viewBox="0 0 28 28"><path d="M2 2 2 22 7.5 17.2 11.6 26 15.4 24.2 11.4 15.6 18.8 15.6Z"/><path class="in" d="M4.5 6.6 4.5 17.6 7.8 14.8 12.6 14.8Z"/></svg>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="logo" id="logo">
+      <img class="a" src="https://ia600705.us.archive.org/9/items/neo-chip-new/NeoChip_new%281%29.png" alt="NeoChip logo">
+      <img class="b" src="https://ia903106.us.archive.org/35/items/neochip/1.png" alt="">
+    </div>
+    <div><span class="tag"><b></b>UPLINK ESTABLISHED</span></div>
+    <h1 data-t="NEOCHIP">NEOCHIP</h1>
+    <div class="sub">Smart Club</div>
+    <div class="tw"><span id="tw"></span><i></i></div>
+  </header>
+
+  <div class="sec rv" style="margin-top:0">Our Network</div>
+  <section class="grid g-soc" id="soc"></section>
+
+  <div class="sec rv">About Us</div>
+  <section class="grid g-intro">
+    <article class="card rv">
+      <h2 class="ct"><svg class="i"><use href="#chip"/></svg>About Us</h2>
+      <p>At <b>NeoChip Smart Club</b>, we believe innovation is the key to shaping a smarter, more sustainable future. From robotics and artificial intelligence to renewable energy and advanced software, our mission is to transform ideas into impactful solutions.</p>
+      <p style="margin-top:12px">We bring together creativity, research, and technology to design systems that solve real-world challenges and improve everyday life, exploring new horizons and inspiring the next generation of innovators through our sub-brands:</p>
+      <div class="chips"><span class="chip"><em>01</em>Labs</span><span class="chip"><em>02</em>Dev</span><span class="chip"><em>03</em>Robotics</span><span class="chip"><em>04</em>Energy</span><span class="chip"><em>05</em>Vision</span></div>
+    </article>
+    <article class="card rv" style="--c:var(--purple);transition-delay:.1s">
+      <h2 class="ct" style="color:var(--purple)"><svg class="i"><use href="#eye"/></svg>Our Vision</h2>
+      <p>To become a <b>leading hub of innovation</b> in technology and science, where ideas evolve into solutions that empower communities, protect the environment, and redefine the future.</p>
+    </article>
+  </section>
+
+  <div class="sec rv">Why NeoChip</div>
+  <section class="grid g-why" id="why"></section>
+</div>
+
+<footer>
+  <p>© 2026 NeoChip System Portal | <a href="https://www.aracs.tech" target="_blank" rel="noopener">Aracs Tech</a> | <a href="https://neochipclub.oneapp.dev">NeoChip Club</a> - All Rights Reserved.</p>
+  <p class="x"><a href="https://www.aracs.tech" target="_blank" rel="noopener">Aracs Tech</a> X <a href="https://neochipclub.oneapp.dev">NeoChip Club</a></p>
+</footer>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const ic=n=>`<svg class="i"><use href="#${n}"/></svg>`;
+
+/* content */
+const SOC=[
+ ['web','Website','neochipclub.oneapp.dev','https://neochipclub.oneapp.dev/','globe','#00f3ff'],
+ ['ig','Instagram','@neochipclub','https://www.instagram.com/neochipclub/','ig','#E1306C'],
+ ['wa','WhatsApp','Chat with us','https://api.whatsapp.com/send/?phone=213674009476&text&type=phone_number&app_absent=0','wa','#25D366'],
+ ['tg','Telegram','@djvber','https://t.me/djvber','tg','#29a9eb'],
+ ['mail','E-Mail','neochipclub@gmail.com','mailto:neochipclub@gmail.com','mail','#ea4335']
+];
+$('soc').innerHTML=SOC.map((s,i)=>`<a class="card soc ${s[0]} rv" style="--c:${s[5]};transition-delay:${i*.08}s" href="${s[3]}" ${s[3].startsWith('mailto')?'':'target="_blank" rel="noopener"'}><div class="ico">${ic(s[4])}</div><strong>${s[1]}</strong><span>${s[2]}${ic('arr')}</span></a>`).join('');
+
+const WHY=[
+ ['bulb','Innovative Mindset','We don’t just follow trends; we create them by merging creativity with cutting-edge technology.'],
+ ['layers','Diverse Expertise','From robotics and AI to renewable energy and software, our multidisciplinary skills ensure complete solutions.'],
+ ['puzzle','Problem-Solving Focus','Every project is designed to solve real-world challenges and improve daily life.'],
+ ['users','Collaboration & Growth','We value teamwork, knowledge-sharing, and inspiring the next generation of innovators.'],
+ ['rocket','Future-Driven','Our vision goes beyond today; we build for a smarter, sustainable, and tech-powered tomorrow.']
+];
+$('why').innerHTML=WHY.map((w,i)=>`<div class="card why ${i==4?'wide':''} rv" style="transition-delay:${(i%2)*.08}s"><div class="ico">${ic(w[0])}</div><div><h3>${w[1]}</h3><p>${w[2]}</p></div></div>`).join('');
+
+/* scroll reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* typewriter */
+const T='> Where Creative Minds Converge_';let k=0;
+(function n(){if(k<T.length){$('tw').textContent+=T[k++];setTimeout(n,55)}})();
+
+/* card spotlight */
+document.addEventListener('pointermove',e=>{
+  const c=e.target.closest&&e.target.closest('.card');
+  if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}
+});
+
+/* cursor */
+const cur=$('cur'),glow=$('glow');let seen=false;
+addEventListener('pointermove',e=>{
+  if(e.pointerType==='touch')return;
+  if(!seen){seen=true;cur.classList.add('v')}
+  cur.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;
+  glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px';
+  cur.classList.toggle('h',!!(e.target.closest&&e.target.closest('a,.chip,.logo,.card')));
+});
+document.addEventListener('pointerleave',()=>{cur.classList.remove('v');seen=false});
+
+/* logo reveal */
+const lg=$('logo'),ly=lg.querySelector('.b');
+const rev=(x,y)=>{const r=lg.getBoundingClientRect();ly.style.setProperty('--x',x-r.left+'px');ly.style.setProperty('--y',y-r.top+'px')};
+lg.addEventListener('pointermove',e=>rev(e.clientX,e.clientY));
+lg.addEventListener('touchstart',e=>{ly.style.opacity=1;rev(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+lg.addEventListener('touchmove',e=>rev(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+lg.addEventListener('touchend',()=>ly.style.opacity='');
+
+/* soft hover blip */
+let ac;
+document.querySelectorAll('.soc').forEach(c=>c.addEventListener('mouseenter',()=>{
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+  const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.type='sine';
+  o.frequency.setValueAtTime(800,ac.currentTime);o.frequency.exponentialRampToValueAtTime(1200,ac.currentTime+.1);
+  g.gain.setValueAtTime(.015,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.1);o.start();o.stop(ac.currentTime+.1)}catch(e){}
+}));
+
+/* particle network */
+const cv=$('net'),ctx=cv.getContext('2d');let W,H,P=[],m={x:null,y:null};
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+addEventListener('pointermove',e=>{m.x=e.clientX;m.y=e.clientY});
+function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
+  const n=W<768?35:Math.min(90,Math.floor(W*H/16000));
+  P=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*1,vy:(Math.random()-.5)*1,s:Math.random()*1.8+.5}))}
+function frame(){
+  ctx.clearRect(0,0,W,H);ctx.fillStyle=ctx.strokeStyle='#00c3ff';
+  for(let i=0;i<P.length;i++){const p=P[i];
+    if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;p.x+=p.vx;p.y+=p.vy;
+    if(m.x!=null){const dx=m.x-p.x,dy=m.y-p.y,d=Math.hypot(dx,dy);if(d<140&&d>0){const f=(140-d)/140*1.6;p.x-=dx/d*f;p.y-=dy/d*f}}
+    ctx.globalAlpha=1;ctx.beginPath();ctx.arc(p.x,p.y,p.s,0,6.283);ctx.fill();
+    for(let j=i+1;j<P.length;j++){const q=P[j],d=Math.hypot(p.x-q.x,p.y-q.y);
+      if(d<115){ctx.globalAlpha=(1-d/115)*.6;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}}}
+  ctx.globalAlpha=1;if(!reduce)requestAnimationFrame(frame)}
+addEventListener('resize',size);size();frame();
+})();
+</script>
+</body>
+</html>
