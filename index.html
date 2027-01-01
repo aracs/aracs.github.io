@@ -3,29 +3,885 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="fairdraw-version" content="2027-direct-registration" />
     <title>ARACS FairDraw — New Year Challenge 2027</title>
-    <meta
-      name="description"
-      content="Enter the ARACS Technologies and NeoChip Club challenge for a chance to have your tech idea built into a free working prototype."
-    />
+    <meta name="description" content="Share your tech idea with ARACS Technologies and NeoChip Club for a chance to have a working prototype built for free." />
     <meta name="theme-color" content="#061727" />
+    <link rel="canonical" href="https://aracs.tech/2027/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ARACS FairDraw" />
+    <meta property="og:url" content="https://aracs.tech/2027/" />
     <meta property="og:title" content="ARACS FairDraw — New Year Challenge 2027" />
-    <meta property="og:image" content="assets/idea.webp" />
+    <meta property="og:description" content="Share your tech idea with ARACS Technologies and NeoChip Club for a chance to have a working prototype built for free." />
+    <meta property="og:image" content="https://raw.githubusercontent.com/alpha2lhd/Aracs-FairDraw/c2cbfc82740ff2507003d1939c483b5e30327e55/assets/og/challenge-2027.jpg" />
+    <meta property="og:image:secure_url" content="https://raw.githubusercontent.com/alpha2lhd/Aracs-FairDraw/c2cbfc82740ff2507003d1939c483b5e30327e55/assets/og/challenge-2027.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="ARACS FairDraw New Year Challenge 2027 with a glowing glass light bulb." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ARACS FairDraw — New Year Challenge 2027" />
+    <meta name="twitter:description" content="Share your tech idea with ARACS Technologies and NeoChip Club for a chance to have a working prototype built for free." />
+    <meta name="twitter:image" content="https://raw.githubusercontent.com/alpha2lhd/Aracs-FairDraw/c2cbfc82740ff2507003d1939c483b5e30327e55/assets/og/challenge-2027.jpg" />
+    <meta name="twitter:image:alt" content="ARACS FairDraw New Year Challenge 2027 with a glowing glass light bulb." />
+    <script>
+      if (location.protocol === "file:") {
+        const base = document.createElement("base");
+        base.href = "https://aracs.tech/2027/";
+        document.head.appendChild(base);
+      }
+    </script>
     <link rel="icon" href="assets/aracs.png" />
     <link rel="preload" href="assets/idea.webp" as="image" />
     <link rel="stylesheet" href="style.css" />
-    <script defer src="config.js"></script>
-    <script defer src="assets/icons.js"></script>
-    <script defer src="assets/supabase.js"></script>
-    <script defer src="assets/bls.js"></script>
-    <script defer src="verify.js"></script>
-    <script defer src="common.js?v=20270101a"></script>
-    <script defer src="app.js?v=20270101a"></script>
-    <script defer src="entry.js?v=20270101a"></script>
   </head>
   <body>
     <div id="site"></div>
     <dialog id="panel" aria-labelledby="panel-title"></dialog>
     <noscript>Please enable JavaScript to open FairDraw. يرجى تفعيل جافاسكريبت.</noscript>
+    <script>
+// Supabase dashboard → Connect. Only a publishable or legacy anon key belongs here.
+const SUPABASE_URL = "https://pbckupyteiyklcdrcmem.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_jtl49s4H1ulHsVc9YLbiBA_CrdQZAuS";
+// Optional permalink to the official Instagram announcement.
+const ANNOUNCEMENT_URL = "";
+
+    </script>
+    <script src="assets/icons.js"></script>
+    <script src="assets/supabase.js"></script>
+    <script src="assets/bls.js"></script>
+    <script>
+// ARACS-2027 v1. All proof hashes use SHA-256. Indexing starts at 0.
+const quicknetKey =
+  '83cf0f2896adee7eb8b5f01fcad3912212c437e0073e911fb90022d3e760183c8c4b450b6a0a6c3ac6a5776a2d1064510d1fec758c921cc22b0e17e63aaf4bcb5ed66304de9cf809bd274ca73bab4af5a6e9c76a4bc09e76eae8991ef5ece45a';
+async function hash(bytes) {
+  if (typeof bytes === 'string') bytes = new TextEncoder().encode(bytes);
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  return Array.from(new Uint8Array(digest), (x) => x.toString(16).padStart(2, '0')).join('');
+}
+async function verifyProof(p, commitment) {
+  function ensure(ok) {
+    if (!ok) throw Error('Proof mismatch');
+  }
+  ensure(p.contest === 'ARACS-2027' && p.algorithm === 'v1' && p.source === 'drand-quicknet');
+  ensure(Array.isArray(p.ids) && p.ids.length === p.count && p.count > 0);
+  ensure(
+    p.ids.every(
+      (id, i) =>
+        typeof id === 'string' && /^ARACS-2027-[A-F0-9]{10}$/.test(id) && (!i || p.ids[i - 1] < id),
+    ),
+  );
+  ensure((await hash(p.ids.join('\n'))) === p.list_hash);
+  ensure(Number.isSafeInteger(p.round) && p.round > 0 && /^[0-9a-f]{96}$/.test(p.signature));
+  const at = 1692803367 + 3 * (p.round - 1);
+  ensure(
+    Number.isSafeInteger(p.locked_at) &&
+      Number.isSafeInteger(p.drawn_at) &&
+      p.locked_at + 600 <= at &&
+      at <= p.drawn_at,
+  );
+  if (commitment) {
+    ensure(
+      commitment.list_hash === p.list_hash &&
+        commitment.round === p.round &&
+        Math.floor(Date.parse(commitment.locked_at) / 1000) === p.locked_at,
+    );
+    if (commitment.proof) ensure(commitment.proof.result_hash === p.result_hash);
+  }
+  const round = new DataView(new ArrayBuffer(8));
+  round.setBigUint64(0, BigInt(p.round));
+  ensure(verifySignature(p.signature, await hash(round), quicknetKey));
+  ensure(
+    (await hash(Uint8Array.from(p.signature.match(/../g), (x) => parseInt(x, 16)))) === p.randomness,
+  );
+  const seed = 'ARACS-2027|v1|' + p.list_hash + '|' + p.round + '|' + p.randomness + '|';
+  let x,
+    counter = 0;
+  do {
+    x = parseInt((await hash(seed + counter++)).slice(0, 8), 16);
+  } while (x >= Math.floor(2 ** 32 / p.count) * p.count);
+  ensure(x % p.count === p.index && p.ids[p.index] === p.winner);
+  ensure((await hash(seed + [p.index, p.winner, p.locked_at, p.drawn_at].join('|'))) === p.result_hash);
+  return true;
+}
+
+    </script>
+    <script>
+const $ = (selector) => document.querySelector(selector);
+const $$ = (selector) => [...document.querySelectorAll(selector)];
+const ar = localStorage.getItem('fd-lang') === 'ar';
+const t = (en, arabic) => (ar ? arabic : en);
+document.documentElement.lang = t('en', 'ar');
+document.documentElement.dir = t('ltr', 'rtl');
+function switchLanguage() {
+  localStorage.setItem('fd-lang', t('ar', 'en'));
+  location.reload();
+}
+const icon = (name) =>
+  `<svg class="icon i-${name}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
+const esc = (value) =>
+  String(value ?? '').replace(
+    /[<>&"']/g,
+    (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&#39;' })[c],
+  );
+const brand =
+  '<a class="brand" dir="ltr" href="./"><img src="assets/aracs.png" alt="" width="44" height="44"><span>ARACS <b>FairDraw</b></span></a>';
+const lang = `<button class="lang" onclick="switchLanguage()">${icon('globe')}${t('العربية', 'English')}</button>`;
+const date = (time) =>
+  time
+    ? new Intl.DateTimeFormat(t('en-GB', 'ar-DZ'), {
+        timeZone: 'Africa/Algiers',
+        dateStyle: 'medium',
+        timeStyle: 'short',
+      }).format(new Date(time))
+    : t('To be announced', 'يُعلن لاحقاً');
+const states = {
+  submitted: t('Submitted', 'تم الاستلام'),
+  review: t('Under review', 'قيد المراجعة'),
+  evidence: t('More information needed', 'معلومات إضافية مطلوبة'),
+  eligible: t('Eligible', 'مؤهل'),
+  rejected: t('Not eligible', 'غير مؤهل'),
+  duplicate: t('Duplicate', 'مشاركة مكررة'),
+};
+const labels = {
+  email: t('Email address', 'البريد الإلكتروني'),
+  phone: t('Mobile number', 'رقم الهاتف المحمول'),
+  name: t('Full name', 'الاسم الكامل'),
+  city: t('Wilaya or location', 'الولاية أو مكان الإقامة'),
+  instagram: t('Instagram username', 'اسم المستخدم على إنستغرام'),
+  team: t('Team name (leave blank for solo)', 'اسم الفريق (اتركه فارغاً للمشاركة الفردية)'),
+  title: t('Project name', 'اسم المشروع'),
+  category: t('Category', 'الفئة'),
+  problem: t('What problem are you solving, and for whom?', 'ما المشكلة التي تحلّها ومن المستفيد؟'),
+  solution: t(
+    'How would your idea work? Describe its main features.',
+    'كيف تعمل فكرتك؟ صف وظائفها الأساسية.',
+  ),
+  evidence: t('Social proof link (optional)', 'رابط إثبات المشاركة (اختياري)'),
+};
+const categories = [
+  t('Web or mobile app', 'تطبيق ويب أو هاتف'),
+  t('AI & automation', 'الذكاء الاصطناعي والأتمتة'),
+  t('Education', 'التعليم'),
+  t('Health', 'الصحة'),
+  t('IoT & smart systems', 'إنترنت الأشياء والأنظمة الذكية'),
+  t('Digital services', 'الخدمات الرقمية'),
+  t('Other', 'أخرى'),
+];
+const details = (item) =>
+  Object.entries(labels)
+    .map(([k, v]) => (item[k] ? `<dt>${v}</dt><dd dir="auto">${esc(item[k])}</dd>` : ''))
+    .join('');
+const panel = $('#panel');
+panel.addEventListener('close', () => {
+  if (!panel.open) panel.replaceChildren();
+});
+function popup(title, body) {
+  panel.innerHTML = `<div class="modal-head"><h2 id="panel-title">${title}</h2><button class="round" aria-label="${t('Close', 'إغلاق')}" onclick="panel.close()">${icon('x')}</button></div><div class="modal-body">${body}</div>`;
+  if (!panel.open) panel.showModal();
+  panel.scrollTop = 0;
+}
+panel.onclick = (e) => {
+  if (e.target === panel) {
+    const r = panel.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
+      panel.close();
+  }
+};
+function download(name, content, type = 'text/plain') {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([content], { type }));
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+}
+const offline = t(
+  'Sign-in is unavailable until the organizer connects Supabase.',
+  'لا يمكن تسجيل الدخول حتى يربط المنظم الموقع بخدمة Supabase.',
+);
+const retry = t(
+  'Could not complete this request. Check your connection and try again.',
+  'تعذّر إتمام الطلب. تحقق من الاتصال وحاول مجدداً.',
+);
+const db =
+  SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY
+    ? supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+        auth: { storageKey: 'fairdraw-auth' },
+      })
+    : null;
+let user = null;
+async function session() {
+  if (db) user = (await db.auth.getSession()).data.session?.user || null;
+}
+async function rpc(name, params = {}) {
+  const { data, error } = await db.rpc('fairdraw_' + name, params);
+  if (error) throw error;
+  return data;
+}
+async function signOut() {
+  if (db) await db.auth.signOut({ scope: 'local' });
+  location.reload();
+}
+const action = (op, payload = {}) => rpc('action', { op, payload });
+function projectLogin(done, title = t('Staff sign in', 'دخول الفريق')) {
+  if (!db) return popup(t('Sign in', 'تسجيل الدخول'), `<p>${offline}</p>`);
+  popup(
+    title,
+    `
+    <form id="auth">
+      <label>${labels.email}<input type="email" name="email" dir="ltr" required autocomplete="username"></label>
+      <label>${t('Password', 'كلمة المرور')}<input type="password" name="password" required dir="ltr" autocomplete="current-password"></label>
+      <p class="error" role="alert"></p>
+      <button class="btn primary">${t('Sign in', 'تسجيل الدخول')} ${icon('arrow-right')}</button>
+    </form>`,
+  );
+  $('#auth').onsubmit = async (e) => {
+    e.preventDefault();
+    const form = e.target,
+      button = form.querySelector('button');
+    button.disabled = true;
+    try {
+      const { data, error } = await db.auth.signInWithPassword(Object.fromEntries(new FormData(form)));
+      if (error || !data.session) throw error;
+      user = data.user;
+      panel.close();
+      done();
+    } catch (err) {
+      form.querySelector('.error').textContent =
+        err?.status === 429
+          ? t(
+              'Too many attempts. Please wait before trying again.',
+              'محاولات كثيرة. انتظر قبل إعادة المحاولة.',
+            )
+          : t('Check your email and password.', 'تحقق من البريد وكلمة المرور.');
+    } finally {
+      button.disabled = false;
+    }
+  };
+}
+
+    </script>
+    <script>
+const nav = {
+  overview: t('Overview', 'الرئيسية'),
+  process: t('How it works', 'كيف تشارك؟'),
+  rules: t('Rules', 'الشروط'),
+  draw: t('Draw & results', 'القرعة والنتائج'),
+  faq: t('FAQ', 'الأسئلة الشائعة'),
+};
+const steps = [
+  [
+    'lightbulb',
+    t('Submit your idea', 'قدّم فكرتك'),
+    t(
+      'Complete the social steps, then tell us privately what you want to build and who it helps.',
+      'أكمل خطوات المشاركة على منصات التواصل ثم أخبرنا بشكل خاص بما تريد بناءه ولمن.',
+    ),
+  ],
+  [
+    'clipboard-check',
+    t('Eligibility review', 'مراجعة الأهلية'),
+    t(
+      'Our team checks the rules and project scope. Sign in to track your entry and read any requests.',
+      'يتحقق فريقنا من الشروط ونطاق المشروع. سجّل الدخول لمتابعة طلبك والاطلاع على الرسائل.',
+    ),
+  ],
+  [
+    'shuffle',
+    t('Fair draw', 'قرعة عادلة'),
+    t(
+      'We publish the eligible entry numbers and lock the list before a random draw. Every number has the same chance.',
+      'ننشر أرقام المؤهلين ونقفل القائمة قبل السحب العشوائي. لكل رقم فرصة متساوية.',
+    ),
+  ],
+  [
+    'trophy',
+    t('Build your prototype', 'بناء النموذج الأولي'),
+    t(
+      'The winner works with ARACS to agree on features, design and timing for a free working prototype.',
+      'يتفق الفائز مع فريق ARACS على خصائص النموذج الأولي المجاني وتصميمه وموعد تسليمه.',
+    ),
+  ],
+];
+const social = [
+  t('Follow ARACS Technologies on social media.', 'تابع حسابات ARACS Technologies على منصات التواصل.'),
+  t('Like the official challenge post.', 'سجّل إعجابك بمنشور التحدي الرسمي.'),
+  t('Tag five people in the comments.', 'أشِر إلى خمسة أشخاص في التعليقات.'),
+  t('Share the post to your Story and tag @aracstech.', 'شارك المنشور في قصتك وأشِر إلى ‎@aracstech.'),
+];
+const eligibility = [
+  t(
+    'One idea per person or team. Each email and mobile number can be used only once.',
+    'فكرة واحدة لكل فرد أو فريق. يُستخدم كل بريد إلكتروني ورقم هاتف مرة واحدة فقط.',
+  ),
+  t('Own the idea or have permission to submit it.', 'يجب أن تكون صاحب الفكرة أو مخولاً بتقديمها.'),
+  t('Address a real need with a digital or technical solution.', 'عالج حاجة حقيقية بحل رقمي أو تقني.'),
+  t(
+    'Choose a scope that fits a working prototype or MVP.',
+    'اختر نطاقاً مناسباً لنموذج أولي أو منتج قابل للتجربة.',
+  ),
+];
+const faq = [
+  [
+    t('Do I need coding experience?', 'هل أحتاج إلى خبرة في البرمجة؟'),
+    t(
+      'No. Individuals and teams can enter with just an idea. You don’t need a company, code or an existing prototype.',
+      'لا. يمكنك المشاركة بمفردك أو ضمن فريق بفكرة فقط، دون شركة أو برمجيات أو نموذج مسبق.',
+    ),
+  ],
+  [
+    t('What does the winner receive?', 'ما هي الجائزة؟'),
+    t(
+      'ARACS will design, develop and test one digital prototype or minimum viable product (MVP). You agree on features and delivery dates together. The prize has no cash alternative. Hosting, hardware, subscriptions, paid APIs and extra work are excluded unless agreed in advance.',
+      'تصمم ARACS نموذجاً رقمياً أولياً أو منتجاً بالحد الأدنى من الخصائص وتطوره وتختبره. يتم الاتفاق على الخصائص وموعد التسليم مع الفائز. لا تُستبدل الجائزة بمبلغ نقدي ولا تشمل الاستضافة أو الأجهزة أو الاشتراكات أو الخدمات المدفوعة أو العمل الإضافي إلا باتفاق مسبق.',
+    ),
+  ],
+  [
+    t('Will my idea be public?', 'هل ستُنشر فكرتي؟'),
+    t(
+      'No. Only authorized staff review submissions. The public list and result show entry numbers only. You keep your intellectual property rights.',
+      'لا. يراجع الطلبات الموظفون المخولون فقط. نعرض أرقام المشاركة فقط في القائمة والنتائج وتحتفظ بحقوق الملكية الفكرية.',
+    ),
+  ],
+  [
+    t('Does an entry number guarantee eligibility?', 'هل يضمن رقم المشاركة التأهل؟'),
+    t(
+      'It confirms receipt only. Staff manually check the social requirements and project eligibility. They may ask for more information through your account.',
+      'الرقم يؤكد استلام الطلب فقط. يتحقق الفريق يدوياً من الشروط وأهلية المشروع وقد يطلب معلومات إضافية عبر حسابك.',
+    ),
+  ],
+  [
+    t('How is the winner selected?', 'كيف يتم اختيار الفائز؟'),
+    t(
+      'One eligible number is drawn at random. Popularity, commercial potential and judges’ preferences do not affect the draw. Find your number in the published list and check the result in Draw & results.',
+      'نختار رقماً مؤهلاً واحداً عشوائياً دون النظر إلى الشعبية أو الإمكانات التجارية أو تفضيلات المحكّمين. ابحث عن رقمك وتحقق من النتيجة في قسم القرعة والنتائج.',
+    ),
+  ],
+];
+const privacy = t(
+  'We use your email and phone to prevent duplicate entries and contact you about your idea. Only you and authorized organizers can access your submission. Only entry numbers are published. Contact ARACS for corrections or privacy requests.',
+  'نستخدم بريدك ورقم هاتفك لمنع تكرار المشاركات والتواصل معك بشأن فكرتك. يطّلع عليها صاحب الطلب والمنظمون المخولون فقط. تُنشر أرقام المشاركة وحدها. تواصل مع ARACS لتصحيح البيانات أو لطلبات الخصوصية.',
+);
+const instagram = ANNOUNCEMENT_URL || 'https://www.instagram.com/aracstech/';
+const sectionTitle = (label, title) =>
+  `<div class="section-head"><span class="eyebrow">${label}</span><h2>${title}</h2></div>`;
+const ruleList = (list) =>
+  `<ul>${list.map((s) => `<li>${icon('circle-check')}<span>${s}</span></li>`).join('')}</ul>`;
+const facts = [
+  ['calendar-days', t('Registration', 'التسجيل'), '<span id="status"></span>'],
+  ['gift', t('Grand prize', 'الجائزة الكبرى'), t('Free MVP development', 'تطوير نموذج أولي مجاناً')],
+  ['users-round', t('Participation', 'المشاركة'), t('Individual or team', 'فردية أو جماعية')],
+  ['shuffle', t('Selection', 'الاختيار'), t('Transparent draw', 'قرعة شفافة')],
+];
+$('#site').innerHTML = `
+<header><div class="wrap bar">${brand}
+ <nav id="navigation">${Object.entries(nav)
+   .map(([id, title]) => `<a href="#${id}">${title}</a>`)
+   .join('')}</nav>
+ <div class="tools">${lang}<button class="btn signin" id="account" onclick="account()">${icon('user-round')}<span></span></button>
+ <button class="burger" aria-label="${t('Menu', 'القائمة')}" aria-controls="navigation" aria-expanded="false">${icon('menu')}</button></div>
+</div></header>
+<main>
+<section id="overview" class="hero"><div class="wrap">
+ <div class="stage">
+ <div class="art"></div>
+ <div class="intro">
+  <div class="badge">${icon('trophy')} ${t('New Year Challenge 2027', 'تحدي العام الجديد 2027')}</div>
+  <h1>${t('You have the idea.', 'لديك الفكرة.')}<br><span>${t('We make it real.', 'نحوّلها إلى واقع.')}</span></h1>
+  <p>${t('Submit your tech idea for a chance to have it built into a working prototype, free of charge.', 'قدّم فكرتك التقنية لتحظى بفرصة تحويلها إلى نموذج أولي قابل للتجربة مجاناً.')}</p>
+  <div class="actions"><button class="btn primary" id="enter" onclick="startEntry()"></button>
+    <a class="btn outline" href="#process">${icon('circle-play')}${nav.process}</a></div>
+  <div class="partners"><span>${t('Organized by', 'من تنظيم')}</span><div dir="ltr"><a href="https://www.aracs.tech" target="_blank" rel="noopener">ARACS Technologies</a>${icon('x')}<a href="https://neochipclub.oneapp.dev" target="_blank" rel="noopener">NeoChip Club</a></div></div>
+ </div></div>
+ <div class="facts">${facts.map(([i, k, v]) => `<div class="fact"><span class="tile">${icon(i)}</span><div><small>${k}</small><strong>${v}</strong></div></div>`).join('')}</div>
+ <div id="countdown"></div>
+</div></section>
+<section id="process" class="block wrap">
+ ${sectionTitle(t('The process', 'خطوات المشاركة'), nav.process)}
+ <div class="steps">${steps.map(([i, a, b], n) => `<article><div class="tile">${icon(i)}</div><span class="num">0${n + 1}</span><h3>${a}</h3><p>${b}</p></article>`).join('')}</div>
+</section>
+<section id="rules" class="block tint"><div class="wrap">
+ ${sectionTitle(t('Before you enter', 'قبل المشاركة'), t('Rules & eligibility', 'الشروط والأهلية'))}
+ <div class="cols">
+ <article><h3>${t('Social steps', 'خطوات التواصل الاجتماعي')}</h3>${ruleList(social)}<a class="link" href="${esc(instagram)}" rel="noopener" target="_blank">@aracstech ${icon('arrow-up-right')}</a></article>
+ <article><h3>${t('Project requirements', 'شروط الفكرة')}</h3>${ruleList(eligibility)}<strong class="tip">${icon('lock-keyhole')}${t('Keep your idea out of public comments.', 'لا تشارك فكرتك في التعليقات العامة.')}</strong></article>
+ </div>
+</div></section>
+<section id="draw" class="block wrap">
+ ${sectionTitle(t('FairDraw', 'القرعة العادلة'), nav.draw)}
+ <div class="cols"><article><h3>${t('Challenge timeline', 'مواعيد التحدي')}</h3><div id="schedule"></div>
+ <small>${t('All times in Algiers (UTC+1).', 'جميع الأوقات بتوقيت الجزائر (UTC+1).')}</small></article>
+ <article class="result"><div id="result"></div><button class="link" onclick="proofPanel()">${icon('shield-check')}${t('Verify a draw', 'تحقق من القرعة')}</button></article></div>
+ <div id="roster"></div>
+</section>
+<section id="faq" class="block tint"><div class="wrap narrow">
+ ${sectionTitle(nav.faq, t('Frequently asked questions', 'أسئلة شائعة'))}
+ ${faq.map(([q, a]) => `<details><summary>${q}${icon('plus')}</summary><p>${a}</p></details>`).join('')}
+</div></section>
+</main>
+<footer><div class="wrap"><div>${brand}<small>© 2026 ARACS FairDraw · Aracs Tech × NeoChip Club</small></div>
+<div class="contact"><a href="https://www.instagram.com/aracstech/">@aracstech</a><a href="https://wa.me/213550044008" dir="ltr">0550 0440 08</a><a href="https://www.aracs.tech">www.aracs.tech</a><a href="mailto:aracstechnologies@gmail.com">aracstechnologies@gmail.com</a><button onclick="popup(this.textContent,'<p>'+privacy+'</p>')">${t('Privacy', 'الخصوصية')}</button></div></div></footer>`;
+const menu = $('.burger');
+function toggleMenu(open) {
+  $('nav').classList.toggle('visible', open);
+  menu.setAttribute('aria-expanded', String(open));
+  menu.innerHTML = icon(open ? 'x' : 'menu');
+}
+menu.onclick = () => toggleMenu(!$('nav').classList.contains('visible'));
+document.addEventListener('click', (e) => {
+  if (!e.composedPath().includes(menu) && $('nav').classList.contains('visible')) toggleMenu(false);
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') toggleMenu(false);
+});
+function activeSection() {
+  const current =
+    Object.keys(nav)
+      .filter((k) => $('#' + k).getBoundingClientRect().top <= innerHeight * 0.36)
+      .pop() || 'overview';
+  $$('nav a').forEach((a) => a.classList.toggle('active', a.hash === '#' + current));
+}
+addEventListener('scroll', activeSection, { passive: true });
+activeSection();
+
+let eventData = {},
+  connectionFailed = false;
+function phase() {
+  const d = eventData;
+  if (d.proof) return 'finished';
+  if (d.locked_at) return 'locked';
+  if (d.published_at) return 'published';
+  if (d.closes && Date.now() >= Date.parse(d.closes)) return 'closed';
+  if (d.opens && Date.now() >= Date.parse(d.opens)) return 'open';
+  return 'soon';
+}
+const phaseNames = {
+  soon: t('Coming soon', 'قريباً'),
+  open: t('Open now', 'مفتوح الآن'),
+  closed: t('Under review', 'قيد المراجعة'),
+  published: t('List published', 'نُشرت القائمة'),
+  locked: t('List locked', 'القائمة مقفلة'),
+  finished: t('Winner announced', 'أُعلن الفائز'),
+};
+const participantKey = 'fairdraw-participant-v1';
+function setAccount() {
+  $('#account span').textContent = localStorage.getItem(participantKey)
+    ? t('My entry', 'مشاركتي')
+    : t('Sign in', 'دخول');
+}
+function paint() {
+  setAccount();
+  const d = eventData,
+    p = phase(),
+    ids = d.ids || [];
+  $('#status').textContent = connectionFailed ? t('Unavailable', 'غير متاح') : phaseNames[p];
+  $('#enter').innerHTML =
+    (p === 'soon' || p === 'open' ? t('Submit your idea', 'قدّم فكرتك') : nav.draw) + icon('arrow-right');
+  $('#schedule').innerHTML = [
+    [t('Registration opens', 'بدء التسجيل'), d.opens],
+    [t('Registration closes', 'نهاية التسجيل'), d.closes],
+    [t('Eligible list published', 'نشر قائمة المؤهلين'), d.published_at],
+    [t('Official draw', 'القرعة الرسمية'), d.draw_at],
+  ]
+    .map(([k, v]) => `<div class="date"><span>${k}</span><b>${date(v)}</b></div>`)
+    .join('');
+  $('#result').innerHTML = d.proof
+    ? `<h3>${t('Winning entry', 'الرقم الفائز')}</h3><h2 dir="ltr">${esc(d.proof.winner)}</h2><p>${t('Congratulations! Sign in and contact ARACS from your registered email.', 'تهانينا! سجّل الدخول وتواصل مع ARACS من بريدك المسجّل.')}</p><button class="link" onclick="saveProof()">${icon('download')} ${t('Download proof', 'تحميل الإثبات')}</button> `
+    : `<h3>${d.locked_at ? phaseNames.locked : t('One entry, one chance', 'مشاركة واحدة وفرصة واحدة')}</h3><p>${connectionFailed ? retry : t('After review, we publish the eligible numbers. We lock that list and announce a future drand round. Its signed random value determines the winner.', 'بعد المراجعة ننشر أرقام المؤهلين ونقفل القائمة ونعلن جولة مستقبلية من drand. تحدد القيمة العشوائية الموقعة الفائز.')}</p>`;
+  if (d.published_at) {
+    if ($('#lookup') && $('#roster').dataset.version === JSON.stringify([ids, d.locked_at])) return;
+    $('#roster').dataset.version = JSON.stringify([ids, d.locked_at]);
+    $('#roster').innerHTML =
+      `<article><h3>${t('Eligible entries', 'المشاركات المؤهلة')} (${ids.length}) · ${d.locked_at ? phaseNames.locked : t('Provisional', 'مؤقتة')}</h3>
+    ${d.locked_at ? `<p>${date(d.locked_at)} · drand Quicknet #${d.round} · FairDraw v1</p><code dir="ltr">SHA-256: ${d.list_hash}</code>` : ''}
+    <label>${t('Find your number', 'ابحث عن رقمك')}<input id="lookup" type="search" dir="ltr" placeholder="ARACS-2027-…"></label>
+    <div id="numbers" dir="ltr"></div><button class="link" id="save-list">${icon('download')}${t('Download list', 'تنزيل القائمة')}</button></article>`;
+    $('#save-list').onclick = () => download('eligible.txt', ids.join('\n'));
+    $('#lookup').oninput = () =>
+      ($('#numbers').textContent =
+        ids.filter((x) => x.includes($('#lookup').value.toUpperCase().trim())).join('\n') ||
+        t('No matches', 'لا توجد نتائج'));
+    $('#lookup').oninput();
+  }
+}
+function saveProof() {
+  download('fairdraw.json', JSON.stringify(eventData.proof, null, 2), 'application/json');
+}
+function proofPanel() {
+  popup(
+    t('Verify a draw', 'تحقق من القرعة'),
+    `
+  <p>${t('FairDraw v1 hashes the sorted numbers, one per line (UTF-8, LF, no trailing newline). It checks the Quicknet signature and uses SHA-256 with rejection sampling to select one number.', 'تحسب القرعة بصمة الأرقام المرتبة، رقم في كل سطر بترميز UTF-8 وفاصل LF دون سطر ختامي. تتحقق من توقيع Quicknet وتستخدم SHA-256 مع أخذ العينات بالرفض لاختيار رقم واحد.')}</p>
+  <p>${t('Compare the hash and round with the announcement saved before the draw. A file alone cannot prove when a list was published.', 'قارن البصمة ورقم الجولة بالإعلان المحفوظ قبل السحب. لا يثبت الملف وحده وقت نشر القائمة.')}</p>
+  ${eventData.proof ? `<button class="btn primary" id="replay">${t('Check published result', 'تحقق من النتيجة المنشورة')}</button>` : ''}
+  <label>${t('Open a proof file (.json)', 'افتح ملف الإثبات (.json)')}<input id="proof-file" type="file" accept=".json"></label>
+  <div id="report" role="status"></div>`,
+  );
+  const check = async (read) => {
+    const output = $('#report');
+    output.textContent = t('Checking…', 'جارٍ التحقق…');
+    try {
+      const proof = await read();
+      await verifyProof(proof, eventData.locked_at ? eventData : null);
+      output.innerHTML = `<h3>${t('List, signature and winner match', 'تطابقت القائمة والتوقيع والفائز')}</h3><p dir="ltr">${esc(proof.winner)} · #${proof.round}</p><code>${proof.list_hash}</code>`;
+    } catch {
+      output.textContent = t(
+        'Verification failed. Check the file, list, round and result.',
+        'فشل التحقق. راجع الملف والقائمة والجولة والنتيجة.',
+      );
+    }
+  };
+  if ($('#replay')) $('#replay').onclick = () => check(() => eventData.proof);
+  $('#proof-file').onchange = (e) => check(async () => JSON.parse(await e.target.files[0].text()));
+}
+async function refresh() {
+  if (!db) return;
+  try {
+    eventData = await rpc('challenge_info');
+    connectionFailed = false;
+  } catch {
+    connectionFailed = true;
+  }
+  paint();
+}
+let lastPhase;
+function tick() {
+  const p = phase(),
+    d = eventData;
+  if (lastPhase !== p) {
+    paint();
+    lastPhase = p;
+  }
+  const end = p === 'open' ? d.closes : p === 'soon' ? d.opens : p === 'locked' ? d.draw_at : null;
+  const s = Math.ceil((Date.parse(end) - Date.now()) / 1000);
+  $('#countdown').textContent = !end
+    ? ''
+    : s <= 0
+      ? t('Waiting for the signed draw result', 'بانتظار نتيجة القرعة الموقعة')
+      : (p === 'open'
+          ? t('Registration closes in ', 'ينتهي التسجيل خلال ')
+          : p === 'soon'
+            ? t('Registration opens in ', 'يبدأ التسجيل خلال ')
+            : t('Draw in ', 'القرعة خلال ')) +
+        Math.floor(s / 86400) +
+        t('d ', ' يوم ') +
+        [Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60]
+          .map((n) => String(n).padStart(2, '0'))
+          .join(':');
+}
+tick();
+
+refresh();
+setInterval(tick, 1000);
+if (db) {
+  // Poll frequently only around the scheduled draw.
+  async function watch() {
+    if (!document.hidden && !eventData.proof) await refresh();
+    if (eventData.proof) return;
+    const live = eventData.draw_at && Date.now() >= Date.parse(eventData.draw_at) - 60000;
+    setTimeout(watch, live ? 15000 : 120000);
+  }
+  setTimeout(watch, 20000);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) refresh();
+  });
+}
+
+    </script>
+    <script>
+let draft = {};
+const participant = (op, payload) => rpc('participant', { op, payload });
+function showEntry(entry, legacy = false) {
+  const won = eventData.proof?.winner === entry.number;
+  popup(
+    t('My entry', 'مشاركتي'),
+    `
+    <div class="row"><span style="overflow-wrap:anywhere" dir="ltr">${esc(entry.email)}</span>
+    <button class="link" onclick="${legacy ? 'signOut()' : 'leaveEntry()'}">${icon('log-out')}${t('Sign out', 'خروج')}</button></div>
+    <div class="note"><b dir="ltr">${esc(entry.number)}</b><h3>${won ? t('You won! Contact ARACS by email.', 'لقد فزت! تواصل مع ARACS عبر البريد.') : states[entry.status]}</h3>
+        ${entry.status === 'submitted' ? t('Your number confirms receipt. Eligibility is still pending.', 'رقمك يؤكد الاستلام فقط. لم تُحدد الأهلية بعد.') : ''}
+        ${entry.message ? `<p dir="auto">${esc(entry.message)}</p><a class="link" href="mailto:aracstechnologies@gmail.com?subject=${encodeURIComponent(entry.number)}">${t('Contact the team', 'تواصل مع الفريق')}</a>` : ''}</div>
+        <p>${date(entry.submitted_at)} · ${t('Algiers', 'الجزائر')}</p>
+        <dl>${details(entry.form)}</dl>
+    <a class="link" href="#draw" onclick="panel.close()">${nav.draw} ${icon('arrow-right')}</a>`,
+  );
+}
+function connectEntry({ token, entry }) {
+  localStorage.setItem(participantKey, token);
+  setAccount();
+  draft = {};
+  showEntry(entry);
+}
+async function leaveEntry() {
+  const token = localStorage.getItem(participantKey);
+  localStorage.removeItem(participantKey);
+  setAccount();
+  panel.close();
+  try {
+    await participant('logout', { token });
+  } catch {
+    popup(
+      t('Signed out on this device', 'تم تسجيل الخروج من هذا الجهاز'),
+      `<p>${t('Sign in again to invalidate the previous session.', 'سجّل الدخول مجدداً لإلغاء الجلسة السابقة.')}</p>`,
+    );
+  }
+}
+// Only displayed if the previous website accepted an Auth-owned entry.
+function previousEntry() {
+  projectLogin(
+    async () => {
+      try {
+        const entry = await action('mine');
+        if (entry) return showEntry(entry, true);
+        popup(
+          t('My entry', 'مشاركتي'),
+          '<p>' + t('No previous entry for this account.', 'لا توجد مشاركة سابقة لهذا الحساب.') + '</p>',
+        );
+      } catch {
+        popup(t('My entry', 'مشاركتي'), '<p>' + retry + '</p>');
+      }
+    },
+    t('Previous email account', 'حساب البريد السابق'),
+  );
+}
+async function account() {
+  if (!db) return popup(t('Sign in', 'دخول'), `<p>${offline}</p>`);
+  const token = localStorage.getItem(participantKey);
+  if (token) {
+    try {
+      const entry = await participant('mine', { token });
+      if (token !== localStorage.getItem(participantKey)) return;
+      if (entry) return showEntry(entry);
+      localStorage.removeItem(participantKey);
+      setAccount();
+    } catch {
+      return popup(
+        t('My entry', 'مشاركتي'),
+        `<p>${retry}</p><button class="link" onclick="leaveEntry()">${t('Sign out', 'خروج')}</button>`,
+      );
+    }
+  }
+  popup(
+    t('Sign in', 'تسجيل الدخول'),
+    `
+    <form id="auth">
+    <label>${t('Email or mobile number', 'البريد الإلكتروني أو رقم الهاتف')}<input name="identifier" autocomplete="username" required dir="ltr" maxlength="254"></label>
+    <label>${t('Password', 'كلمة المرور')}<input name="password" autocomplete="current-password" type="password" required dir="ltr"></label>
+    <div class="error" role="alert"></div>
+    <button class="btn primary">${t('View my entry', 'عرض مشاركتي')} ${icon('arrow-right')}</button>
+    </form>
+    <button hidden id="previous-entry" onclick="previousEntry()">${t('Entered before mobile numbers were required?', 'شاركت قبل طلب رقم الهاتف؟')}</button>
+    ${phase() === 'open' ? `<button class="link" onclick="startEntry()">${t('New here? Submit your idea', 'مشارك جديد؟ قدّم فكرتك')}</button>` : ''}`,
+  );
+  const previous = $('#previous-entry');
+  participant('has_legacy', {})
+    .then((value) => {
+      if (value) {
+        previous.className = 'link';
+        previous.hidden = false;
+      }
+    })
+    .catch(() => {});
+  $('#auth').onsubmit = async (e) => {
+    e.preventDefault();
+    const form = e.target,
+      button = form.querySelector('button'),
+      error = form.querySelector('.error');
+    button.disabled = true;
+    const invalid = t(
+      'Check your email or phone and your FairDraw password.',
+      'تحقق من البريد أو الهاتف وكلمة مرور FairDraw.',
+    );
+    try {
+      const result = await participant('login', Object.fromEntries(new FormData(form)));
+      if (result.error)
+        error.textContent =
+          result.error === 'wait'
+            ? t('Too many attempts. Try again in 10 minutes.', 'محاولات كثيرة. حاول بعد 10 دقائق.')
+            : invalid;
+      else connectEntry(result);
+    } catch (err) {
+      error.textContent = err.message === 'invalid password' ? invalid : retry;
+    } finally {
+      button.disabled = false;
+    }
+  };
+}
+function startEntry() {
+  if (phase() === 'open' && !connectionFailed)
+    return localStorage.getItem(participantKey) ? account() : wizard(0, true);
+  if (phase() === 'soon' || connectionFailed) return wizard(0, false);
+  location.hash = 'draw';
+}
+const checks = [
+  ...social,
+  t('I own this idea or have permission to submit it.', 'أملك هذه الفكرة أو لديّ إذن بتقديمها.'),
+  t('I accept the challenge rules and privacy notice.', 'أوافق على شروط التحدي وإشعار الخصوصية.'),
+];
+const groups = [
+  ['name', 'email', 'phone', 'city', 'instagram', 'team'],
+  ['title', 'category', 'problem', 'solution'],
+  ['evidence'],
+];
+function field(k) {
+  const value = esc(draft[k]);
+  let input;
+  if (k === 'email')
+    input = `<input name="email" type="email" autocomplete="email" value="${value}" required maxlength="254" dir="ltr">`;
+  else if (k === 'phone')
+    input = `<input name="phone" type="tel" autocomplete="tel" placeholder="0550 12 34 56" value="${value}" required maxlength="35" dir="ltr"><small>${t('Use an Algerian mobile number or include your country code.', 'أدخل رقم هاتف جزائري أو أضف رمز بلدك.')}</small>`;
+  else if (k === 'category')
+    input = `<select name="category" required><option value="">${t('Choose one', 'اختر فئة')}</option>${categories.map((s) => `<option ${s === draft[k] ? 'selected' : ''}>${s}</option>`).join('')}</select>`;
+  else if (['solution', 'problem'].includes(k))
+    input = `<textarea name="${k}" dir="auto" maxlength="1600" required>${value}</textarea>`;
+  else
+    input = `<input name="${k}" value="${value}" dir="auto" ${k === 'evidence' ? 'type="url" pattern="https://.+" placeholder="https://…" maxlength="500"' : k === 'instagram' ? 'pattern="@?[A-Za-z0-9_.]{1,30}" maxlength="31" placeholder="@username" required' : 'maxlength="100" ' + (k === 'team' ? '' : 'required')}>`;
+  return `<label>${labels[k]}${input}</label>`;
+}
+function wizard(i, live) {
+  const titles = [
+    t('About you', 'بياناتك'),
+    t('Your idea', 'فكرتك'),
+    t('Review your entry', 'راجع مشاركتك'),
+  ];
+  popup(
+    i + 1 + ' / 3 · ' + titles[i],
+    `
+    ${!live ? `<div class="note">${connectionFailed ? retry : t('Registration hasn’t opened yet. Prepare a private draft now and import it when registration opens. Nothing is submitted.', 'لم يفتح التسجيل بعد. حضّر مسودة خاصة واستوردها عند فتح التسجيل. لن يُرسل أي طلب الآن.')}</div>` : ''}
+    ${!i ? `<button class="link" id="import">${icon('file-text')} ${t('Import a saved draft', 'استيراد مسودة محفوظة')}</button><input style="display:none" type="file" id="file" accept=".json">` : ''}
+    ${live && !i ? `<button class="link" onclick="account()">${t('Already registered? Sign in', 'سبق لك التسجيل؟ سجّل الدخول')}</button>` : ''}
+    <form id="entry" novalidate>
+      ${i === 2 ? `<dl>${details({ ...draft, evidence: '' })}</dl>` : ''}
+      ${groups[i].map(field).join('')}
+      ${
+        i === 2 && live
+          ? `<label>${t('Create a FairDraw password', 'أنشئ كلمة مرور FairDraw')}<input type="password" dir="ltr" name="password" required minlength="8" autocomplete="new-password"><small>${t('Use at least 8 characters. Save it to check your entry later.', 'استخدم 8 أحرف على الأقل. احفظها لمتابعة مشاركتك لاحقاً.')}</small></label>
+      <div class="note">${privacy}</div>${checks.map((s) => `<label><input type="checkbox" required>${s}</label>`).join('')}<small>${t('One submission only. Check everything before sending.', 'مشاركة واحدة فقط. تحقق من البيانات قبل الإرسال.')}</small>`
+          : ''
+      }
+      ${i === 2 && !live ? `<small>${t('This file contains your contact details and idea. Keep it private.', 'يحتوي الملف على بياناتك وفكرتك. احتفظ به في مكان خاص.')}</small>` : ''}
+      <div class="error" role="alert"></div>
+      <div class="row"><button type="button" class="btn secondary" id="back">${i ? t('Back', 'رجوع') : t('Close', 'إغلاق')}</button>
+      <button class="btn primary">${i !== 2 ? t('Continue', 'متابعة') : live ? t('Submit idea', 'إرسال الفكرة') : t('Download draft', 'تنزيل المسودة')} ${icon(i === 2 && !live ? 'download' : 'arrow-right')}</button></div>
+    </form>`,
+  );
+  const form = $('#entry'),
+    error = form.querySelector('.error');
+  const remember = () => {
+    for (const key of groups[i]) draft[key] = form.elements[key].value.trim();
+    if (draft.instagram) draft.instagram = draft.instagram.replace(/^@/, '').toLowerCase();
+  };
+  form.oninput = remember;
+  $('#back').onclick = () => {
+    remember();
+    if (i) wizard(i - 1, live);
+    else panel.close();
+  };
+  if (i === 0) {
+    $('#import').onclick = () => $('#file').click();
+    $('#file').onchange = async (e) => {
+      try {
+        const f = e.target.files[0];
+        if (f.size > 40000) throw Error();
+        const data = JSON.parse(await f.text());
+        if (data.format !== 'fairdraw-draft-1') throw Error();
+        draft = {};
+        for (const key of groups.flat()) if (typeof data[key] === 'string') draft[key] = data[key];
+        if (Number.isInteger(data.categoryIndex)) draft.category = categories[data.categoryIndex] || '';
+        wizard(0, live);
+      } catch {
+        error.textContent = t('Choose a FairDraw draft file.', 'اختر ملف مسودة من FairDraw.');
+      }
+    };
+  }
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    remember();
+    const invalid = [...form.querySelectorAll('input,select,textarea')].find(
+      (el) => !el.validity.valid || (el.required && !el.value.trim()),
+    );
+    if (invalid) {
+      invalid.focus();
+      error.textContent = t(
+        'Check the highlighted field and complete all required steps.',
+        'راجع الحقل المحدد وأكمل جميع الخطوات المطلوبة.',
+      );
+      return;
+    }
+    if (i === 0) {
+      const phone = draft.phone
+        .replace(/[٠-٩۰-۹]/g, (c) => String(c.charCodeAt(0) % 16))
+        .replace(/[\s().-]/g, '')
+        .replace(/^00/, '+');
+      if (!/^(?:0|[+]?213)[567][0-9]{8}$|^[+](?!213)[1-9][0-9]{7,14}$/.test(phone)) {
+        error.textContent = t(
+          'Enter a valid mobile number with the country code or an Algerian 05, 06 or 07 number.',
+          'أدخل رقم هاتف صحيحاً مع رمز البلد أو رقماً جزائرياً يبدأ بـ 05 أو 06 أو 07.',
+        );
+        form.elements.phone.focus();
+        return;
+      }
+      if (!/^[^@\s]+@[^@\s]+[.][^@.\s]+$/.test(draft.email)) {
+        error.textContent = t('Enter a valid email address.', 'أدخل بريداً إلكترونياً صالحاً.');
+        form.elements.email.focus();
+        return;
+      }
+    }
+    if (i < 2) return wizard(i + 1, live);
+    if (!live) {
+      download(
+        'fairdraw-draft.json',
+        JSON.stringify(
+          { ...draft, format: 'fairdraw-draft-1', categoryIndex: categories.indexOf(draft.category) },
+          null,
+          2,
+        ),
+        'application/json',
+      );
+      popup(
+        t('Draft exported', 'تم تصدير المسودة'),
+        `<p>${t('Your draft is for your own records. Import it here when registration opens to submit your idea.', 'هذه المسودة للاحتفاظ بها. استوردها هنا عند فتح التسجيل لإرسال فكرتك.')}</p><button class="btn primary" onclick="panel.close()">${t('Done', 'تم')}</button>`,
+      );
+      return;
+    }
+    const button = form.querySelector('.primary');
+    button.disabled = true;
+    try {
+      const { email, phone, ...idea } = draft;
+      const result = await participant('register', {
+        email,
+        phone,
+        password: form.elements.password.value,
+        form: { ...idea, agreed: true },
+      });
+      if (result.error === 'duplicate') {
+        error.innerHTML =
+          t(
+            'This email, mobile, Instagram handle or team has already entered.',
+            'سبق تسجيل البريد أو الهاتف أو حساب إنستغرام أو الفريق.',
+          ) +
+          ` <button class="link" type="button" onclick="account()">${t('Sign in', 'تسجيل الدخول')}</button>`;
+        return;
+      }
+      connectEntry(result);
+    } catch (err) {
+      error.textContent =
+        {
+          'registration closed': t('Registration is closed.', 'التسجيل مغلق.'),
+          'staff cannot enter': t('Staff cannot enter the draw.', 'لا يمكن للفريق المشاركة في القرعة.'),
+          'invalid password': t(
+            'Use at least 8 characters and no more than 72 bytes.',
+            'استخدم 8 أحرف على الأقل وبحد أقصى 72 بايت.',
+          ),
+          'invalid phone': t('Go back and check your mobile number.', 'ارجع وتحقق من رقم الهاتف.'),
+          'invalid email': t('Go back and check your email address.', 'ارجع وتحقق من بريدك الإلكتروني.'),
+        }[err.message] || retry;
+    } finally {
+      button.disabled = false;
+    }
+  };
+}
+
+    </script>
   </body>
 </html>
