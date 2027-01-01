@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARACS Technologies | End-to-end solutions</title>
+    <meta name="description" content="ARACS Technologies delivers end-to-end solutions in development and prototyping — from Arduino, ESP32 and Raspberry Pi hardware to scalable cloud deployments.">
+    <meta name="theme-color" content="#0D2133">
+
+    <!-- Opening reveal: decided before first paint. Plays on every load (including #section links); skipped only for visitors who prefer reduced motion. -->
+    <script>
+        (function () {
+            try {
+                var d = document.documentElement;
+                var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                if (!calm) {
+                    d.classList.add('intro-on', 'intro-hold');
+                    // Safety net: never leave a visitor behind the curtain if anything goes wrong
+                    setTimeout(function () {
+                        var el = document.getElementById('intro');
+                        if (el) el.remove();
+                        d.classList.remove('intro-on');
+                        if (d.classList.contains('intro-hold')) { d.classList.remove('intro-hold'); window.dispatchEvent(new Event('aracs:reveal')); }
+                    }, 8000);
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="preload" as="image" href="https://i.ibb.co/TxTcbQ27/Design-sans-titre.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://i.ibb.co/TxTcbQ27/Design-sans-titre.png">
+
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Poppins', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            blue: '#006B8D',
+                            teal: '#0097A7',
+                            lightTeal: '#00C2A8',
+                            light: '#F2F7F8',
+                            navy: '#0D2133',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans text-brand-navy bg-brand-light antialiased selection:bg-brand-lightTeal selection:text-white">
+
+    <!-- Opening reveal (plays on every load; see the head script and the "Opening reveal" block in styles.css).
+         A bus of traces carries a signal into the ARACS chip, the chip powers on, then the screen is cut open along the line. -->
+    <div class="intro" id="intro">
+        <div class="intro-half intro-top" aria-hidden="true">
+            <div class="intro-stage">
+                <div class="intro-side intro-l">
+                    <div class="intro-lines"><i style="--n:0;--y:-36px"></i><i style="--n:1;--y:-18px"></i><i style="--n:2;--y:0px"></i><i style="--n:3;--y:18px"></i><i style="--n:4;--y:36px"></i></div>
+                    <svg class="intro-jog" viewBox="0 0 72 80" fill="none" aria-hidden="true"><path pathLength="1" style="--n:0" d="M0 4 H10 L30 24 H72"/><path pathLength="1" style="--n:1" d="M0 22 H10 L20 32 H72"/><path pathLength="1" style="--n:2" d="M0 40 H72"/><path pathLength="1" style="--n:3" d="M0 58 H10 L20 48 H72"/><path pathLength="1" style="--n:4" d="M0 76 H10 L30 56 H72"/><circle style="--n:0" cx="70.5" cy="24" r="2"/><circle style="--n:1" cx="70.5" cy="32" r="2"/><circle style="--n:2" cx="70.5" cy="40" r="2"/><circle style="--n:3" cx="70.5" cy="48" r="2"/><circle style="--n:4" cx="70.5" cy="56" r="2"/></svg>
+                </div>
+                <div class="intro-chip">
+                    <span class="intro-pin"></span>
+                    <img class="intro-logo" src="https://i.ibb.co/TxTcbQ27/Design-sans-titre.png" alt="" width="60" height="60" onerror="this.style.visibility='hidden'">
+                    <span class="intro-name"><b class="intro-word"><i style="--k:0">A</i><i style="--k:1">R</i><i style="--k:2">A</i><i style="--k:3">C</i><i style="--k:4">S</i></b><em>Technologies</em></span>
+                </div>
+                <div class="intro-side intro-r">
+                    <svg class="intro-jog" viewBox="0 0 72 80" fill="none" aria-hidden="true"><path pathLength="1" style="--n:0" d="M0 4 H10 L30 24 H72"/><path pathLength="1" style="--n:1" d="M0 22 H10 L20 32 H72"/><path pathLength="1" style="--n:2" d="M0 40 H72"/><path pathLength="1" style="--n:3" d="M0 58 H10 L20 48 H72"/><path pathLength="1" style="--n:4" d="M0 76 H10 L30 56 H72"/><circle style="--n:0" cx="70.5" cy="24" r="2"/><circle style="--n:1" cx="70.5" cy="32" r="2"/><circle style="--n:2" cx="70.5" cy="40" r="2"/><circle style="--n:3" cx="70.5" cy="48" r="2"/><circle style="--n:4" cx="70.5" cy="56" r="2"/></svg>
+                    <div class="intro-lines"><i style="--n:0;--y:-36px"></i><i style="--n:1;--y:-18px"></i><i style="--n:2;--y:0px"></i><i style="--n:3;--y:18px"></i><i style="--n:4;--y:36px"></i></div>
+                </div>
+            </div>
+            <span class="intro-hud intro-hud-tl">ARACS-PCB &middot; REV A</span>
+        </div>
+        <div class="intro-half intro-bot" aria-hidden="true">
+            <span class="intro-hud intro-hud-bl"><span class="intro-st"><span><u>01</u> signal in</span><span><u>02</u> power on</span><span><u>03</u> signal out</span><span><u>04</u> live</span></span></span>
+            <span class="intro-hud intro-hud-br">end-to-end solutions</span>
+        </div>
+        <button type="button" class="intro-skip" id="intro-skip">Skip</button>
+    </div>
+    <script>
+        (function () {
+            var root = document.getElementById('intro');
+            if (!root) return;
+            var d = document.documentElement;
+            if (!d.classList.contains('intro-on')) { root.remove(); return; }
+
+            // The lockup is cut in half by the seam, so the bottom half gets its own copy of the stage
+            var top = root.querySelector('.intro-top'), bot = root.querySelector('.intro-bot');
+            bot.insertBefore(top.querySelector('.intro-stage').cloneNode(true), bot.firstChild);
+
+            var timers = [], opened = false, done = false;
+            var later = function (fn, ms) { timers.push(setTimeout(fn, ms)); };
+            // Keyboard focus stays out of the page while the curtain is down
+            var lock = function (on) {
+                [].forEach.call(document.body.children, function (el) {
+                    if (el !== root) { on ? el.setAttribute('inert', '') : el.removeAttribute('inert'); }
+                });
+            };
+            // Hand the hero its entrance (text rises, circuit board starts building)
+            var release = function () {
+                if (!d.classList.contains('intro-hold')) return;
+                d.classList.remove('intro-hold');
+                window.dispatchEvent(new Event('aracs:reveal'));
+            };
+            var finish = function () {
+                if (done) return;
+                done = true;
+                timers.forEach(clearTimeout);
+                release();
+                d.classList.remove('intro-on');
+                lock(false);
+                root.remove();
+            };
+            var open = function (fast) {
+                if (opened) return;
+                opened = true;
+                root.classList.add('is-split');
+                if (fast) root.classList.add('is-fast');
+                later(release, fast ? 60 : 280);
+                later(finish, fast ? 700 : 1150);
+            };
+
+            // (the rest of the page is still being parsed when this runs, so lock once it is in)
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { if (!done) lock(true); });
+            else lock(true);
+            later(function () { open(false); }, 2050);
+            root.addEventListener('click', function () { open(true); });
+            document.addEventListener('keydown', function (e) { if (!done && (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(true); } });
+        })();
+    </script>
+
+    <!-- Header / Navbar -->
+    <nav class="fixed w-full z-50 transition-all duration-300 backdrop-blur-xl bg-white/90 border-b border-gray-100" id="navbar">
+        <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
+            <div class="flex justify-between items-center h-[72px] lg:h-20">
+
+                <a href="#" class="flex-shrink-0 flex items-center gap-3.5 group cursor-pointer">
+                    <img src="https://i.ibb.co/TxTcbQ27/Design-sans-titre.png" alt="ARACS Logo" class="w-10 h-10 lg:w-[46px] lg:h-[46px] transform group-hover:scale-105 transition-transform duration-300 object-contain">
+                    <div class="flex flex-col justify-center pt-1">
+                        <span class="text-[22px] lg:text-[26px] font-bold tracking-wide text-brand-blue leading-none">ARACS</span>
+                        <span class="text-[9px] lg:text-[10px] font-semibold tracking-[0.22em] text-brand-teal uppercase mt-1">Technologies</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden lg:flex items-center space-x-12">
+                    <a href="#services" class="text-[15px] font-medium text-brand-navy hover:text-brand-teal transition-colors">Services</a>
+                    <a href="#process" class="text-[15px] font-medium text-brand-navy hover:text-brand-teal transition-colors">Process</a>
+                    <a href="#values" class="text-[15px] font-medium text-brand-navy hover:text-brand-teal transition-colors">Values</a>
+                    <a href="#contact" class="px-8 py-3 rounded-full bg-brand-blue text-white text-[15px] font-semibold hover:bg-brand-teal hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300">
+                        Get Started
+                    </a>
+                </div>
+
+                <!-- Menu button (phones: panel from the right, large screens: sheet from the top) -->
+                <div class="flex items-center lg:ml-8">
+                    <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="mnav-panel" class="p-2 lg:p-2.5 lg:rounded-full lg:border lg:border-brand-navy/15 lg:hover:border-brand-teal text-brand-navy hover:text-brand-teal transition-colors">
+                        <i class="ph ph-list text-3xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Menu: on phones a panel slides in from the right, on large screens a sheet drops from the top. The page behind darkens and blurs; brand-coloured layers arrive first.
+         Outside the nav on purpose (the nav's backdrop-filter would trap a fixed child). Styles: "Mobile menu" in styles.css. Logic: top of main.js. -->
+    <div id="mnav" class="mnav" aria-hidden="true">
+        <div class="mnav-scrim" data-close></div>
+        <i class="mnav-layer mnav-l1"></i><i class="mnav-layer mnav-l2"></i><i class="mnav-layer mnav-l3"></i>
+        <aside id="mnav-panel" class="mnav-panel" role="dialog" aria-modal="true" aria-label="Menu">
+
+            <div class="mnav-head mnav-in" style="--i:0">
+                <a href="#" class="mnav-brand" data-close aria-label="ARACS Technologies, back to top">
+                    <img src="https://i.ibb.co/TxTcbQ27/Design-sans-titre.png" alt="" width="40" height="40">
+                    <span><b>ARACS</b><em>Technologies</em></span>
+                </a>
+                <button type="button" class="mnav-close" aria-label="Close menu"><i class="ph ph-x"></i></button>
+            </div>
+
+            <div class="mnav-body">
+            <div class="mnav-col mnav-col-a">
+            <p class="mnav-lbl mnav-in" style="--i:0">Explore</p>
+            <nav aria-label="Sections">
+                <a href="#services" class="mnav-link mnav-in" style="--i:1"><span class="mnav-num">01</span><span><span class="mnav-t">Services</span><span class="mnav-h">10 capabilities, from chip to cloud</span></span><i class="ph ph-arrow-up-right"></i></a>
+                <a href="#process" class="mnav-link mnav-in" style="--i:2"><span class="mnav-num">02</span><span><span class="mnav-t">Process</span><span class="mnav-h">11 steps, from idea to growth</span></span><i class="ph ph-arrow-up-right"></i></a>
+                <a href="#values" class="mnav-link mnav-in" style="--i:3"><span class="mnav-num">03</span><span><span class="mnav-t">Values</span><span class="mnav-h">How we think and work</span></span><i class="ph ph-arrow-up-right"></i></a>
+                <a href="#contact" class="mnav-link mnav-in" style="--i:4"><span class="mnav-num">04</span><span><span class="mnav-t">Contact</span><span class="mnav-h">Send us your project inquiry</span></span><i class="ph ph-arrow-up-right"></i></a>
+            </nav>
+            </div>
+
+            <div class="mnav-col mnav-col-b">
+            <a href="#contact" class="mnav-cta mnav-in" style="--i:5">Start your project <i class="ph ph-arrow-right"></i></a>
+
+            <p class="mnav-lbl mnav-in" style="--i:6">Talk to us directly</p>
+            <div class="mnav-direct mnav-in" style="--i:6">
+                <a href="https://wa.me/213550044008" target="_blank" rel="noopener noreferrer"><i class="ph ph-whatsapp-logo"></i>WhatsApp</a>
+                <a href="tel:+213550044008"><i class="ph ph-phone"></i>Call</a>
+                <a href="mailto:aracstechnologies@gmail.com"><i class="ph ph-envelope"></i>Email</a>
+            </div>
+
+            <button type="button" class="mnav-ask mnav-in" style="--i:7" data-assistant>
+                <span class="mnav-ask-ic"><i class="ph ph-chat-circle-dots"></i></span>
+                <span><span class="mnav-t">Ask the assistant</span><span class="mnav-h">Instant answers on services, process and hardware</span></span>
+                <i class="ph ph-arrow-right"></i>
+            </button>
+
+            <div class="mnav-social mnav-in" style="--i:8">
+                <a href="https://www.linkedin.com/in/aracs-technologies-646984419/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="ph ph-linkedin-logo"></i></a>
+                <a href="https://www.instagram.com/aracstech" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+                <a href="https://www.facebook.com/profile.php?id=61591379255784" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="ph ph-facebook-logo"></i></a>
+                <a href="https://www.github.com/aracs" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="ph ph-github-logo"></i></a>
+            </div>
+
+            </div>
+            </div>
+
+            <p class="mnav-foot mnav-in" style="--i:9">From chip to cloud <span>&middot;</span> end-to-end solutions</p>
+        </aside>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero-pattern min-h-screen flex flex-col justify-center pt-28 lg:pt-32 pb-0 overflow-hidden">
+        <div class="max-w-[1400px] mx-auto w-full px-6 lg:px-12 grid lg:grid-cols-[1.05fr_1fr] gap-14 lg:gap-10 items-center relative z-10 flex-1">
+
+            <!-- Hero Text -->
+            <div class="text-center lg:text-left flex flex-col items-center lg:items-start space-y-8">
+                <h1 class="rise text-5xl sm:text-6xl lg:text-7xl xl:text-[84px] font-bold text-white leading-[1.05] tracking-tight">
+                    Engineering <br class="hidden sm:block">
+                    <span class="text-brand-lightTeal trace inline-block">Your Vision.</span><br class="hidden sm:block">
+                    Together.
+                </h1>
+
+                <p class="rise rise-2 text-lg sm:text-xl text-gray-300 max-w-xl font-light leading-relaxed">
+                    ARACS Technologies architects and delivers robust end-to-end solutions. From initial hardware prototypes (Arduino, ESP32, Raspberry Pi) to scalable cloud deployments, we build the systems that drive your business.
+                </p>
+
+                <div class="rise rise-3 flex flex-col sm:flex-row w-full sm:w-auto gap-4 pt-2">
+                    <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-brand-teal to-brand-lightTeal text-brand-navy font-bold text-center hover:shadow-[0_0_24px_rgba(0,194,168,0.45)] hover:-translate-y-1 transition-all duration-300">
+                        Start your project
+                    </a>
+                    <a href="#services" class="w-full sm:w-auto px-8 py-4 rounded-full bg-transparent border-2 border-brand-blue text-white font-semibold text-center hover:bg-brand-blue/20 hover:border-brand-lightTeal transition-all duration-300">
+                        Explore Solutions
+                    </a>
+                </div>
+
+                <!-- Quick facts (all taken from the real offer) -->
+                <dl class="rise rise-4 grid grid-cols-3 gap-6 sm:gap-10 pt-6 border-t border-white/10 w-full max-w-xl">
+                    <div>
+                        <dt class="text-xs text-gray-400">capabilities</dt>
+                        <dd class="text-3xl font-bold text-white">10</dd>
+                    </div>
+                    <div>
+                        <dt class="text-xs text-gray-400">steps, idea to growth</dt>
+                        <dd class="text-3xl font-bold text-white">11</dd>
+                    </div>
+                    <div>
+                        <dt class="text-xs text-gray-400">to reply to your inquiry</dt>
+                        <dd class="text-3xl font-bold text-white">Minutes</dd>
+                    </div>
+                </dl>
+            </div>
+
+            <!-- Hero Visual: a living circuit board (one canvas, drawn and animated in main.js) -->
+            <div class="flex justify-center lg:justify-end rise rise-2 relative lg:-top-8">
+                <div id="hero-pcb" class="pcb relative w-full max-w-[640px]">
+                    <div class="absolute inset-[6%] bg-brand-teal rounded-full mix-blend-screen filter blur-[110px] opacity-20 animate-pulse-slow"></div>
+
+                    <div class="pcb-frame">
+                        <canvas role="img" aria-label="Interactive circuit board. Each component stands for an ARACS capability. Hover or tap a component or a trace to probe it."></canvas>
+                        <span class="pcb-corner tl" aria-hidden="true"></span><span class="pcb-corner tr" aria-hidden="true"></span>
+                        <span class="pcb-corner bl" aria-hidden="true"></span><span class="pcb-corner br" aria-hidden="true"></span>
+                        <div id="pcb-ide" class="ide" aria-hidden="true">
+                            <div class="ide-win">
+                                <div class="ide-title"><span class="dots"><i></i><i></i><i></i></span><span class="ide-name">project-aracs: launch.ts</span><span class="ide-st" id="ide-state">editing</span></div>
+                                <div class="ide-body">
+                                    <div class="ide-act"><i class="ph ph-files on"></i><i class="ph ph-magnifying-glass"></i><i class="ph ph-git-branch"></i><i class="ph ph-puzzle-piece"></i></div>
+                                    <div class="ide-side">
+                                        <p class="h">EXPLORER</p>
+                                        <p class="f">&#9662; PROJECT-ARACS</p>
+                                        <p class="f i1">&#9662; src</p>
+                                        <p class="f i2 on">launch.ts</p>
+                                        <p class="f i2">board.ts</p>
+                                        <p class="f i2">firmware.ino</p>
+                                        <p class="f i1">&#9656; cloud</p>
+                                        <p class="f i1">deploy.yml</p>
+                                        <p class="f i1">package.json</p>
+                                    </div>
+                                    <div class="ide-main">
+                                        <div class="ide-tabs"><span class="on">launch.ts</span><span>board.ts</span><span>firmware.ino</span></div>
+                                        <div class="ide-code" id="ide-box"><div id="ide-gut"></div><pre id="ide-pre"></pre></div>
+                                        <div class="ide-term" id="ide-term">
+                                            <div class="th"><span>TERMINAL</span><span id="ide-pct">0%</span></div>
+                                            <div id="ide-log"></div>
+                                            <div class="ide-bar"><i id="ide-bar"></i></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="ide-status"><span>&#9095; main</span><span id="ide-pos">Ln 1, Col 1</span><span>TypeScript</span><span class="ml-auto">ARACS</span></div>
+                            </div>
+                            <div class="ide-load" id="ide-load">
+                                <div class="ide-ring"></div>
+                                <h4>Launching Project ARACS</h4>
+                                <p id="ide-load-txt">Loading board layout</p>
+                                <div class="pb"><i id="ide-load-bar"></i></div>
+                            </div>
+                        </div>
+                        <button id="pcb-skip" type="button" class="pcb-btn">Skip intro</button>
+                        <p class="pcb-hud left-8 top-0" aria-hidden="true">ARACS-PCB · REV A</p>
+                        <p id="pcb-stat" class="pcb-hud right-8 top-0" aria-hidden="true"></p>
+                    </div>
+
+                    <p class="pcb-caption" aria-live="polite">
+                        <span id="pcb-name" class="block text-white font-semibold text-lg">End-to-end solutions</span>
+                        <span id="pcb-line" class="block text-gray-400 text-sm">From chip to cloud. Hover a component or a trace to probe it.</span>
+                    </p>
+
+                    <ul class="sr-only"><li>Hardware MVP</li><li>Embedded & IoT</li><li>Automation</li><li>Development</li><li>UI/UX</li><li>Data</li><li>Cloud</li><li>Testing</li><li>Security</li><li>Support</li></ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scope ticker: what we build, from chip to cloud -->
+        <div class="relative z-10 mt-14 lg:mt-10 border-t border-white/10 bg-black/10 overflow-hidden" aria-hidden="true">
+            <div class="drift flex items-center gap-12 py-5 text-gray-400 text-sm font-medium whitespace-nowrap">
+                <span class="flex items-center gap-2"><i class="ph ph-cpu text-brand-lightTeal text-xl"></i> Arduino</span>
+                <span class="flex items-center gap-2"><i class="ph ph-wifi-high text-brand-lightTeal text-xl"></i> ESP32</span>
+                <span class="flex items-center gap-2"><i class="ph ph-circuitry text-brand-lightTeal text-xl"></i> Raspberry Pi</span>
+                <span class="flex items-center gap-2"><i class="ph ph-globe text-brand-lightTeal text-xl"></i> Web applications</span>
+                <span class="flex items-center gap-2"><i class="ph ph-device-mobile text-brand-lightTeal text-xl"></i> Mobile applications</span>
+                <span class="flex items-center gap-2"><i class="ph ph-plugs-connected text-brand-lightTeal text-xl"></i> APIs and integration</span>
+                <span class="flex items-center gap-2"><i class="ph ph-cloud text-brand-lightTeal text-xl"></i> Cloud deployment</span>
+                <span class="flex items-center gap-2"><i class="ph ph-cpu text-brand-lightTeal text-xl"></i> Arduino</span>
+                <span class="flex items-center gap-2"><i class="ph ph-wifi-high text-brand-lightTeal text-xl"></i> ESP32</span>
+                <span class="flex items-center gap-2"><i class="ph ph-circuitry text-brand-lightTeal text-xl"></i> Raspberry Pi</span>
+                <span class="flex items-center gap-2"><i class="ph ph-globe text-brand-lightTeal text-xl"></i> Web applications</span>
+                <span class="flex items-center gap-2"><i class="ph ph-device-mobile text-brand-lightTeal text-xl"></i> Mobile applications</span>
+                <span class="flex items-center gap-2"><i class="ph ph-plugs-connected text-brand-lightTeal text-xl"></i> APIs and integration</span>
+                <span class="flex items-center gap-2"><i class="ph ph-cloud text-brand-lightTeal text-xl"></i> Cloud deployment</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services: "chip to cloud" capability stack (logic in main.js) -->
+    <section id="services" class="py-24 lg:py-32 bg-white">
+        <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
+            <div class="grid lg:grid-cols-2 gap-6 lg:gap-16 items-end mb-12 lg:mb-14">
+                <div>
+                    <p class="text-brand-teal font-semibold mb-3">Expertise</p>
+                    <h2 class="text-4xl md:text-5xl font-bold text-brand-navy leading-tight">Comprehensive Capabilities</h2>
+                </div>
+                <p class="text-gray-500 text-lg">Covering every angle of the development lifecycle—from custom software to hardware prototyping (Arduino, ESP32, Raspberry Pi)—to ensure your product performs and inspires.</p>
+            </div>
+
+            <!-- Your stack: fills as capabilities are ticked -->
+            <div id="stack-bar" class="sticky top-20 lg:top-24 z-30 mb-10">
+                <div class="rounded-2xl bg-white/95 backdrop-blur border border-gray-200 shadow-lg px-4 sm:px-5 py-3 flex flex-wrap items-center gap-3">
+                    <div class="flex items-center gap-2 text-brand-navy font-semibold">
+                        <i class="ph ph-stack text-xl text-brand-teal"></i>
+                        <span id="stack-count" aria-live="polite">Tap what you need</span>
+                    </div>
+                    <div id="stack-chips" class="hidden sm:flex flex-wrap gap-2 flex-1 min-w-0"></div>
+                    <div class="ml-auto flex items-center gap-3">
+                        <button id="stack-clear" type="button" class="hidden text-sm font-medium text-gray-500 hover:text-brand-navy transition-colors">Clear</button>
+                        <a id="stack-cta" href="#contact" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-brand-teal to-brand-lightTeal text-brand-navy font-bold text-sm hover:shadow-[0_0_20px_rgba(0,194,168,0.45)] transition-all duration-300"><span>Start a project</span> <i class="ph ph-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div id="stack"></div>
+        </div>
+    </section>
+
+    <!-- Process: interactive stepper (logic in main.js) -->
+    <section id="process" class="py-24 lg:py-32 bg-brand-light">
+        <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
+            <div class="max-w-2xl mb-14 lg:mb-16">
+                <p class="text-brand-teal font-semibold mb-3">Our process</p>
+                <h2 class="text-4xl md:text-5xl font-bold text-brand-navy leading-tight mb-5">From first idea to steady growth.</h2>
+                <p class="text-gray-500 text-lg">Simple. Clean. Easy to understand. It plays on repeat. Pause it any time, or press the step you want to play from.</p>
+            </div>
+
+            <div id="proc">
+                <div id="proc-scroll" class="overflow-x-auto pb-4 -mx-6 px-6 lg:mx-0 lg:px-0">
+                    <div class="min-w-[900px] lg:min-w-0">
+                        <div class="flex mb-5 text-sm font-semibold" id="proc-phases">
+                            <div data-phase="0" style="flex:3" class="proc-phase pb-2 border-b-2">Discover</div>
+                            <div data-phase="1" style="flex:2" class="proc-phase pb-2 border-b-2">Shape</div>
+                            <div data-phase="2" style="flex:3" class="proc-phase pb-2 border-b-2">Build</div>
+                            <div data-phase="3" style="flex:3" class="proc-phase pb-2 border-b-2">Ship</div>
+                        </div>
+                        <div class="relative">
+                            <div class="absolute top-6 h-[3px] rounded bg-brand-teal/20" style="left:4.545%; right:4.545%;">
+                                <div id="proc-fill" class="h-full rounded bg-gradient-to-r from-brand-teal to-brand-lightTeal" style="width:0%; transition:width .5s cubic-bezier(.22,1,.36,1)"></div>
+                            </div>
+                            <div id="proc-nodes" role="tablist" aria-label="Project steps" class="relative flex"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 rounded-3xl bg-brand-navy hero-pattern overflow-hidden">
+                    <div id="proc-bar" class="absolute top-0 left-0 h-1 bg-brand-lightTeal z-10" style="width:0"></div>
+                    <div class="relative z-10 p-7 md:p-10 grid md:grid-cols-[auto_1fr] gap-7 md:gap-10 items-start">
+                        <div id="proc-icon" class="w-20 h-20 rounded-2xl bg-white/10 text-brand-lightTeal flex items-center justify-center"><i class="ph ph-lightbulb text-5xl"></i></div>
+                        <div id="proc-panel" role="tabpanel" aria-live="polite" class="proc-panel">
+                            <p class="text-brand-lightTeal font-semibold text-sm mb-2"><span id="proc-count">Step 1 of 11</span> <span class="text-gray-400 font-normal">in the</span> <span id="proc-phase" class="text-gray-300 font-medium">Discover</span> <span class="text-gray-400 font-normal">phase</span></p>
+                            <h3 id="proc-title" class="text-3xl md:text-4xl font-bold text-white mb-3">Idea</h3>
+                            <p id="proc-desc" class="text-gray-300 text-lg max-w-2xl mb-5"></p>
+                            <p class="flex items-start gap-2 text-white font-medium"><i class="ph ph-check-circle text-brand-lightTeal text-2xl flex-shrink-0"></i><span><span class="text-gray-400 font-normal">You get: </span><span id="proc-out"></span></span></p>
+                        </div>
+                    </div>
+                    <div class="relative z-10 px-7 md:px-10 pb-7 md:pb-8 flex flex-wrap items-center gap-3">
+                        <button id="proc-prev" type="button" class="px-5 py-2.5 rounded-full border border-white/20 text-white font-medium hover:border-brand-lightTeal hover:text-brand-lightTeal transition-colors flex items-center gap-2 disabled:opacity-30 disabled:pointer-events-none"><i class="ph ph-arrow-left"></i> Previous</button>
+                        <button id="proc-next" type="button" class="px-5 py-2.5 rounded-full bg-brand-lightTeal text-brand-navy font-semibold hover:bg-white transition-colors flex items-center gap-2 disabled:opacity-30 disabled:pointer-events-none">Next <i class="ph ph-arrow-right"></i></button>
+                        <div class="ml-auto flex items-center gap-4">
+                            <span id="proc-status" class="hidden sm:flex items-center gap-1.5 text-sm text-gray-400"><i class="ph ph-repeat"></i><span>Playing on repeat</span></span>
+                            <button id="proc-play" type="button" class="px-5 py-2.5 rounded-full border border-white/20 text-white font-medium hover:border-brand-lightTeal hover:text-brand-lightTeal transition-colors flex items-center gap-2"><i class="ph ph-pause"></i> <span>Pause</span></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Values -->
+    <section id="values" class="py-24 lg:py-28 bg-brand-navy hero-pattern">
+        <div class="max-w-[1400px] mx-auto px-6 lg:px-12 relative z-10">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-14 lg:mb-16">Brand Values</h2>
+
+            <div class="grid grid-cols-2 lg:grid-cols-5 gap-x-8 gap-y-14">
+                <div class="val-card">
+                    <div class="val-icon" data-fx="bulb"><i class="ph ph-lightbulb"></i></div>
+                    <h3 class="val-title text-xl font-bold text-white mt-6 mb-2">Innovate</h3>
+                    <span class="val-line"></span>
+                    <p class="text-gray-400 text-[15px] max-w-[16rem]">We look for the better way to solve the problem, not just the usual one.</p>
+                </div>
+                <div class="val-card">
+                    <div class="val-icon" data-fx="gear"><i class="ph ph-gear"></i></div>
+                    <h3 class="val-title text-xl font-bold text-white mt-6 mb-2">Engineer</h3>
+                    <span class="val-line"></span>
+                    <p class="text-gray-400 text-[15px] max-w-[16rem]">Every solution is built to be robust, tested and ready to scale.</p>
+                </div>
+                <div class="val-card">
+                    <div class="val-icon" data-fx="users"><i class="ph ph-users"></i></div>
+                    <h3 class="val-title text-xl font-bold text-white mt-6 mb-2">Collaborate</h3>
+                    <span class="val-line"></span>
+                    <p class="text-gray-400 text-[15px] max-w-[16rem]">We work with you, in the open, from the first call to launch.</p>
+                </div>
+                <div class="val-card">
+                    <div class="val-icon" data-fx="rocket"><i class="ph ph-rocket"></i></div>
+                    <h3 class="val-title text-xl font-bold text-white mt-6 mb-2">Deliver</h3>
+                    <span class="val-line"></span>
+                    <p class="text-gray-400 text-[15px] max-w-[16rem]">Ideas become working products that reach real users.</p>
+                </div>
+                <div class="val-card">
+                    <div class="val-icon" data-fx="chart"><i class="ph ph-chart-bar"></i></div>
+                    <h3 class="val-title text-xl font-bold text-white mt-6 mb-2">Elevate</h3>
+                    <span class="val-line"></span>
+                    <p class="text-gray-400 text-[15px] max-w-[16rem]">We keep improving your product after launch, as you grow.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="hero-pattern py-24 lg:py-32 relative overflow-hidden" id="contact">
+        <div class="max-w-[1400px] mx-auto px-6 lg:px-12 relative z-10 grid lg:grid-cols-[1fr_1.1fr] gap-14 lg:gap-20 items-start">
+
+            <!-- Left: pitch + direct channels -->
+            <div class="lg:sticky lg:top-32">
+                <h2 class="text-5xl md:text-6xl font-bold text-white mb-6 leading-[1.08] tracking-tight">
+                    Ideas. <span class="text-brand-lightTeal">Engineered.</span> <br>
+                    Delivered.
+                </h2>
+                <div class="flex items-center gap-5 mb-10">
+                    <div class="h-px w-12 bg-brand-lightTeal"></div>
+                    <h3 class="text-xl font-medium text-brand-lightTeal italic">end-to-end solutions</h3>
+                </div>
+                <p class="text-gray-300 text-lg max-w-md mb-10">Prefer to talk? Reach us directly, or fill in the form and we reply in minutes.</p>
+
+                <ul class="space-y-4">
+                    <li>
+                        <a href="https://wa.me/213550044008" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-brand-lightTeal/50 transition-colors">
+                            <span class="w-11 h-11 flex-shrink-0 rounded-full bg-brand-lightTeal/15 text-brand-lightTeal flex items-center justify-center"><i class="ph ph-whatsapp-logo text-2xl"></i></span>
+                            <span><span class="block text-white font-semibold">WhatsApp</span><span class="text-gray-400 text-sm">+213 550 04 40 08</span></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="mailto:aracstechnologies@gmail.com" class="group flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-brand-lightTeal/50 transition-colors">
+                            <span class="w-11 h-11 flex-shrink-0 rounded-full bg-brand-lightTeal/15 text-brand-lightTeal flex items-center justify-center"><i class="ph ph-envelope text-2xl"></i></span>
+                            <span><span class="block text-white font-semibold">Email</span><span class="text-gray-400 text-sm">aracstechnologies@gmail.com</span></span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Right: form card -->
+            <div class="bg-white/5 p-7 md:p-10 rounded-3xl backdrop-blur-md border border-white/10">
+                <div class="mb-8">
+                    <h4 class="text-2xl md:text-3xl font-bold text-white mb-2">Project Inquiry</h4>
+                    <p class="text-gray-400">Tell us about your vision, and our engineering team will get back to you in minutes.</p>
+                </div>
+
+                <form id="contact-form" class="w-full text-left space-y-6">
+                    <!-- Spam honeypot -->
+                    <div style="position:absolute; left:-9999px; top:auto; width:1px; height:1px; overflow:hidden;" aria-hidden="true">
+                        <label>Website
+                            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+                        </label>
+                    </div>
+
+                    <div>
+                        <label for="full_name" class="block text-sm font-semibold text-white mb-2">Full name <span class="text-red-400">*</span></label>
+                        <input id="full_name" type="text" name="full_name" required autocomplete="name" placeholder="Your full name" class="field placeholder-gray-500">
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="wilaya" class="block text-sm font-semibold text-white mb-2">Wilaya <span class="text-red-400">*</span></label>
+                            <div class="relative">
+                                <select id="wilaya" name="wilaya" required autocomplete="address-level1" class="field appearance-none pr-10">
+                                    <option value="" selected disabled class="bg-brand-navy text-gray-400">Select your wilaya</option>
+                                    <option value="01 - Adrar" class="bg-brand-navy text-white">01 - Adrar</option>
+                                    <option value="02 - Chlef" class="bg-brand-navy text-white">02 - Chlef</option>
+                                    <option value="03 - Laghouat" class="bg-brand-navy text-white">03 - Laghouat</option>
+                                    <option value="04 - Oum El Bouaghi" class="bg-brand-navy text-white">04 - Oum El Bouaghi</option>
+                                    <option value="05 - Batna" class="bg-brand-navy text-white">05 - Batna</option>
+                                    <option value="06 - Béjaïa" class="bg-brand-navy text-white">06 - Béjaïa</option>
+                                    <option value="07 - Biskra" class="bg-brand-navy text-white">07 - Biskra</option>
+                                    <option value="08 - Béchar" class="bg-brand-navy text-white">08 - Béchar</option>
+                                    <option value="09 - Blida" class="bg-brand-navy text-white">09 - Blida</option>
+                                    <option value="10 - Bouira" class="bg-brand-navy text-white">10 - Bouira</option>
+                                    <option value="11 - Tamanrasset" class="bg-brand-navy text-white">11 - Tamanrasset</option>
+                                    <option value="12 - Tébessa" class="bg-brand-navy text-white">12 - Tébessa</option>
+                                    <option value="13 - Tlemcen" class="bg-brand-navy text-white">13 - Tlemcen</option>
+                                    <option value="14 - Tiaret" class="bg-brand-navy text-white">14 - Tiaret</option>
+                                    <option value="15 - Tizi Ouzou" class="bg-brand-navy text-white">15 - Tizi Ouzou</option>
+                                    <option value="16 - Alger" class="bg-brand-navy text-white">16 - Alger</option>
+                                    <option value="17 - Djelfa" class="bg-brand-navy text-white">17 - Djelfa</option>
+                                    <option value="18 - Jijel" class="bg-brand-navy text-white">18 - Jijel</option>
+                                    <option value="19 - Sétif" class="bg-brand-navy text-white">19 - Sétif</option>
+                                    <option value="20 - Saïda" class="bg-brand-navy text-white">20 - Saïda</option>
+                                    <option value="21 - Skikda" class="bg-brand-navy text-white">21 - Skikda</option>
+                                    <option value="22 - Sidi Bel Abbès" class="bg-brand-navy text-white">22 - Sidi Bel Abbès</option>
+                                    <option value="23 - Annaba" class="bg-brand-navy text-white">23 - Annaba</option>
+                                    <option value="24 - Guelma" class="bg-brand-navy text-white">24 - Guelma</option>
+                                    <option value="25 - Constantine" class="bg-brand-navy text-white">25 - Constantine</option>
+                                    <option value="26 - Médéa" class="bg-brand-navy text-white">26 - Médéa</option>
+                                    <option value="27 - Mostaganem" class="bg-brand-navy text-white">27 - Mostaganem</option>
+                                    <option value="28 - M'Sila" class="bg-brand-navy text-white">28 - M'Sila</option>
+                                    <option value="29 - Mascara" class="bg-brand-navy text-white">29 - Mascara</option>
+                                    <option value="30 - Ouargla" class="bg-brand-navy text-white">30 - Ouargla</option>
+                                    <option value="31 - Oran" class="bg-brand-navy text-white">31 - Oran</option>
+                                    <option value="32 - El Bayadh" class="bg-brand-navy text-white">32 - El Bayadh</option>
+                                    <option value="33 - Illizi" class="bg-brand-navy text-white">33 - Illizi</option>
+                                    <option value="34 - Bordj Bou Arréridj" class="bg-brand-navy text-white">34 - Bordj Bou Arréridj</option>
+                                    <option value="35 - Boumerdès" class="bg-brand-navy text-white">35 - Boumerdès</option>
+                                    <option value="36 - El Tarf" class="bg-brand-navy text-white">36 - El Tarf</option>
+                                    <option value="37 - Tindouf" class="bg-brand-navy text-white">37 - Tindouf</option>
+                                    <option value="38 - Tissemsilt" class="bg-brand-navy text-white">38 - Tissemsilt</option>
+                                    <option value="39 - El Oued" class="bg-brand-navy text-white">39 - El Oued</option>
+                                    <option value="40 - Khenchela" class="bg-brand-navy text-white">40 - Khenchela</option>
+                                    <option value="41 - Souk Ahras" class="bg-brand-navy text-white">41 - Souk Ahras</option>
+                                    <option value="42 - Tipaza" class="bg-brand-navy text-white">42 - Tipaza</option>
+                                    <option value="43 - Mila" class="bg-brand-navy text-white">43 - Mila</option>
+                                    <option value="44 - Aïn Defla" class="bg-brand-navy text-white">44 - Aïn Defla</option>
+                                    <option value="45 - Naâma" class="bg-brand-navy text-white">45 - Naâma</option>
+                                    <option value="46 - Aïn Témouchent" class="bg-brand-navy text-white">46 - Aïn Témouchent</option>
+                                    <option value="47 - Ghardaïa" class="bg-brand-navy text-white">47 - Ghardaïa</option>
+                                    <option value="48 - Relizane" class="bg-brand-navy text-white">48 - Relizane</option>
+                                    <option value="49 - Timimoun" class="bg-brand-navy text-white">49 - Timimoun</option>
+                                    <option value="50 - Bordj Badji Mokhtar" class="bg-brand-navy text-white">50 - Bordj Badji Mokhtar</option>
+                                    <option value="51 - Ouled Djellal" class="bg-brand-navy text-white">51 - Ouled Djellal</option>
+                                    <option value="52 - Béni Abbès" class="bg-brand-navy text-white">52 - Béni Abbès</option>
+                                    <option value="53 - In Salah" class="bg-brand-navy text-white">53 - In Salah</option>
+                                    <option value="54 - In Guezzam" class="bg-brand-navy text-white">54 - In Guezzam</option>
+                                    <option value="55 - Touggourt" class="bg-brand-navy text-white">55 - Touggourt</option>
+                                    <option value="56 - Djanet" class="bg-brand-navy text-white">56 - Djanet</option>
+                                    <option value="57 - El M'Ghair" class="bg-brand-navy text-white">57 - El M'Ghair</option>
+                                    <option value="58 - El Meniaa" class="bg-brand-navy text-white">58 - El Meniaa</option>
+                                </select>
+                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-4 text-gray-400">
+                                    <i class="ph ph-caret-down text-lg"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-semibold text-white mb-2">Email <span class="text-red-400">*</span></label>
+                            <input id="email" type="email" name="email" required autocomplete="email" placeholder="example@example.com" class="field placeholder-gray-500">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="phone" class="block text-sm font-semibold text-white mb-2">Phone number <span class="text-red-400">*</span></label>
+                        <input id="phone" type="tel" name="phone" required autocomplete="tel" inputmode="tel" placeholder="+213 550 04 40 08" pattern="[0-9+][0-9+ .\(\)\-]{6,18}" title="Please enter a valid phone number." class="field placeholder-gray-500">
+                        <label for="has_whatsapp" class="flex items-start gap-3 mt-3 cursor-pointer select-none">
+                            <input id="has_whatsapp" type="checkbox" name="has_whatsapp" value="yes" class="mt-0.5 h-4 w-4 rounded border-white/30 bg-white/10 accent-brand-lightTeal">
+                            <span class="text-sm text-gray-300 leading-snug">Do you have WhatsApp with this number?</span>
+                        </label>
+                    </div>
+
+                    <div>
+                        <label for="project_type" class="block text-sm font-semibold text-white mb-2">Project type <span class="text-red-400">*</span></label>
+                        <div class="relative">
+                            <select id="project_type" name="project_type" required class="field appearance-none pr-10">
+                                <option value="" selected disabled class="bg-brand-navy text-gray-400">Select your project type</option>
+                                <optgroup label="Websites &amp; Web Apps" class="bg-brand-navy text-brand-lightTeal">
+                                    <option value="Business Landing Page" class="bg-brand-navy text-white">Business Landing Page</option>
+                                    <option value="Web application" class="bg-brand-navy text-white">Web application</option>
+                                    <option value="E-commerce store" class="bg-brand-navy text-white">E-commerce store</option>
+                                </optgroup>
+                                <optgroup label="Mobile &amp; Design" class="bg-brand-navy text-brand-lightTeal">
+                                    <option value="Mobile application" class="bg-brand-navy text-white">Mobile application</option>
+                                    <option value="UI/UX Design" class="bg-brand-navy text-white">UI/UX Design</option>
+                                </optgroup>
+                                <optgroup label="Hardware &amp; Automation" class="bg-brand-navy text-brand-lightTeal">
+                                    <option value="Hardware Prototyping" class="bg-brand-navy text-white">Hardware Prototyping</option>
+                                    <option value="Automation Solutions" class="bg-brand-navy text-white">Automation Solutions</option>
+                                </optgroup>
+                                <optgroup label="Engineering &amp; Cloud" class="bg-brand-navy text-brand-lightTeal">
+                                    <option value="API development and integration" class="bg-brand-navy text-white">API development and integration</option>
+                                    <option value="Cloud & Infrastructure" class="bg-brand-navy text-white">Cloud &amp; Infrastructure</option>
+                                    <option value="Consulting & Technical Architecture" class="bg-brand-navy text-white">Consulting &amp; Technical Architecture</option>
+                                    <option value="Quality assurance & Testing" class="bg-brand-navy text-white">Quality assurance &amp; Testing</option>
+                                </optgroup>
+                                <optgroup label="Something else" class="bg-brand-navy text-brand-lightTeal">
+                                    <option value="Other" class="bg-brand-navy text-white">Other</option>
+                                </optgroup>
+                            </select>
+                            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-4 text-gray-400">
+                                <i class="ph ph-caret-down text-lg"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="project_description" class="block text-sm font-semibold text-white mb-2">Project description <span class="text-red-400">*</span></label>
+                        <textarea id="project_description" name="project_description" required rows="5" placeholder="What are you building, and what should it do?" class="field placeholder-gray-500 resize-y"></textarea>
+                    </div>
+
+                    <div class="pt-2">
+                        <div class="flex items-center gap-3 mb-5" aria-hidden="true">
+                            <span class="h-px flex-1 bg-white/10"></span>
+                            <span class="text-[11px] font-semibold tracking-[0.18em] uppercase text-brand-lightTeal">Additional details</span>
+                            <span class="h-px flex-1 bg-white/10"></span>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="promo_code" class="block text-sm font-semibold text-white mb-2">Promo code</label>
+                                <input id="promo_code" type="text" name="promo_code" autocomplete="off" placeholder="e.g. ARACS2026" class="field placeholder-gray-500 uppercase tracking-wide">
+                            </div>
+                            <div>
+                                <label for="invitor" class="block text-sm font-semibold text-white mb-2">Invited by</label>
+                                <input id="invitor" type="text" name="invitor" autocomplete="off" placeholder="Name of the person who invited you" class="field placeholder-gray-500">
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <label for="heard_about" class="block text-sm font-semibold text-white mb-2">How did you know about us?</label>
+                            <div class="relative">
+                                <select id="heard_about" name="heard_about" class="field appearance-none pr-10">
+                                    <option value="" selected class="bg-brand-navy text-white">Select an option</option>
+                                    <option value="Social media" class="bg-brand-navy text-white">Social media</option>
+                                    <option value="Google" class="bg-brand-navy text-white">Google</option>
+                                    <option value="A friend or colleague" class="bg-brand-navy text-white">A friend or colleague</option>
+                                    <option value="A previous client" class="bg-brand-navy text-white">A previous client</option>
+                                    <option value="An event or workshop" class="bg-brand-navy text-white">An event or workshop</option>
+                                    <option value="University or school" class="bg-brand-navy text-white">University or school</option>
+                                    <option value="A business partner" class="bg-brand-navy text-white">A business partner</option>
+                                    <option value="NeoChip Club or community" class="bg-brand-navy text-white">NeoChip Club or community</option>
+                                    <option value="Saw an ad or poster" class="bg-brand-navy text-white">Saw an ad or poster</option>
+                                    <option value="Other" class="bg-brand-navy text-white">Other</option>
+                                </select>
+                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-4 text-gray-400">
+                                    <i class="ph ph-caret-down text-lg"></i>
+                                </div>
+                            </div>
+
+                            <div id="referral-details-wrap" class="hidden mt-3">
+                                <label for="referral_details" id="referral-details-label" class="block text-sm font-semibold text-white mb-2">Friend's name</label>
+                                <input id="referral_details" name="referral_details" type="text" autocomplete="off" placeholder="Optional" class="field placeholder-gray-500" disabled>
+                                <p id="referral-details-hint" class="mt-1.5 text-xs text-gray-500">Optional — mention their name if you can, so we can thank them.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full flex items-center justify-center gap-2 px-10 py-4 rounded-xl bg-brand-lightTeal text-brand-navy font-bold text-[17px] hover:bg-brand-teal hover:text-white transition-all duration-300 shadow-lg hover:shadow-brand-lightTeal/20 disabled:opacity-70">
+                        Send inquiry
+                    </button>
+                </form>
+
+                <!-- Success Message (shown after the confirmation modal is closed) -->
+                <div id="form-success-message" class="hidden flex-col items-center justify-center p-8 bg-brand-teal/10 border border-brand-lightTeal/30 rounded-2xl text-center" aria-live="polite">
+                    <div class="af-inline-check">
+                        <svg class="af-check-svg" viewBox="0 0 96 96" aria-hidden="true">
+                            <circle class="af-check-fill" cx="48" cy="48" r="40"/>
+                            <circle class="af-check-circle" cx="48" cy="48" r="40"/>
+                            <path class="af-check-mark" d="M30 49 L43 62 L67 35"/>
+                        </svg>
+                    </div>
+                    <h5 class="text-2xl font-bold text-white mb-2">Inquiry received</h5>
+                    <p class="text-gray-300 max-w-md mb-5">Thank you for reaching out. Our engineering team will review your project details.</p>
+                    <div class="af-inline-note">
+                        <i class="ph ph-envelope-simple-open"></i>
+                        <p><strong>One more step:</strong> open the email we sent to <b id="inline-success-email"></b>, read the draft and verify it. Can't find it? Check your <strong>Spam / Junk</strong> folder.</p>
+                    </div>
+                    <button type="button" id="new-inquiry-btn" class="mt-6 inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-white/20 text-gray-200 font-semibold hover:bg-white/10 transition-colors">
+                        <i class="ph ph-plus"></i> Send another inquiry
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-navy border-t border-white/5 pt-20 pb-10">
+        <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-16 mb-16">
+
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-3.5 mb-8">
+                        <img src="https://i.ibb.co/TxTcbQ27/Design-sans-titre.png" alt="ARACS Logo" class="w-10 h-10 object-contain">
+                        <div class="flex flex-col text-white justify-center">
+                            <span class="text-2xl font-bold tracking-wide leading-none">ARACS</span>
+                            <span class="text-[10px] font-semibold tracking-[0.2em] text-brand-lightTeal uppercase mt-1">Technologies</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-[15px] max-w-md mb-8 leading-relaxed">
+                        Delivering end-to-end solutions in development and prototyping — from idea to deployment and beyond.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="https://www.linkedin.com/in/aracs-technologies-646984419/" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-brand-lightTeal hover:bg-brand-teal hover:text-white transition-all hover:-translate-y-1" title="LinkedIn" aria-label="LinkedIn">
+                            <i class="ph ph-linkedin-logo text-2xl"></i>
+                        </a>
+                        <a href="https://www.instagram.com/aracstech" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-brand-lightTeal hover:bg-brand-teal hover:text-white transition-all hover:-translate-y-1" title="Instagram" aria-label="Instagram">
+                            <i class="ph ph-instagram-logo text-2xl"></i>
+                        </a>
+                        <a href="https://www.facebook.com/profile.php?id=61591379255784" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-brand-lightTeal hover:bg-brand-teal hover:text-white transition-all hover:-translate-y-1" title="Facebook" aria-label="Facebook">
+                            <i class="ph ph-facebook-logo text-2xl"></i>
+                        </a>
+                        <a href="https://www.github.com/aracs" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-brand-lightTeal hover:bg-brand-teal hover:text-white transition-all hover:-translate-y-1" title="GitHub" aria-label="GitHub">
+                            <i class="ph ph-github-logo text-2xl"></i>
+                        </a>
+                        <a href="https://wa.me/213550044008" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center text-brand-lightTeal hover:bg-brand-teal hover:text-white transition-all hover:-translate-y-1" title="WhatsApp" aria-label="WhatsApp">
+                            <i class="ph ph-whatsapp-logo text-2xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-6 text-lg">Company</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#services" class="text-gray-400 hover:text-brand-lightTeal text-[15px] transition-colors">Services</a></li>
+                        <li><a href="#process" class="text-gray-400 hover:text-brand-lightTeal text-[15px] transition-colors">Process</a></li>
+                        <li><a href="#values" class="text-gray-400 hover:text-brand-lightTeal text-[15px] transition-colors">Values</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-6 text-lg">Contact</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-4 text-gray-400 text-[15px]">
+                            <div class="w-8 h-8 flex-shrink-0 rounded-full bg-white/5 flex items-center justify-center text-brand-teal"><i class="ph ph-phone text-base"></i></div>
+                            <a href="tel:+213550044008" class="hover:text-brand-lightTeal transition-colors">+213 550 04 40 08</a>
+                        </li>
+                        <li class="flex items-center gap-4 text-gray-400 text-[15px]">
+                            <div class="w-8 h-8 flex-shrink-0 rounded-full bg-white/5 flex items-center justify-center text-brand-teal"><i class="ph ph-whatsapp-logo text-base"></i></div>
+                            <a href="https://wa.me/213550044008" target="_blank" rel="noopener noreferrer" class="hover:text-brand-lightTeal transition-colors">+213 550 04 40 08</a>
+                        </li>
+                        <li class="flex items-center gap-4 text-gray-400 text-[15px]">
+                            <div class="w-8 h-8 flex-shrink-0 rounded-full bg-white/5 flex items-center justify-center text-brand-teal"><i class="ph ph-envelope text-base"></i></div>
+                            <a href="mailto:aracstechnologies@gmail.com" class="break-all hover:text-brand-lightTeal transition-colors">aracstechnologies@gmail.com</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-6">
+                <a href="https://neochipclub.oneapp.dev" target="_blank" rel="noopener noreferrer" class="text-gray-500 text-[14px] hover:text-brand-lightTeal transition-colors">
+                    &copy; <span id="year"></span> ARACS TECHNOLOGIES | NeoChip Dev | NeoChip Club - All Rights Reserved.
+                </a>
+                <span class="text-brand-teal text-[11px] font-semibold tracking-[0.2em] uppercase">end-to-end solutions</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/213550044008" target="_blank" rel="noopener noreferrer" class="fixed bottom-6 right-6 z-50 w-16 h-16 rounded-full bg-gradient-to-br from-green-400 to-emerald-600 text-white flex items-center justify-center shadow-2xl shadow-green-500/40 hover:scale-110 hover:shadow-green-400/60 transition-all duration-300 group animate-pulse-slow" title="Chat on WhatsApp" aria-label="Chat on WhatsApp">
+        <span class="absolute inset-0 rounded-full bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
+        <span class="absolute inset-0 rounded-full animate-ping bg-green-400/30 opacity-75 group-hover:opacity-0 transition-opacity duration-300"></span>
+        <i class="ph ph-whatsapp-logo text-3xl relative z-10"></i>
+    </a>
+
+    <!-- FAQ assistant (logic in main.js) -->
+    <div id="bot-root">
+        <button id="bot-launcher" type="button" aria-expanded="false" aria-controls="bot-panel" aria-label="Open the ARACS assistant" class="fixed bottom-28 right-6 z-50 h-14 pl-4 pr-5 rounded-full bg-brand-navy text-white border border-brand-lightTeal/40 shadow-2xl shadow-black/30 flex items-center gap-2.5 hover:border-brand-lightTeal hover:-translate-y-0.5 transition-all duration-300">
+            <i class="ph ph-chat-circle-dots text-2xl text-brand-lightTeal"></i>
+            <span id="bot-launcher-label" class="font-semibold text-[15px]">Ask us</span>
+        </button>
+
+        <section id="bot-panel" role="dialog" aria-label="ARACS assistant" class="bot-panel hidden fixed z-[60] bottom-28 right-6 w-[380px] max-w-[calc(100vw-2rem)] h-[560px] max-h-[calc(100vh-8rem)] rounded-2xl bg-white shadow-2xl shadow-black/30 border border-gray-200 flex flex-col overflow-hidden">
+            <header class="bg-brand-navy px-5 py-4 flex items-center gap-3">
+                <img src="https://i.ibb.co/TxTcbQ27/Design-sans-titre.png" alt="" class="w-9 h-9 object-contain">
+                <div class="flex-1 min-w-0">
+                    <p id="bot-title" class="text-white font-semibold leading-tight">ARACS assistant</p>
+                    <p class="text-brand-lightTeal text-xs flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-brand-lightTeal"></span> <span id="bot-status">Instant answers to common questions</span></p>
+                </div>
+                <button id="bot-lang" type="button" aria-label="Switch to Arabic" title="Switch to Arabic" class="px-3 py-1.5 rounded-full border border-white/25 text-white text-sm font-semibold hover:border-brand-lightTeal hover:text-brand-lightTeal transition-colors">عربي</button>
+                <button id="bot-close" type="button" aria-label="Close assistant" class="p-2 -mr-2 text-gray-300 hover:text-white transition-colors"><i class="ph ph-x text-xl"></i></button>
+            </header>
+
+            <div id="bot-log" aria-live="polite" class="flex-1 overflow-y-auto px-4 py-5 space-y-3 bg-brand-light"></div>
+
+            <div id="bot-chips" class="px-4 py-3 flex flex-wrap gap-2 bg-brand-light border-t border-gray-100 max-h-[7.5rem] overflow-y-auto"></div>
+
+            <form id="bot-form" class="p-3 bg-white border-t border-gray-100 flex items-center gap-2" autocomplete="off">
+                <label for="bot-input" class="sr-only">Your question</label>
+                <input id="bot-input" type="text" dir="auto" maxlength="200" placeholder="Ask about services, process, hardware…" class="flex-1 min-w-0 rounded-full bg-brand-light border border-gray-200 px-4 py-2.5 text-sm text-brand-navy placeholder-gray-400 focus:outline-none focus:border-brand-teal">
+                <button type="submit" aria-label="Send" class="w-10 h-10 flex-shrink-0 rounded-full bg-brand-blue text-white flex items-center justify-center hover:bg-brand-teal transition-colors"><i class="ph ph-paper-plane-tilt text-lg"></i></button>
+            </form>
+        </section>
+    </div>
+
+    <script src="./main.js"></script>
+</body>
+    
+</html>
+
